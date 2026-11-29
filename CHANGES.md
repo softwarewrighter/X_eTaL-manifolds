@@ -13,6 +13,7 @@ archive), `pin` a move of the X_eTaL-ML or X_eTaL-libraries pin.
 
 ## 2026-11-29
 
+- `chore` saga step xetal-bump-bcdd353 added and closed against the pin and docs commits
 - `docs` README's asks row names the pin 39f9ebe; ask GM11 notes that X_eTaL-ML's Hyper-Connections library (`libs/HC`, for X_eTaL-fine-tuning's FM13) is at the pin, Mixing not yet rebased on it
 - `pin` X_eTaL-ML pinned at 39f9ebe (from 2d23a96; step xetal-bump-bcdd353, the user: move the pins in the dependent repositories, re-test for regressions), which pins X_eTaL bcdd3530 (from abdd371d: the new built-ins `w_ithout` and `e_nlist`, empty text filled with spaces under `t_ake` and `r_eshape`) and brings its library HC (Hyper-Connections) and VeRA in LoRA; X_eTaL-libraries stays at 3465af3. `just gate --full`, part by part: every program prints the same under the old and new X_eTaL, byte for byte; the pages build; every page's wasm32 build and browser baseline pass; the failures are the last-digit float differences of baselines recorded on macOS (seven CLI baselines, the five web tests that read them, Manifold's demo-tour and four doc examples), the same at the old pin, not reblessed. The lockfiles take X_eTaL's new crates (xetal-progression, xetal-range)
 

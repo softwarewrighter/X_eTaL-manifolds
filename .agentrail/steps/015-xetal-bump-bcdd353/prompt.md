@@ -1,0 +1,1 @@
+(the user, 2026-11-29: move the pins in dependent repos, re-test for possible regressions) Move XETAL_ML_COMMIT from 2d23a965 to X_eTaL-ML main 39f9ebe, which pins X_eTaL bcdd3530 (w_ithout, e_nlist, empty text filled with spaces under t_ake and r_eshape) and brings libs/HC; XETAL_LIBRARIES_COMMIT stays 3465af30. just gate --full; the pin file in its own commit; asks updated.
