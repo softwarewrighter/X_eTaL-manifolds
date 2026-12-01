@@ -8,5 +8,7 @@
 //! `text` the words; `app` the page.
 
 pub mod app;
+pub mod flows;
+pub mod learned;
 pub mod model;
 pub mod text;

@@ -1,0 +1,45 @@
+#!/usr/bin/env xetal
+# Manifold: a flow held to the sphere (s_phereFlow) and the gradient
+# through it (s_phereFlowBack, s_phereProjectBack): the tangent part is
+# at right angles to the point, the step lands on the sphere, a field
+# along the point goes nowhere, and both gradients agree with central
+# differences on three points and three arrows.
+# Run with "just run-lib Manifold flow".
+"mf:" u_se< "Manifold"
+"ch:" u_se< "Check"
+
+P := mf:s_phereProject 3 3 r_eshape 1.0 0.2 -0.3 -0.4 1.1 0.5 0.3 -0.6 0.9
+V := 3 3 r_eshape 0.7 -1.2 0.4 0.2 0.5 -0.9 -1.1 0.3 0.6
+C := 3 3 r_eshape 0.5 -0.3 0.8 -0.6 0.9 0.1 0.4 0.2 -0.7
+s := 0.3
+
+"the tangent part is at right angles to the point, row by row" ch:t_est 0.0 0.0 0.0 ch:n_ear '+ r_/_2 P * P mf:s_phereTangent V
+"a flow step lands on the sphere" ch:t_est 0.0 0.0 0.0 ch:n_ear '{ i -> mf:s_phereOff i s_elect s mf:s_phereFlow (P, V) } e_ach r_ange 3
+"a field along the point goes nowhere" ch:t_est P ch:n_ear s mf:s_phereFlow (P, 2.0 * P)
+"one step from (1, 0, 0) along (3, 2, 0) at 0.5: the tangent part (0, 2, 0), the point (1, 1, 0) scaled back" ch:t_est (mf:s_phereProject 1.0 1.0 0.0) ch:n_ear 0.5 mf:s_phereFlow (1.0 0.0 0.0, 3.0 2.0 0.0)
+
+# The loss L = sum of C times the step's result; its gradient at P and
+# at V by the library, against central differences, h = 1e-6, entry
+# by entry.
+u:l_oss := { (Q, W) -> '+ r_/ r_avel C * s mf:s_phereFlow (Q, W) }
+(dP, dV) := s mf:s_phereFlowBack (P, V, C)
+h := 0.000001
+u:b_ump := { (M, k) -> M + h * f_loat 3 3 r_eshape (f_loat r_ange 9) = f_loat k }
+u:d_ip := { (M, k) -> M - h * f_loat 3 3 r_eshape (f_loat r_ange 9) = f_loat k }
+numP := '{ k -> ((u:l_oss (u:b_ump (P, k), V)) - u:l_oss (u:d_ip (P, k), V)) / 2.0 * h } e_ach r_ange 9
+numV := '{ k -> ((u:l_oss (P, u:b_ump (V, k))) - u:l_oss (P, u:d_ip (V, k))) / 2.0 * h } e_ach r_ange 9
+gapP := 'm_ax r_/ a_bs numP - r_avel dP
+gapV := 'm_ax r_/ a_bs numV - r_avel dV
+"the gradient at the points agrees with central differences" ch:t_est 1 ch:i_s gapP < 0.000000001
+"the gradient at the arrows agrees with central differences" ch:t_est 1 ch:i_s gapV < 0.000000001
+
+# Putting a point onto the sphere: L = sum of C times Y / |Y|.
+Y := 3 3 r_eshape 1.5 -0.2 0.4 0.3 0.8 -1.1 -0.7 0.6 2.0
+u:p_roj := { M -> '+ r_/ r_avel C * mf:s_phereProject M }
+numY := '{ k -> ((u:p_roj u:b_ump (Y, k)) - u:p_roj u:d_ip (Y, k)) / 2.0 * h } e_ach r_ange 9
+gapY := 'm_ax r_/ a_bs numY - r_avel Y mf:s_phereProjectBack C
+"the gradient through putting onto the sphere agrees with central differences" ch:t_est 1 ch:i_s gapY < 0.000000001
+"and has no part along the point" ch:t_est 0.0 0.0 0.0 ch:n_ear '+ r_/_2 Y * Y mf:s_phereProjectBack C
+gapP
+gapV
+gapY

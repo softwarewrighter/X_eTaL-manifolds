@@ -1,0 +1,24 @@
+flows preset: a small network as a vector field, trained three ways
+(data, not code: the program keeps the numbers in this order and
+drops every word; no word may hold a digit)
+data seed 5
+classes 3
+points per class 20
+cone 0.35
+split seed 13
+hidden units 6
+flow steps 6
+step size 0.25
+weight seed 21
+weight scale 0.5
+rate 0.2
+epochs 300
+circle points 8
+circle flow steps 20
+circle step size 0.1
+circle epochs 300
+circle rate 0.5
+map latitudes 5
+map longitudes 12
+violation tolerance 0.000000000001
+page epochs 10

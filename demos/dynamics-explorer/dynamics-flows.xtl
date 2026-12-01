@@ -1,0 +1,333 @@
+#!/usr/bin/env xetal
+## Dynamics explorer, part 2: a field learned from data, in the room
+## and held to the sphere. A small network is a vector field v(x) (45
+## weights); inference is integration: a point is carried along the
+## field for a fixed number of steps, and its class is read from where
+## it ends. Trained, through the unrolled steps, so that the
+## directional data (the kit's, put on the unit sphere) are carried to
+## their class's target, three ways with the same data, split, start,
+## network, steps and step size: (a) flat, the field followed in the
+## room and the point free to leave the sphere; (b) flat, put back on
+## the sphere at the end; (c) on the sphere, only the field's part
+## along the sphere followed, each step a retraction back onto it
+## (Manifold's s_phereFlow). Then what a flow cannot do: two classes
+## interleaved round a circle, carried by a flow held to the circle
+## and by one held to the sphere, which has one more direction.
+"mf:" u_se< "Manifold"
+"kt:" u_se< "Kit"
+"mx:" u_se< "Matrix"
+"nn:" u_se< "NN"
+"tr:" u_se< "Trig"
+"ch:" u_se< "Check"
+
+# -- the preset
+## Numbers in order, words dropped (the preset reader is GL9's,
+## written out): the data's seed, classes, points per class, cone and
+## split seed; the network's hidden units; the flow's steps and step
+## size; the weights' seed and scale; the rate and epochs; the circle's
+## points, flow steps, step size, epochs and rate; the map's latitudes and
+## longitudes; the tolerance on how far the held flow may leave the
+## sphere; the epochs the page trains again.
+text := []N_GET "presets/flows.txt"
+preset := n_umbers (w_here text m_ember? "0123456789.- \n") s_elect text
+dataSeed := f_loor 1 s_elect preset
+k := f_loor 2 s_elect preset
+per := f_loor 3 s_elect preset
+cone := 4 s_elect preset
+splitSeed := f_loor 5 s_elect preset
+hid := f_loor 6 s_elect preset
+K := f_loor 7 s_elect preset
+s := 8 s_elect preset
+weightSeed := f_loor 9 s_elect preset
+scale := 10 s_elect preset
+rate := 11 s_elect preset
+epochs := f_loor 12 s_elect preset
+cn := f_loor 13 s_elect preset
+cK := f_loor 14 s_elect preset
+cs := 15 s_elect preset
+cEpochs := f_loor 16 s_elect preset
+cRate := 17 s_elect preset
+lats := f_loor 18 s_elect preset
+longs := f_loor 19 s_elect preset
+tol := 20 s_elect preset
+pageEpochs := f_loor 21 s_elect preset
+
+# -- the data
+## The kit's directional data: k classes, each a cone of points about a
+## seeded direction, put on the unit sphere (their lengths carry
+## nothing about the class). A quarter held out, by a seeded order
+## (the split is X_eTaL-ML's by GM5, written out). Each class's target
+## is an axis: class 1 the x axis, 2 the y axis, 3 the z axis.
+(raw, y) := kt:d_irections (dataSeed, k, per, cone)
+D := mf:s_phereProject raw
+m := f_irst s_hape D
+u:s_plit := { (seed, n) -> order := g_rade kt:u_niform (seed, n); q := n d_iv 4; (q d_rop order, q t_ake order) }
+(train, held) := u:s_plit (splitSeed, m)
+I3 := f_loat 3 3 r_eshape 1 0 0 0 1 0 0 0 1
+u:t_argets := { c -> c s_elect I3 }
+
+# -- the network as a field
+## v(x) = W2 tanh(W1 x + b1) + b2: W1 hid by 3, b1 hid, W2 3 by hid,
+## b2 3; 7 hid + 3 weights in all (45 for 6 hidden units), one vector w (a network as a field
+## and its gradient through the steps are X_eTaL-ML's by GM6, written
+## out). For the rows of X (one point per row): Z = X W1' + b1, A =
+## tanh Z, V = A W2' + b2; the field's arrows V and the hidden A,
+## which the gradient needs.
+nw := (7 * hid) + 3
+u:u_npack := { w -> W1 := (hid c_at 3) r_eshape (3 * hid) t_ake w; b1 := hid t_ake (3 * hid) d_rop w; W2 := (3 c_at hid) r_eshape (3 * hid) t_ake (4 * hid) d_rop w; b2 := (0 - 3) t_ake w; (W1, b1, W2, b2) }
+u:r_owsOf := { (n, b) -> (n r_eshape 1.0) '* t_able b }
+u:f_ield := { (w, X) -> (W1, b1, W2, b2) := u:u_npack w; n := f_irst s_hape X; A := t_anh (X mx:m_ul o_\ W1) + u:r_owsOf (n, b1); ((A mx:m_ul o_\ W2) + u:r_owsOf (n, b2), A) }
+## Back through the field: given GV, the loss's gradient at the arrows,
+## the gradient at the weights (packed as w is) and at the points.
+u:f_ieldBack := { (w, X, A, GV) -> (W1, b1, W2, b2) := u:u_npack w; GZ := (GV mx:m_ul W2) * 1.0 - A * A; ((r_avel (o_\ GZ) mx:m_ul X) c_at ('+ r_/ GZ) c_at (r_avel (o_\ GV) mx:m_ul A) c_at '+ r_/ GV, GZ mx:m_ul W1) }
+
+# -- the flow, three ways
+## A step of size st from the rows of X, kind 1 or 2 flat (X + st V),
+## kind 3 held to the sphere (Manifold's s_phereFlow: V's part along the
+## sphere, then the retraction); M a mask on the field's coordinates
+## (1 1 1; or 1 1 0, which keeps a point of the circle z = 0 on it).
+u:m_ask := { (M, V) -> V * u:r_owsOf (f_irst s_hape V, M) }
+u:s_tep := { (kind, st, M) (w, X) -> (V0, A) := u:f_ield (w, X); V := u:m_ask (M, V0); kind < 3 ? (X + st * V, V, A); (st mf:s_phereFlow (X, V), V, A) }
+## `(kind, st, n, M) u:r_un (w, X0)`: n steps from the rows of X0; the
+## states one after another ((n + 1) blocks of rows, X0 first), the
+## arrows and the hidden values at each step (n blocks), and the end:
+## the last state, put back on the sphere for kind 2.
+u:e_nd := { (kind, L) -> kind = 2 ? mf:s_phereProject L; L }
+u:r_un := { (kind, st, n, M) (w, X0) -> (_, S, Vs, As) := n '{ (X, S, Vs, As) -> (Y, V, A) := (kind, st, M) u:s_tep (w, X); (Y, S c_at Y, Vs c_at V, As c_at A) } p_ower (X0, X0, 0 3 r_eshape 0.0, (0 c_at hid) r_eshape 0.0); last := (0 - f_irst s_hape X0) t_ake S; (S, Vs, As, u:e_nd (kind, last)) }
+## The loss: the mean over the points of the squared distance from the
+## end to the class's target. And its gradient through the steps,
+## last step first: through putting back on the sphere (kind 2,
+## Manifold's s_phereProjectBack); then through each step, a flat step
+## adding st times the field's gradient, a held step through
+## s_phereFlowBack.
+u:l_oss := { (E, T) -> ('+ r_/ r_avel (E - T) ^ 2.0) / f_loat f_irst s_hape E }
+u:e_ndBack := { (kind, L, G) -> kind = 2 ? L mf:s_phereProjectBack G; G }
+u:s_tepBack := { (kind, st) (X, V, G) -> kind < 3 ? (G, st * G); st mf:s_phereFlowBack (X, V, G) }
+u:b_ack := { (kind, st, n, M) (w, X0, T) ->
+  (S, Vs, As, E) := (kind, st, n, M) u:r_un (w, X0)
+  q := f_irst s_hape X0
+  last := (0 - q) t_ake S
+  G0 := (2.0 / f_loat q) * E - T
+  G1 := u:e_ndBack (kind, last, G0)
+  (_, G, dw) := n '{ (j, G, dw) ->
+    Xj := q t_ake ((j - 1) * q) d_rop S
+    Vj := q t_ake ((j - 1) * q) d_rop Vs
+    Aj := q t_ake ((j - 1) * q) d_rop As
+    (gx, gv) := (kind, st) u:s_tepBack (Xj, Vj, G)
+    (gw, gX) := u:f_ieldBack (w, Xj, Aj, u:m_ask (M, gv))
+    (j - 1, gx + gX, dw + gw)
+  } p_ower (n, G1, nw r_eshape 0.0)
+  (u:l_oss (E, T), dw)
+}
+## Plain gradient descent from the seeded start, the same for every
+## kind: the loss before each epoch and after the last, and the
+## weights at the end.
+w0 := scale * kt:n_ormal (weightSeed, nw)
+u:t_rain := { (kind, st, n, M, ep, r) (X0, T) -> (w, L) := ep '{ (w, L) -> (l, g) := (kind, st, n, M) u:b_ack (w, X0, T); (w - r * g, L c_at l) } p_ower (w0, 0 r_eshape 0.0); (l, _) := (kind, st, n, M) u:b_ack (w, X0, T); (w, L c_at l) }
+
+# -- the gradient checked
+## On a tiny case (the first four training points, two steps), the
+## gradient through the steps against central differences at every
+## weight, h = 1e-6, for each kind: the largest gap.
+Xt := (4 t_ake train) s_elect D
+Tt := (4 t_ake (train s_elect y)) s_elect I3
+all := 1.0 1.0 1.0
+hh := 0.000001
+u:g_ap := { kind -> (_, g) := (kind, s, 2, all) u:b_ack (w0, Xt, Tt); num := '{ i -> e := hh * f_loat (r_ange nw) = i; (_, _, _, Ep) := (kind, s, 2, all) u:r_un (w0 + e, Xt); (_, _, _, Em) := (kind, s, 2, all) u:r_un (w0 - e, Xt); ((u:l_oss (Ep, Tt)) - u:l_oss (Em, Tt)) / 2.0 * hh } e_ach r_ange nw; 'm_ax r_/ a_bs num - g }
+gradientGaps := '{ kind -> u:g_ap kind } e_ach 1 2 3
+
+# -- the circle's points
+## cn points round the circle z = 0, evenly spaced and each turned a
+## little by a seeded amount (so no two runs of the field meet a
+## symmetric start), the classes alternating 1 2 1 2 ... from the x
+## axis; class 1's target (1, 0, 0), class 2's (-1, 0, 0). The mask
+## `plane` cuts a field's z part, so a step held to the sphere from a
+## point of the circle stays on the circle.
+ang := (((2.0 * p_i @) / f_loat cn) * f_loat (r_ange cn) - 1) + 0.3 * (kt:u_niform (dataSeed + 7, cn)) - 0.5
+C0 := o_\ (3 c_at cn) r_eshape (c_os ang) c_at (s_in ang) c_at cn r_eshape 0.0
+cy := 2 - (r_ange cn) m_od 2
+Tc2 := 2 3 r_eshape 1.0 0.0 0.0 -1.0 0.0 0.0
+Tc := cy s_elect Tc2
+plane := 1.0 1.0 0.0
+
+# -- the five trainings
+## The same start w0 for all five. Runs 1 to 3, the comparison: the
+## same data, split, network, steps (K) and step size (s), plain
+## gradient descent at the preset's rate for its epochs on the
+## training points, flat (1), flat put back at the end (2), held to the
+## sphere (3). Runs 4 and 5, the circle: held to the circle (4) and to
+## the sphere (5), the circle's steps, step size, epochs and rate.
+## They are run offline by train/train.sh (about ten seconds in all on
+## the command line, too long for a page) and read back below.
+Xtr := train s_elect D
+Ttr := (train s_elect y) s_elect I3
+Xho := held s_elect D
+Tho := (held s_elect y) s_elect I3
+u:t_rainRun := { (r, ep) -> r = 1 ? (1, s, K, all, ep, rate) u:t_rain (Xtr, Ttr); r = 2 ? (2, s, K, all, ep, rate) u:t_rain (Xtr, Ttr); r = 3 ? (3, s, K, all, ep, rate) u:t_rain (Xtr, Ttr); r = 4 ? (3, cs, cK, plane, ep, cRate) u:t_rain (C0, Tc); (3, cs, cK, all, ep, cRate) u:t_rain (C0, Tc) }
+runEpochs := epochs c_at epochs c_at epochs c_at cEpochs c_at cEpochs
+## A run's record: its weights at the end, then its loss before each
+## epoch and after the last.
+u:r_ecord := { r -> (w, L) := u:t_rainRun (r, r s_elect runEpochs); w c_at L }
+# -- end of the model
+
+# -- the records read back
+## data/flows-NAME.txt, one per run, as train/train.sh wrote them.
+u:n_ame := { r -> r = 1 ? "flat"; r = 2 ? "repaired"; r = 3 ? "sphere"; r = 4 ? "circle"; "lift" }
+u:r_ead := { r -> n_umbers []N_GET "data/flows-" c_at (u:n_ame r) c_at ".txt" }
+u:w_eights := { r -> nw t_ake u:r_ead r }
+u:l_osses := { r -> nw d_rop u:r_ead r }
+wFlat := u:w_eights 1
+wRep := u:w_eights 2
+wSph := u:w_eights 3
+wCircle := u:w_eights 4
+wLift := u:w_eights 5
+lossFlat := u:l_osses 1
+lossRep := u:l_osses 2
+lossSph := u:l_osses 3
+lossCircle := u:l_osses 4
+lossLift := u:l_osses 5
+## The page trains each run again for its first pageEpochs epochs, from
+## the same start: the losses must equal the records' first ones.
+pageGap := 'm_ax r_/ '{ r -> (_, L) := u:t_rainRun (r, pageEpochs); 'm_ax r_/ a_bs L - (pageEpochs + 1) t_ake u:l_osses r } e_ach r_ange 5
+
+## What each trained flow does, on every point (training and held
+## out, in the data's order): the states step by step ((K + 1) blocks
+## of m rows); how far each state is from the sphere, | |x| - 1 |, its
+## largest and its mean over the points at each step; the loss and the
+## accuracy (the class read as the target nearest the end, the largest
+## coordinate) on the training and the held-out points.
+u:o_ff := { Sx -> a_bs (s_qrt '+ r_/_2 Sx * Sx) - 1.0 }
+u:r_eport := { (kind, w) ->
+  (Sx, _, _, E) := (kind, s, K, all) u:r_un (w, D)
+  O := ((K + 1) c_at m) r_eshape u:o_ff Sx
+  Etr := train s_elect E
+  Eho := held s_elect E
+  row := (u:l_oss (Etr, Ttr)) c_at ((train s_elect y) nn:a_ccuracy Etr) c_at (u:l_oss (Eho, Tho)) c_at (held s_elect y) nn:a_ccuracy Eho
+  (Sx, ('m_ax r_/_2 O) c_at ('+ r_/_2 O) / f_loat m, row)
+}
+(statesFlat, offFlat, rowFlat) := u:r_eport (1, wFlat)
+(statesRep, offRep, rowRep) := u:r_eport (2, wRep)
+(statesSph, offSph, rowSph) := u:r_eport (3, wSph)
+## The repaired flow's end, put back on the sphere.
+(_, _, _, endRep) := (2, s, K, all) u:r_un (wRep, D)
+## The cost counted, multiplies per point for one run of the flow
+## (tanh's are not counted, the same for every kind): the field is 3
+## hid + 3 hid; a flat step adds 3 (s times the arrow); a held step
+## adds 15 (the dot with the point, scaling the point by it, s times
+## the tangent part, the squared length, the scaling back); putting the
+## end back on the sphere adds 6 once.
+field := 6 * hid
+cost := (f_loat K * field + 3) c_at (6.0 + f_loat K * field + 3) c_at f_loat K * field + 15
+
+# -- the learned field on the sphere, for the map
+## A grid of the sphere's map, longs longitudes by lats latitudes (from
+## -60 to 60 degrees), and at each point the trained field's arrow: its
+## part along the sphere (what the held flow follows), and for the flat
+## kinds the size of its part along the point too (what takes a flat
+## step off the sphere).
+lon := ((2.0 * p_i @) / f_loat longs) * f_loat (r_ange longs) - 1
+lat := ((p_i @) / 3.0) * (((2.0 / f_loat lats - 1) * f_loat (r_ange lats) - 1) - 1.0)
+LL := o_\ (2 c_at longs * lats) r_eshape (r_avel o_\ (lats c_at longs) r_eshape lon) c_at r_avel (longs c_at lats) r_eshape lat
+mapPoints := mf:s_pherePoints LL
+u:a_rrows := { w -> (V, _) := u:f_ield (w, mapPoints); (mapPoints mf:s_phereTangent V, '+ r_/_2 mapPoints * V) }
+(arrowsFlat, normalFlat) := u:a_rrows wFlat
+(arrowsRep, normalRep) := u:a_rrows wRep
+(arrowsSph, normalSph) := u:a_rrows wSph
+## For the flat map: each arrow's part toward the east (along the
+## parallel, (-sin lon, cos lon, 0)) and toward the north (along the
+## meridian, (-sin lat cos lon, -sin lat sin lon, cos lat)), so the map
+## draws it without turning anything; and every state's longitude and
+## latitude (for a flat state off the sphere, of its direction).
+nm := longs * lats
+lo := 1 s_elect_2 LL
+la := 2 s_elect_2 LL
+east := o_\ (3 c_at nm) r_eshape (0.0 - s_in lo) c_at (c_os lo) c_at nm r_eshape 0.0
+north := o_\ (3 c_at nm) r_eshape (0.0 - (s_in la) * c_os lo) c_at (0.0 - (s_in la) * s_in lo) c_at c_os la
+u:o_nMap := { V -> o_\ (2 c_at nm) r_eshape ('+ r_/_2 V * east) c_at '+ r_/_2 V * north }
+mapFlat := u:o_nMap arrowsFlat
+mapRep := u:o_nMap arrowsRep
+mapSph := u:o_nMap arrowsSph
+u:l_onLat := { Sx -> r := s_qrt '+ r_/_2 Sx * Sx; o_\ (2 c_at f_irst s_hape Sx) r_eshape ((2 s_elect_2 Sx) tr:a_tan2 1 s_elect_2 Sx) c_at tr:a_sin (3 s_elect_2 Sx) / r }
+lonLatFlat := u:l_onLat statesFlat
+lonLatRep := u:l_onLat statesRep
+lonLatSph := u:l_onLat statesSph
+## The sphere's wire lines, for the picture.
+(parallels, meridians) := mf:s_phereWires (5, 12, 24)
+
+# -- what a flow cannot do: two classes interleaved round a circle
+## The two learned runs on the circle's points, from their records:
+## (4) held to the circle and (5) held to the sphere, which has one
+## more direction to move in. A flow along the circle cannot carry a
+## point past its neighbors (the paths of a flow cannot cross), so the
+## classes keep alternating round it and cannot all reach their
+## targets; on the sphere a point can go round its neighbor through
+## the extra direction, which makes a separation possible, not found
+## by training. Measured: the loss and the accuracy at the end, whether
+## the circle's points keep their order round it at every step, and
+## how far the sphere's points leave the circle (the largest |z|).
+(statesCircle, _, _, Ecircle) := (3, cs, cK, plane) u:r_un (wCircle, C0)
+(statesLift, _, _, Elift) := (3, cs, cK, all) u:r_un (wLift, C0)
+u:a_cc := { E -> ('+ r_/ f_loat cy = 1 + 0.0 > 1 s_elect_2 E) / f_loat cn }
+## The order round the circle at every step: each state's angles,
+## measured from the first point, increasing (1) or not (0).
+u:o_rder := { Sx -> a := (2 s_elect_2 Sx) tr:a_tan2 1 s_elect_2 Sx; r := a - f_irst a; t := r - (2.0 * p_i @) * f_loat f_loor r / 2.0 * p_i @; '& r_/ (1 d_rop t) > (0 - 1) d_rop t }
+orderKept := '{ j -> u:o_rder cn t_ake ((j - 1) * cn) d_rop statesCircle } e_ach r_ange cK + 1
+## A field written down, not learned (an illustration): the part along
+## the sphere of (0, 0, c(x, y)) with c = (x^2 - y^2)^2 - 4 x^2 y^2,
+## which on the circle is cos 4 theta: positive at the class 1 points
+## (theta near 0, 90, 180, 270 degrees), negative at the class 2
+## points. Followed held to the sphere for the same steps, it lifts
+## class 1 north and class 2 south, so the plane z = 0 separates them.
+## Held to the circle the same field has nothing left: its z part is
+## cut and the rest is zero.
+u:l_ift := { X0 -> x := 1 s_elect_2 X0; yy := 2 s_elect_2 X0; c := (((x * x) - yy * yy) ^ 2.0) - 4.0 * (x * x) * yy * yy; o_\ (3 c_at f_irst s_hape X0) r_eshape ((f_irst s_hape X0) r_eshape 0.0) c_at ((f_irst s_hape X0) r_eshape 0.0) c_at c }
+(_, statesWritten) := cK '{ (X1, Sw) -> Y := cs mf:s_phereFlow (X1, u:l_ift X1); (Y, Sw c_at Y) } p_ower (C0, C0)
+endWritten := (0 - cn) t_ake statesWritten
+writtenSeparates := ('+ r_/ f_loat cy = 1 + 0.0 > 3 s_elect_2 endWritten) / f_loat cn
+circleField := 'm_ax r_/ a_bs r_avel u:m_ask (plane, C0 mf:s_phereTangent u:m_ask (plane, u:l_ift C0))
+## Per run: the loss and the accuracy at the end (the class read from
+## the sign of x for the learned runs), the circle's order kept at
+## every step (1) or not, and how far the sphere's learned points left
+## the circle (the largest |z|).
+circleRow := (u:l_oss (Ecircle, Tc)) c_at (u:a_cc Ecircle) c_at (f_loat '& r_/ orderKept) c_at (u:l_oss (Elift, Tc)) c_at (u:a_cc Elift) c_at 'm_ax r_/ a_bs 3 s_elect_2 statesLift
+# -- end of the core
+
+### The preset
+preset
+
+### The gradient through the steps
+"the gradient through the steps agrees with central differences, flat, repaired and held" ch:t_est 1 1 1 ch:i_s gradientGaps < 0.00000001
+gradientGaps
+
+### The records
+"the page's ten epochs of each run equal the records" ch:t_est 1 ch:i_s pageGap < 0.000000000001
+## The whole of each training again, here on the command line (about
+## ten seconds): every record is this program's own run.
+fullGap := 'm_ax r_/ '{ r -> (w, L) := u:t_rainRun (r, r s_elect runEpochs); 'm_ax r_/ a_bs (w c_at L) - u:r_ead r } e_ach r_ange 5
+"every record is the program's own training, weights and losses" ch:t_est 1 ch:i_s fullGap < 0.000000000001
+
+### Flat, repaired and held to the sphere
+## Per kind: the loss and accuracy on the training points, then on the
+## held-out points.
+rowFlat
+rowRep
+rowSph
+## How far from the sphere, step by step (step 0 first): the largest
+## over the points, then the mean.
+offFlat
+offRep
+offSph
+"the held flow stays on the sphere at every step, within the tolerance" ch:t_est 1 ch:i_s tol > 'm_ax r_/ offSph
+"the flat flow leaves it" ch:t_est 1 ch:i_s 0.01 < 'm_ax r_/ offFlat
+"the field's part along the sphere is at right angles to the point, at every point of the map" ch:t_est 1 ch:i_s 0.000000000001 > 'm_ax r_/ a_bs '+ r_/_2 mapPoints * arrowsSph
+"the repaired flow's end is on the sphere" ch:t_est 1 ch:i_s tol > 'm_ax r_/ u:o_ff endRep
+cost
+"a held step costs more multiplies than a flat one" ch:t_est 1 ch:i_s (3 s_elect cost) > 1 s_elect cost
+
+### The circle
+circleRow
+"held to the circle, the points keep their order round it at every step" ch:t_est 1 ch:i_s '& r_/ orderKept
+writtenSeparates
+circleField
+"the written field held to the sphere separates the classes by the sign of z" ch:t_est 1.0 ch:n_ear writtenSeparates
+"held to the circle, the same field has nothing left to follow" ch:t_est 1 ch:i_s circleField < 0.000000000001

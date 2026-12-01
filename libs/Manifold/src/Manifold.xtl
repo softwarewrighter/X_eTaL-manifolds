@@ -200,6 +200,65 @@ l:s_phereArrow := { p q ->
 ## 0.7071067811865475 0.7071067811865475 0.0
 l:s_phereRetract := { p v -> v h:u_nrows h:p_rojectRows (h:r_ows p) + h:r_ows v }
 
+### A flow held to the sphere
+
+## `s s_phereFlow (p, v)`: one step of size s along a vector field that
+## is held to the sphere: v (the field's arrow at p, a vector of the
+## room) is cut to its tangent part at p, and the step goes along s
+## times that part by the retraction (add, then scale back to length
+## 1). The step the flow of a field held to the sphere takes, Euler's
+## step followed by the retraction; it lands on the sphere. Given two
+## sets (matrices), row by row: a row of v per point.
+## >> "mf:" u_se< "Manifold"
+## >> 0.5 mf:s_phereFlow (1.0 0.0 0.0, 3.0 2.0 0.0)
+## 0.7071067811865475 0.7071067811865475 0.0
+l:s_phereFlow := { s (p, v) -> p l:s_phereRetract (f_loat s) * p l:s_phereTangent v }
+
+## `s s_phereFlowBack (p, v, g)`: the gradient of a loss through one
+## s_phereFlow step, given g, the loss's gradient at the point the step
+## reached: the pair (the gradient at p, the gradient at v), each row
+## by row as p and v are. With u the tangent part of v at p, y = p + s
+## u and q = y / |y|: the gradient at y is g's part at right angles to
+## q, divided by |y|; at u it is s times that; and u = v - (p . v) p
+## sends it to v as its tangent part at p, and to p as minus (p . v)
+## times it minus (its dot with p) times v, plus what reached y
+## directly. Checked against central differences in the library's
+## tests.
+## >> "mf:" u_se< "Manifold"
+## >> (dp, dv) := 0.5 mf:s_phereFlowBack (1.0 0.0 0.0, 3.0 2.0 0.0, 0.0 1.0 0.0)
+## >> dv
+## 0.0 0.1767766952966369 0.0
+l:s_phereFlowBack := { s (p, v, g) ->
+  P := h:r_ows p
+  V := h:r_ows v
+  G := h:r_ows g
+  sv := h:d_ots (P, V)
+  Y := P + (f_loat s) * V - sv h:s_caleRows P
+  r := h:n_orms Y
+  Q := (1.0 / r) h:s_caleRows Y
+  Gy := (1.0 / r) h:s_caleRows G - (h:d_ots (Q, G)) h:s_caleRows Q
+  Gu := (f_loat s) * Gy
+  gp := h:d_ots (Gu, P)
+  dV := Gu - gp h:s_caleRows P
+  dP := Gy - (sv h:s_caleRows Gu) + gp h:s_caleRows V
+  (p h:u_nrows dP, v h:u_nrows dV)
+}
+
+## `y s_phereProjectBack g`: the gradient of a loss through putting y
+## onto the sphere (y / |y|), given g, the loss's gradient at the point
+## reached: g's part at right angles to that point, divided by |y|.
+## Row by row for a set.
+## >> "mf:" u_se< "Manifold"
+## >> 2.0 0.0 0.0 mf:s_phereProjectBack 1.0 1.0 0.0
+## 0.0 0.5 0.0
+l:s_phereProjectBack := { y g ->
+  Y := h:r_ows y
+  G := h:r_ows g
+  r := h:n_orms Y
+  Q := (1.0 / r) h:s_caleRows Y
+  y h:u_nrows (1.0 / r) h:s_caleRows G - (h:d_ots (Q, G)) h:s_caleRows Q
+}
+
 ## `lr s_phereDescend (p, g)`: one gradient step that stays on the
 ## sphere: from the point p, against the gradient g of a loss (the
 ## plain gradient in the room), at the rate lr: g's part along the

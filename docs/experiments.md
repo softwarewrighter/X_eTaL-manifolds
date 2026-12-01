@@ -315,6 +315,52 @@ What this shows, and its limits:
 - Linear fields only (one rest point, no attracting closed loops); a
   game of one number per player. Learned fields are part 2.
 
+### Part 2: a field learned from data, flat and held to the sphere
+
+dynamics-explorer, part 2 (step manifold-flows;
+`demos/dynamics-explorer/reg/cli-dynamics-flows.out`, the trainings'
+records in `demos/dynamics-explorer/data/`). The kit's directional data
+(3 classes of 20 points, put on the unit sphere, 45 trained on, 15
+held out); a network field v(x) = W2 tanh(W1 x + b1) + b2 of 45
+weights from one seeded start; 6 steps of 0.25; class read from the
+nearest of three targets (the axes); mean squared distance from the
+end to the target; 300 epochs of plain gradient descent at rate 0.2.
+The gradient through the unrolled steps checked against central
+differences (gaps under 5e-10). What the step's plan set before the
+first training: the held flow keeps every point on the sphere at a
+higher cost per step; nothing was predicted about accuracy.
+
+| way | training loss; accuracy | held-out loss; accuracy | largest distance from the sphere along the way | multiplies per point per run |
+| --- | ----------------------- | ----------------------- | ---------------------------------------------- | ---------------------------- |
+| flat (x + s v(x)) | 0.211; 0.911 | 0.239; 0.867 | 0.393 | 234 |
+| flat, put back on the sphere at the end | 0.172; 0.933 | 0.236; 0.867 | 2.84 (before the repair) | 240 |
+| held to the sphere (tangent part, retraction) | 0.193; 0.933 | 0.203; 0.867 | 2.2e-16 | 306 |
+
+What holding the flow to the sphere bought and cost: every state on
+the sphere to rounding, at 1.3 times the multiplies of the flat flow;
+the same held-out accuracy (13 of 15 for each way), the lowest
+held-out loss of the three by 0.03, within what one seed and one rate
+can tell apart: a null result for accuracy at this size. An earlier
+trial at rate 0.5 (not in the records) made the flat training diverge;
+the rate was lowered to 0.2 for all three ways before the recorded
+runs, so the comparison holds the rate equal and does not tune it per
+way.
+
+The circle (8 points, alternating classes, 20 steps of 0.1, 300
+epochs at rate 0.5): held to the circle the learned flow kept the
+points' order round it at all 21 recorded states (with the order
+kept, at most 5 of 8 can be read correctly), loss 2.139 before
+training and 2.000 after, accuracy 0.500; held to the sphere the learned flow left the circle
+(|z| up to 0.958) and ended at loss 2.000, accuracy 0.500: training
+did not find a separation. A field written down (the tangent part of
+(0, 0, cos 4 theta) on the circle) separates them by the sign of z
+(accuracy 1.000), and held to the circle it is zero. Decided after
+trial runs: four evenly spaced points stalled training, so eight
+points each turned a seeded amount are used; the written field was
+added after the learned run on the sphere did not separate the
+classes. The limit is
+Dupont, Doucet and Teh's (2019): a flow's paths cannot cross.
+
 ## H3: geometry learned with the model
 
 No rows yet (Saga 2).

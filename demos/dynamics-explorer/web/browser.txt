@@ -9,3 +9,10 @@ the look-ahead step (extragradient)
 0.980612
 Two integrators on the rotation
 html: class="numbers comparison"
+# Part 2, after its records are read and checked.
+Part 2: a field learned from data
+The learned field, and the points carried along it
+What a flow cannot do: two classes interleaved round a circle
+held to the sphere
+learned, held to the circle
+html: data-aside="mf:s_phereFlow"

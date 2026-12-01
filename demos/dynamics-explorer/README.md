@@ -11,8 +11,9 @@ paths are circles. Then the comparison as machine learning meets it:
 gradient descent on a loss beside two players on the objective
 f(x, y) = x y, with two known repairs. Live at
 [softwarewrighter.github.io/X_eTaL-manifolds/dynamics-explorer](https://softwarewrighter.github.io/X_eTaL-manifolds/dynamics-explorer/).
-Part 2 (step manifold-flows, to come) learns a field from data, in
-flat space and held to a sphere.
+Part 2 learns a field from data: a small network carries points of
+the sphere to their class, followed flat, put back at the end, or held
+to the sphere at every step; and a circle shows what no flow can do.
 
 ## The question
 
@@ -25,6 +26,8 @@ follows its own slope, and together they follow a field that need not
 come from any one function.
 
 ## Background
+
+Part 2's words are in its own list at the end of this section.
 
 - A **vector field** gives an arrow at every point, dx/dt = v(x); a
   state that follows it traces a **path**. Here x stands for the whole
@@ -44,6 +47,12 @@ come from any one function.
 - The **game**: player one picks x to make f = x y small, player two
   picks y to make it large; each steps along its own slope at rate
   eta. The solution is (0, 0), where neither can gain by moving alone.
+- Part 2: a **network as a field**, v(x) = W2 tanh(W1 x + b1) + b2
+  (45 numbers, its weights); **inference as integration** (a point
+  carried a fixed number of steps, its class read from where it ends);
+  **training** by gradient descent with the gradient carried back
+  through every step; a **held step**: the field's part along the
+  sphere, then the retraction (add the step, scale back to length 1).
 
 ## The idea
 
@@ -107,6 +116,17 @@ moves a little too large, each round goes wider.
 
 ## What is compared
 
+Part 2: the same learned field followed three ways, with the same
+data, split, start, network, steps and step size: flat, free to leave
+the sphere; flat and put back on the sphere at the end; held to the
+sphere at every step (Manifold's `s_phereFlow`). Measured: loss and
+accuracy on training and held-out points, how far every point is from
+the sphere at every step, the multiplies of one run. And on a circle
+with two interleaved classes: a learned flow held to the circle, one
+held to the sphere, and a written field.
+
+Part 1:
+
 - A gradient field against a general vector field that turns: the
   attractor and the saddle (symmetric A) against the rotation and the
   two spirals, by the curl and the sum round a loop.
@@ -135,6 +155,19 @@ dropping its words).
 
 ## The program
 
+Part 2 is [`dynamics-flows.xtl`](dynamics-flows.xtl): the preset; the
+data and split; the network as a field (`u:f_ield`, `u:f_ieldBack`);
+the flow three ways (`u:s_tep`, `u:r_un`), the loss and the gradient
+through the steps (`u:b_ack`, with Manifold's `s_phereFlowBack` and
+`s_phereProjectBack`); the gradient checked on a tiny case; the
+circle's points; the five trainings (`u:t_rainRun`), run offline by
+`train/train.sh` (`just train dynamics-explorer`) into `data/`; the
+records read back and each run's first ten epochs trained again; the
+measures, the map and the circle. Then 11 checks, among them the full
+replay of every record (about ten seconds).
+
+Part 1:
+
 [`dynamics-explorer.xtl`](dynamics-explorer.xtl): the preset; the
 fields and the grid of arrows (`u:f_ield`); the two integrators
 (`u:e_uler`, `u:r_k4`, `u:p_ath`); the exact paths (`u:f_low`, the
@@ -149,6 +182,12 @@ the rules as matrices, the quantity taking turns keeps. Then 16
 checks.
 
 ## How it works
+
+Part 2's trainings take about ten seconds on the command line, so, as
+in mhc-explorer part 2, they are run offline by the same program cut
+after its model, and the page reads the records and checks them by
+training each run's first epochs again (the gap is 0).
+
 
 Every path is one `p_ower` loop over (point, rows so far); the
 integrator is chosen by a flag in `u:o_ne`. Every field is a 2 by 2
@@ -196,10 +235,29 @@ look-ahead step converges, taking turns stays bounded without
 converging. The limits: linear fields only (one rest point, no closed
 loops that attract), and a bilinear game with one number per player.
 
+### Part 2
+
+From `reg/cli-dynamics-flows.out`. Held-out accuracy 0.867 for all
+three ways (13 of 15); held-out loss 0.239 flat, 0.236 put back, 0.203
+held; the largest distance from the sphere along the way 0.393 flat,
+2.84 put back (before its repair), 2.2e-16 held; 234, 240 and 306
+multiplies per point per run. Held to the circle the learned flow kept
+the order at every step (accuracy 0.500); held to the sphere it left
+the circle (|z| up to 0.958) and did not separate the classes (0.500);
+a written field separates them by the sign of z (1.000). Decided after
+trial runs: the shared rate (0.5 made flat training diverge; 0.2 is
+used), the circle's eight turned points (four even ones stalled), and
+the written field (added after the learned run did not separate).
+Reading: holding the flow to the sphere kept every state on it at 1.3
+times the multiplies and did not change accuracy here, a null result
+at this size.
+
 ## Beyond this page
 
 Fields that are not linear (several rest points, closed loops that
-attract), fields learned from data, fields on a curved space: part 2.
+attract); a held flow on larger networks and data whose classes are
+not told apart by direction alone; changing a space's topology (Saga
+4).
 Averaging the iterates of taking turns also converges on this game
 (Gidel et al. 2019), not measured here. Optimization explorer's paths
 were flows of a gradient field under a metric: a ruler P turns -g
@@ -209,7 +267,9 @@ still falls along it.
 ## Run it
 
 ```bash
-just run dynamics-explorer         # the sections and 16 checks
+just run dynamics-explorer         # part 1, the sections and 16 checks
+just run dynamics-explorer dynamics-flows.xtl   # part 2, 11 checks (about ten seconds)
+just train dynamics-explorer       # part 2's five trainings, into data/
 just show dynamics-explorer        # as a notebook
 just test-demo dynamics-explorer   # CLI baseline, web tests, wasm build, browser check
 ```
@@ -236,13 +296,17 @@ size by a factor known in advance; Runge-Kutta stays near them, also
 with the same work. Gradient descent on a loss settles; two players on
 f = x y, stepping at once, follow Euler's rule on a rotation and
 spiral out; taking turns keeps them circling in a band, and the
-look-ahead step brings them in at two looks per step.
+look-ahead step brings them in at two looks per step. A learned
+field carried points of the sphere to their class as well flat as held
+to the sphere; holding it kept every state on the sphere at more
+multiplies. On a circle the order of the points was kept, so
+interleaved classes stayed interleaved; one more direction makes a
+separation possible, shown by a written field, not found by training.
 
 ## Next
 
-Part 2 of this page (step manifold-flows): a small field learned from
-data, carrying points in flat space and on the sphere, held to it by a
-step that stays on it; what a flow that can be run backward cannot do.
+The release's review: every explorer read again, cold, against its
+results.
 
 ## Workarounds
 
@@ -253,5 +317,9 @@ step that stays on it; what a flow that can be run backward cannot do.
   X_eTaL-libraries' by GL5, written out.
 - The arrows, paths and charts are drawn by the page from the numbers
   the program prints; field and path pictures are GL6's.
+- Part 2's network as a field and its gradient through the unrolled
+  steps are X_eTaL-ML's by GM6, written out (`u:f_ield`, `u:r_un`,
+  `u:b_ack`); the split is GM5's. The held step and its gradients are
+  Manifold's, this repository's.
 - The preset reader is GL9's: the preset's digits are kept and its
   words dropped, so no word in `presets/fields.txt` may hold a digit.

@@ -520,6 +520,57 @@ what this repository plans to build from it.
   until it lands; the row and column sum errors by sweep (step
   mhc-matrices).
 
+### Neural Ordinary Differential Equations
+
+- Ricky T. Q. Chen, Yulia Rubanova, Jesse Bettencourt, David Duvenaud
+  (Toronto, Vector Institute). arXiv 1806.07366 (v1 19 Jun 2018, v6 9
+  Oct 2026); NeurIPS 2018 per later citations (the arXiv pages read do
+  not name the venue). <https://arxiv.org/abs/1806.07366>. Read
+  2026-11-28 (step manifold-flows) by an agent: the HTML version (v6)
+  **at source** for Sections 1 to 4; Sections 5 to 9 and the
+  appendices only through a summary.
+- Leaned on for: a residual network's layers read as Euler steps of
+  an ODE. **Holds:** Section 1, equation (1), h_{t+1} = h_t + f(h_t,
+  theta_t), "can be seen as an Euler discretization", and equation
+  (2), the limit dh/dt = f(h(t), t, theta). The paper's contribution
+  is the adjoint method for the gradient through a black-box solver
+  (Section 2); Section 4 notes the map is bijective when solutions are
+  unique (Theorem 1 assumes f uniformly Lipschitz in z).
+- Here: dynamics-explorer part 2 (step manifold-flows) is the
+  discretize-then-optimize form: a fixed number of Euler steps of a
+  network field (held to the sphere or not), its gradient carried back
+  through the unrolled steps by hand, not the adjoint. Nothing
+  numerical of the paper is reproduced.
+
+### Augmented Neural ODEs
+
+- Emilien Dupont, Arnaud Doucet, Yee Whye Teh (Oxford). arXiv
+  1904.01681 (v1 2 Apr 2019, v3 26 Oct 2019, "NeurIPS camera ready").
+  <https://arxiv.org/abs/1904.01681>. Read 2026-11-28 (step
+  manifold-flows) by an agent: the HTML version (v3) **at source** for
+  Sections 1 to 7 (Propositions 1 to 3, the augmentation of Section 5);
+  the appendices (the proofs and their assumptions) only through a
+  summary.
+- Leaned on for: what a flow cannot represent, and that an added
+  dimension escapes it. **Holds, with a difference of example:**
+  Proposition 1 (Section 3): in one dimension a flow cannot map -1 to
+  1 and 1 to -1, since ODE trajectories cannot cross; Proposition 2
+  (Section 4): in d dimensions a flow cannot map a ball to -1 and a
+  surrounding annulus to +1; Proposition 3: the flow's map is a
+  homeomorphism, so it keeps the topology of the input space. Section
+  5 concatenates zeros to the state so the flow can lift points into
+  the extra dimensions. The paper has no circle with interleaved
+  classes; that example here is this repository's, an instance of
+  the same argument (a flow on the circle keeps the points' cyclic
+  order). Caveats it states (Section 6): augmentation changes the
+  input's dimension and is a hyperparameter.
+- Here: dynamics-explorer part 2's circle (step manifold-flows): held
+  to the circle, the learned flow kept the order round it at every
+  recorded step (a measurement of these discrete steps, which a large
+  step could break); on the sphere, one more direction, a written
+  field separates the classes and the trained one did not find a
+  separation. Changing a space's topology is Saga 4's subject.
+
 ### A Variational Inequality Perspective on Generative Adversarial Networks
 
 - Gauthier Gidel, Hugo Berard, Gaetan Vignoud, Pascal Vincent, Simon

@@ -9,11 +9,17 @@
 
 use yew::prelude::*;
 
+use gloo_timers::callback::Timeout;
 use lesson::chrome::{footer, frame, header, Frame};
 use lesson::code::Linker;
 use lesson::eli5::{index, li, p, prose, Here};
 use lesson::narrate;
-use site::{comparison, functions, mark, Cell, ANALYSIS, EXPERIMENT, EXTENSION, INTUITION, MATHEMATICS, RUN};
+use microscope::turning::Angle;
+use site::{comparison, functions, mark, own_function, Cell, ANALYSIS, EXPERIMENT, EXTENSION, INTUITION, MATHEMATICS, RUN};
+use lesson::explain::definition;
+
+use crate::flows::{program as flows_program, run as flows_run, Flows, PRESET as FLOWS_PRESET, RUNS};
+use crate::learned;
 
 use crate::model::{program, run, Dynamics, P2, FIELDS, PRESET, RULES};
 use crate::text;
@@ -162,7 +168,7 @@ fn fields_section(d: &Dynamics, chosen: usize, before: usize, pick: Callback<usi
             <div class="figure">
                 <figure class="flat">
                     { field_picture(d, chosen) }
-                    <figcaption>{ format!("The {} v(x) = A x with A = {}: arrows at a 9 by 9 grid (measured: the field at each point, all scaled by one factor so the longest fits), the paths from four starts by Runge-Kutta, {} steps of {} (measured), and the exact paths dashed under them (analytical, from exp(t A); where the two agree the dashes are hidden). A path that leaves the picture is cut at its edge.", FIELDS[chosen], matrix(&d.fields[chosen].a), d.preset.path_steps, d.preset.h) }{ mark(true) }{ mark(false) }</figcaption>
+                    <figcaption>{ format!("The {} v(x) = A x with A = {}, an illustration (a field written down, not learned): arrows at a 9 by 9 grid (measured: the field at each point, all scaled by one factor so the longest fits), the paths from four starts by Runge-Kutta, {} steps of {} (measured), and the exact paths dashed under them (analytical, from exp(t A); where the two agree the dashes are hidden). A path that leaves the picture is cut at its edge.", FIELDS[chosen], matrix(&d.fields[chosen].a), d.preset.path_steps, d.preset.h) }{ mark(true) }{ mark(false) }</figcaption>
                 </figure>
                 <figure>
                     { field_numbers(d, chosen) }
@@ -467,14 +473,61 @@ fn preset_words(d: &Result<Dynamics, String>) -> Html {
     }
 }
 
+fn library_asides() -> Html {
+    let aside = |name: &str, purpose: &str, reading: &str| match definition("Manifold", name) {
+        Some(d) => own_function("mf:", &d, p(purpose), html! { <p>{ reading.to_string() }</p> }),
+        None => html! {},
+    };
+    html! { <>
+        { aside("s_phereFlow", "One step of a flow held to the sphere: the field's arrow cut to its part along the sphere at the point, then the retraction along s times it. The held way is this, step after step.", "Read right to left: s_phereTangent drops v's part along p; the result times s is the step; s_phereRetract adds it and scales back to length 1.") }
+        { aside("s_phereFlowBack", "The gradient of the loss through one held step, which training carries back through every step, last first.", "The gradient at the point reached, cut to its part at right angles to it and divided by the length before the scaling back; then through the tangent part to the arrow and to the point.") }
+        { aside("s_phereProjectBack", "The gradient through putting a point back on the sphere: the put-back way's one repair at the end.", "g's part at right angles to y / |y|, divided by |y|.") }
+    </> }
+}
+
 #[function_component(App)]
 pub fn app() -> Html {
     let dyn_ = use_memo((), |_| run());
     let field = use_state(|| (1usize, 1usize));
     let size = use_state(|| (1usize, 1usize));
     let count = use_state(|| (1usize, 1usize));
+    // Part 2 runs after the first paint, so the reader has part 1 while
+    // its records are read and checked; nothing of part 1 waits on it.
+    let learned_run = use_state(|| None::<Result<Flows, String>>);
+    {
+        let learned_run = learned_run.clone();
+        use_effect_with((), move |_| {
+            let timer = Timeout::new(60, move || learned_run.set(Some(flows_run())));
+            move || drop(timer)
+        });
+    }
+    let way = use_state(|| (2usize, 0usize, 2usize, 0usize));
+    let angle = use_state(|| Angle { yaw: 0.6, pitch: 0.45 });
+    let circle = use_state(|| (0usize, 0usize));
+    let angle2 = use_state(|| Angle { yaw: 0.3, pitch: 0.6 });
     let src = program();
     let linker = Linker::of(&src);
+    let src2 = flows_program();
+    let linker2 = Linker::of(&src2);
+    let pick_way = { let w = way.clone(); Callback::from(move |k: usize| w.set((k, w.1, w.0, w.1))) };
+    let pick_wstep = { let w = way.clone(); Callback::from(move |k: usize| w.set((w.0, k, w.0, w.1))) };
+    let turned = { let a = angle.clone(); Callback::from(move |n: Angle| a.set(n)) };
+    let pick_run = { let c = circle.clone(); Callback::from(move |k: usize| c.set((k, c.1))) };
+    let pick_cstep = { let c = circle.clone(); Callback::from(move |k: usize| c.set((c.0, k))) };
+    let turned2 = { let a = angle2.clone(); Callback::from(move |n: Angle| a.set(n)) };
+    let body2 = match &*learned_run {
+        None => html! { <section class="panel"><p class="notice" role="status">{ "Part 2 is running: its records read back and each training's first epochs run again, X_eTaL in your browser; a few seconds. Everything above is part 1, finished." }</p></section> },
+        Some(Err(e)) => html! { <section class="panel"><p class="notice" role="status">{ format!("X_eTaL stopped in part 2: {e}") }</p></section> },
+        Some(Ok(f)) => html! { <>
+            { learned::training(f) }
+            { learned::sphere_section(f, way.0, way.1, (way.2, way.3), *angle, turned, pick_way, pick_wstep) }
+            { learned::circle_section(f, circle.0, circle.1, *angle2, turned2, pick_run, pick_cstep) }
+        </> },
+    };
+    let after2 = match &*learned_run {
+        Some(Ok(f)) => learned::analysis(f),
+        _ => html! { <p class="notice" role="status">{ "Part 2's comparison follows when it has run." }</p> },
+    };
     let pick_field = { let f = field.clone(); Callback::from(move |k: usize| f.set((k, f.0))) };
     let pick_size = { let s = size.clone(); let c = count.clone(); Callback::from(move |k: usize| { s.set((k, s.0)); c.set((c.0, c.0)); }) };
     let pick_count = { let c = count.clone(); let s = size.clone(); Callback::from(move |k: usize| { c.set((k, c.0)); s.set((s.0, s.0)); }) };
@@ -502,11 +555,12 @@ pub fn app() -> Html {
             { frame(Frame::Rationale, "The idea: change the field, then change how it is followed", html! { <>{ for text::RATIONALE.iter().map(|s| p(s)) }</> }) }
             { frame(Frame::Purpose, "What this page is, and is not", html! { <>{ for text::PURPOSE.iter().map(|s| p(s)) }</> }) }
             { frame(INTUITION, "The intuition: a leaf on a pond, a ball on a hill, two hands on one dial", html! { <>{ for text::INTUITION.iter().map(|s| p(s)) }</> }) }
-            { frame(MATHEMATICS, "The mathematics: a field, its exact paths, two integrators, divergence, curl, a loop, a rest point, a game", html! { <>{ for text::MATHEMATICS.iter().map(|s| p(s)) }</> }) }
-            { frame(EXPERIMENT, "The experiment: five fields, two integrators at four step sizes, four rules", html! { <>{ for text::EXPERIMENT.iter().map(|s| p(s)) }{ preset_words(&dyn_) }</> }) }
-            { frame(RUN, "The run: the fields followed, the loops walked, the game played", html! { <>{ for text::RUN.iter().map(|s| p(s)) }</> }) }
+            { frame(MATHEMATICS, "The mathematics: a field, its exact paths, two integrators, divergence, curl, a loop, a rest point, a game, a network as a field", html! { <>{ for text::MATHEMATICS.iter().map(|s| p(s)) }</> }) }
+            { frame(EXPERIMENT, "The experiment: five fields, two integrators, four rules; a learned field three ways, and a circle", html! { <>{ for text::EXPERIMENT.iter().map(|s| p(s)) }{ preset_words(&dyn_) }</> }) }
+            { frame(RUN, "The run: the fields followed, the loops walked, the game played, the learned flow checked", html! { <>{ for text::RUN.iter().map(|s| p(s)) }</> }) }
             { body }
-            { frame(ANALYSIS, "The analysis: the integrators compared, the rules compared", after) }
+            { body2 }
+            { frame(ANALYSIS, "The analysis: the integrators compared, the rules compared, and what holding a learned flow to the sphere bought", html! { <>{ after }{ after2 }</> }) }
             { frame(EXTENSION, "Beyond this page", html! { <>{ for text::EXTENSION.iter().map(|s| p(s)) }</> }) }
             { frame(Frame::Summary, "What this page showed", html! { <>{ for text::SUMMARY.iter().map(|s| p(s)) }</> }) }
             { frame(Frame::Next, "What is next", html! { <ul>{ for text::NEXT.iter().map(|s| li(s)) }</ul> }) }
@@ -518,13 +572,24 @@ pub fn app() -> Html {
             <section class="panel code" id="code">
                 <h2>{ "The code, for those who want it" }</h2>
                 { for text::CODE.iter().map(|s| p(s)) }
-                <h3>{ "Every library function the program calls" }</h3>
+                <h3>{ "The library functions behind part 2's held flow" }</h3>
+                { library_asides() }
+                <h3>{ "Every library function part 1 calls" }</h3>
                 { functions(&src) }
-                <h3>{ "The program" }</h3>
+                <h3>{ "Every library function part 2 calls" }</h3>
+                { functions(&src2) }
+                <h3>{ "The program, part 1" }</h3>
                 { linker.block(&src) }
                 <h3>{ "The preset it reads" }</h3>
                 <pre class="preset">{ PRESET }</pre>
                 <p class="links"><a href="../doc/demos-dynamics-explorer-dynamics-explorer.xtl.html">{ "This program in the cross-reference" }</a></p>
+                <h3>{ "The program, part 2" }</h3>
+                { linker2.block(&src2) }
+                <h3>{ "The preset it reads" }</h3>
+                <pre class="preset">{ FLOWS_PRESET }</pre>
+                <h3>{ "What made the records it reads (data/runs.txt)" }</h3>
+                <pre class="preset">{ RUNS }</pre>
+                <p class="links"><a href="../doc/demos-dynamics-explorer-dynamics-flows.xtl.html">{ "This program in the cross-reference" }</a></p>
             </section>
         </main>
         { footer() }

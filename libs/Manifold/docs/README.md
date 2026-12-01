@@ -59,6 +59,9 @@ Every result is a Float.
 | `p mf:s_phereArrow q` | `(Num a, Num b) => a -> b -> Float` | the tangent vector at p that steps to q; zero for q = p and for the opposite point |
 | `p mf:s_phereRetract v` | `(Num a, Num b) => a -> b -> Float` | the cheap step (a retraction): p + v scaled back to length 1, within \|v\|^3 / 3 of Step for a small v; two sets row by row |
 | `lr mf:s_phereDescend (p, g)` | `(Num a, Num b, Num c) => a -> (b, c) -> Float` | one gradient step that stays on the sphere: from p, against the plain gradient g's part along the sphere (the Riemannian gradient on the unit sphere), by Step at the rate lr; nothing repaired afterward; sets row by row |
+| `s mf:s_phereFlow (p, v)` | `(Num a, Num b, Num c) => a -> (b, c) -> Float` | one step of size s of a flow held to the sphere: v cut to its tangent part at p, then Retract along s times it; sets row by row (a row of v per point) |
+| `s mf:s_phereFlowBack (p, v, g)` | `(Num a, Num b, Num c, Num d) => a -> (b, c, d) -> (Float, Float)` | the gradient through one Flow step, given g at the point reached: the pair (at p, at v), row by row |
+| `y mf:s_phereProjectBack g` | `(Num a, Num b) => a -> b -> Float` | the gradient through putting y onto the sphere, given g at y / \|y\|: g's part at right angles to it, over \|y\|; row by row |
 | `mf:s_phereMean P` | `Num a => a -> Float` | the mean of the rows on the sphere; rows whose plain mean is zero are refused |
 | `mf:s_phereOff p` | `Num a => a -> Float` | the difference between the length of p and 1, as a size |
 
@@ -81,6 +84,19 @@ checks it agrees with Step to |v|^3 / 3, that Descend goes nowhere
 along the normal and lands on the sphere, and that descent on a
 Rayleigh quotient reaches the leading eigenvector Matrix finds, the
 gradient checked against central differences.
+
+A flow held to the sphere, `s mf:s_phereFlow (p, v)`, is
+`p mf:s_phereRetract s * p mf:s_phereTangent v`: the step a vector
+field v (say a small network's output, an arrow in the room at each
+point) takes when only its part along the sphere is followed, Euler's
+step and then the retraction. Training such a field needs the
+gradient back through each step, `s_phereFlowBack`, and through a
+final repair onto the sphere, `s_phereProjectBack`;
+`tests/flow.xtl` checks both against central differences (to about
+1e-10), that the tangent part is at right angles to the point, that a
+step lands on the sphere and that a field along the point goes
+nowhere. dynamics-explorer, part 2, trains a learned field through
+them.
 
 ## The sphere, drawn, and the circle
 
@@ -249,6 +265,9 @@ symmetric, about twice the plain distance near the middle and large
 near the rim; a diameter is straight and another geodesic bows toward
 the middle; the distortion of kept, doubled and halved distances, a
 pair left out at D = 0.
+
+`../tests/flow.xtl`: the flow held to the sphere and its gradients,
+as above.
 
 ## Demos
 

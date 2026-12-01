@@ -1,0 +1,13 @@
+# The offline runs of dynamics-explorer, part 2: train/train.sh, from dynamics-flows.xtl.
+xetal_ml = 2d23a96519f8eeb34eeb95578eccffe490bdc02f
+xetal_libraries = 3465af308b0794fd54768912b43efe53935292fe
+model = 8b1ad298e75b93fbab8d7cb9b2afe25dd0499c48  # dynamics-flows.xtl up to the end of the model
+manifold = 545daa84f14dead92069f64fc67f2d3809c798d6
+kit = 44b0765bb497301d472666ef56e1471ba7a7c7f1
+preset = ce6bfc72d93b4e3a7d421345d443d7a2601c5011
+# seconds per run on the machine that made them (not a result: all five ran at once)
+# circle 4
+# flat 3
+# lift 4
+# repaired 3
+# sphere 4

@@ -1,0 +1,11 @@
+ok: the tangent part is at right angles to the point, row by row
+ok: a flow step lands on the sphere
+ok: a field along the point goes nowhere
+ok: one step from (1, 0, 0) along (3, 2, 0) at 0.5: the tangent part (0, 2, 0), the point (1, 1, 0) scaled back
+ok: the gradient at the points agrees with central differences
+ok: the gradient at the arrows agrees with central differences
+ok: the gradient through putting onto the sphere agrees with central differences
+ok: and has no part along the point
+0.00000000012201424592905852
+0.00000000013594939063388267
+0.0000000000824092460938175
