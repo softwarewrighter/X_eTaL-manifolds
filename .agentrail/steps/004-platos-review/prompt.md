@@ -1,0 +1,1 @@
+Step platos-review (docs/plan.md Saga 5). The saga's acceptance pass: the platos-key page read cold and its findings fixed or listed in docs/review.md; experiments.md, papers.md, the asks and README true; gate --full, publish, check-live; the next saga (Saga 4, topology-and-subspaces) planned with the user; complete with --done, archive, init the next saga.

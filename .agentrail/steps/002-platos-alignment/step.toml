@@ -1,0 +1,8 @@
+number = 2
+slug = "platos-alignment"
+status = "pending"
+description = "Step platos-alignment (docs/platos-key-plan.md; docs/plan.md Saga 5). Build d..."
+role = "production"
+context_files = []
+created_at = "2026-12-02T01:01:12"
+commits = []
