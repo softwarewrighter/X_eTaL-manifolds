@@ -1,0 +1,1 @@
+The first saga's acceptance pass: every live page read cold and its findings fixed or listed (docs/review.md); symbols lists, keyboard and touch walks, and replay added to the checks; experiments.md, papers.md, the asks ledgers and README made true; Saga 5 platos-key added and set to run next, before Saga 4 (the user, 2026-12-02); gate --full passes; committed 1892a9f

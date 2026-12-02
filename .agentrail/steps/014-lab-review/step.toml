@@ -1,10 +1,11 @@
 number = 14
 slug = "lab-review"
-status = "in-progress"
+status = "completed"
 description = """
 Step lab-review (docs/plan.md, Saga 1 row 14 and "Acceptance for the
 saga"; t..."""
 role = "production"
 context_files = []
 created_at = "2026-11-06T10:53:58"
-commits = []
+completed_at = "2026-12-02T01:00:48"
+commits = ["1892a9f2a32824322a667f23cc4dfcd40c4c1e5f"]
