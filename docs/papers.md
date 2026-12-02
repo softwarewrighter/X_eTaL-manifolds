@@ -690,6 +690,122 @@ what this repository plans to build from it.
 - Here: the glossary's "the manifold assumption" row and the
   manifold-tour page's wording.
 
+## Papers that appeared during the first saga
+
+Found 2026-12-01 (step lab-review) by an agent searching arXiv's
+advanced search for papers whose first version is dated 2026-11-06 to
+2026-12-01 on the four tracks' topics; each date checked on its
+abstract page. **Abstract** only: nothing here is built on them, and
+each is a candidate for the next saga's reading at source. Keyword
+search on arXiv only: others may have been missed.
+
+- **cmHC: Balancing Stream Mixing in Hyper-Connections via Geometric
+  Contraction.** He, Zhao, Pan, Lin, Yang, Wang, Liu, Yu, Gao, Li,
+  Yang, Song, Li. arXiv 2611.27193 (v1 2026-11-20). The abstract:
+  hyper-connections can under-mix or over-mix their streams; cmHC
+  contracts the doubly stochastic mixing matrices into the interior of
+  the Birkhoff polytope, with no new parameters. Bears on H2 and on
+  mhc-explorer's finding that doubly stochastic mixing forgets the
+  streams' differences.
+- **TPHC: Improving Hyper-Connections with Tensor-Parallel Grouped
+  Updates.** Hu, Wu, Wu, Tan, Zhang, Xie, Tu. arXiv 2611.23026 (v1
+  2026-11-17). The abstract: a stream per tensor-parallel shard, each
+  with its own mix of updates; better validation loss than mHC on a
+  1.1B model.
+- **Objective-Specialized Residual Streams in Manifold-Constrained
+  Hyper-Connections.** Agarwal, Maitri, Huang, Datla, Samuel. arXiv
+  2611.24567 (v1 2026-11-18). The abstract: the gain of giving streams
+  different objectives comes from objective-specific read and write
+  routing, not from learned mixing between streams, which bears on
+  whether the mixing matrix matters (H2's open half).
+- **GHC: Expanding Residual Interfaces in Hyper-Connections.** Li,
+  Zhang, Han, Liu, Wang, Jiang, Huang, Chen, He, Zhang, Huang. arXiv
+  2611.31350 (v1 2026-11-23). The abstract: grouped hyper-connections,
+  an input mixture per group, at little added cost.
+- **How Hyperbolic Are Hyperbolic Vision-Language Models?** Byrman,
+  Das, Verdenius, Mettes. arXiv 2611.13384 (v1 2026-11-10). The
+  abstract: the exponential map acts almost as the identity, and
+  Euclidean models trained the same way match the hyperbolic ones: a
+  null result for hyperbolic geometry at scale, beside H1's null
+  results here.
+- **Elastic Representations via Hyperbolic Geometry.** Kaushik,
+  Chakraborty, Ratha, Govindaraju. arXiv 2611.11001 (v1 2026-11-07).
+  The abstract: an adaptor into the Lorentz model so embeddings can
+  shrink or grow without retraining the encoder.
+- **Natural Gradient Learning in Predictive Coding through Lateral
+  Circuits.** Beumer, de Haan, Pokel, Vilimelis Aceituno, Grewe. arXiv
+  2611.16666 (v1 2026-11-12). The abstract: local natural-gradient
+  learning in predictive coding by a lateral circuit.
+- **Learning Morse Lyapunov functions through invertible neural
+  networks.** Jongeneel. arXiv 2611.21030 (v1 2026-11-16). The
+  abstract: neural ODEs to approximate diffeomorphisms on compact sets;
+  it does not discuss the topological limits dynamics-explorer shows.
+
+## Sources for Saga 5, platos-key
+
+Named by the user's literate experiment `docs/platos-key.org`
+(2026-12-02). The post is read at source; the prior work it links is
+not yet read, and is for the saga's planning step (rule 7).
+
+- **Plato's Key.** Cheng, Liu, Yau, Re. Hazy Research blog,
+  2026-11-25, https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key.
+  **Read at source** (2026-12-02, the whole post, by an agent; no paper
+  or code is linked). The question: can one language model use
+  another's representation in place of its own, with no gradient
+  step? Factual recall read as a key-value lookup: the key is the
+  hidden state at the last subject token at an early-to-middle layer,
+  the value is retrieved by later layers. The map is a rotation and
+  one global scale fitted in closed form on centered keys, R = U V'
+  from the thin SVD of the recipient's centered keys times the
+  donor's turned (reflections and semi-orthogonal maps between widths
+  allowed), on under 5,000 training facts both models recall; the
+  split is by subject into train, validation (which picks the two
+  layers) and test. The mapped donor key replaces the recipient's
+  hidden state at its own subject token; success is the share of
+  swaps after which the recipient gives the donor's answer, against
+  the self-swap (the recipient's own key for the other subject) as
+  the reference. Scope: 20 pairs of 12 base models from eight
+  families (1.5B to 27B), 8,800 facts, 16 relations. Results (medians
+  over pairs): 41% transferred (34 to 46%) against 55% for the
+  self-swap, 73% of it kept (60 to 93%); chained maps A to B to C keep
+  99% of the direct map (47 chains, none under 92%); the top 256
+  principal components keep 74% (16: 4%, 64: 35%, 512: 87%, 1,024:
+  90%); transfer peaks at 22 to 38% of the recipient's depth. Controls:
+  random and shuffled rotations at most 2.2%. Other maps against the
+  rotation over 20 pairs: ridge regression, ridge rescaled, a
+  whitened rotation and a trained MLP rarely better (7% of
+  comparisons), a least-squares scale never better, Wasserstein
+  Procrustes (no pairs) at 87% of the rotation. Dark memories: a fact
+  the donor recalls and the recipient misses directly but gets under
+  three in-context examples, a paraphrase, or a ranking within its
+  relation; 1,463 of 2,600 misses qualify, rotated donor keys recover
+  267 (18%), no control more than 1.1%. The claim is hedged as
+  functional evidence for the platonic representation hypothesis, the
+  dark-memory result a proof of concept, factual recall only. To
+  check at the planning step: the scale is reported as the donor's
+  norm over the recipient's, the inverse of the user's document and
+  of what maps the donor's spread onto the recipient's.
+- Prior work the post links, not yet read: the platonic
+  representation hypothesis (arXiv 2405.07987), geometric similarity
+  of separately trained networks (1905.00414), feed-forward layers as
+  key-value memories (2012.14913), keys (2202.05262), values
+  (2304.14767), ridge maps (1309.4168), the trained MLP map
+  (2503.04429), Wasserstein Procrustes (1805.11222), dark memories
+  (2503.15299); titles and authors to be read from their pages.
+- **Plato's Key Verification** (a Google Gemini conversation, the
+  user's PDF of 2026-12-01, 32 pages; not tracked here). **Read in
+  full** (2026-12-02): not a source but the starting point of
+  `docs/platos-key.org`. It relays the post's results (41% against
+  55% for the recipient's own keys; 99% kept by chaining; 74% at 256
+  components; 18% of dark memories rescued) without quoting the post,
+  proposes the closed-form Procrustes fit, the rank sweep with mean
+  padding, chaining, and the two-MLP dark-memory toy, and writes them
+  first in a syntax that is not X_eTaL (as the user pointed out in
+  it), then sketches X_eTaL it says is unverified; none of its code
+  is used (the user, 2026-12-02: the corrected `docs/platos-key.org`
+  is the valid code). Its numbers are to
+  be checked against the post before any is repeated as the post's.
+
 ## Corrections to docs/research.txt and docs/plan.md, collected
 
 1. "Birkhoff Geometry of mHC": no "information retention" quantity;

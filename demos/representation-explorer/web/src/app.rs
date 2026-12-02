@@ -28,6 +28,12 @@ fn show(x: f64) -> String {
     format!("{x:.4}")
 }
 
+/// A value as the tables print it, four digits, for a narration
+/// (formatting, not arithmetic: the shell's narration prints six).
+pub fn tables(x: f64) -> f64 {
+    show(x).parse().unwrap_or(x)
+}
+
 /// A class's color (1 to 4), and its pale version for a boundary cell.
 const COLORS: [&str; 4] = ["#e8590c", "#2b8a3e", "#1c7ed6", "#9c6500"];
 const PALE: [&str; 4] = ["#ffd8c2", "#c3ebcb", "#c5def7", "#f0dfb0"];
@@ -188,6 +194,15 @@ impl MapRule {
             MapRule::Two => &e.map_two,
         }
     }
+    /// How many cells of the map differ from the angle's boundary (the program's count).
+    fn differ(self, e: &Explorer) -> usize {
+        match self {
+            MapRule::Angle => 0,
+            MapRule::Half => e.map_differ[0],
+            MapRule::One => e.map_differ[1],
+            MapRule::Two => e.map_differ[2],
+        }
+    }
 }
 
 const RULES: [MapRule; 4] = [MapRule::Angle, MapRule::Half, MapRule::One, MapRule::Two];
@@ -254,7 +269,6 @@ fn angle_words(angle: Angle) -> (i32, i32) {
 fn sets(e: &Explorer, space: Space, pick: Callback<Space>, rule: MapRule, pick_rule: Callback<MapRule>, angle: Angle, turned: Callback<Angle>) -> Html {
     let (flat_set, other) = match space { Space::Flat => (&e.flat, &e.flat_unit), Space::Sphere => (&e.flat_unit, &e.flat) };
     let (dir_set, dir_other) = match space { Space::Flat => (&e.directions, &e.unit), Space::Sphere => (&e.unit, &e.directions) };
-    let differs = |a: &[usize], b: &[usize]| a.iter().zip(b).filter(|(x, y)| x != y).count();
     let (yaw, pitch) = angle_words(angle);
     html! { <>
         <section class="space" id="clusters">
@@ -277,14 +291,17 @@ fn sets(e: &Explorer, space: Space, pick: Callback<Space>, rule: MapRule, pick_r
                 <figure class="turning">
                     <Turning scene={directions_scene(e, space)} {angle} {turned} size={420.0}
                         label={format!("the directional set in three dimensions, {}, colored by class, turned {yaw} degrees round and {pitch} degrees toward you", match space { Space::Flat => "as it is, lengths and all", Space::Sphere => "on the unit sphere" })} />
-                    <figcaption>{ format!("{}: {} of the 40 held out guessed wrong by nearest neighbors (the other representation: {}). Turned {yaw} degrees round and {pitch} degrees toward you; turning changes no number.", match space { Space::Flat => "As they are", Space::Sphere => "On the unit sphere" }, dir_set.wrong(), dir_other.wrong()) }{ mark(true) }</figcaption>
+                    <figcaption>{ format!("{}: {} of the 40 held out guessed wrong by nearest neighbors (the other representation: {}). Turned {yaw} degrees round and {pitch} degrees toward you; turning changes no number. The wire sphere is the unit sphere drawn from its formula, analytical.", match space { Space::Flat => "As they are", Space::Sphere => "On the unit sphere" }, dir_set.wrong(), dir_other.wrong()) }{ mark(true) }{ mark(false) }</figcaption>
                 </figure>
                 <figure class="flat">
                     { rule_buttons(rule, pick_rule) }
                     { map(e, rule) }
-                    <figcaption>{ match rule { MapRule::Angle => "The sphere's map, each direction by its longitude and latitude; the boundary under the angle, 288 cells, which the other three buttons are compared with.".to_string(), _ => format!("The sphere's map, each direction by its longitude and latitude; the boundary under {}: {} of the 288 cells differ from the angle's.", rule.name(), differs(rule.cells(e), &e.map_angle)) } }{ mark(true) }</figcaption>
+                    <figcaption>{ match rule { MapRule::Angle => "The sphere's map, each direction by its longitude and latitude; the boundary under the angle, 288 cells, which the other three buttons are compared with.".to_string(), _ => format!("The sphere's map, each direction by its longitude and latitude; the boundary under {}: {} of the 288 cells differ from the angle's.", rule.name(), rule.differ(e)) } }{ mark(true) }</figcaption>
                 </figure>
-                <figure>{ key() }{ p("In the turning picture only the wrong guesses are labeled (x, and what was guessed). The map's boundary under the straight line is for a point in the cell's direction at the length chosen: at length 0.5 a point is near the short points of every class, at length 2 near the long ones; the angle's boundary does not move.") }</figure>
+                <figure>{ key() }<p class="prose">{ match rule {
+                    MapRule::Angle => format!("Choose a length to see the boundary move. Measured, the cells that change class from the angle's boundary to the straight line's: {} of 288 at length 0.5, {} at length 1, {} at length 2.", e.map_differ[0], e.map_differ[1], e.map_differ[2]),
+                    _ => format!("From the angle's boundary to that of {}: {} of the 288 cells changed class (measured: {} at length 0.5, {} at length 1, {} at length 2).", rule.name(), rule.differ(e), e.map_differ[0], e.map_differ[1], e.map_differ[2]),
+                } }</p>{ p("In the turning picture only the wrong guesses are labeled (x, and what was guessed). The map's boundary under the straight line is for a point in the cell's direction at the length chosen: at length 0.5 a point is near the short points of every class, at length 2 near the long ones; the angle's boundary does not move.") }</figure>
             </div>
         </section>
     </> }
@@ -339,7 +356,7 @@ fn paths_and_means(e: &Explorer, angle: Angle, turned: Callback<Angle>) -> Html 
                 <figure class="turning">
                     <Turning scene={path_scene(e)} {angle} {turned} size={420.0} scale={Some(1.8)}
                         label={format!("the segment from p to q through the room, and on the unit sphere the arc between their unit points and the chord between them; turned {yaw} degrees round and {pitch} degrees toward you")} />
-                    <figcaption>{ format!("Turned {yaw} degrees round and {pitch} degrees toward you. The arc is 13 points along the great circle, the segment 13 along the straight line.") }{ mark(true) }</figcaption>
+                    <figcaption>{ format!("Turned {yaw} degrees round and {pitch} degrees toward you. The arc is 13 points along the great circle, the segment 13 along the straight line. The wire sphere is the unit sphere drawn from its formula, analytical.") }{ mark(true) }{ mark(false) }</figcaption>
                 </figure>
                 <figure>
                     <h3>{ "The lengths" }{ mark(true) }</h3>
@@ -349,10 +366,10 @@ fn paths_and_means(e: &Explorer, angle: Angle, turned: Callback<Angle>) -> Html 
                             <tr><td>{ "the segment from p to q (the straight line)" }</td><td>{ show(e.worked_straight) }</td></tr>
                             <tr><td>{ "the arc from u to v along the sphere (the angle)" }</td><td>{ show(e.arc_length) }</td></tr>
                             <tr><td>{ "the chord from u to v through the sphere" }</td><td>{ show(e.chord_length) }</td></tr>
-                            <tr class="sum"><td>{ "2 sin(angle / 2)" }</td><td>{ show(2.0 * (e.arc_length / 2.0).sin()) }</td></tr>
+                            <tr class="sum"><td>{ "2 sin(angle / 2)" }</td><td>{ show(e.chord_from_angle) }</td></tr>
                         </tbody>
                     </table>
-                    <p class="note">{ "The last row is the page's arithmetic on the printed angle, shown to make the relation visible; the three above are the program's." }</p>
+                    <p class="note">{ "The last row is the chord found again by the program from the angle alone, to make the relation visible: it matches the chord's length above." }</p>
                 </figure>
                 <figure>
                     <h3>{ "The means, per class" }{ mark(true) }</h3>
@@ -436,12 +453,14 @@ fn analysis(e: &Explorer) -> Html {
     let rows: Vec<(&str, Vec<Cell>)> = RUNS.iter().zip(&e.records).map(|(name, r)| {
         (*name, vec![Cell::measured(show(r.accuracy)), Cell::measured(format!("{:.0}", r.held)), Cell::measured(format!("{:.0}", r.trained)), Cell::measured(format!("{:.0}", r.operations))])
     }).collect();
+    // The narration at the tables' four digits (lesson's narrate prints six).
+    let at = tables;
     let sentences = vec![
-        lesson::narrate::moved("nearest neighbors' accuracy on the flat clusters, from flat to the sphere", e.records[0].accuracy, e.records[1].accuracy),
-        lesson::narrate::moved("nearest neighbors' accuracy on the directions, from flat to the sphere", e.records[2].accuracy, e.records[3].accuracy),
-        lesson::narrate::moved("the network's accuracy on the flat clusters, from flat to the sphere", e.records[4].accuracy, e.records[5].accuracy),
-        lesson::narrate::moved("the network's accuracy on the directions, from flat to the sphere", e.records[6].accuracy, e.records[7].accuracy),
-        lesson::narrate::moved("the network's training loss at step 300 on the directions, from flat to the sphere", e.convergence[2].end, e.convergence[3].end),
+        lesson::narrate::moved("nearest neighbors' accuracy on the flat clusters, from flat to the sphere", at(e.records[0].accuracy), at(e.records[1].accuracy)),
+        lesson::narrate::moved("nearest neighbors' accuracy on the directions, from flat to the sphere", at(e.records[2].accuracy), at(e.records[3].accuracy)),
+        lesson::narrate::moved("the network's accuracy on the flat clusters, from flat to the sphere", at(e.records[4].accuracy), at(e.records[5].accuracy)),
+        lesson::narrate::moved("the network's accuracy on the directions, from flat to the sphere", at(e.records[6].accuracy), at(e.records[7].accuracy)),
+        lesson::narrate::moved("the network's training loss at step 300 on the directions, from flat to the sphere", at(e.convergence[2].end), at(e.convergence[3].end)),
     ];
     let d_rows: Vec<(&str, Vec<Cell>)> = DISTORTIONS.iter().zip(&e.distortion).map(|(name, d)| {
         (*name, vec![Cell::measured(show(d.scale)), Cell::measured(show(d.mean)), Cell::measured(show(d.worst))])

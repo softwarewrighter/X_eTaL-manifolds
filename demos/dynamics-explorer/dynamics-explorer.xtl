@@ -215,7 +215,7 @@ measuredEnd := (1 3 5 7 s_elect (rotSteps + 1) s_elect_2 rotOff) c_at 2 4 6 8 s_
 ## steps along its own slope at the same rate: x - eta y (down f), y +
 ## eta x (up f). Taken together that is the field (-y, x), the
 ## rotation, stepped by Euler's rule, and it spirals out from the
-## solution (0, 0), where neither player can do better alone. Two
+## solution (0, 0), where neither player can gain by moving alone. Two
 ## repairs, from the papers (docs/papers.md): the players take turns,
 ## the second answering the first's new x (bounded, it circles and
 ## keeps x^2 + y^2 - eta x y fixed, Bailey, Gidel and Piliouras 2019);

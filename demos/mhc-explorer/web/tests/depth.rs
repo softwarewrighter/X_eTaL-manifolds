@@ -83,6 +83,13 @@ fn what_the_page_says_holds_on_the_numbers() {
     // At the deepest, the accuracies of the orthogonal and doubly stochastic stacks lie within the plain residual's range or overlap it.
     let (p, o, d) = (plain[3].after.held, orth[3].after.held, ds[3].after.held);
     assert!(o[1] <= p[2] && d[0] >= p[1] && d[0] <= p[2]);
+    // At the deepest the orthogonal end loss's mean lies below the plain residual's lowest seed, the ranges overlapping.
+    let (pl, ol) = (plain[3].after.loss, orth[3].after.loss);
+    assert!(ol[0] < pl[1] && pl[1] <= ol[2]);
+    // The plain residual's held-out accuracy is lower at every depth past the first than at the first.
+    assert!(plain[1..].iter().all(|e| e.after.held[0] < plain[0].after.held[0]));
+    // The doubly stochastic and plain stacks share loss and gradient at the start, not their streams.
+    assert!(plain.iter().zip(ds.iter()).all(|(a, b)| a.start.spread[0] != b.start.spread[0] && a.start.up[0] != b.start.up[0]));
 }
 
 #[test]

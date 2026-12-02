@@ -231,3 +231,15 @@ once this lands.
 its own, `web/src/turn.rs` (about sixty lines, orthographic), until
 the pin moved to 2d23a96 in step shell-adoption; it is removed, and
 every turning picture here is `microscope::turning`'s.
+
+## The ledger at the first saga's end
+
+Checked 2026-12-01 (step lab-review) at X_eTaL-ML's HEAD on GitHub,
+39f9ebe (the pin since step xetal-bump-bcdd353), and its
+`docs/manifolds-asks.md`: GM1 (the teaching shell) and GM3 (the turning
+view) landed and are in use; GM2 (shared scripts) is waiting on this
+repository's list; GM4 to GM11 are not on its list yet, so none is
+adopted. X_eTaL-ML's Hyper-Connections library (`libs/HC`, for
+X_eTaL-fine-tuning's FM13) is at the pin: GM11's overlap with Mixing's
+stack is for the next saga to settle (rebase Mixing's stack on HC, or
+say why not). All stand, none a blocker.

@@ -62,10 +62,14 @@ back; the page trains the first steps again and checks they agree.
 ## The intuition
 
 Three cups of water and a rule for pouring between them. A doubly
-stochastic rule keeps the total and evens the levels out; a free rule
-may fill the cups from nothing or let the water vanish; an orthogonal
-rule is a reshuffling with signs, which keeps the total size and need
-not even the levels out.
+stochastic rule has each cup give away exactly all its water and
+receive exactly one cup's worth in total, so it keeps the total and the
+levels can only even out (all the way, poured again and again, unless
+the rule only swaps whole cups: a permutation); a free rule may fill the
+cups from nothing or let the water vanish; an orthogonal rule is a
+reshuffling with signs, which keeps the signal's length (the square
+root of the sum of the squared levels), though the total water may
+change, and need not even the levels out.
 
 ## The mathematics
 
@@ -86,8 +90,8 @@ Matrix's SVD.
 
 Part 2's kinds, each made from a layer's n by n trained numbers T: the
 plain residual, H = I; free, H = I + T; doubly stochastic, 20 sweeps
-of Sinkhorn's iteration on exp(z I + T), z = 4 a pull toward the
-identity; orthogonal, the Cayley transform (I - K)^-1 (I + K) of K =
+of Sinkhorn's iteration on the entrywise exponential of z I + T, z = 4
+a pull toward the identity; orthogonal, the Cayley transform (I - K)^-1 (I + K) of K =
 (T - T') / 2. A layer: r = a' X, F = tanh(r W + beta), X becomes H X +
 b F, every number trained. Every gradient (through the layer, the
 Sinkhorn sweeps and the Cayley transform) is written out in Mixing and
@@ -98,8 +102,12 @@ checked against central differences.
 The problem: what one mixing matrix, applied again and again, does to
 the streams' mean, their differences and their size. The choices:
 doubly stochastic, free (two), orthogonal, on one signal (3, -1, 0.5)
-mixed 1, 10 and 100 times (`presets/matrices.txt`). Hypothesis H2's
-first half, at the level of one matrix. Written before the run: a
+mixed 1, 10 and 100 times (`presets/matrices.txt`). Hypothesis H2
+(that holding the mixing to a constraint set keeps the signal and the
+gradient within a fixed range at any depth, where free mixing lets
+them grow or shrink with depth, and that a small network so held trains
+at least as well at depth, at a measured cost): its first half, at the
+level of one matrix. Written before the run: a
 doubly stochastic matrix that changes the mean, enlarges the spread or
 has a singular value above 1, or Sinkhorn's errors not falling, would
 count against the constraint doing what its definition says; a free
@@ -118,12 +126,15 @@ seeded start for every kind, plain gradient descent at rate 0.05 for
 it counts for H2 if free mixing's composite gain grows past 10 at 32
 layers while the constrained stay within 0.5 to 2, and at 32 layers the
 constrained stacks reach a lower loss or an accuracy higher by more
-than the seeds' range, at a cost within twice the free one's; against,
+than the seeds' range (as written, naming no stack to compare with;
+read against free mixing, which the hypothesis sets them against), at a
+cost within twice the free one's; against,
 if free mixing's gain stays bounded, if the constrained stacks end at a
 higher loss at every depth, or if doubly stochastic mixing collapses
 the streams and loses accuracy to the plain residual. Changed, said as
 such: the start is the identity plus seeded numbers, not the identity;
-runs that stop being finite count as not trained.
+runs that stop being finite count as not trained; the comparison with the
+plain residual on loss and accuracy was added after the run.
 
 ## The run
 
@@ -206,13 +217,13 @@ Part 2, from the baseline (`reg/cli-mhc-depth.out`) and the records
   stochastic 1.00, the orthogonal 1.79. The signal grew up the stack
   5.8 times for the plain residual, 5.7 doubly stochastic, 4.9
   orthogonal, 180 free; the gradient down it 26, 26, 11 and 128.
-- The doubly stochastic stack and the plain residual are the same
-  network at the start (columns summing to 1 keep the mean, and the
-  loss sees only the mean); the doubly stochastic stack's spread fell
+- The doubly stochastic stack and the plain residual give the same
+  loss and gradient at the start (columns summing to 1 keep the mean,
+  and the loss sees only the mean; their streams differ); the doubly stochastic stack's spread fell
   to 0.088 of the start at 32 layers, the orthogonal one's grew to 5.3.
 - Trained: free mixing stopped being finite for 2 of 3 seeds at 16
   layers and all 3 at 32; every other seed trained. Against the plain
-  residual, no constraint differed beyond the seeds' range except the
+  residual (a comparison added after the run), no constraint differed beyond the seeds' range except the
   orthogonal stack's held-out accuracy at 8 layers (0.944 against
   0.833 to 0.889, one point of 18). The task is solved at 4 layers.
 - Every gradient matched central differences to under 1e-9; the
@@ -232,8 +243,8 @@ Related, in a sibling repository: X_eTaL-fine-tuning's training-at-depth
 lesson trains a plain skip, hyper-connections and mHC at 12 to 48
 layers on a token task. Open: mixing that depends on the input; a task
 that needs its depth; the rate each kind needs; how many Sinkhorn
-sweeps a learned matrix needs near the identity; the other constraint
-sets of the constraint-lab saga.
+sweeps a learned matrix needs near the identity; other constraint sets
+(planned).
 
 ## Run it
 
@@ -267,8 +278,9 @@ seeds' range but for one point at 8 layers.
 
 ## Next
 
-Other constraint sets for the mixing, and mixing that depends on the
-input (the constraint-lab saga).
+Planned: other constraint sets for the mixing, and mixing that depends
+on the input. Live now: dynamics-explorer, a field as a direction at
+every point, in two parts.
 
 ## Workarounds
 

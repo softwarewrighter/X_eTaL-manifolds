@@ -1,6 +1,6 @@
 number = 14
 slug = "lab-review"
-status = "pending"
+status = "in-progress"
 description = """
 Step lab-review (docs/plan.md, Saga 1 row 14 and "Acceptance for the
 saga"; t..."""

@@ -1,0 +1,28 @@
+# Each symbol the page shows, and the words on the page that explain it
+# (scripts/browser-check.py checks both are there).
+(p1, p2, p3) :: between two points p and q, each a list of numbers
+p1 - q1 :: take each difference p1 - q1, p2 - q2, p3 - q3, square it, add the three squares, and take the square root
+2 atan2(|p - q|, |p + q|) :: the length of the difference p - q and the length of the sum p + q are two sides of a right triangle whose angle is half the one wanted
+atan2 :: atan2 gives that half-angle from the two sides
+radians :: the angle between them at the middle, in radians
+(t cos t, h, t sin t) :: t is how far round the spiral and how far from the axis at once, h how far up
+(t sqrt(1 + t squared) + asinh t) / 2 :: The length along the spiral from the middle to t is
+sqrt(1 + t squared) :: the integral of the spiral's speed
+(-p) (+) q = ((1 + 2 u.v + |v|^2) u + (1 - |u|^2) v) / (1 + 2 u.v + |u|^2 |v|^2) :: where seeing q from p is the disk's own addition
+u = -p and v = q :: the length of q seen from p
+2 atanh :: near the middle this is twice the plain distance and toward the rim it grows without bound
+u round the hole :: Its map is a square of two angles, u round the hole and v round the tube
+v = 0 :: v round the tube: 0 is the outer ring (orange), 180 the inner (green)
+2 pi (R + r) and 2 pi (R - r) :: R from the middle of the hole to the middle of the tube, r the tube's
+p, q near it :: Three points are placed by their longitude and latitude in degrees
+Three points: a, then b :: then c one full turn farther round at the same height
+t and h are the inputs :: along is computed
+s and t near the rim :: s' and t' the same two drawn in toward the middle
+x on paper :: The disk's ruler is laid along a diameter
+2 pi :: the angle in radians: along the circle, distance is length on this line
+H1 :: the geometry that matches the data's structure helps
+workedDiff :: Every number below is printed by the program
+asinh :: asinh is the inverse of the hyperbolic sine
+atanh :: atanh is the inverse of the hyperbolic tangent
+u.v :: u.v the dot product (the sum of the products of matching coordinates)
+R + r :: With R the distance from the middle of the hole to the middle of the tube and r the tube's radius

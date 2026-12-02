@@ -21,4 +21,20 @@ found: of the 7 held out guessed wrong
 found: html: class="numbers comparison"
 found: html: data-aside="ml:k_nn"
 found: html: data-aside="kt:f_lat"
+symbol: k nearest neighbors, explained as "guesses a new point's label from the labels of its k nearest"
+symbol: x, explained as "For a held-out point x and the training points y"
+symbol: sqrt(sum over coordinates of (x_i - y_i)^2), explained as "the straight-line distance is"
+symbol: k = 5, or 3, explained as "The k training points with the smallest distance are found"
+symbol: n seeded uniform numbers, explained as "the split depends on the set's size and the seed alone"
+symbol: |E / T - 1|, explained as "For a layout with straight-line distances E and a tree with distances T along it, over the pairs of different nodes"
+symbol: d coordinates, explained as "one distance per held-out point per training point"
+symbol: H1, explained as "That is the first hypothesis (H1)"
+symbol: x: guessed 2, explained as "a held-out point guessed wrong is labeled x, with what was guessed"
+symbol: workedRow, explained as "Every number here is printed by the program"
 cross-reference links: 49, dead: none
+controls: 0 groups of buttons, 4 glossary words
+keyboard: Tab reached 6 of 6 buttons and turning views
+keyboard: Enter on the first glossary word: opened
+keyboard: an arrow key on the turning view turned it
+touch: a tap on the second glossary word: opened
+walk: ok

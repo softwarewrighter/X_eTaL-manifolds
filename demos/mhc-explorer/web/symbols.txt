@@ -1,0 +1,35 @@
+# Each symbol the page shows, and the words on the page that explain it
+# (scripts/browser-check.py checks both are there).
+x + F(x) :: One stream: x becomes x + F(x)
+F(x) = tanh(W x) :: with W a seeded 4 by 4 matrix
+tanh :: tanh squeezes each number into -1 to 1
+H X + b F(a' X) :: n streams, X with n rows: X becomes
+a' X :: is the weighted sum of the rows with weights a (here each 1/n: the mean)
+b F :: writes that row to each stream with weight b (here each 1)
+n^2 - (2 n - 1) = (n - 1)^2 :: entries free: for n = 3, nine entries, five independent sums, four free
+H(t) = (1 - t) I + t J / n :: I the identity, J the matrix of ones, t from 0 to 1
+1 - t :: along every difference, which it shrinks by 1 - t
+D = J / 3 - I :: its rows and columns sum to 0, so every sum stays 1
+E = P - P' :: P the cyclic shift (stream 1 to 2, 2 to 3, 3 to 1) and P' that shift reversed
+(p, 1 - p) :: p from 0 to 1: the identity at p = 1, the swap at p = 0
+H^m v :: A signal of n streams of one number each, v, mixed m times by H is
+(1' H^m v) / n :: 1' the row of ones, so 1' w is the sum of w
+U' V :: the one nearest the free A in the sum of squared entry differences, its polar factor
+A = U' diag(s) V :: A's singular value decomposition
+U' :: U' is U turned so its rows become columns
+H'H - I :: error against orthogonal (the largest entry of
+T :: each made from a layer's n by n trained numbers T
+H = I + T :: the plain residual, H = I; free
+exp(z I + T) :: the exponential of each entry on its own, written
+z :: z a pull toward the identity
+e^z / (e^z + 3) :: at T = 0, exp(z I) is already doubly stochastic, its diagonal
+H = (I - K)^-1 (I + K) :: the Cayley transform
+K = (T - T') / 2 :: of the skew-symmetric
+r = a' X :: r a row of d numbers per example
+F = tanh(r W + beta) :: W d by d, beta d numbers, a dense layer: each output a weighted sum of the inputs plus a constant
+G :: Write G for the gradient of the loss with respect to the streams above a layer
+H' G :: H turned so its rows become columns
+G X' :: and the gradient of H is G X'
+M' Y = G (H + I)' :: so Y is the inverse of M turned, applied to G (H + I)'
+M = I - K :: through the Cayley transform, with M = I - K
+F(mean) :: each given the layer's output F(mean)

@@ -65,3 +65,18 @@ the pin was taken at HEAD: the polar factor, the singular values of a
 mixing matrix and the spectral measures of H2 are one call each);
 Graphs' shortest paths (the tree's distances); Trig's hyperbolic
 functions (the Poincare ball).
+
+## The ledger at the first saga's end
+
+Checked 2026-12-01 (step lab-review) at X_eTaL-libraries' HEAD on
+GitHub, 1973e9b (fetched read-only into `work/xetal-libraries`): no
+function of GL1 to GL9 exists there (no `d_istances` beyond Geometry's
+plane points, no Sinkhorn, integrator, field measure, field picture,
+Cholesky, seeded generator or preset reader), so none is adopted and
+the pin stays at 3465af3. All nine stand for the next saga, none a
+blocker; the workarounds named above stay. What turned out general in
+this repository's own libraries is already asked here: Mixing's
+private Sinkhorn sweep (GL3), Manifold's `f_latDistances` (GL1), Kit's
+seeded generator (GL8); nothing else in Manifold, Mixing or Kit would
+be wanted by a repository with no interest in manifolds (the flow held
+to the sphere, `s_phereFlow`, is a step on a manifold and stays).

@@ -18,7 +18,7 @@ pub fn core() -> &'static str {
 
 /// What the page reads back, in order: (name, items). The counts follow
 /// the preset (30 steps, 60 on the sphere, 8 anisotropies).
-pub const PRINTED: [(&str, usize); 42] = [
+pub const PRINTED: [(&str, usize); 43] = [
     ("preset", 20),
     ("anis", 8),
     ("gradientGap", 1),
@@ -61,6 +61,7 @@ pub const PRINTED: [(&str, usize); 42] = [
     ("meridians", 300 * 3),
     ("checkAt", 6),
     ("contraction", 2),
+    ("predicted", 2),
 ];
 
 pub fn tail() -> String {
@@ -158,6 +159,8 @@ pub struct Opt {
     pub start_parts: P2,
     /// Analytical: the factor per step each way shrinks its distance by near the eigenvector (the flat step repaired; the step along the sphere).
     pub contraction: P2,
+    /// The steps those factors predict from the start's distance to the tolerance, in the same order (the program's).
+    pub predicted: P2,
     pub plain_record: Record,
     pub newton_record: Record,
     pub control: Vec<ControlRow>,
@@ -230,6 +233,7 @@ pub fn run() -> Result<Opt, String> {
         newton_first: first(v("newtonFirst")),
         start_parts: p2("startParts"),
         contraction: p2("contraction"),
+        predicted: p2("predicted"),
         plain_record: record(&rec[..6]),
         newton_record: record(&rec[6..]),
         control: v("control").chunks(5).map(|r| ControlRow { a: r[0], kappa: r[1], steps_to_target: r[2], after_five: r[3], end: r[4] }).collect(),

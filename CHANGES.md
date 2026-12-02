@@ -11,6 +11,13 @@ introduction) or a change to one, `lib` a library or a change to one,
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `pin` a move of the X_eTaL-ML or X_eTaL-libraries pin.
 
+## 2026-12-02
+
+- `demo` the release's review (step lab-review): every live page read cold from its rendered text alone, about 120 findings, each fixed or listed in the new `docs/review.md`; every number a page had computed in Rust for a finding is now printed by its program (sphere-hello's chord and worked chord, baseline-knn's worst pair and one held-out point worked in full, representation-explorer's chord, map counts and gaps, optimization-explorer's predicted step counts); figures that are formulas marked analytical; the later pages presented as live on every page; verdict words, overclaims and process words removed
+- `test` every page's symbols listed with the words that explain them (`web/symbols.txt`, checked by `scripts/browser-check.py`); every page's controls listed and walked by keyboard and by touch (`scripts/browser-walk.py`, headless Chrome over the DevTools pipe; `just browser-walk SLUG`); every program run twice and compared with its baseline (`scripts/replay.sh`, `just replay`, in `just gate --full`); the CLI baselines of sphere-hello, baseline-knn, representation-explorer and optimization-explorer reblessed after review (new printed lines and checks only), every browser baseline reblessed after review (the walk's and the symbols' lines, the cross-reference counts)
+- `docs` `docs/experiments.md` gains the verdicts at a glance and H3's conjecture; `docs/papers.md` the papers that appeared during the first saga (abstracts only) and the sources named for Saga 5 (not yet read); the asks ledgers checked at the siblings' heads; the glossary's rows corrected from the cold readings; the README's demos in catalog order, with a screenshot grid
+- `plan` Saga 4, topology-and-subspaces, at toy scale, before Sagas 2 and 3 (the user, 2026-12-01); Saga 5, platos-key, added and run next, before Saga 4 (the user, 2026-12-02): the user's literate experiment `docs/platos-key.org` (alignment of two independently trained models' representations by a rotation and a scale, and memory transfer across it) made a demo of this repository with the controls it and the post list; the post read at source; the Gemini transcript it began from read, its code not used
+
 ## 2026-11-30
 
 - `chore` saga: step manifold-flows's recorded commit remapped to its rebased hash (agentrail remap)

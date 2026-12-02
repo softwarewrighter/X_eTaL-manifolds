@@ -93,6 +93,7 @@ fn pair_buttons(picked: usize, pick: Callback<usize>) -> Html {
 fn numbers(h: &Hello, pair: usize) -> Html {
     let (i, j) = PAIRS[pair];
     let (chord, arc) = h.distances(i, j);
+    let (ratio, half_sin) = h.ratio_and_half_sin(i, j);
     let list = |v: Vec<usize>| v.iter().map(|k| k.to_string()).collect::<Vec<_>>().join(", ");
     html! { <>
         <h3>{ format!("Points {i} and {j}") }{ mark(true) }</h3>
@@ -101,8 +102,8 @@ fn numbers(h: &Hello, pair: usize) -> Html {
             <tbody>
                 <tr><td>{ "the chord (straight line through)" }</td><td>{ show(chord) }</td></tr>
                 <tr><td>{ "the great circle (along, radians)" }</td><td>{ show(arc) }</td></tr>
-                <tr class="sum"><td>{ "ratio, along to through" }</td><td>{ format!("{:.4}", arc / chord) }</td></tr>
-                <tr><td>{ "2 sin(arc / 2)" }</td><td>{ show(2.0 * (arc / 2.0).sin()) }</td></tr>
+                <tr class="sum"><td>{ "ratio, along to through" }</td><td>{ format!("{ratio:.4}") }</td></tr>
+                <tr><td>{ "2 sin(arc / 2)" }</td><td>{ show(half_sin) }</td></tr>
             </tbody>
         </table>
         <h3>{ "Neighbors, nearest first" }{ mark(true) }</h3>
@@ -113,43 +114,63 @@ fn numbers(h: &Hello, pair: usize) -> Html {
                 <tr><td>{ format!("{j}") }</td><td>{ list(h.neighbors(j, false)) }</td><td>{ list(h.neighbors(j, true)) }</td></tr>
             </tbody>
         </table>
-        <p class="note">{ "The last row's 2 sin(arc / 2) is the page's arithmetic on the printed arc, shown only to make the program's check visible; the chord and the arc above it are the program's." }</p>
+        <p class="note">{ "Every row is printed by the program: the last, 2 sin(arc / 2), is the chord again, computed from the great circle, which is why the two rank neighbors alike." }</p>
     </> }
 }
 
 fn means(h: &Hello) -> Html {
+    let from = h.from_mean.iter().enumerate().map(|(k, d)| format!("point {}: {}", k + 1, show(*d))).collect::<Vec<_>>().join(", ");
     html! { <>
         <h3>{ "The two means" }{ mark(true) }</h3>
         <table class="numbers">
             <thead><tr><th>{ "mean" }</th><th>{ "x" }</th><th>{ "y" }</th><th>{ "z" }</th><th>{ "length" }</th></tr></thead>
             <tbody>
-                <tr><td>{ "plain (coordinate by coordinate)" }</td><td>{ show(h.plain[0]) }</td><td>{ show(h.plain[1]) }</td><td>{ show(h.plain[2]) }</td><td>{ show(h.plain_length) }</td></tr>
-                <tr><td>{ "on the sphere" }</td><td>{ show(h.on_sphere[0]) }</td><td>{ show(h.on_sphere[1]) }</td><td>{ show(h.on_sphere[2]) }</td><td>{ "1" }</td></tr>
+                <tr><td>{ "plain (coordinate by coordinate)" }</td><td>{ show(h.plain[0]) }</td><td>{ show(h.plain[1]) }</td><td>{ show(h.plain[2]) }</td><td>{ show(h.mean_lengths[0]) }</td></tr>
+                <tr><td>{ "on the sphere" }</td><td>{ show(h.on_sphere[0]) }</td><td>{ show(h.on_sphere[1]) }</td><td>{ show(h.on_sphere[2]) }</td><td>{ show(h.mean_lengths[1]) }</td></tr>
             </tbody>
         </table>
-        <p class="prose">{ format!("The plain mean is {} inside the sphere (1 less its length). Put onto the sphere, it is {} radians along the sphere from the mean on the sphere: the two are different points.", show(1.0 - h.plain_length), show(h.apart)) }</p>
+        <p class="prose">{ format!("The plain mean is {} inside the sphere (1 less its length). Put onto the sphere, it is {} radians along the sphere from the mean on the sphere: the two are different points.", show(h.insides[0]), show(h.apart)) }</p>
+        <p class="prose">{ format!("Did the steps reach the mean? At the mean on the sphere the arrows to the six points, averaged, leave an arrow of length {:.1e} (measured): zero, to the rounding of the arithmetic, so the arrows cancel there. Each point's distance along the sphere from that mean, in radians: {from}. {} of the six are more than a quarter turn ({}) from it, so the six are not all inside the half of the sphere centered on the mean; the usual guarantee that the mean is the only one asks for points closer together than that, and this page does not claim it is.", h.leftover, h.beyond, show(h.quarter)) }</p>
     </> }
 }
 
-fn analysis(h: &Hello, pair: usize) -> Html {
+/// The chord of points 1 and 2 worked in full, every number printed by the program.
+fn worked(h: &Hello) -> Html {
+    let [d1, d2, d3] = h.worked_diff;
+    let [s1, s2, s3] = h.worked_sq;
+    html! { <>
+        <h3>{ "Worked in full: the chord of points 1 and 2" }{ mark(true) }</h3>
+        { p(&format!("Point 1 is ({}, {}, {}) and point 2 is ({}, {}, {}). Subtract point 2's numbers from point 1's, one coordinate at a time: {}, {}, {}. Square each: {}, {}, {}. Add the three squares: {}. Take the square root: {}, the chord of points 1 and 2 in the table above. Every number here is printed by the program (its workedDiff, workedSq, workedSum and workedChord lines).",
+            show(h.p[0][0]), show(h.p[0][1]), show(h.p[0][2]), show(h.p[1][0]), show(h.p[1][1]), show(h.p[1][2]),
+            show(d1), show(d2), show(d3), show(s1), show(s2), show(s3), show(h.worked_sum), show(h.worked_chord))) }
+    </> }
+}
+
+fn analysis(h: &Hello, pair: usize, before: Option<usize>) -> Html {
     let (i, j) = PAIRS[pair];
     let (chord, arc) = h.distances(i, j);
-    let (wc, wa, gap) = h.widest();
-    let same = h.same_orders();
+    let [wc, wa, gap] = h.widest;
+    let same = h.same_orders;
     let rows = [
         ("the straight line (the chord)", vec![Cell::measured(show(chord)), Cell::measured(show(wc)), Cell::measured(format!("{same} of 6"))]),
         ("along the sphere (the great circle)", vec![Cell::measured(show(arc)), Cell::measured(show(wa)), Cell::measured(format!("{same} of 6"))]),
     ];
     let mean_rows = [
-        ("the plain mean", vec![Cell::measured(show(h.plain_length)), Cell::measured(show(1.0 - h.plain_length))]),
-        ("the mean on the sphere", vec![Cell::measured("1.0000"), Cell::measured("0.0000")]),
+        ("the plain mean", vec![Cell::measured(show(h.mean_lengths[0])), Cell::measured(show(h.insides[0]))]),
+        ("the mean on the sphere", vec![Cell::measured(show(h.mean_lengths[1])), Cell::measured(show(h.insides[1]))]),
     ];
-    let sentences = vec![
+    let mut sentences = vec![
         lesson::narrate::moved(&format!("the distance between points {i} and {j}, from the chord to the great circle"), chord, arc),
         lesson::narrate::moved("the widest distance over all pairs, from the chord to the great circle", wc, wa),
         format!("The widest gap between the two distances over all pairs is {} (measured).", show(gap)),
-        lesson::narrate::moved("the distance from the middle of the room, from the plain mean to the mean on the sphere", h.plain_length, 1.0),
+        format!("Measured from the middle of the room, the plain mean is {} away and the mean on the sphere {}.", show(h.mean_lengths[0]), show(h.mean_lengths[1])),
     ];
+    if let Some(b) = before.filter(|b| *b != pair) {
+        let (bi, bj) = PAIRS[b];
+        let (was, _) = h.ratio_and_half_sin(bi, bj);
+        let (now, _) = h.ratio_and_half_sin(i, j);
+        sentences.insert(0, lesson::narrate::moved(&format!("Changing the pair from points {bi} and {bj} to points {i} and {j}, the ratio along to through"), was, now));
+    }
     html! { <>
         { comparison(&[&format!("points {i} and {j}"), "widest pair", "points whose neighbors come in the same order by both"], &rows, &sentences) }
         { comparison(&["length", "how far inside the sphere"], &mean_rows, &[format!("Along the sphere, the mean on the sphere is {} radians from the plain mean put onto the sphere (measured).", show(h.apart))]) }
@@ -165,7 +186,7 @@ fn library_asides() -> Html {
     html! { <>
         { aside("s_phereProject", "Puts a direction onto the unit sphere by scaling it to length 1; given a set, every row. The six points are made with it.", "Read right to left: a set (rank 2) goes to the rows version; a vector is divided by its length, the zero vector refused.") }
         { aside("s_phereDistances", "The great-circle distance between every pair of rows: the matrix the arcs and the neighbor orders come from.", "a_partPairs gives |r - r'| and |r + r'| for every pair, summed a coordinate at a time; a_ngle gives 2 atan2 of them.") }
-        { aside("s_phereMean", "The mean on the sphere: from the plain mean put onto the sphere, thirty steps along the average of the arrows to the points.", "p_ower applies the step thirty times; each step is s_phereStep along the mean of the arrows (a_rrows, the logarithmic maps).") }
+        { aside("s_phereMean", "The mean on the sphere: from the plain mean put onto the sphere, thirty steps along the average of the arrows to the points.", "p_ower applies the step thirty times; each step is s_phereStep along the mean of the arrows (a_rrows: the logarithmic map, which gives the arrow at a point that leads along the sphere to another point, as long as the distance between them).") }
         { aside("s_phereArc", "The great-circle arc between two points as 13 points, for the green arc in the picture.", "The arrow from p to q, then the steps along 0, 1/12, ..., 1 of it, each put back on the sphere.") }
     </> }
 }
@@ -174,19 +195,22 @@ fn library_asides() -> Html {
 pub fn app() -> Html {
     let hello = use_memo((), |_| run());
     let picked = use_state(|| 0usize);
+    // The pair picked before the last change, for the analysis to say what moved.
+    let before = use_state(|| None::<usize>);
     let angle = use_state(|| Angle { yaw: -0.6, pitch: 0.4 });
     let src = program();
     let linker = Linker::of(&src);
-    let pick = { let pk = picked.clone(); Callback::from(move |k: usize| pk.set(k)) };
+    let pick = { let (pk, bf) = (picked.clone(), before.clone()); Callback::from(move |k: usize| { bf.set(Some(*pk)); pk.set(k) }) };
     // A point clicked in the picture: it becomes one of the pair (with the pair's other point, or point 1).
     let point_picked = {
-        let pk = picked.clone();
+        let (pk, bf) = (picked.clone(), before.clone());
         Callback::from(move |idx: usize| {
             if idx >= 6 { return; }
             let n = idx + 1;
             let (i, j) = PAIRS[*pk];
             let other = if n == i { j } else if n == j { i } else { i };
             if let Some(k) = PAIRS.iter().position(|&(a, b)| (a == n && b == other) || (a == other && b == n)) {
+                bf.set(Some(*pk));
                 pk.set(k);
             }
         })
@@ -214,13 +238,14 @@ pub fn app() -> Html {
                         </figure>
                         <figure>{ numbers(h, *picked) }</figure>
                     </div>
+                    { worked(h) }
                     { means(h) }
                 </section>
             }
         }
     };
     let after = match &*hello {
-        Ok(h) => analysis(h, *picked),
+        Ok(h) => analysis(h, *picked, *before),
         Err(_) => html! {},
     };
     let texts = text::all();

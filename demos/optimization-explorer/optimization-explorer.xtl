@@ -200,6 +200,11 @@ sphereRecord := 3 5 r_eshape (u:s_phereRow expLog) c_at (u:s_phereRow retractLog
 ## (lambda1 - lambda2), the slowest direction of the quotient's
 ## curvature there.
 contraction := ((1.0 + (2.0 * sphereRate) * 2 s_elect eigenvalues) / 1.0 + (2.0 * sphereRate) * 1 s_elect eigenvalues) c_at 1.0 - (2.0 * sphereRate) * (1 s_elect eigenvalues) - 2 s_elect eigenvalues
+## The steps those factors predict, for reading beside the measured
+## counts: from the start's distance to the eigenvector down to the
+## tolerance, log(tolerance / distance) / log factor, in the factors'
+## order (the flat step repaired, then the step along the sphere).
+predicted := (l_og tolerance / 2 s_elect 1 s_elect expLog) / l_og contraction
 # -- end of the core
 
 ### The preset
@@ -222,7 +227,8 @@ newtonFirst
 "Newton's first step reaches the floor" ch:t_est 2.3 1.0 1.0 0.0 0.0 8.29 8.29 ch:n_ear newtonFirst
 startParts
 contraction
-"the counts on the sphere are near what the contraction factors say (the steps to shrink the start's distance to the tolerance)" ch:t_est 1 1 ch:i_s 3.0 > a_bs ((3 s_elect 1 s_elect sphereRecord) c_at 3 s_elect 3 s_elect sphereRecord) - (l_og tolerance / 2 s_elect 1 s_elect expLog) / l_og 2 1 s_elect contraction
+predicted
+"the counts on the sphere are near what the contraction factors say (the steps to shrink the start's distance to the tolerance)" ch:t_est 1 1 ch:i_s 3.0 > a_bs ((3 s_elect 1 s_elect sphereRecord) c_at 3 s_elect 3 s_elect sphereRecord) - 2 1 s_elect predicted
 "Newton's direction reaches the target in one step; the plain step takes more" ch:t_est 1 ch:i_s (1.0 = 1 s_elect 2 s_elect record) & 1.0 < 1 s_elect 1 s_elect record
 "the loss never rises along either path" ch:t_est 1 1 ch:i_s ('& r_/ (1 d_rop plainLoss) <= (0 - 1) d_rop plainLoss) c_at '& r_/ (1 d_rop newtonLoss) <= (0 - 1) d_rop newtonLoss
 "the plain path zigzags: each step is at right angles to the last (an exact line search)" ch:t_est 0.0 ch:n_ear 'm_ax r_/ a_bs '{ i -> '+ r_/ (((i + 1) s_elect plainPath) - i s_elect plainPath) * ((i + 2) s_elect plainPath) - (i + 1) s_elect plainPath } e_ach r_ange 10

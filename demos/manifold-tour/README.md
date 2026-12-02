@@ -27,7 +27,9 @@ page draws and quotes them.
 ## The idea
 
 A manifold is a space that is locally flat: a small enough piece of it
-is, as near as you like, an ordinary flat space. The number of
+is, as near as you like, an ordinary flat space (to a first
+approximation: locally flat does not mean curvature zero; a ball is
+curved everywhere and locally flat everywhere). The number of
 directions along it is its intrinsic dimension; the number of
 coordinates of the room it is drawn in, its ambient dimension. Locally
 flat can be measured: between two points close together, the straight
@@ -37,13 +39,14 @@ they are not. Machine learning cares because data often lies near a
 curved thing of low intrinsic dimension inside a room of high ambient
 dimension (the manifold assumption, an assumption), a representation
 can be put on a chosen manifold, an optimizer's step has a metric, and
-a set of allowed parameters is a curved set of its own (some smooth
+a set of allowed parameters is a set of its own (some smooth
 manifolds, some polytopes, which are not).
 
 ## What this is, and is not
 
-An introduction and a proof of a chain: it introduces what a manifold
-is on five of them, and it proves that a page here can run an X_eTaL
+An introduction and a check that the chain from program to picture
+works: it introduces what a manifold is on five of them, and it shows
+that a page here can run an X_eTaL
 program in the browser, read every coordinate back and draw it
 turning. It trains nothing and compares no models; the only
 comparison is of two distances, for a near pair and a far pair of
@@ -70,7 +73,8 @@ where acos of the dot product does not. The Swiss roll's point at
 middle is (t sqrt(1 + t^2) + asinh t) / 2 and the sheet is flat, so
 the distance along it is Pythagoras on (that length, h). The Poincare
 disk's distance is 2 atanh of the length of q seen from p by Mobius
-addition. Each space's map is the pair of numbers its points are made
+addition (a rule for adding two points of the disk that keeps the sum
+inside it). Each space's map is the pair of numbers its points are made
 from: its intrinsic dimension is the count of those, its ambient
 dimension the count of coordinates they are turned into.
 
@@ -85,21 +89,24 @@ distance along the space, for a near pair of points and a far pair:
 | ----- | --------- | -------- |
 | circle | 0 and 0.1 radians: chord 0.1000, arc 0.1000 (ratio 1.0004) | 0 and 2.5 radians: chord 1.8980, arc 2.5000 (ratio 1.3172) |
 | sphere | p (20 E, 30 N) and q (26 E, 33 N): chord 0.1034, great circle 0.1035 | p and r (110 E, 35 S): chord 0.5176, great circle 0.8727 (ratio 1.686) |
-| torus | the outer ring and the inner ring, the same line of the map, measured along the wire: 25.11 against 12.56 (ratio 2.000) | |
+| torus | the outer ring and the inner ring, two rows of the map of the same length, measured along the wire: 25.11 against 12.56 (ratio 2.000) | |
 | Swiss roll | a and b, 0.3 farther round: through the air 1.6263, along the sheet 1.6328 | a and c, one turn farther round: through the air 6.2832, along the sheet 52.8061 (ratio 8.4) |
 | Poincare disk | s' and t' near the middle, 20 degrees apart: on paper 0.0347, by the disk 0.0701 (ratio 2.02) | s and t near the rim, 20 degrees apart: on paper 0.3299, by the disk 3.8667 (ratio 11.7) |
 
 The near pairs nearly agree (locally flat); the far pairs do not. The
-torus's measurement is of its map's honesty: the same row of the map
-is twice as long outside the ring as inside it. Every number is in
+torus's measurement is of its map's honesty: two rows of the map of
+the same length are, on the torus, twice as long outside the ring as
+inside it. The disk is measured differently: its own ruler against
+the paper, so its near pair is near 2, not 1. Every number is in
 `reg/cli-manifold-tour.out`.
 
 ## The run
 
 Nothing is trained and no model is run: the only computation is the
 program, which makes the five spaces from their maps and measures the
-pairs. The experiments that train something begin with baseline-knn
-and the explorers after it.
+pairs. The pages that run a learning method come after it:
+baseline-knn, which classifies by nearest neighbors and learns no
+number, and the four explorers.
 
 ## The program
 
@@ -116,16 +123,17 @@ and the explorers after it.
   the arrays' shapes;
 - after it, the command-line sections: each space's shapes, points
   and distances printed, with Check's tests of the claims (every wire
-  point on its space, the near ratio within a part in a thousand, the
+  point on its space, the near ratio within a part in a thousand (the
+  run's are within a part in two thousand), the
   far ratio large, the geodesics inside the disk, a diameter
   straight).
 
 The page (`web/`) runs the same core followed by one `r_avel` line per
 array, parses them (`src/micro.rs`, tested natively in `tests/` against
 the command-line baseline) and draws them (`src/app.rs`); the turning
-is `src/turn.rs`, an orthographic projection of X_eTaL's coordinates
-by yaw and pitch (see Workarounds). The page shows all the code it
-runs.
+is X_eTaL-ML's shared turning view, which turns X_eTaL's coordinates
+round the vertical axis and then tips them toward the reader (see
+Workarounds). The page shows all the code it runs.
 
 ## How it works
 
@@ -147,10 +155,11 @@ The ratios, along against through, from the run: circle 1.0004 (near)
 and 1.3172 (far); sphere 1.0004 and 1.686; Swiss roll 1.004 and 8.40;
 Poincare disk 2.02 near the middle and 11.7 near the rim; the torus's
 outer ring is 2.000 times its inner ring's length. The near pairs are
-within a part in a thousand (half a percent on the roll) of 1, as the
-page's hypothesis said; the far pairs are not. The disk's near pair is
-2.02 because the disk's ruler is twice the plain one even at the
-middle. Nothing here can count against locally flat: the spaces are
+within a part in two thousand (half a percent on the roll) of 1, as
+the page's hypothesis said; the far pairs are not. The disk is
+compared by its own ruler against paper, a different measurement: its
+near pair is 2.02 because the disk's ruler is twice the plain one even
+at the middle. Nothing here can count against locally flat: the spaces are
 formulas made so; the measurement shows the size of the effect.
 
 ## Beyond this page
@@ -158,8 +167,9 @@ formulas made so; the measurement shows the size of the effect.
 What this rests on, read at source (`docs/papers.md`): Isomap
 (Tenenbaum, de Silva and Langford, 2000) for the Swiss roll and the
 two distances; Fefferman, Mitter and Narayanan (2016) for the manifold
-assumption as a testable assumption; Ungar's gyrovector forms as
-Ganea, Becigneul and Hofmann (2018) write them for the disk. Open for
+assumption as a testable assumption; Ungar's forms of addition and
+scaling made for the disk, as Ganea, Becigneul and Hofmann (2018)
+write them. Open for
 this repository: whether a geometry that matches the data helps a
 model learn (H1), which representation-explorer tests with
 baseline-knn as its first row. Not established here: that any real
@@ -179,19 +189,19 @@ just serve manifold-tour     # the page on port 3285
 Five manifolds, each turning from X_eTaL's coordinates with a flat
 view and the numbers beside it; on each, a near pair of points whose
 two distances agree and a far pair whose distances do not, which is
-what locally flat means and why the straight line through the room is
-the wrong distance for far pairs on a manifold. The page trains
-nothing and claims no geometry better; the pages after it compare
-geometries on learning problems. Next: the research foundation (the
-glossary, whose first rows are this page's words; the paper catalog;
-the hypotheses), then the experiment kit and the explorers.
+what locally flat means and why the straight line through the room
+disagrees with the distance along a manifold for far pairs. The page
+trains nothing and ranks no geometry; the pages after it compare
+geometries on learning problems.
 
 ## Next
 
-sphere-hello, live: six points on the sphere, the two distances for a
-pair the reader picks, the neighbors under each, the plain mean and
-the mean on the sphere. baseline-knn, live: the three data sets and
-the H1 table's first row. Then the explorers.
+All live: sphere-hello, six points on the sphere, the two distances
+for a pair the reader picks, the neighbors under each, the plain mean
+and the mean on the sphere; baseline-knn, the three data sets and the
+H1 table's first row; and the four explorers, each in two parts:
+representation-explorer, optimization-explorer, mhc-explorer and
+dynamics-explorer.
 
 ## Workarounds
 

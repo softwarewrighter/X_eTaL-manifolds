@@ -10,7 +10,7 @@ pub fn core() -> &'static str {
     section(SOURCE, "\"kt:\" u_se< \"Kit\"", "# -- end of the core")
 }
 
-pub const PRINTED: [(&str, usize); 17] = [
+pub const PRINTED: [(&str, usize); 25] = [
     ("F", 240),
     ("fy", 120),
     ("flatHeld", 30),
@@ -28,6 +28,14 @@ pub const PRINTED: [(&str, usize); 17] = [
     ("treeGuess", 7),
     ("record", 20),
     ("distortion", 2),
+    ("worst", 4),
+    ("workedRow", 1),
+    ("workedPoint", 2),
+    ("workedNear", 5),
+    ("workedRows", 5),
+    ("workedLabels", 5),
+    ("workedVotes", 3),
+    ("workedGuess", 2),
 ];
 
 pub fn tail() -> String {
@@ -87,6 +95,26 @@ pub struct Baseline {
     pub records: Vec<Record>,
     /// The layout's distortion against the tree: the mean over pairs, the worst pair.
     pub distortion: (f64, f64),
+    /// The worst pair of the layout: its two nodes (from 1), its distance on the layout and along the tree.
+    pub worst: (usize, usize, f64, f64),
+    /// One held-out point of the flat clusters worked in full.
+    pub worked: Worked,
+}
+
+/// The first held-out point of the flat clusters (the plane), worked in full.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Worked {
+    /// Its row (from 1) and its two coordinates.
+    pub row: usize,
+    pub point: P2,
+    /// Its k nearest training points: their distances, rows (from 1) and labels, nearest first.
+    pub near: Vec<f64>,
+    pub rows: Vec<usize>,
+    pub labels: Vec<usize>,
+    /// The votes for each class (from 1), the guess and the true label.
+    pub votes: Vec<usize>,
+    pub guess: usize,
+    pub truth: usize,
 }
 
 pub const RUNS: [&str; 5] = ["flat clusters, the plane", "flat clusters, five dimensions", "directions, lengths kept", "directions, lengths dropped", "the tree's layout"];
@@ -112,5 +140,16 @@ pub fn run() -> Result<Baseline, String> {
         edges: (0..30).map(|k| (edges[k] as usize, edges[30 + k] as usize)).collect(),
         records: v("record").chunks(4).map(|r| Record { accuracy: r[0], held: r[1], trained: r[2], operations: r[3] }).collect(),
         distortion: (v("distortion")[0], v("distortion")[1]),
+        worst: (v("worst")[0] as usize, v("worst")[1] as usize, v("worst")[2], v("worst")[3]),
+        worked: Worked {
+            row: v("workedRow")[0] as usize,
+            point: [v("workedPoint")[0], v("workedPoint")[1]],
+            near: v("workedNear").to_vec(),
+            rows: ints("workedRows"),
+            labels: ints("workedLabels"),
+            votes: ints("workedVotes"),
+            guess: v("workedGuess")[0] as usize,
+            truth: v("workedGuess")[1] as usize,
+        },
     })
 }

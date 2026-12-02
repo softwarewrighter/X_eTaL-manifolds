@@ -1,0 +1,12 @@
+# Each symbol the page shows, and the words on the page that explain it
+# (scripts/browser-check.py checks both are there).
+k nearest neighbors :: guesses a new point's label from the labels of its k nearest
+x :: For a held-out point x and the training points y
+sqrt(sum over coordinates of (x_i - y_i)^2) :: the straight-line distance is
+k = 5, or 3 :: The k training points with the smallest distance are found
+n seeded uniform numbers :: the split depends on the set's size and the seed alone
+|E / T - 1| :: For a layout with straight-line distances E and a tree with distances T along it, over the pairs of different nodes
+d coordinates :: one distance per held-out point per training point
+H1 :: That is the first hypothesis (H1)
+x: guessed 2 :: a held-out point guessed wrong is labeled x, with what was guessed
+workedRow :: Every number here is printed by the program

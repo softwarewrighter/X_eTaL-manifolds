@@ -8,12 +8,16 @@ the question, the background, the rationale, the purpose, the summary
 and what is next, each marked data-frame, so no page jumps into its
 subject), show every line of demos/<slug>/web/browser.txt (text the
 page only shows once X_eTaL has run), and have every link from its
-code into the cross-reference land on a real entry.
+code into the cross-reference land on a real entry. Then, on the
+local build, scripts/browser-walk.py lists the page's controls and
+walks it by keyboard and by touch (this repository's addition).
 
 browser.txt: a line is text the page's <main> must show; a line
 starting "html: " is a piece of the rendered document itself (an
 element that only exists once something has happened); "#" starts a
-comment. A line "@ ?stage=3&rank=5" starts a section checked on the
+comment. symbols.txt beside it lists each symbol the page shows,
+"SYMBOL :: the words that explain it", and both must be on the page.
+A line "@ ?stage=3&rank=5" starts a section checked on the
 page opened at that address (its query string), so states a reader reaches
 by clicking are checked too, not only the page as first loaded.
 
@@ -79,6 +83,19 @@ def check(slug, query, want, live):
         found = w[6:] in dom if w.startswith("html: ") else w in text
         print(("found: " if found else "MISSING: ") + w)
         ok &= found
+    # Every symbol the page shows, with the words that explain it
+    # (demos/<slug>/web/symbols.txt, "SYMBOL :: WORDS"): both must be on
+    # the page (on the first address only).
+    symbols = ROOT / "demos" / slug / "web" / "symbols.txt"
+    if not query and symbols.is_file():
+        flat = re.sub(r"\s+", " ", text)
+        for line in symbols.read_text().splitlines():
+            if not line.strip() or line.startswith("#"):
+                continue
+            sym, _, words = (s.strip() for s in line.partition("::"))
+            found = sym in flat and words in flat
+            print(("symbol: " if found else "UNEXPLAINED symbol: ") + f"{sym}, explained as \"{words}\"")
+            ok &= found
     # Every link from the code of the page into the cross-reference lands on a
     # real entry (checked against the built cross-reference; the deployed
     # site is the same build, so check-live does not repeat it).
@@ -108,6 +125,12 @@ def main(slug):
     ok = True
     for query, lines in sections(want.read_text()):
         ok &= check(slug, query, lines, live)
+    # The walkthroughs by keyboard and by touch, and the list of the
+    # page's controls (scripts/browser-walk.py), on the local build only.
+    if not live:
+        sys.stdout.flush()
+        walk = subprocess.run([sys.executable, str(ROOT / "scripts" / "browser-walk.py"), slug])
+        ok &= walk.returncode == 0
     return 0 if ok else 1
 
 

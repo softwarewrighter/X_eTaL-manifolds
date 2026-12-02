@@ -13,6 +13,7 @@ use microscope::turning::{Angle, Point, Scene, Segment, Turning};
 use site::{comparison, mark, Cell};
 
 use crate::hyper::{Curve, Fit, Hyper, SPACES, SPACES_SHORT};
+use crate::app::tables;
 use crate::micro::{Explorer, P2, P3};
 
 fn show(x: f64) -> String {
@@ -113,10 +114,10 @@ pub fn disk(h: &Hyper) -> Html {
             <div class="figure">
                 <figure class="flat">
                     { worked_disk(h) }
-                    <figcaption>{ format!("The geodesic from u to v is {} long along the disk, the straight segment {} (summed over its 12 pieces): the bowed path is the shorter one, because it keeps away from the rim. The plain distance between u and v is {}.", show(h.path_lengths[0]), show(h.path_lengths[1]), show(h.worked_plain)) }{ mark(true) }</figcaption>
+                    <figcaption>{ format!("The geodesic from u to v is {} long along the disk, the straight segment {} (summed over its 12 pieces): the bowed path is the shorter one, because it keeps away from the rim. The plain distance between u and v is {}. The paths and lengths are computed by the program; the dashed rings and their labels are the formula 2 atanh r, analytical.", show(h.path_lengths[0]), show(h.path_lengths[1]), show(h.worked_plain)) }{ mark(true) }{ mark(false) }</figcaption>
                 </figure>
                 <figure>
-                    <h3>{ "The distance from the middle" }{ mark(true) }</h3>
+                    <h3>{ "The distance from the middle" }{ mark(false) }</h3>
                     <table class="numbers">
                         <thead><tr><th>{ "plain radius" }</th><th>{ "distance along the disk" }</th></tr></thead>
                         <tbody>
@@ -131,7 +132,7 @@ pub fn disk(h: &Hyper) -> Html {
                         <p>{ format!("u = ({}, {}); v = ({}, {})", show(h.u[0]), show(h.u[1]), show(h.v[0]), show(h.v[1])) }</p>
                         <p>{ format!("|u - v|^2 = {}", show(h.worked_m2)) }</p>
                         <p>{ format!("1 - |u|^2 = {}; 1 - |v|^2 = {}", show(h.worked_a), show(h.worked_b)) }</p>
-                        <p>{ format!("z = sqrt({}) / sqrt({} x {}) = {}", show(h.worked_m2), show(h.worked_a), show(h.worked_b), show(h.worked_z)) }</p>
+                        <p>{ format!("z = |u - v| / sqrt((1 - |u|^2) (1 - |v|^2)) = sqrt({}) / sqrt({} x {}) = {}", show(h.worked_m2), show(h.worked_a), show(h.worked_b), show(h.worked_z)) }</p>
                         <p>{ format!("the distance: 2 asinh({}) = {}", show(h.worked_z), show(h.worked_disk)) }</p>
                         <p>{ format!("the same as acosh(1 + 2 z^2) = {}", show(h.worked_acosh)) }</p>
                         <p>{ format!("the plain distance, for comparison: sqrt({}) = {}", show(h.worked_m2), show(h.worked_plain)) }</p>
@@ -139,7 +140,7 @@ pub fn disk(h: &Hyper) -> Html {
                     { p("Every line is the program's; the command-line checks confirm the distance against Manifold's and the two forms against each other.") }
                 </figure>
             </div>
-            <h3>{ "Why a tree wants this space: the room, counted" }{ mark(true) }</h3>
+            <h3>{ "Why a tree wants this space: the room, counted" }{ mark(false) }</h3>
             { p("Level L of a tree of branching 2 has 2^L nodes, every one L edges from the root. Put them evenly round the circle of radius L in the plane and in the disk (L measured along the disk, as the table above measures it: plain radius tanh(L / 2)), and measure the distance between neighbors along each space.") }
             <table class="numbers">
                 <thead><tr><th>{ "level" }</th><th>{ "nodes" }</th><th>{ "the plane's circle, length 2 pi L" }</th><th>{ "the disk's circle, length 2 pi sinh L" }</th><th>{ "neighbors apart in the plane" }</th><th>{ "neighbors apart in the disk" }</th></tr></thead>
@@ -149,7 +150,7 @@ pub fn disk(h: &Hyper) -> Html {
                     }) }
                 </tbody>
             </table>
-            { p(&format!("In the plane the circle grows with L and the nodes double, so from level 2 on the neighbors crowd: by level 5 they are {} apart, less than the edge of length 1 between a node and its parent, and the levels below would crowd worse. In the disk the circle's length grows like sinh L, doubling about every 0.7 of radius, as the nodes do: the neighbors on level 5 are {} apart along the disk and the spacing grows with every level. (The spacing is the shortest path between neighbors, which in the disk is much shorter than the arc round the circle; the circle's length says how much room there is, the spacing how it is used.) This is the counting behind the hypothesis: a tree's levels grow exponentially, and only a space of negative curvature has room that grows the same way. The tree fitted below stops at level 4, where this count still finds room in the plane ({} apart); what the plane loses on it is subtler than crowding on one circle, since the branches must also keep their distances across the root, and is measured by the fit, not counted here.", show(h.room[4][3]), show(h.room[4][4]), show(h.room[3][3]))) }
+            { p(&format!("In the plane the circle grows with L and the nodes double, so from level 2 on the neighbors crowd: by level 5 they are {} apart, less than the edge of length 1 between a node and its parent, and the levels below would crowd more. In the disk the circle's length grows like sinh L, doubling about every 0.7 of radius, as the nodes do: the neighbors on level 5 are {} apart along the disk and the spacing grows with every level. (The spacing is the shortest path between neighbors, which in the disk is much shorter than the arc round the circle; the circle's length says how much room there is, the spacing how it is used.) This is the counting behind the hypothesis: a tree's levels grow exponentially, and of the three spaces here only the disk, of negative curvature, has room that grows the same way. The tree fitted below stops at level 4, where this count still finds room in the plane ({} apart); what the plane loses on it is subtler than crowding on one circle, since the branches must also keep their distances across the root, and is measured by the fit, not counted here.", show(h.room[4][3]), show(h.room[4][4]), show(h.room[3][3]))) }
         </section>
     }
 }
@@ -242,7 +243,7 @@ pub fn embeddings(h: &Hyper, angle: Angle, turned: Callback<Angle>) -> Html {
                     <h3>{ SPACES[0] }</h3>
                     <Turning scene={sphere_scene(h, &h.fits[0], &h.fits[0].points, true)} {angle} {turned} size={420.0}
                         label={format!("the tree fitted on the unit sphere, its nodes colored by branch and its edges by distortion, turned {yaw} degrees round and {pitch} degrees toward you")} />
-                    <figcaption>{ format!("On the unit sphere: {}. Turned {yaw} degrees round and {pitch} degrees toward you; turning changes no number.", caption(&h.fits[0])) }{ mark(true) }</figcaption>
+                    <figcaption>{ format!("On the unit sphere: {}. Turned {yaw} degrees round and {pitch} degrees toward you; turning changes no number. The wire sphere is the unit sphere drawn from its formula, analytical.", caption(&h.fits[0])) }{ mark(true) }{ mark(false) }</figcaption>
                 </figure>
                 <figure class="flat">
                     <h3>{ "the sphere's map" }</h3>
@@ -320,7 +321,7 @@ pub fn fitting(h: &Hyper) -> Html {
                             }) }
                         </tbody>
                     </table>
-                    { p("The last column is the constraint's violation: how far past the rim's radius any step in the disk went before it was brought back (0: none did; the fit never needed the rim); the sphere and the plane have no rim. The three starts land at different distortions at step 0 (the same tangent vector, bent differently by each space). The sphere's curve flattens early: it has found the best it can do at that size. The plane's flattens by step 100; the disk's is still falling at the end.") }
+                    { p("The last column is the constraint's violation: how far past the rim's radius any step in the disk went before it was brought back (0: none did; the fit did not need the rim); the sphere and the plane have no rim. The three spaces' fits from the first start begin at different distortions at step 0 (the same tangent vector, bent differently by each space). The sphere's curve flattens early: it settles near 0.59. The plane's flattens by step 100; the disk's is still falling at the end.") }
                 </figure>
                 <figure>
                     <h3>{ "Three starts" }{ mark(true) }</h3>
@@ -332,7 +333,7 @@ pub fn fitting(h: &Hyper) -> Html {
                             }) }
                         </tbody>
                     </table>
-                    { p(&format!("The same fit from three seeded starts; the chart's dashed curves are the other two starts. A fit of distances by gradient descent can stop in a local minimum (an arrangement every small move makes worse), and which one depends on the start: the plane's second start is flat from step 50, a minimum; the disk's second flattens by step 150 and its third is still falling at step 200, slow rather than stuck. The rule written before the saga compares the difference between the two spaces on the first start, the disk under the plane by {}, with the spread of the disk's three ends, {} (the plane's is {}): the difference is within the spread. On those starts the baseline page's plain layout, no fit, at {} is below both fits' ends.", show(h.spread_rows[1][0] - h.spread_rows[2][0]), show(h.spread_rows[2][3]), show(h.spread_rows[1][3]), show(h.baseline[0]))) }
+                    { p(&format!("The same fit from three seeded starts; the chart's dashed curves are the other two starts. A fit of distances by gradient descent can stop in a local minimum (an arrangement every small move raises the loss of), and which one depends on the start: the plane's second start is flat from step 50, consistent with a local minimum; the disk's second flattens by step 150 and its third is still falling at step 200, slow rather than stuck. The rule in the research questions, written before this work began, compares the difference between the two spaces on the first start, the disk under the plane by {}, with the spread of the disk's three ends, {} (the plane's is {}): the difference is within the spread. On the second start (seed {}) the baseline's plain layout of the tree, no fit, at {} is below both the plane's and the disk's ends.", show(h.first_gap), show(h.spread_rows[2][3]), show(h.spread_rows[1][3]), h.preset.seeds[1], show(h.baseline[0]))) }
                 </figure>
             </div>
         </section>
@@ -389,7 +390,7 @@ pub fn control(h: &Hyper, chosen: usize, pick: Callback<usize>, angle: Angle, tu
         html! { <figure class="turning">
             <Turning scene={sphere_scene(h, shown, &c.points, false)} {angle} {turned} size={420.0}
                 label={format!("the tree fitted on a sphere of curvature {}, drawn on the unit sphere, turned {yaw} degrees round and {pitch} degrees toward you", c.k)} />
-            <figcaption>{ format!("Curvature {}: a sphere of radius {:.2}, drawn as the unit sphere (every length on it is {:.2} times what is drawn); {}. Turned {yaw} degrees round and {pitch} degrees toward you.", c.k, 1.0 / c.k.sqrt(), 1.0 / c.k.sqrt(), when) }{ mark(true) }</figcaption>
+            <figcaption>{ format!("Curvature {}: a sphere of radius {:.2}, drawn as the unit sphere (every length on it is {:.2} times what is drawn); {}. Turned {yaw} degrees round and {pitch} degrees toward you. The wire sphere is the unit sphere drawn from its formula, analytical.", c.k, 1.0 / c.k.sqrt(), 1.0 / c.k.sqrt(), when) }{ mark(true) }{ mark(false) }</figcaption>
         </figure> }
     } else if c.k < 0.0 {
         html! { <figure class="flat">
@@ -402,7 +403,7 @@ pub fn control(h: &Hyper, chosen: usize, pick: Callback<usize>, angle: Angle, tu
             <figcaption>{ format!("Curvature 0: the plane; {}.", when) }{ mark(true) }</figcaption>
         </figure> }
     };
-    let moved = lesson::narrate::moved(&format!("the mean distortion at step {} (the control's step for every row), from the plane (curvature 0) to curvature {}", h.preset.control_steps, c.k), h.curves[plane].mean, c.mean);
+    let moved = lesson::narrate::moved(&format!("the mean distortion at step {} (the control's step for every row), from the plane (curvature 0) to curvature {}", h.preset.control_steps, c.k), tables(h.curves[plane].mean), tables(c.mean));
     html! {
         <section class="space" id="curvature">
             <h2>{ "Curvature as a control" }</h2>
@@ -425,7 +426,7 @@ pub fn control(h: &Hyper, chosen: usize, pick: Callback<usize>, angle: Angle, tu
                         </tbody>
                     </table>
                     <p class="prose">{ moved }</p>
-                    { p(&format!("Every row and picture here is at step {}, the control's budget: the rows at +1, 0 and -1 are the three fits above read at that step, and their pictures the embeddings those fits kept there (the same start, rate and steps give the same numbers; the record's end values at step {} differ a little from these). From either side, the fit at a curvature near 0 comes out near the plane's: the plane is the limit of both families. On this start at this step the lowest of the eight rows is at -1/4, but the three rows from -1/16 to -1 lie within {} of each other, less than the spread over starts measured above, so which negative curvature is best is not settled here; what the control does show is the fall from +1 to the plane and the rise at -4, where the tree is pushed toward the rim.", h.preset.control_steps, h.preset.steps, show((h.curves[4].mean.max(h.curves[5].mean).max(h.curves[6].mean)) - h.curves[4].mean.min(h.curves[5].mean).min(h.curves[6].mean)))) }
+                    { p(&format!("Every row and picture here is at step {}, the control's budget: the rows at +1, 0 and -1 are the three fits above read at that step, and their pictures the embeddings those fits kept there (the same start, rate and steps give the same numbers; the record's end values at step {} differ a little from these). From either side, the fit at a curvature near 0 comes out near the plane's: the plane is the limit of both families. On this start at this step the lowest of the eight rows is at -1/4, but the three rows from -1/16 to -1 lie within {} of each other, less than the spread over starts measured above, so which negative curvature is lowest is not settled here; what the control does show is the fall from +1 to the plane and the rise at -4, where the tree is pushed toward the rim.", h.preset.control_steps, h.preset.steps, show(h.negative_spread))) }
                 </figure>
             </div>
         </section>
@@ -441,10 +442,10 @@ pub fn analysis(e: &Explorer, h: &Hyper) -> Html {
         (*name, vec![Cell::measured(show(r.mean)), Cell::measured(show(r.worst)), Cell::measured(steps(r.steps_to_target)), Cell::measured(show(r.forgiven)), Cell::measured(show(r.knn)), Cell::measured(show(r.logistic)), Cell::measured(format!("{:.0}", r.trained)), Cell::measured(format!("{:.0}", r.operations))])
     }).collect();
     let sentences = vec![
-        lesson::narrate::moved("the tree's mean distortion, from the plane to the disk", h.fits[1].record.mean, h.fits[2].record.mean),
-        lesson::narrate::moved("the tree's mean distortion, from the plane to the unit sphere", h.fits[1].record.mean, h.fits[0].record.mean),
-        lesson::narrate::moved("the tree's worst pair, from the plane to the disk", h.fits[1].record.worst, h.fits[2].record.worst),
-        format!("The baseline page's plain layout of the same tree, no fit: mean distortion {}, worst {}, nearest neighbors {} (measured there and again here).", show(h.baseline[0]), show(h.baseline[1]), show(h.baseline[2])),
+        lesson::narrate::moved("the tree's mean distortion, from the plane to the disk", tables(h.fits[1].record.mean), tables(h.fits[2].record.mean)),
+        lesson::narrate::moved("the tree's mean distortion, from the plane to the unit sphere", tables(h.fits[1].record.mean), tables(h.fits[0].record.mean)),
+        lesson::narrate::moved("the tree's worst pair, from the plane to the disk", tables(h.fits[1].record.worst), tables(h.fits[2].record.worst)),
+        format!("The baseline's plain layout of the same tree (the page Baseline: nearest neighbors), no fit: mean distortion {}, worst {}, nearest neighbors {} (measured there and again here).", show(h.baseline[0]), show(h.baseline[1]), show(h.baseline[2])),
     ];
     let acc = |a: f64| Cell::measured(show(a));
     let dist = |m: f64, w: f64| Cell::measured(format!("{} mean, {} worst", show(m), show(w)));

@@ -52,6 +52,10 @@ fn the_numbers_are_the_comparisons() {
         assert_eq!(h.curves[c].mean, h.fits[f].log[at].mean);
     }
     assert_eq!(h.curves.len(), h.preset.curvatures.len());
+    // The gap and the spread the prose quotes are the tables' own.
+    assert!((h.first_gap - (h.spread_rows[1][0] - h.spread_rows[2][0])).abs() < 1e-12);
+    let neg = [h.curves[4].mean, h.curves[5].mean, h.curves[6].mean];
+    assert!((h.negative_spread - (neg.iter().cloned().fold(f64::MIN, f64::max) - neg.iter().cloned().fold(f64::MAX, f64::min))).abs() < 1e-12);
     // The sphere embedding is on the sphere; the disk's inside the disk; the plane's third coordinate 0.
     let on = |q: &[f64; 3]| ((q[0] * q[0] + q[1] * q[1] + q[2] * q[2]).sqrt() - 1.0).abs() < 1e-9;
     assert!(h.fits[0].points.iter().all(on));

@@ -1,0 +1,40 @@
+# Each symbol the page shows, and the words on the page that explain it
+# (scripts/browser-check.py checks both are there).
+L(x, y) = (x^2 + 3 y^2) / 2 :: a bowl whose floor is at x = y = 0, three times as steep along y as along x
+g = (x, 3 y) :: the slope along x is x, the slope along y is 3 y
+H = diag(1, 3) :: the Hessian: the slopes' own slopes
+diag(a, 1) :: is the 2 by 2 matrix with a and 1 on its diagonal and zeros elsewhere
+a :: The buttons pick a, the dial of the ruler diag(a, 1)
+(L(p + h e) - L(p - h e)) / 2 h :: with h = 1e-5 and e a unit step along x or along y
+v = (vx, vy) :: A metric is a rule for the length of a small step
+sqrt(v' G v) :: a ruler written as a matrix G says
+v' :: v' is v written as a row
+G = I :: With G the identity it is the plain step
+p <- p - eta P g :: with g the gradient, P the inverse of G (the preconditioner) and eta the step size
+-P g / sqrt(g' P g) :: scaled to length 1 under G it is
+g . v :: g . v is the dot product gx vx + gy vy
+|g| :: |g| is g's length, sqrt(g . g)
+-g / |g| :: Under the plain ruler the ball is the unit circle and the answer is
+x^2 + 3 y^2 = 1 :: Under the bowl's curvature H the ball is the ellipse
+eta = (g . d) / (d' H d) :: The exact line search along d = P g on this bowl
+d = P g (the step is -eta d) :: The exact line search along d = P g on this bowl
+f(p) = p' A p :: among unit vectors p, is largest at A's leading eigenvector
+A = (4 1 0 / 1 3 1 / 0 1 2) :: a symmetric 3 by 3 matrix A (written below by rows
+2 A p - 2 (p' A p) p :: the Riemannian gradient on the unit sphere is that arrow's part along the sphere
+cos t p + sin t v / t :: with t the arrow's length
+p + 2 eta A p :: leaves the sphere by about the arrow's length and is scaled back to length 1
+I + 2 eta A :: the power iteration of linear algebra (p scaled by I + 2 eta A each step)
+g = (Q - Y)' X / n :: Y the right answers as ones and zeros, X the inputs with a 1 for the bias
+Q :: Q the predicted probabilities
+kron(M_i, x_i x_i') :: kron is the 6 by 6 block matrix whose (c, c') block is M_i[c, c'] times x_i x_i'
+M_i = diag(q_i) - q_i q_i' :: says how row i's two predicted probabilities vary together (a 2 by 2 matrix)
+x_i x_i' :: is the 3 by 3 table of products of its inputs
+(F + lambda I) d = g :: lambda the damping
+sqrt(d' F d) :: which says how much the model's predicted probabilities move
+sqrt(d . d) :: the flat length sqrt(d . d) says how much the numbers move
+F :: The Fisher matrix F is a ruler on the six weights
+x1 :: drawn in the inputs' space (x1 and x2, on one unit)
+ln 3 = 1.0986 :: every class 1/3, the loss
+lambda1 :: with lambda1 and lambda2 the two largest eigenvalues of A
+n :: n the number of training rows
+W - eta g :: W the 2 by 3 weights and eta the rate

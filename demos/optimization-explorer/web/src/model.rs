@@ -57,7 +57,7 @@ fn data_picture(t: &Training, bad: bool) -> Html {
                 let ring = t.held.contains(&(i + 1));
                 html! { <circle cx={format!("{x:.1}")} cy={format!("{y:.1}")} r={if ring { "3.5" } else { "2.5" }} fill={if ring { "none" } else { CLASS[t.y[i] - 1] }} stroke={CLASS[t.y[i] - 1]} stroke-width="1.2" /> }
             }) }
-            <text class="axis-lbl" x="24" y="12">{ if bad { format!("x1 times {}, drawn to the same unit as x2: {:.0} units of picture wide, {:.0} shown", t.preset.bad_scale, width, w - 20.0) } else { "x1 across, x2 up, one unit the same on both".to_string() } }</text>
+            <text class="axis-lbl" x="24" y="12">{ if bad { format!("x1 times {}, drawn to the same unit as x2: the full picture would be {:.0} of the box's drawing units wide; the leftmost {:.0} are shown", t.preset.bad_scale, width, w - 20.0) } else { "x1 across, x2 up, one unit the same on both".to_string() } }</text>
         </svg>
     }
 }
@@ -113,23 +113,23 @@ pub fn training(t: &Training) -> Html {
     html! {
         <section class="space" id="training">
             <h2>{ "Part 2: from the bowl to a model" }</h2>
-            { p(&format!("A softmax model (a [logistic classifier|logistic-classifier] for three classes) with six weights, two classes' rows of a bias and two input weights, learns the three flat clusters: {} points, {} trained on and {} [held out|held-out]. The third class's score is fixed at 0, so that no change of the six weights leaves the predictions alone (with a row per class, adding one number to every score would, and the Fisher matrix would be singular). Every run starts at all weights 0 (every class 1/3, the loss ln 3 = {}) and takes {} steps. The target, a loss of {}, was set before the run as mostly learned (the lowest loss any run reaches here is {}).", t.x.len(), t.trained_on, t.held.len(), show(t.good[0].log[0].loss), pr.steps, pr.target, show(t.good[2].record.end_loss))) }
+            { p(&format!("A softmax model (a [logistic classifier|logistic-classifier] for three classes) with six weights, two classes' rows of a bias and two input weights, learns the three flat clusters: {} points, {} trained on and {} [held out|held-out]. The third class's score is fixed at 0, so that no change of the six weights leaves the predictions alone (with a row per class, adding one number to every score would, and the Fisher matrix would be singular: it would have a direction of zero length, so it could not be inverted). Every run starts at all weights 0 (every class 1/3, the loss ln 3 = {}) and takes {} steps. The target, a loss of {}, was set before the run as mostly learned (the lowest loss any run reaches here is {}).", t.x.len(), t.trained_on, t.held.len(), show(t.good[0].log[0].loss), pr.steps, pr.target, show(t.good[2].record.end_loss))) }
             { p(&format!("Each method has its own rate, because a rate is measured in its own ruler's units (part 1): plain {}, diagonal {}, natural {} (1 is Newton's full step); the damping {}. The three were set before the first run and not tuned afterwards; only the plain rate is swept below, on the badly scaled data.", pr.rates[0], pr.rates[1], pr.rates[2], pr.damping)) }
             <div class="figure">
                 <figure class="flat">
                     { data_picture(t, false) }
-                    <figcaption>{ "The data as they are: three clusters, x1 and x2 on one unit. Ringed points are held out." }{ mark(true) }</figcaption>
+                    <figcaption>{ "The data as they are, drawn in the inputs' space (x1 and x2, on one unit), not in the parameter space of the weights: three clusters. Ringed points are held out." }{ mark(true) }</figcaption>
                 </figure>
                 <figure class="flat">
                     { data_picture(t, true) }
-                    <figcaption>{ format!("The same points with x1 times {}, as if one input were recorded in different units. Nothing about the classes changed; only the numbers the model is given for x1.", pr.bad_scale) }{ mark(true) }</figcaption>
+                    <figcaption>{ format!("The same points in the inputs' space (not the weights'), with x1 times {}, as if one input were recorded in different units. Nothing about the classes changed; only the numbers the model is given for x1.", pr.bad_scale) }{ mark(true) }</figcaption>
                 </figure>
             </div>
             <h3>{ format!("With x1 times {}: the badly scaled version", pr.bad_scale) }</h3>
             <div class="figure">
                 <figure class="flat">
                     { loss_chart(t, &t.bad, "badly scaled") }
-                    <figcaption>{ format!("The training loss by step, x1 times {}: plain gray, diagonal blue dashed, natural green (the two lie on each other). A loss above 100 is drawn at the top. The plain step thrashes: each step overshoots along x1, whose slope is the scale times larger, and throws the loss far up the bowl's wall (its updates reach {}); at step {} it dips under the target once and jumps back out.", pr.bad_scale, tiny(t.bad[0].record.largest_update), count(t.bad[0].record.first_under)) }{ mark(true) }</figcaption>
+                    <figcaption>{ format!("The training loss by step, x1 times {}: plain gray, diagonal blue dashed, natural green (the two end close together). A loss above 100 is drawn at the top. The plain step thrashes: each step overshoots along x1, whose slope is the scale times larger, and throws the loss far up the bowl's wall (its updates reach {}); at step {} it dips under the target once and jumps back out.", pr.bad_scale, tiny(t.bad[0].record.largest_update), count(t.bad[0].record.first_under)) }{ mark(true) }</figcaption>
                 </figure>
                 <figure>{ comparison(&MEASURES, &record_rows(&t.bad), &[]) }</figure>
             </div>
@@ -207,7 +207,7 @@ pub fn analysis(t: &Training) -> Html {
     html! { <>
         <h3>{ "Part 2: does the metric pay?" }</h3>
         { comparison(&["stays under the target from (x1 badly scaled)", "stays under from (as they are)", "multiplies per step", "multiplies to stay under (as they are): steps times per step"], &rows, &sentences) }
-        { p("Read against what was written before the run. On the badly scaled data the metric paid: the plain step at its rate did not settle in the steps given, and no plain rate tried settled in the steps given, while the diagonal and the natural step took the same few steps they take on the clean data. On the data as they are the metric did not pay in multiplies: the natural step took 2 steps against plain's 5, and spent more in all, because each step costs the Fisher and its solve; the gap is under a factor of two, and counting the exponentials (the same per row for every method) would narrow it a little without reversing it. That is a null result for the metric on well scaled data, and the page records it as one.") }
+        { p("Read against what was written before the run. On the badly scaled data the metric paid: the plain step at its rate did not settle in the steps given, and no plain rate tried settled in the steps given, while the diagonal and the natural step took the same few steps they take on the clean data. On the data as they are the metric did not pay in multiplies: the natural step took 2 steps against plain's 5, and spent more in all, because each step costs the Fisher and its solve; the gap is under a factor of two, and counting the exponentials (the same per row for every method) would, by an estimate not measured here (a few exponentials per row against the Fisher's 36 multiplies and its solve), narrow it a little without reversing it. That is a null result for the metric on well scaled data, and the page records it as one.") }
         { p("The limits. A model this small hides the real cost: the Fisher has as many rows as there are weights, so it holds the square of their number and its solve grows with the cube; at a million weights it cannot be formed, which is why practical natural-gradient methods approximate it (by blocks, for instance). Adam's per-weight scaling is a cousin of the diagonal preconditioner here (it divides by a running average of squared gradients, not by the Fisher's diagonal), not the natural gradient. And for softmax regression the Fisher equals the loss's curvature, so the natural step is Newton's; in a network the two differ.") }
     </> }
 }

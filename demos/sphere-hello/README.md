@@ -64,8 +64,10 @@ chord. The plain mean is the coordinate-wise average, whose length is
 under 1 unless the points coincide; the mean on the sphere is the
 point m on it that makes the sum over the points of arc(m, p_i)^2
 least, found by stepping from the projected plain mean along the
-average of the arrows (logarithmic maps) to the points until they
-cancel.
+average of the arrows to the points (logarithmic maps: the arrow at m
+that leads along the sphere to a point, as long as the distance)
+until they cancel; the program prints the length of the average arrow
+left at the end (about 1e-16, zero to rounding).
 
 ## What is compared
 
@@ -84,7 +86,7 @@ orders and the two means, which the page reads back.
 
 ## The program
 
-[`sphere-hello.xtl`](sphere-hello.xtl), in four parts:
+[`sphere-hello.xtl`](sphere-hello.xtl), in five parts:
 
 1. the points: six directions put onto the sphere with
    `mf:s_phereProject`, and a check that each is on it
@@ -97,9 +99,13 @@ orders and the two means, which the page reads back.
 3. the same neighbors: each point's neighbors in order of chord and
    in order of arc, and the check that the two orders are the same;
 4. two means: the plain mean, its length (how far inside the sphere
-   it is), and `mf:s_phereMean`, which is on the sphere; and the
+   it is), and `mf:s_phereMean`, which is on the sphere; the
    distance between the mean on the sphere and the plain mean put
-   onto it, which is not zero.
+   onto it, which is not zero; the leftover arrow at the mean (the
+   check that the arrows cancel) and each point's distance from it;
+5. for the page: each pair's ratio of arc to chord and its
+   2 sin(arc / 2), the widest chord, arc and gap, and the chord of
+   points 1 and 2 worked in full (differences, squares, sum, root).
 
 ## How it works
 
@@ -107,7 +113,7 @@ The chord between two points is the length of their difference. The
 arc is the angle between them, which Manifold computes as
 2 atan2(|p - q|, |p + q|), a form that keeps its digits for close
 points. The chord is 2 sin(arc / 2), and sin is increasing on half a
-turn, so a longer arc always means a longer chord: that is why the
+turn, so a longer arc means a longer chord in every pair: that is why the
 two order neighbors the same way, and the program checks it on the
 numbers rather than taking the argument's word.
 
@@ -117,14 +123,17 @@ sphere starts from that point pushed out onto the surface and takes
 steps along the surface (each along the average of the arrows to the
 points) until the arrows cancel; the result is on the sphere, 0.098
 radians (about 5.6 degrees) from where the plain mean was pushed
-out, so the two are different points.
+out, so the two are different points. Point 6 is 1.602 radians from
+the mean on the sphere, more than a quarter turn (1.571), so the six
+are not all within the half of the sphere centered on it: the mean on
+the sphere may not be unique here, and the page does not claim it is.
 
 ## Results
 
 From the baseline (`reg/cli-sphere-hello.out`): on the six points the
 chord and the arc give the same neighbor order for every point; the
-widest gap between arc and chord over all pairs is 0.456 (at the
-widest arc, 2.464); the plain mean has length 0.571, so it is 0.429
+widest gap between arc and chord over all pairs is 0.578 (the widest
+arc is 2.464); the plain mean has length 0.571, so it is 0.429
 inside the sphere; the mean on the sphere is 0.098 radians from the
 plain mean put onto the sphere. Nothing counts against "the two
 distances agree on neighbors" here; it would on a set with ties or
@@ -137,8 +146,10 @@ and Sepulchre's chapter 3 (`docs/papers.md`); that the chord and the
 arc rank alike follows from chord = 2 sin(arc / 2) and holds for any
 points, not only these six. Open: whether using the arc instead of the
 chord changes what a classifier learns on data with a directional
-structure (H1, representation-explorer); the baseline page measures
-the straight line's accuracy there first.
+structure (H1, representation-explorer, live); baseline-knn, live,
+measures the straight line's accuracy there first. Where points
+spread over more than a hemisphere, the mean on the sphere may not
+be unique.
 
 ## Run it
 
@@ -153,7 +164,7 @@ What the run prints (measured, from the baseline
 points, the chord and the arc matrices, the widest gap between the
 two (0.578 radians, on the widest arc, 2.464), the neighbor orders,
 the plain mean and its length (0.571), the mean on the sphere, and
-the six checks, all `ok`.
+the checks, all `ok`.
 
 ## Summary
 
@@ -163,17 +174,18 @@ not matter on a sphere; it matters for how far, and for anything that
 adds distances up: a mean. The plain mean of points on a sphere is
 not on it, and the mean along the surface is a different direction,
 not just the plain mean pushed out. What this does not show: anything
-about learning; the representation experiments (the plan's Saga 1,
-steps representation-sphere and after) ask whether these facts change
-what a model learns. Next: a page for this program, when the shared
-shell has landed, and the baseline classifier (step experiment-kit).
+about learning; the explorer pages ask whether these facts change
+what a model learns.
 
 ## Next
 
-baseline-knn: the three data sets of the kit and nearest neighbors
-under the straight line, the first row of the H1 table; then
+All live: baseline-knn, the three data sets of the kit and nearest
+neighbors under the straight line, the first row of the H1 table;
 representation-explorer, where the sphere's distance is compared with
-the straight line on the directional data.
+the straight line on the directional data, and then the plane, the
+sphere and the Poincare disk on a tree; optimization-explorer,
+mhc-explorer and dynamics-explorer, each in two parts; and
+manifold-tour, the five manifolds.
 
 ## Workarounds
 

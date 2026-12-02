@@ -1,0 +1,21 @@
+# Each symbol the page shows, and the words on the page that explain it
+# (scripts/browser-check.py checks both are there).
+p and q :: Two points p and q on the unit sphere, each three numbers with sum of squares 1
+sqrt((p1 - q1)^2 + (p2 - q2)^2 + (p3 - q3)^2) :: The chord is the straight line between them
+2 atan2(|p - q|, |p + q|) :: the length of the difference and the length of the sum are the two legs of a right triangle
+atan2(y, x) :: is the angle of the arrow to the point (x, y), the arctangent of y / x made to work in every quarter of the plane
+radians :: in radians (a quarter turn is 1.57)
+chord = 2 sin(arc / 2) :: a longer arc is a longer chord every time, and that is why the two rank neighbors alike
+2 sin(arc / 2) :: is the chord again, computed from the great circle
+(p + q + ...) / 6 :: is the average coordinate by coordinate
+m :: is the point m on the sphere whose summed squared arcs to the six points is least
+x :: A point here is three numbers, a place in a room
+length :: how far inside is 1 minus its length
+e-16 :: zero, to the rounding of the arithmetic
+latitude 90 :: each point by its longitude and latitude (the program's, in degrees)
+s_phereDistances :: s_phereDistances for the great circles
+u:c_hords :: u:c_hords for the chords
+s_phereMean :: s_phereMean for the mean on the sphere
+s_phereProject :: s_phereProject to put a point onto the sphere
+workedChord :: Every number here is printed by the program
+mf :: giving it a short name of its choice, here mf

@@ -468,7 +468,7 @@ fn analysis(d: &Dynamics) -> Html {
 
 fn preset_words(d: &Result<Dynamics, String>) -> Html {
     match d {
-        Ok(d) => { let pr = &d.preset; p(&format!("The preset's numbers: the four starts ({}, {}), ({}, {}), ({}, {}), ({}, {}); Runge-Kutta steps of {} for {} steps; a grid of {} by {} arrows from -{} to {}; central differences with h = {}; a loop of {} pieces; the rotation from ({}, {}) at step sizes {}, {}, {} and {}, {} steps each; the game from ({}, {}) at rate {} for {} steps; a tolerance of {} for the paths.", pr.starts[0][0], pr.starts[0][1], pr.starts[1][0], pr.starts[1][1], pr.starts[2][0], pr.starts[2][1], pr.starts[3][0], pr.starts[3][1], pr.h, pr.path_steps, pr.side, pr.side, pr.half, pr.half, pr.dh, pr.loop_n, pr.r0[0], pr.r0[1], pr.sizes[0], pr.sizes[1], pr.sizes[2], pr.sizes[3], pr.rot_steps, pr.game0[0], pr.game0[1], pr.eta, pr.game_steps, pr.tol)) }
+        Ok(d) => { let pr = &d.preset; p(&format!("The preset's numbers: the four starts ({}, {}), ({}, {}), ({}, {}), ({}, {}); Runge-Kutta steps of {} for {} steps; a grid of {} by {} arrows from -{} to {}; central differences with dh = {}; a loop of {} pieces; the rotation from ({}, {}) at step sizes {}, {}, {} and {}, {} steps each; the game from ({}, {}) at rate {} for {} steps; a tolerance of {} for the paths.", pr.starts[0][0], pr.starts[0][1], pr.starts[1][0], pr.starts[1][1], pr.starts[2][0], pr.starts[2][1], pr.starts[3][0], pr.starts[3][1], pr.h, pr.path_steps, pr.side, pr.side, pr.half, pr.half, pr.dh, pr.loop_n, pr.r0[0], pr.r0[1], pr.sizes[0], pr.sizes[1], pr.sizes[2], pr.sizes[3], pr.rot_steps, pr.game0[0], pr.game0[1], pr.eta, pr.game_steps, pr.tol)) }
         Err(_) => html! {},
     }
 }

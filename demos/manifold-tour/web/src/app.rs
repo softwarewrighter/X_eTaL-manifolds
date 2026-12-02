@@ -88,7 +88,7 @@ fn view(props: &ViewProps) -> Html {
             <Turning scene={props.scene.clone()} angle={*angle} {turned} size={420.0}
                 label={format!("the {} in three dimensions, turned {yaw} degrees round and {pitch} degrees toward you; drag, use the arrow keys or swipe to turn it", props.name)} />
             <figcaption>
-                { format!("The {} in three dimensions, turned ", props.name) }
+                { if props.name == "circle" { "The circle's plane, shown standing in three dimensions, turned ".to_string() } else { format!("The {} in three dimensions, turned ", props.name) } }
                 <span class="state">{ format!("{yaw} degrees round and {pitch} degrees toward you") }</span>
                 { ". Drag it, press the arrow keys once it has the focus (click or tab to it), or swipe, to turn it; turning changes no number on this page, only the side you see. The shared view of these repositories: a mild perspective, the nearest drawn last." }
                 { mark(false) }
@@ -475,11 +475,11 @@ fn spaces(t: &Tour) -> Html {
             <h2>{ "Five spaces, two dimensions each" }</h2>
             { p("Each space has an [intrinsic dimension|intrinsic-dimension] (the number of coordinates of its map, the directions an ant on it can move in) and an [ambient dimension|ambient-dimension] (the number of coordinates of the space it is drawn in). The program reads both off the shapes of its arrays:") }
             { dims_table(t) }
-            { p("Only the disk's agree: it is drawn in its own two dimensions, with a different ruler. The others are curved inside a room with one more dimension than they have.") }
+            { p("Only the disk's agree: it is drawn in its own two dimensions, with a different ruler. The others sit inside a room with one more dimension than they have, and bend in it.") }
         </section>
         { space("circle", t.dims[0], text::CIRCLE[0], "Measured by the program: the straight line (the chord, Pythagoras in the plane) and the distance along the circle (the angle, in radians), for each pair.", &[text::CIRCLE[1]], circle_figure, circle_numbers, html! {}, text::CIRCLE[2]) }
         { space("sphere", t.dims[1], text::SPHERE[0], "Measured by the program: the chord through the sphere and the great-circle distance along it, p to q and p to r; the points' longitude and latitude are the program's inputs, in degrees.", &[text::SPHERE[1], text::SPHERE[2]], sphere_figure, sphere_numbers, worked(t), text::SPHERE[3]) }
-        { space("torus", t.dims[2], text::TORUS[0], "Measured by the program: the length of each ring summed along its 48 segments. The exact circumferences are 2 pi (R + r) and 2 pi (R - r); the wire is a little shorter, as a polygon is shorter than its circle.", &[text::TORUS[1]], torus_figure, torus_numbers, html! {}, text::TORUS[2]) }
+        { space("torus", t.dims[2], text::TORUS[0], "Measured by the program: the length of each ring summed along its 48 segments. With R the distance from the middle of the hole to the middle of the tube and r the tube's radius, the exact circumferences are 2 pi (R + r) and 2 pi (R - r); the wire is a little shorter, as a polygon is shorter than its circle.", &[text::TORUS[1]], torus_figure, torus_numbers, html! {}, text::TORUS[2]) }
         { space("Swiss roll", t.dims[3], text::ROLL[0], "Measured by the program: the straight line through the air between the points of the roll, and the distance along the sheet from their unrolled coordinates; t and h are the inputs, along is computed.", &[text::ROLL[1], text::ROLL[2]], roll_figure, roll_numbers, html! {}, text::ROLL[3]) }
         { space("Poincare disk", t.dims[4], text::DISK[0], "Measured by the program: the straight line on paper between the two points and the disk's distance between them, for the pair near the rim and the pair near the middle.", &[text::DISK[1], text::DISK[2]], disk_figure, disk_numbers, html! {}, text::DISK[3]) }
     </> }

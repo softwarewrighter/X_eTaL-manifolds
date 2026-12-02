@@ -223,6 +223,7 @@ built in Saga 1; the rest are a roadmap.
 | 08 | adaptive-manifold | representation learning | fixed and mixed or adaptive geometry | P2 | 4 |
 | 09 | topology-and-dimension | separability of representations | fixed and augmented latent dimensions | P2 | 4 |
 | 10 | geometric-weight-updates | fine-tuning | fixed and evolving low-rank subspaces | P2 | 4 (with X_eTaL-fine-tuning) |
+| | platos-key | memory transfer between two independently trained models | a rotation and a scale (Procrustes) against an affine map, a PCA subspace and no alignment, with shuffled, random and oracle controls (from the user's `docs/platos-key.org`, 2026-12-02) | P1 | 5 |
 
 The research numbers dynamics 03 and mHC 04 but orders its milestones
 representation, optimization, mHC, dynamics; the saga follows the
@@ -375,10 +376,24 @@ positive definite, symplectic, sparse stochastic. They are not
 interchangeable: an orthogonal matrix may have negative entries, a
 doubly stochastic one may not.
 
-## Saga 4 -- topology-and-subspaces  [PLANNED, to be planned]
+## Saga 4 -- topology-and-subspaces  [PLANNED: the third saga run, after Saga 5]
 
 Order (the user, 2026-11-24): consider this saga before Sagas 2 and
-3; step lab-review plans the next saga with that in view. Its smallest
+3. Decided at step lab-review (the user, 2026-12-01), from the first
+saga's results: this saga is run before Sagas 2 and 3 (and, since
+the user's decision of 2026-12-02, after Saga 5, platos-key),
+and it keeps the first saga's scale rule (G10: toy problems,
+everything in X_eTaL in the browser, a training offline with its
+records replayed on the page only when a page would take more than a
+few seconds). Why it comes next, from what the explorers measured:
+optimization-explorer's climb to the leading eigenvector on the sphere
+is the one-vector case of a subspace (the Grassmann manifold), and
+dynamics-explorer's circle showed the limit a flow keeps (it cannot
+change topology), which this saga's topology-and-dimension demo takes
+up; and Saga 3's question about mixing against the plain residual
+needs a task that needs depth first, Saga 2's H3 a baseline its first
+saga now has (the tree's curvature control). Its planning step writes
+`docs/topology-plan.md` and the saga's steps. Its smallest
 first demo would be PCA as descent on the Grassmann manifold of
 subspaces (the leading eigenvector's climb of optimization-explorer,
 part 1, from one vector to r), a step that stays on the manifold
@@ -407,10 +422,130 @@ fine-tuning of large models, production-scale geometric networks,
 geometry-aware search without gradients (X_eTaL-fine-tuning's Saga 4
 is its home).
 
+## Saga 5 -- platos-key  [NEXT: the second saga run]
+
+Added by the user (2026-12-02) from their literate experiment
+`docs/platos-key.org` ("Plato's Key in X_eTaL": activation geometry
+and memory transfer, every block run at X_eTaL 095b39d8 with seed 1,
+four corrections marked in it), with the recommendation that it be a
+demo of this repository, beside representation-explorer, rather than
+a document of X_eTaL's `docs/literate` (a research experiment, whose
+training would slow every pages build there), a demo of X_eTaL-ML
+(whose demos show how one technique works; this one compares
+geometries) or a repository of its own (too early: that is for when
+real models' activations and an accelerated backend are needed, and
+it can be split out then with its history). Run next, before Saga 4
+(the user, 2026-12-02), at the first saga's toy scale. Its first live
+part links `docs/platos-key.org` as the literate document the demo
+is built from (the user asked for both: the experiment shown
+visually, and the document reachable from the live page).
+
+The question, in the representation track: are the representations
+of two independently trained models related by a rotation and a scale
+closely enough that facts can be carried from one to the other across
+that map? It bears on a new hypothesis, H4, written before the runs
+in `docs/research-questions.md` by the planning step (the shared
+geometry of independently trained representations, the "Plato's Key"
+reading of the platonic representation hypothesis). What the document
+already shows, on one seed and one small construction: two MLPs (24
+facts, hidden widths 10 and 12) both reach accuracy 1.0; with five
+probe facts broken in model B by damaged first-layer weights, all
+five are recovered through model A's keys mapped by a rotation and a
+scale fitted on 18 other facts. The document says this is not
+evidence for the general claim until its controls are run; this saga
+runs them.
+
+- The source (rule 7): the Hazy Research post "Plato's Key"
+  (Cheng, Liu, Yau and Re, 2026-11-25), read at source on 2026-12-02
+  (`docs/papers.md`): a rotation and one scale, fitted in closed form
+  on centered keys at the last subject token, carry facts between 20
+  pairs of language models (median 41% of swaps transferred against
+  55% for the recipient's own keys; chains keep 99% of the direct
+  map; the top 256 principal components keep 74%; 18% of dark
+  memories rescued; random and shuffled rotations at most 2.2%). The
+  prior work it links (the platonic representation hypothesis first)
+  is read at source by the planning step. The Gemini transcript the
+  user's document started from relayed these four numbers correctly;
+  its code is not used (below).
+- What the demo takes from the post, at toy scale: the self-swap
+  (the recipient's own key for the other fact) as the reference, not
+  100%; the split by fact into train, validation and test; the
+  controls (random and shuffled rotations); the other maps it
+  compares (ridge regression, plain and rescaled, a whitened rotation,
+  a least-squares scale), of which ridge and the least-squares scale
+  are cheap enough here; the rank sweep; chaining across three
+  models; and the dark memory's definition, which the toy can only
+  imitate.
+- The code to start from is the corrected `docs/platos-key.org` (the
+  user, 2026-12-02: it is valid X_eTaL, every block run and linted at
+  095b39d8); the transcript's code is not used, since it is not
+  necessarily valid or proper X_eTaL (its first programs are in
+  another syntax altogether), and only its ideas are taken.
+- What the toy changes from the post, said on the page: a dark memory
+  here is made by damaging B's first-layer weights for chosen facts
+  (a construction), not found in a trained model; the facts are
+  one-hot subjects, so the keys are the first layer's columns.
+- The comparison (rule 4), on the same facts, splits, seeds and
+  budgets: the orthogonal map with a scale (Procrustes, by the SVD)
+  against ridge regression (an affine least-squares map) and a
+  least-squares scale, the map restricted to a PCA
+  subspace of rank k (swept), and the unaligned map (identity, or the
+  readout of B on A's keys as they are); the controls the document
+  lists: shuffled donor pairs, random keys, the oracle (B's own clean
+  keys), several seeds, and held-out classes as well as held-out
+  facts; recovery reported as hits over count, undefined when the
+  count is 0, and per fact.
+- Exact cases before learned ones: the two-dimensional rotation in
+  closed form, the SVD fit, the PCA subspace fit and the affine
+  composition (sequential against composed maps, with differing
+  intermediate means), each with a known answer; then chaining across
+  three trained models (A to B to C against A to C, the transcript's
+  first claim at toy scale) and the rank sweep with the recipient's
+  other components set to its training mean; reflections and rank
+  deficiency tested (the document's reference SVD refuses a
+  rank-deficient matrix; Matrix's `mx:s_vd` at the pin returns zero
+  rows for zero singular values, which the alignment must not use as
+  directions: a rank-aware thin SVD that returns the numerical rank is
+  the first ask of X_eTaL-libraries, and the workaround is written out
+  in the program).
+- The gradients of the MLP checked against central differences; the
+  frozen readout's equality checked (the document's check returns 1).
+- Where the functions go (rule 3): the document's own SVD, centering
+  and Frobenius norm are replaced by Matrix's at the pin; the
+  alignment routines (fit, transform, affine maps and their
+  composition) are general linear algebra, asked of X_eTaL-libraries
+  and written out here meanwhile; the MLP and its training step are
+  X_eTaL-ML's (its Net and Learn libraries at the pin, or an ask). The
+  document ran at X_eTaL 095b39d8, 38 commits past the X_eTaL this
+  repository's X_eTaL-ML pin builds (bcdd353): the planning step
+  checks each word it uses at the pin, and a needed one waits for the
+  pin to move (rule 2), never a newer interpreter.
+- Scale (G10): toy, as in the document; the two models' training (1200
+  epochs each, about 50 seconds on a debug build) is done offline and
+  replayed on the page, as dynamics-explorer's part 2 does; the page
+  shows the actual matrices and measurements, never simulated ones.
+- Steps, settled by the planning step with the user: a planning step
+  (the sources read, H4 and what would count against it written, the
+  asks, `docs/platos-key-plan.md`); the demo's part 1, exact alignment
+  on constructed data; part 2, memory transfer between two trained
+  models with every control; a review step.
+
+Deferred, and the reason a repository of its own may follow: real
+models' activations (paired subject-token activations exported with
+model revision, layer, token index, fact, shape and dtype, mapped keys
+injected into the frozen recipient), and an accelerated backend
+(Accelerate LAPACK and Metal, cuBLAS and cuSOLVER), which belong with
+X_eTaL-gpu, not here.
+
 ## Open questions (for the user)
 
 None at the moment. Each saga's planning step and step lab-review put
-new ones here.
+new ones here. Carried from the first saga's review (step lab-review,
+for the next saga's planning, not questions yet): Mixing's stack
+against X_eTaL-ML's Hyper-Connections library (GM11; rebase on it or
+say why not, before Saga 3); the cold readings' findings listed but not
+fixed (`docs/review.md`); the function asks GL1 to GL9 and GM2, GM4 to
+GM11, none landed at the siblings' heads.
 
 ## Cross-cutting
 

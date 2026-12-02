@@ -28,4 +28,40 @@ found: What a flow cannot do: two classes interleaved round a circle
 found: held to the sphere
 found: learned, held to the circle
 found: html: data-aside="mf:s_phereFlow"
+symbol: dx/dt = v(x), explained as "the rate of change of the state x over time t is the arrow v(x) at the state"
+symbol: A = (a b / c d), explained as "written by rows, so the arrow at (x, y) is (a x + b y, c x + d y)"
+symbol: a + d, explained as "Two numbers of A come back again and again: its trace"
+symbol: a d - b c, explained as "and its determinant"
+symbol: I, explained as "I is the identity matrix (1 0 / 0 1)"
+symbol: s, explained as "for a step size s"
+symbol: dh, explained as "the field a small step dh to each side of the point"
+symbol: v . dx, explained as "the arrow dotted with each small piece of the walk"
+symbol: L, explained as "minus the gradient of one function L, a loss"
+symbol: f(x, y) = x y, explained as "one objective f(x, y) = x y"
+symbol: eta, explained as "at a rate eta (the step size, called s for the integrators)"
+symbol: exp(t A), explained as "the matrix that carries any start along the field for a time t"
+symbol: tau, explained as "with tau half the trace"
+symbol: B = A - tau I, explained as "B = A - tau I (B has trace 0"
+symbol: w = sqrt(det B), explained as "with w = sqrt(det B), and the path turns"
+symbol: T, explained as "written out from the trace T and the determinant D"
+symbol: lambda, explained as "A u = lambda u, lambda its eigenvalue"
+symbol: M, explained as "Each rule is a fixed matrix M applied at every step, p <- M p"
+symbol: W1, explained as "where W1 and W2 are tables of numbers and b1 and b2 lists of numbers added on"
+symbol: H = tanh Z, explained as "H = tanh Z (the hidden values)"
+symbol: w = v - (x . v) x, explained as "with w = v - (x . v) x the field's tangent part (for x on the sphere)"
 cross-reference links: 67, dead: none
+controls: 7 groups of buttons, 19 glossary words
+control: the field to show: attractor / rotation / spiral / saddle / expanding spiral
+control: the step size of both integrators: step 0.05 / step 0.1 / step 0.2 / step 0.4
+control: how many steps to show: 25 steps / 50 steps / 100 steps / 200 steps
+control: the way of following the field: flat / flat, put back at the end / held to the sphere
+control: the step of the flow to show: after 0 steps / after 1 steps / after 2 steps / after 3 steps / after 4 steps / after 5 steps / after 6 steps
+control: the circle's run to show: learned, held to the circle / learned, held to the sphere / written down, held to the sphere
+control: the step of the circle's run to show: after 0 steps / after 5 steps / after 10 steps / after 15 steps / after 20 steps
+keyboard: Tab reached 52 of 52 buttons and turning views
+keyboard: Enter on "attractor": pressed, the page changed
+keyboard: Enter on the first glossary word: opened
+keyboard: an arrow key on the turning view turned it
+touch: a tap on "after 5 steps": pressed
+touch: a tap on the second glossary word: opened
+walk: ok

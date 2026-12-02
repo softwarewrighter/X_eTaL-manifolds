@@ -86,6 +86,33 @@ edges := kt:t_ree (4, 2)
 (tree, treeHeld, treeGuess) := u:r_un (L, ty, 3, splitSeed)
 distortion := T mf:d_istortion u:c_hords L
 
+## The worst pair of the layout: the two nodes (their numbers) whose
+## |E / T - 1| is largest, and their distance on the layout (E) and
+## along the tree (T). The diagonal (a node and itself, T = 0) is
+## left out.
+E := u:c_hords L
+R := (f_loat T > 0.0) * a_bs ((E / T + f_loat T = 0.0) - 1.0)
+w := f_irst g_rade 0.0 - r_avel R
+wi := 1 + (w - 1) d_iv f_irst s_hape T
+wj := w - (f_irst s_hape T) * wi - 1
+worst := (f_loat wi c_at wj) c_at (wj s_elect wi s_elect E) c_at wj s_elect wi s_elect T
+
+## One held-out point worked in full: the first held-out point of the
+## flat clusters in the plane; its straight-line distance to every
+## training point; the k nearest (their distances, row numbers and
+## labels); the votes for each class; the guess and the true label.
+(flatTrain, _) := u:s_plit (splitSeed, f_irst s_hape F)
+workedRow := 1 s_elect flatHeld
+workedPoint := workedRow s_elect F
+TF := flatTrain s_elect F
+workedAll := s_qrt (((1 s_elect_2 TF) - 1 s_elect workedPoint) ^ 2.0) + ((2 s_elect_2 TF) - 2 s_elect workedPoint) ^ 2.0
+workedOrder := k t_ake g_rade workedAll
+workedNear := workedOrder s_elect workedAll
+workedRows := workedOrder s_elect flatTrain
+workedLabels := workedRows s_elect fy
+workedVotes := '{ c -> '+ r_/ workedLabels = c } e_ach r_ange 'm_ax r_/ fy
+workedGuess := (1 s_elect flatGuess) c_at workedRow s_elect fy
+
 ## The record of every run, one row per run: flat (plane), flat (five
 ## dimensions), directions, directions on the unit sphere, the tree's
 ## layout; the columns accuracy, held out, numbers trained,
@@ -112,6 +139,19 @@ tree
 "tree: the layout's halves give the branch away" ch:t_est 1 ch:i_s 0.8 < 1 s_elect tree
 distortion
 "tree: the layout keeps the tree's distances badly (the mean, the worst pair)" ch:t_est 1 1 ch:i_s ((1 s_elect distortion) > 0.15) c_at (2 s_elect distortion) > 0.75
+## The worst pair: its two nodes, its distance on the layout and along the tree.
+worst
+"tree: the worst pair is the distortion's worst" ch:t_est (2 s_elect distortion) ch:n_ear a_bs ((3 s_elect worst) / 4 s_elect worst) - 1.0
+
+### One held-out point, worked in full
+workedRow
+workedPoint
+workedNear
+workedRows
+workedLabels
+workedVotes
+workedGuess
+"the worked vote is the run's guess" ch:t_est (1 s_elect workedGuess) ch:i_s f_irst g_rade 0 - workedVotes
 
 ### The record of every run
 record

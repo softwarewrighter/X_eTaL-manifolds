@@ -24,7 +24,7 @@ pub const BACKGROUND: [&str; 4] = [
 
 pub const RATIONALE: [&str; 2] = [
     "Measure the same six points two ways and see whether the ways disagree where it matters: on which points are each other's neighbors, and on where the middle is. If the chord and the great circle rank every point's neighbors alike, a method that only ranks neighbors loses nothing by using the chord, which is cheaper. If the plain average falls off the sphere, a method that averages unit vectors must either accept a point that is not one or use the [mean that stays on the sphere|frechet-mean].",
-    "The two facts are small, and they are the ground the later pages stand on: the representation pages compare the sphere's distance with the straight line on data that has directions and no lengths, and the optimization pages take steps that stay on the sphere.",
+    "The two facts are small, and they are the ground other live pages stand on: representation-explorer compares the sphere's distance with the straight line on data that has directions and no lengths, and optimization-explorer takes steps that stay on the sphere.",
 ];
 
 pub const PURPOSE: [&str; 2] = [
@@ -38,9 +38,9 @@ pub const INTUITION: [&str; 2] = [
 ];
 
 pub const MATHEMATICS: [&str; 4] = [
-    "Two points p and q on the unit sphere, each three numbers with sum of squares 1. The **chord** is sqrt((p1 - q1)^2 + (p2 - q2)^2 + (p3 - q3)^2). The **great circle** is the angle between them, which the program computes as 2 atan2(|p - q|, |p + q|): the length of the difference and the length of the sum are the two legs of a right triangle whose angle is half the one wanted (this form keeps its digits for points close together, where the textbook arccos of the dot product loses them).",
+    "Two points p and q on the unit sphere, each three numbers with sum of squares 1. The **chord** is sqrt((p1 - q1)^2 + (p2 - q2)^2 + (p3 - q3)^2). The **great circle** is the angle between them, which the program computes as 2 atan2(|p - q|, |p + q|) (atan2(y, x) is the angle of the arrow to the point (x, y), the arctangent of y / x made to work in every quarter of the plane): the length of the difference and the length of the sum are the two legs of a right triangle whose angle is half the one wanted (this form keeps its digits for points close together, where the textbook arccos of the dot product loses them).",
     "The two are tied: chord = 2 sin(arc / 2). The program checks this on every pair. Since sin grows on the way from 0 to a quarter turn and the half-arc stays within a quarter turn, a longer arc is a longer chord every time, and that is why the two rank neighbors alike. The arc is not the shorter in any pair, and the gap between them grows with the distance.",
-    "The **plain mean** is the average coordinate by coordinate, (p + q + ...) / 6. Its length is under 1 unless all six points coincide, so it is inside the sphere; how far inside is 1 minus its length. The **mean on the sphere** is the point m on the sphere whose summed squared arcs to the six points is least (the Frechet or Karcher mean). The program finds it by starting from the plain mean put onto the sphere and stepping along the average of the arrows from m to the points, thirty times; at the mean the arrows cancel.",
+    "The **plain mean** is the average coordinate by coordinate, (p + q + ...) / 6. Its length is under 1 unless all six points coincide, so it is inside the sphere; how far inside is 1 minus its length. The **mean on the sphere** is the point m on the sphere whose summed squared arcs to the six points is least (the Frechet or Karcher mean, after the two mathematicians who defined and studied it). The program finds it by starting from the plain mean put onto the sphere and stepping along the average of the arrows from m to the points, thirty times. At a mean the arrows cancel; the program prints the length of the average arrow left at the point it reached, so the page can show that they did.",
     "The program's words for these: s_phereDistances for the great circles, u:c_hords for the chords (written out: a straight-line distance between rows is a general function this repository has asked X_eTaL-libraries for), s_phereMean for the mean on the sphere, s_phereProject to put a point onto the sphere.",
 ];
 
@@ -55,23 +55,25 @@ pub const RUN: [&str; 1] = [
 
 pub const ANALYSIS: [&str; 2] = [
     "The comparison: for the pair you picked, the chord and the great circle and their ratio; over all pairs, the widest of each and the widest gap between the two; and for every one of the six points, whether its neighbors come in the same order by the two (six of six). For the means: the plain mean's length and how far it is inside the sphere, and how far the mean on the sphere is, along the sphere, from the plain mean put onto it.",
-    "What the numbers say: the chord is the shorter in every pair, by a part in two hundred for the nearest pair and by a third for the widest; the neighbor orders agree for every point; the plain mean sits well inside the sphere; and the mean on the sphere is a measurable distance from the plain mean pushed out, so it is a different point, not a shortcut. Nothing here says one distance or one mean is to be preferred: that depends on the use, which the later pages test.",
+    "What the numbers say: the chord is the shorter in every pair, by a part in two hundred for the nearest pair and by about three tenths for the widest; the neighbor orders agree for every point; the plain mean sits well inside the sphere; and the mean on the sphere is a measurable distance from the plain mean pushed out, so it is a different point, not a shortcut. Nothing here says one distance or one mean is to be preferred: that depends on the use, which the later pages test.",
 ];
 
 pub const EXTENSION: [&str; 2] = [
-    "What this rests on (docs/papers.md): the mean on the sphere is the Frechet mean, computed as Absil, Mahony and Sepulchre's chapter 3 does with the exponential and logarithmic maps; that the chord and the arc rank alike follows from chord = 2 sin(arc / 2) and holds for any points of the sphere, not only these six.",
-    "Open, for this repository: whether using the great circle instead of the chord changes what a classifier learns on data with a directional structure (hypothesis H1): baseline-knn measures the straight line's accuracy there first (0.75, and 0.775 with the lengths dropped), and representation-explorer measures the angle's. And where points are spread over more than a hemisphere, the mean on the sphere is not unique, and this page's method of finding it is not enough.",
+    "What this rests on (docs/papers.md): the mean on the sphere is the Frechet mean, computed as Absil, Mahony and Sepulchre's chapter 3 does with the exponential and logarithmic maps (the exponential map walks from a point along the sphere in the direction and for the length of an arrow; the logarithmic map is its reverse, the arrow that leads from one point to another); that the chord and the arc rank alike follows from chord = 2 sin(arc / 2) and holds for any points of the sphere, not only these six.",
+    "Open, for this repository: whether using the great circle instead of the chord changes what a classifier learns on data with a directional structure (hypothesis H1): baseline-knn, live, measures the straight line's accuracy there first (0.75, and 0.775 with the lengths dropped, one held-out point of 40 apart on one split seed), and representation-explorer, live, measures the angle's. And where points are spread over more than a hemisphere, the mean on the sphere may not be unique, and this page's method of finding it is not enough to say which one it found.",
 ];
 
 pub const SUMMARY: [&str; 3] = [
     "Two facts, on six points you can turn and pick from. The straight line through the sphere and the great circle along it give different numbers, the great circle the longer in every pair, and rank every point's neighbors the same way, because a chord is 2 sin of half its arc. The plain average of points on the sphere lies inside it, and the average along the sphere is a different point from the plain average pushed out.",
     "For machine learning: a method that only ranks neighbors of unit vectors may use either distance; a method that averages them must choose, and the two choices are different points.",
-    "What this page does not show: anything about learning. Whether these facts change what a model learns is the question of the pages that train one.",
+    "What this page does not show: anything about learning. Whether these facts change what a model learns is the question of the pages that train one: the four explorers, all live.",
 ];
 
-pub const NEXT: [&str; 2] = [
-    "baseline-knn: three data sets with a known structure and nearest neighbors under the straight line, the row every later comparison is set against.",
-    "representation-explorer: the sphere's distance against the straight line, on data that has directions and no lengths; a mean on the sphere in use.",
+pub const NEXT: [&str; 4] = [
+    "baseline-knn, live: three data sets with a known structure and nearest neighbors under the straight line, the row every later comparison is set against.",
+    "representation-explorer, live in two parts: the sphere's distance against the straight line, on data that has directions and no lengths; then the plane, the sphere and the Poincare disk fitted to a tree.",
+    "optimization-explorer, mhc-explorer and dynamics-explorer, live, each in two parts: the metric of an optimizer's step and steps that stay on the sphere; the mixing matrices of residual streams; a flow in flat space and one held to the sphere.",
+    "manifold-tour, live: five manifolds, the circle, the sphere, the torus, the Swiss roll and the Poincare disk, with a near and a far pair measured on each.",
 ];
 
 pub const CODE: [&str; 2] = [

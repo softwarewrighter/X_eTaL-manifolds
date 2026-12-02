@@ -70,6 +70,10 @@ fn the_pictures_are_on_the_sphere_and_the_grids_are_full() {
     // The worked pair is the table's second row, and the arc is the angle long, the chord shorter.
     assert!((e.distances[1][0] - e.worked_straight).abs() < 1e-12 && (e.distances[1][2] - e.worked_angle).abs() < 1e-9);
     assert!(e.chord_length < e.arc_length && (e.arc_length - e.distances[1][2]).abs() < 1e-12);
+    // The chord from the angle alone is the chord; the map's counts are the cells that differ.
+    assert!((e.chord_from_angle - e.chord_length).abs() < 1e-9);
+    let differs = |a: &[usize]| a.iter().zip(&e.map_angle).filter(|(x, y)| x != y).count();
+    assert_eq!(e.map_differ, vec![differs(&e.map_half), differs(&e.map_one), differs(&e.map_two)]);
 }
 
 #[test]

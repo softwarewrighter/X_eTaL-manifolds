@@ -38,6 +38,24 @@ fn the_numbers_are_the_baselines() {
 }
 
 #[test]
+fn the_worked_point_and_the_worst_pair_are_the_runs() {
+    let b = run().unwrap();
+    let w = &b.worked;
+    // The worked point is the first held out, its guess the run's, its votes the labels of its k nearest.
+    assert_eq!((w.row, w.guess, w.truth), (b.flat.held[0], b.flat.guesses[0], b.flat.labels[w.row - 1]));
+    assert_eq!(w.near.len(), 5);
+    assert!(w.near.windows(2).all(|p| p[0] <= p[1]));
+    assert_eq!(w.votes.iter().sum::<usize>(), 5);
+    for (r, l) in w.rows.iter().zip(&w.labels) {
+        assert_eq!(b.flat.labels[r - 1], *l);
+        assert!(!b.flat.held.contains(r), "a nearest point is a training point");
+    }
+    // The worst pair: near on the page, far in the tree, and its ratio is the distortion's worst.
+    let (_, _, e, t) = b.worst;
+    assert!(e < t && ((e / t - 1.0).abs() - b.distortion.1).abs() < 1e-12);
+}
+
+#[test]
 fn every_word_that_opens_names_an_idea_the_glossary_has() {
     let texts = baseline_knn_web::text::all();
     assert_eq!(lesson::eli5::missing(&texts), Vec::<String>::new());

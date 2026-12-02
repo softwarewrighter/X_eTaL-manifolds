@@ -25,4 +25,51 @@ found: Is the plain step only mistuned?
 found: The natural step does not care how the inputs are written
 found: x1 mixed with x2
 found: html: data-aside="mf:s_phereDescend"
+symbol: L(x, y) = (x^2 + 3 y^2) / 2, explained as "a bowl whose floor is at x = y = 0, three times as steep along y as along x"
+symbol: g = (x, 3 y), explained as "the slope along x is x, the slope along y is 3 y"
+symbol: H = diag(1, 3), explained as "the Hessian: the slopes' own slopes"
+symbol: diag(a, 1), explained as "is the 2 by 2 matrix with a and 1 on its diagonal and zeros elsewhere"
+symbol: a, explained as "The buttons pick a, the dial of the ruler diag(a, 1)"
+symbol: (L(p + h e) - L(p - h e)) / 2 h, explained as "with h = 1e-5 and e a unit step along x or along y"
+symbol: v = (vx, vy), explained as "A metric is a rule for the length of a small step"
+symbol: sqrt(v' G v), explained as "a ruler written as a matrix G says"
+symbol: v', explained as "v' is v written as a row"
+symbol: G = I, explained as "With G the identity it is the plain step"
+symbol: p <- p - eta P g, explained as "with g the gradient, P the inverse of G (the preconditioner) and eta the step size"
+symbol: -P g / sqrt(g' P g), explained as "scaled to length 1 under G it is"
+symbol: g . v, explained as "g . v is the dot product gx vx + gy vy"
+symbol: |g|, explained as "|g| is g's length, sqrt(g . g)"
+symbol: -g / |g|, explained as "Under the plain ruler the ball is the unit circle and the answer is"
+symbol: x^2 + 3 y^2 = 1, explained as "Under the bowl's curvature H the ball is the ellipse"
+symbol: eta = (g . d) / (d' H d), explained as "The exact line search along d = P g on this bowl"
+symbol: d = P g (the step is -eta d), explained as "The exact line search along d = P g on this bowl"
+symbol: f(p) = p' A p, explained as "among unit vectors p, is largest at A's leading eigenvector"
+symbol: A = (4 1 0 / 1 3 1 / 0 1 2), explained as "a symmetric 3 by 3 matrix A (written below by rows"
+symbol: 2 A p - 2 (p' A p) p, explained as "the Riemannian gradient on the unit sphere is that arrow's part along the sphere"
+symbol: cos t p + sin t v / t, explained as "with t the arrow's length"
+symbol: p + 2 eta A p, explained as "leaves the sphere by about the arrow's length and is scaled back to length 1"
+symbol: I + 2 eta A, explained as "the power iteration of linear algebra (p scaled by I + 2 eta A each step)"
+symbol: g = (Q - Y)' X / n, explained as "Y the right answers as ones and zeros, X the inputs with a 1 for the bias"
+symbol: Q, explained as "Q the predicted probabilities"
+symbol: kron(M_i, x_i x_i'), explained as "kron is the 6 by 6 block matrix whose (c, c') block is M_i[c, c'] times x_i x_i'"
+symbol: M_i = diag(q_i) - q_i q_i', explained as "says how row i's two predicted probabilities vary together (a 2 by 2 matrix)"
+symbol: x_i x_i', explained as "is the 3 by 3 table of products of its inputs"
+symbol: (F + lambda I) d = g, explained as "lambda the damping"
+symbol: sqrt(d' F d), explained as "which says how much the model's predicted probabilities move"
+symbol: sqrt(d . d), explained as "the flat length sqrt(d . d) says how much the numbers move"
+symbol: F, explained as "The Fisher matrix F is a ruler on the six weights"
+symbol: x1, explained as "drawn in the inputs' space (x1 and x2, on one unit)"
+symbol: ln 3 = 1.0986, explained as "every class 1/3, the loss"
+symbol: lambda1, explained as "with lambda1 and lambda2 the two largest eigenvalues of A"
+symbol: n, explained as "n the number of training rows"
+symbol: W - eta g, explained as "W the 2 by 3 weights and eta the rate"
 cross-reference links: 68, dead: none
+controls: 1 groups of buttons, 25 glossary words
+control: the anisotropy a of the control's ruler diag(a, 1): a = 1/9 / a = 1/6 / a = 1/3 / a = 1/2 / a = 1 / a = 2 / a = 3 / a = 9
+keyboard: Tab reached 34 of 34 buttons and turning views
+keyboard: Enter on "a = 1/9": pressed, the page changed
+keyboard: Enter on the first glossary word: opened
+keyboard: an arrow key on the turning view turned it
+touch: a tap on "a = 1/6": pressed
+touch: a tap on the second glossary word: opened
+walk: ok

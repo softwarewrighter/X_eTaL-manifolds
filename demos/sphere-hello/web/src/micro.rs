@@ -14,7 +14,7 @@ pub fn core() -> &'static str {
 }
 
 /// What the page reads back, in order: (name, items).
-pub const PRINTED: [(&str, usize); 13] = [
+pub const PRINTED: [(&str, usize); 27] = [
     ("P", 18),
     ("chord", 36),
     ("arc", 36),
@@ -24,6 +24,20 @@ pub const PRINTED: [(&str, usize); 13] = [
     ("plainLength", 1),
     ("onSphere", 3),
     ("apart", 1),
+    ("meanLengths", 2),
+    ("insides", 2),
+    ("leftover", 1),
+    ("fromMean", 6),
+    ("quarter", 1),
+    ("beyond", 1),
+    ("ratio", 36),
+    ("halfSin", 36),
+    ("widest", 3),
+    ("sameOrders", 1),
+    ("workedDiff", 3),
+    ("workedSq", 3),
+    ("workedSum", 1),
+    ("workedChord", 1),
     ("arcs", 195 * 3),
     ("map", 12),
     ("parallels", 125 * 3),
@@ -60,6 +74,28 @@ pub struct Hello {
     pub on_sphere: P3,
     /// The distance along the sphere between the mean on it and the plain mean put onto it.
     pub apart: f64,
+    /// The lengths of the plain mean and of the mean on the sphere, and how far inside the sphere each is (1 less its length).
+    pub mean_lengths: [f64; 2],
+    pub insides: [f64; 2],
+    /// The length of the average arrow from the mean on the sphere to the points (0 at a mean).
+    pub leftover: f64,
+    /// Each point's distance along the sphere from the mean on the sphere.
+    pub from_mean: Vec<f64>,
+    /// A quarter turn (pi / 2), and how many points are farther than it from the mean on the sphere.
+    pub quarter: f64,
+    pub beyond: usize,
+    /// The great circle over the chord, and 2 sin(arc / 2), 6 by 6, row by row.
+    pub ratio: Vec<f64>,
+    pub half_sin: Vec<f64>,
+    /// The widest chord, the widest great circle, the widest gap between them.
+    pub widest: [f64; 3],
+    /// How many points have their neighbors in the same order by both.
+    pub same_orders: usize,
+    /// The chord of points 1 and 2 worked in full: differences, squares, sum, root.
+    pub worked_diff: P3,
+    pub worked_sq: P3,
+    pub worked_sum: f64,
+    pub worked_chord: f64,
     /// The great-circle arc of each pair, 15 arcs of 13 points, pairs in order 1-2, 1-3, ..., 5-6.
     pub arcs: Vec<Vec<P3>>,
     /// Each point's longitude and latitude, degrees.
@@ -94,6 +130,20 @@ pub fn run() -> Result<Hello, String> {
         plain_length: v("plainLength")[0],
         on_sphere: [v("onSphere")[0], v("onSphere")[1], v("onSphere")[2]],
         apart: v("apart")[0],
+        mean_lengths: [v("meanLengths")[0], v("meanLengths")[1]],
+        insides: [v("insides")[0], v("insides")[1]],
+        leftover: v("leftover")[0],
+        from_mean: v("fromMean").to_vec(),
+        quarter: v("quarter")[0],
+        beyond: v("beyond")[0] as usize,
+        ratio: v("ratio").to_vec(),
+        half_sin: v("halfSin").to_vec(),
+        widest: [v("widest")[0], v("widest")[1], v("widest")[2]],
+        same_orders: v("sameOrders")[0] as usize,
+        worked_diff: [v("workedDiff")[0], v("workedDiff")[1], v("workedDiff")[2]],
+        worked_sq: [v("workedSq")[0], v("workedSq")[1], v("workedSq")[2]],
+        worked_sum: v("workedSum")[0],
+        worked_chord: v("workedChord")[0],
         arcs: wires(v("arcs"), 13),
         map: rows(v("map")),
         parallels: wires(v("parallels"), 25),
@@ -114,15 +164,8 @@ impl Hello {
         let order = if by_arc { &self.by_arc } else { &self.by_chord };
         order[(i - 1) * 6..i * 6].iter().copied().filter(|&j| j != i).collect()
     }
-    /// The widest pair by each distance, and the widest gap between the two distances.
-    pub fn widest(&self) -> (f64, f64, f64) {
-        let chord = self.chord.iter().cloned().fold(0.0, f64::max);
-        let arc = self.arc.iter().cloned().fold(0.0, f64::max);
-        let gap = self.arc.iter().zip(&self.chord).map(|(a, c)| a - c).fold(0.0, f64::max);
-        (chord, arc, gap)
-    }
-    /// Whether every point's neighbors come in the same order by both.
-    pub fn same_orders(&self) -> usize {
-        (1..=6).filter(|&i| self.neighbors(i, false) == self.neighbors(i, true)).count()
+    /// The ratio, great circle to chord, and 2 sin(arc / 2) of a pair (points from 1), as printed.
+    pub fn ratio_and_half_sin(&self, i: usize, j: usize) -> (f64, f64) {
+        (self.ratio[(i - 1) * 6 + (j - 1)], self.half_sin[(i - 1) * 6 + (j - 1)])
     }
 }

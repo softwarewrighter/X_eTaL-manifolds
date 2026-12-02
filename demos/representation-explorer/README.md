@@ -84,7 +84,7 @@ at least as well and the crossed spaces cost; what would count against
 it, written before the run: the sphere scoring as high as the plane on
 the clusters, the plane as high as the sphere on the directions; for
 the tree, by the rule of `docs/research-questions.md` written before
-the saga, the plane's distortion within the spread of the disk's over
+this work began, the plane's distortion within the spread of the disk's over
 three starts (the difference between the two spaces on the first
 start against the largest less the smallest of the disk's three
 ends), or the plane above the disk on accuracy. That rule reads a tie
@@ -318,16 +318,16 @@ the tree: on accuracy the disk is at least the plane's (both 1.000
 and 0.857) and the sphere far below (0.429), as the rule asks; on
 distortion the disk is under the plane by 0.049 on the first start,
 but the spread over three starts is 0.145 for the plane and 0.135 for
-the disk (one start of each stopped in a local minimum far above the
-others), and the rule counts the plane within the spread of the
+the disk (one start of the plane stopped in what looks like a local
+minimum; of the disk's, one stopped high and one was still falling), and the rule counts the plane within the spread of the
 matching space against H1: by the letter of the rule the tree's
 distortion does not count for H1, a null result reported as one. The
 tie on accuracy is for H1 by that rule and a null result by part 1's
 stricter reading. Read start by start the disk is under the plane
 every time (by 0.049, 0.059 and 0.009), which is the direction H1 says
 and not what the rule asked. The other starts' curves say what kind
-of end each is: the plane's second start is flat from step 50 (a
-local minimum), the disk's second flattens by step 150 and its third
+of end each is: the plane's second start is flat from step 50
+(consistent with a local minimum), the disk's second flattens by step 150 and its third
 is still falling at step 200 (slow, not stuck). With the scale
 forgiven the sphere is still 0.602: fitting a scale does not help, so
 its loss is in the shape of its distances, not their unit; a larger
@@ -343,8 +343,9 @@ that instead.
 
 ## Beyond this page
 
-The cosine comparison of word vectors and the unit-sphere embeddings
-of face and sentence models drop the length on purpose; Nickel and
+The cosine comparison of word vectors, and the common practice of
+keeping face and sentence embeddings on the unit sphere, drop the
+length on purpose (background, not a source read here); Nickel and
 Kiela's (2017) Poincare embeddings of WordNet recovered a hierarchy's
 links far more fully from a disk of a few dimensions than from a flat
 space of the same size (they report ranks, not distortion); the exponential map and
@@ -395,10 +396,12 @@ under the plane every time. Seven cells of nine are run.
 
 ## Next
 
-metric-descent: a classifier trained on the sphere by steps that stay
-on it (the sphere's step, as the fit's here), against steps in the
-room put back onto it and against a plain step: the loss by step, the
-size of each update, how far off the sphere each strays.
+The live pages that follow from this one: Optimization explorer (a
+step that stays on the sphere against a flat step put back onto it,
+and steps under a metric on a small classifier); Dynamics explorer,
+in two parts (a learned field followed flat, put back on the sphere,
+or held to it at every step); mHC explorer, in two parts (residual
+streams mixed by a matrix held to a set).
 
 ## Workarounds
 

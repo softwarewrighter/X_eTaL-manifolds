@@ -12,6 +12,16 @@ ok: directions: dropping the lengths does not lose accuracy
 ok: tree: the layout's halves give the branch away
 0.17886851614697394 0.8049096779838716
 ok: tree: the layout keeps the tree's distances badly (the mean, the worst pair)
+16.0 31.0 1.5607225761290278 8.0
+ok: tree: the worst pair is the distortion's worst
+1
+0.011835679872842649 -2.63271847525097
+0.1930089540401029 0.4574602678381605 0.7814908406899672 0.8675591503418446 0.9240440441480837
+28 36 10 11 4
+1 1 1 1 1
+5 0 0
+1 1
+ok: the worked vote is the run's guess
                0.9 30.0 0.0  5400.0
 0.9666666666666667 30.0 0.0 13500.0
               0.75 40.0 0.0 14400.0

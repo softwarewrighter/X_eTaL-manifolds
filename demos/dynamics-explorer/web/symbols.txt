@@ -1,0 +1,23 @@
+# Each symbol the page shows, and the words on the page that explain it
+# (scripts/browser-check.py checks both are there).
+dx/dt = v(x) :: the rate of change of the state x over time t is the arrow v(x) at the state
+A = (a b / c d) :: written by rows, so the arrow at (x, y) is (a x + b y, c x + d y)
+a + d :: Two numbers of A come back again and again: its trace
+a d - b c :: and its determinant
+I :: I is the identity matrix (1 0 / 0 1)
+s :: for a step size s
+dh :: the field a small step dh to each side of the point
+v . dx :: the arrow dotted with each small piece of the walk
+L :: minus the gradient of one function L, a loss
+f(x, y) = x y :: one objective f(x, y) = x y
+eta :: at a rate eta (the step size, called s for the integrators)
+exp(t A) :: the matrix that carries any start along the field for a time t
+tau :: with tau half the trace
+B = A - tau I :: B = A - tau I (B has trace 0
+w = sqrt(det B) :: with w = sqrt(det B), and the path turns
+T :: written out from the trace T and the determinant D
+lambda :: A u = lambda u, lambda its eigenvalue
+M :: Each rule is a fixed matrix M applied at every step, p <- M p
+W1 :: where W1 and W2 are tables of numbers and b1 and b2 lists of numbers added on
+H = tanh Z :: H = tanh Z (the hidden values)
+w = v - (x . v) x :: with w = v - (x . v) x the field's tangent part (for x on the sphere)

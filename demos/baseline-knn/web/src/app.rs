@@ -89,8 +89,35 @@ fn directions_scene(set: &Set<3>) -> Scene {
     Scene { points, segments: vec![], wires: vec![] }
 }
 
-fn key() -> Html {
-    html! { <p class="note">{ "Colors are the classes (1 orange, 2 green, 3 blue, 4 brown). A ringed point was held out; a cross on it means its guess was wrong." }</p> }
+/// The colors of the classes that appear in a set's labels, in order.
+fn colors(labels: &[usize]) -> String {
+    const NAMES: [&str; 4] = ["orange", "green", "blue", "brown"];
+    let mut seen: Vec<usize> = labels.to_vec();
+    seen.sort_unstable();
+    seen.dedup();
+    seen.iter().map(|c| format!("{c} {}", NAMES[(c.max(&1) - 1) % NAMES.len()])).collect::<Vec<_>>().join(", ")
+}
+
+/// The legend of a flat picture: held-out points are ringed there.
+fn key(labels: &[usize]) -> Html {
+    html! { <p class="note">{ format!("Colors are the classes ({}). A ringed point was held out; a cross on it means its guess was wrong.", colors(labels)) }</p> }
+}
+
+/// The legend of the two turning pictures, which ring nothing.
+fn turning_key(labels: &[usize]) -> Html {
+    html! { <p class="note">{ format!("Colors are the classes ({}). Held-out points are not ringed in these two pictures (the shared view draws points by color and label only); a held-out point guessed wrong is labeled x, with what was guessed.", colors(labels)) }</p> }
+}
+
+/// One held-out point of the flat clusters, worked in full from the program's numbers.
+fn worked(b: &Baseline) -> Html {
+    let w = &b.worked;
+    let near = w.rows.iter().zip(&w.near).zip(&w.labels).map(|((r, d), l)| format!("point {r} at {} (class {l})", show(*d))).collect::<Vec<_>>().join(", ");
+    let votes = w.votes.iter().enumerate().map(|(c, n)| format!("class {}: {n}", c + 1)).collect::<Vec<_>>().join(", ");
+    html! { <>
+        <h3>{ "Worked in full: one held-out point" }{ mark(true) }</h3>
+        { p(&format!("The first held-out point of these clusters is point {}, at ({}, {}). The program measures the straight line from it to each of the {} training points and keeps the {} nearest: {near}. Their votes: {votes}. The guess is class {}; the point's own class is {}. Every number here is printed by the program (its workedRow to workedGuess lines).",
+            w.row, show(w.point[0]), show(w.point[1]), b.flat.points.len() - b.flat.held.len(), w.near.len(), w.guess, w.truth)) }
+    </> }
 }
 
 fn sets(b: &Baseline, angle: Angle, turned: Callback<Angle>, unit_angle: Angle, unit_turned: Callback<Angle>) -> Html {
@@ -106,7 +133,7 @@ fn sets(b: &Baseline, angle: Angle, turned: Callback<Angle>, unit_angle: Angle, 
                     { scatter(&b.flat, html! {}, "the flat clusters in the plane, colored by class, the held-out points ringed and wrong guesses crossed", &flat_at) }
                     <figcaption>{ format!("The 120 points; {} of the 30 held out were guessed wrong.", b.flat.wrong()) }{ mark(true) }</figcaption>
                 </figure>
-                <figure>{ key() }</figure>
+                <figure>{ key(&b.flat.labels) }{ worked(b) }</figure>
             </div>
         </section>
         <section class="space" id="directions">
@@ -123,7 +150,7 @@ fn sets(b: &Baseline, angle: Angle, turned: Callback<Angle>, unit_angle: Angle, 
                         label="the same points put onto the unit sphere, colored by class" />
                     <figcaption>{ format!("Lengths dropped: every point on the unit sphere. {} of the 40 held out guessed wrong.", b.unit.wrong()) }{ mark(true) }</figcaption>
                 </figure>
-                <figure>{ key() }{ p("Drag either picture, use the arrow keys once it has the focus, or swipe, to turn it; the two turn separately; turning changes no number. In these two pictures only the wrong guesses are labeled (x, and what was guessed); the held-out points are not ringed, as the shared view draws points by color and label only.") }</figure>
+                <figure>{ turning_key(&b.directions.labels) }{ p("Drag either picture, use the arrow keys once it has the focus, or swipe, to turn it; the two turn separately; turning changes no number.") }</figure>
             </div>
         </section>
         <section class="space" id="tree">
@@ -132,9 +159,13 @@ fn sets(b: &Baseline, angle: Angle, turned: Callback<Angle>, unit_angle: Angle, 
             <div class="figure">
                 <figure class="flat">
                     { scatter(&b.tree, tree_edges(b, &tree_at), "the tree's layout in the plane, its edges drawn, nodes colored by branch, held-out nodes ringed", &tree_at) }
-                    <figcaption>{ format!("The 31 nodes; {} of the 7 held out guessed wrong. The layout keeps the tree's distances to {} on average over the pairs and {} at the worst pair (distortion, Manifold's).", b.tree.wrong(), show(b.distortion.0), show(b.distortion.1)) }{ mark(true) }</figcaption>
+                    <figcaption>{ "The 31 nodes where the layout's formula places them: a picture of the tree, not something fitted or learned." }{ mark(false) }</figcaption>
                 </figure>
-                <figure>{ key() }{ p("Two leaves of neighboring branches sit side by side on the page and are 8 steps apart along the tree: that is the worst pair.") }</figure>
+                <figure>
+                    { key(&b.tree.labels) }
+                    <p class="prose">{ format!("{} of the 7 held out guessed wrong. The layout keeps the tree's distances to within {} on average over the pairs and {} at the worst pair (the distortion, measured by this repository's Manifold library).", b.tree.wrong(), show(b.distortion.0), show(b.distortion.1)) }{ mark(true) }</p>
+                    <p class="prose">{ format!("The worst pair is nodes {} and {}: {} apart on the page and {} steps apart along the tree, near on the page and far in the tree.", b.worst.0, b.worst.1, show(b.worst.2), b.worst.3) }{ mark(true) }</p>
+                </figure>
             </div>
         </section>
     </> }
@@ -146,7 +177,7 @@ fn analysis(b: &Baseline) -> Html {
     }).collect();
     let sentences = vec![
         lesson::narrate::moved("the accuracy on the directions, from the lengths kept to dropped", b.records[2].accuracy, b.records[3].accuracy),
-        lesson::narrate::moved("the accuracy on the flat clusters, from the plane to five dimensions", b.records[0].accuracy, b.records[1].accuracy),
+        format!("The flat clusters in the plane ({}) and in five dimensions ({}) are two different data sets, not one set with a control changed, so their accuracies are not compared.", show(b.records[0].accuracy), show(b.records[1].accuracy)),
         format!("The tree's layout keeps the tree's distances to {} on average and {} at the worst pair (measured).", show(b.distortion.0), show(b.distortion.1)),
     ];
     html! { <>
@@ -166,7 +197,7 @@ fn library_asides() -> Html {
     };
     html! { <>
         { shell("Learn", "ml:", "k_nn", "The method of every run: for each held-out point, the label most of its k nearest training points have.", "The squared distances to every training point are found at once; the nearest is taken k times, each shifted out of the way once taken; the labels are counted and the largest count wins.") }
-        { own("Kit", "kt:", "f_lat", "The flat clusters: k centers from the seed, each point its center plus the spread times a normal vector.", "Two seeded draws (the centers, the offsets), the labels in order, the points as the offsets plus the center each label selects.") }
+        { own("Kit", "kt:", "f_lat", "The flat clusters: one center per class from the seed, each point its center plus the spread times a normal vector.", "Two seeded draws (the centers, the offsets), the labels in order, the points as the offsets plus the center each label selects.") }
         { own("Kit", "kt:", "d_irections", "The directional set: class directions on the unit sphere, points near them put back on the sphere, then scaled by a length that carries nothing.", "s_phereProject (Manifold) twice: the directions, and the perturbed points; then each row scaled by a seeded length.") }
         { own("Kit", "kt:", "t_reeLayout", "The tree's plain picture: each node on the ring of its depth, spread evenly in order.", "The depth of each node is its distance from the root (t_reeDistances); its place on the ring is its number less the nodes above its level.") }
         { own("Manifold", "mf:", "d_istortion", "How badly the layout keeps the tree's distances: the mean and the worst of |E / T - 1| over the pairs.", "A mask picks each pair once where T > 0; the ratios less one, in size, are averaged and maxed.") }

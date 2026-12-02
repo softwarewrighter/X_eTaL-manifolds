@@ -29,7 +29,17 @@ fn the_two_facts_hold_on_the_numbers() {
         let (chord, arc) = h.distances(i, j);
         assert!(arc >= chord && (chord - 2.0 * (arc / 2.0).sin()).abs() < 1e-9, "{i} {j}");
     }
-    assert_eq!(h.same_orders(), 6);
+    assert_eq!(h.same_orders, 6);
+    for (i, j) in PAIRS {
+        let (chord, arc) = h.distances(i, j);
+        let (ratio, half_sin) = h.ratio_and_half_sin(i, j);
+        assert!((ratio - arc / chord).abs() < 1e-12 && (half_sin - chord).abs() < 1e-9, "{i} {j}");
+    }
+    // The worked chord is points 1 and 2's chord; the arrows cancel at the mean; point 6 is beyond a quarter turn.
+    assert!((h.worked_chord - h.distances(1, 2).0).abs() < 1e-12);
+    assert!((h.worked_sq.iter().sum::<f64>() - h.worked_sum).abs() < 1e-15);
+    assert!(h.leftover < 1e-9 && h.beyond == 1 && h.from_mean[5] > h.quarter);
+    assert!((h.mean_lengths[1] - 1.0).abs() < 1e-12 && (h.insides[0] - (1.0 - h.plain_length)).abs() < 1e-15);
     assert!(h.plain_length < 1.0 && h.apart > 0.05);
     let len = |p: [f64; 3]| (p[0] * p[0] + p[1] * p[1] + p[2] * p[2]).sqrt();
     assert!((len(h.on_sphere) - 1.0).abs() < 1e-12);

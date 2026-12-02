@@ -106,6 +106,12 @@ if [ ${#libs[@]} -gt 0 ]; then
   step "their doc examples"
   "$root/scripts/doc-test.sh" "${libs[@]}"
 fi
+if [ "$mode" = full ]; then
+  # Every program run twice, the same both times and as its baseline.
+  step "the replay of every program"
+  "$root/scripts/replay.sh" >/dev/null 2>&1 || "$root/scripts/replay.sh"
+  echo "ok: every program replays"
+fi
 step "the cheap checks"
 "$root/scripts/py" "$root/scripts/check-examples.py"
 # The pages' glossary is made from docs/glossary.md and never drifts from it.

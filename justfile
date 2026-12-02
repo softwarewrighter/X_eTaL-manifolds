@@ -115,6 +115,14 @@ glossary:
 check-rebind:
     scripts/py scripts/check-rebind.py
 
+# Replay every demo program (or the named demos'): run twice, the same both times and as its baseline; the full gate runs it
+replay *slugs:
+    scripts/replay.sh {{slugs}}
+
+# Walk one demo's built page by keyboard and by touch, and list its controls (the browser check runs it)
+browser-walk slug:
+    scripts/py scripts/browser-walk.py "$1"
+
 # Load one demo's built page in headless Chrome and check it shows X_eTaL's results
 browser-check slug:
     scripts/browser-check.sh "$1"

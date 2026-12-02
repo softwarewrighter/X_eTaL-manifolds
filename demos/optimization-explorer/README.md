@@ -17,8 +17,8 @@ one input badly scaled and as it is, and counts what each step costs.
 Is downhill one direction? When training lowers a loss by stepping
 against its gradient, is the direction of the step a fact about the
 loss, or a choice? It is a choice: the gradient is the direction of
-fastest rise per unit of distance, and distance is a metric, a ruler
-laid on the parameter space. Change the ruler and the steepest
+fastest rise per unit of distance, and distance is measured by a
+metric, a ruler laid on the parameter space. Change the ruler and the steepest
 direction changes, though the loss and its contours do not move.
 
 ## Background
@@ -36,7 +36,8 @@ else (a ruler and twice that ruler give the same path).
 
 Part 2's model is a softmax classifier (softmax regression) with six
 weights: two classes' scores, each a bias plus a weight per input, the
-third class's score fixed at 0 so the Fisher matrix is not singular.
+third class's score fixed at 0 so the Fisher matrix is not singular
+(it has no direction of zero length, so it can be inverted).
 Its loss is the cross-entropy. The Fisher matrix F (6 by 6) measures a
 change of the weights by how much it changes the predictions; the
 natural-gradient step solves (F + lambda I) d = g with damping
@@ -49,8 +50,10 @@ method, not a line search.
 Keep the loss fixed, change only the ruler, and measure what changes:
 the first step's direction, the shape of the path, the steps to a
 target loss, and what the ruler costs (numbers, multiplies per step).
-The bowl's own curvature H = diag(1, 3) as the ruler makes the bowl
-round and the floor one step away (Newton's direction); diag(a, 1)
+The bowl's own curvature H = diag(1, 3) (its Hessian: how its slopes
+change, not the curvature of a space like the sphere) as the ruler
+makes the bowl round and the floor one step away (Newton's direction,
+the step that uses the curvature to aim straight at the floor); diag(a, 1)
 dialed from 1/9 to 9 passes through that choice at a = 1/3.
 
 On a model the bowl is the loss over the data, and its shape depends on
@@ -121,7 +124,8 @@ that definition on one row written out and against central
 differences of the gradient (for softmax regression it equals the
 loss's curvature, so the natural step at rate 1 is Newton's). The cost
 counted for what each step forms: 12 multiplies per training row for
-the probabilities and gradient, 12 more for the diagonal alone, 36 more
+the probabilities and gradient, 12 more for the diagonal alone (11,
+rounded up), 36 more
 for the whole Fisher and about 108 for the 6 by 6 solve.
 
 ## What is compared
@@ -148,7 +152,9 @@ Part 2: plain gradient descent (rate 0.5), the diagonal preconditioner
 (0.5) and the natural-gradient step (1, damping 0.001), from all
 weights 0, for 60 steps, on the kit's flat clusters (120 points, 90
 trained on, 30 held out), with x1 times 20 and as they are; the plain
-rate swept (0.5, 0.05, 0.005, 0.0005) on the badly scaled version.
+rate swept (0.5, 0.05, 0.005, 0.0005) on the badly scaled version,
+reported as an added check (the demo's files do not record whether
+it was set before the run or after the plain run thrashed).
 Written before the run: the metric pays where it stays under a loss of
 0.35 in fewer multiplies in all than the plain step; with the bad
 scaling it should, on clean data it should buy little (a null result
@@ -216,9 +222,9 @@ from (2.3, 1) with loss 4.145: the plain ruler takes 11 steps to a loss
 under 1e-6 (loss 0.983 after one step, 0.0031 after five); Newton's
 direction takes 1 (eta = 1, the floor exactly); the control at
 a = 1/9, 1/6, 1/3, 1/2, 1, 2, 3, 9 takes 9, 7, 1, 5, 11, 18, 22, 29
-steps, with condition numbers 3, 2, 1, 1.5, 3, 6, 9, 27. Two values of
-a with the same condition number (1/9 and 1; 1/6 and 1/2) take about
-as many steps, not the same (9 and 11; 7 and 5): the condition number
+steps, with condition numbers 3, 2, 1, 1.5, 3, 6, 9, 27. The one pair
+of values of a with the same condition number (1/9 and 1, 3 each)
+takes about as many steps, not the same (9 and 11): the condition number
 bounds the rate, the start sets the rest. The first plain step goes to
 (1.282, -0.328) with eta 0.4426; every plain step is at right angles
 to the last (checked to 1e-12). The steepest direction at the start
@@ -236,9 +242,11 @@ most (0.906 on average) before each repair. All three end at the
 quotient 4.7321 within 1e-9 of the largest eigenvalue. The contraction
 factors from the eigenvalues (analytical) are 0.822 per step for the
 flat step (the ratio of the top two eigenvalues of I + 0.2 A) and
-0.654 for the step along the sphere (1 - 0.2 (4.732 - 3)); the
-program checks the measured counts against the steps those predict,
-within three. Nothing counts against "downhill depends on the ruler"
+0.654 for the step along the sphere (1 - 0.2 (4.732 - 3)); from the
+start's distance 1.324 to the tolerance they predict about 48.4 and
+22.3 steps, which the program prints beside the measured 49 and 24
+and checks within three (an estimate: the factors hold only near the
+eigenvector). Nothing counts against "downhill depends on the ruler"
 here (the paths differ, the counts differ by more than one), nor
 against the step that stays on the sphere beside the flat step (twice
 the steps); but by the same rule the retraction, arriving in the same
@@ -281,7 +289,8 @@ a ruler that changes from point to point (the Fisher metric).
 Part 2 forms Amari's natural gradient (1998) exactly because the model
 is tiny; practical methods approximate the Fisher. Adam's per-weight
 scaling is a cousin of the diagonal preconditioner, not the natural
-gradient. For a metric learned with the model (H3): the cheap fix of
+gradient. For a metric learned with the model (H3, the hypothesis that a
+geometry learned with the model can beat a fixed one): the cheap fix of
 writing the inputs to one scale is measured here (plain on the data as
 they are stays under the target from step 5), and a learned metric
 would have to beat it.
@@ -325,16 +334,21 @@ thrashed and none of four rates settled in 60 steps, while the
 diagonal and natural steps took the same 4 and 2 steps as on clean
 data: the metric paid. On the data as they are the natural step took 2
 steps against plain's 5 and spent 8,856 multiplies against 5,400: it
-did not pay, a null result. Undamped, the natural step's predictions
-ignored a rescaling and a mixing of the inputs; the diagonal's only the
-rescaling; the plain step's neither.
+did not pay, a null result; nor did the diagonal (4 steps, 8,640). Undamped, the natural step's predictions
+ignored both rewritings of the inputs tried, a rescaling and a mixing
+(the theory says any invertible linear change, one that can be
+undone); the diagonal's only the rescaling; the plain step's neither.
 
 ## Next
 
-mhc-explorer: a constraint on a transformation instead of a ruler on a
-step, residual streams mixed by doubly stochastic and orthogonal
-matrices, and whether holding the mix to a set keeps a deep stack
-stable (H2).
+Already live, each in two parts: mhc-explorer, a constraint on a
+transformation instead of a ruler on a step (the matrices that mix a
+network's streams, then a deep stack under each kind of mixing, H2);
+and dynamics-explorer, fields that come from no loss beside a gradient
+field, then a field learned from data and held to the sphere. Still
+open from this page: a metric on a model too large to form the whole
+Fisher, where an approximate Fisher must stand in, and H3, a metric
+learned with the model, against the cheap fix of inputs on one scale.
 
 ## Workarounds
 

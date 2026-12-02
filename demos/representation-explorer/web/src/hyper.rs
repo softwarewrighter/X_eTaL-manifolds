@@ -17,7 +17,7 @@ pub fn core() -> &'static str {
 }
 
 /// Every array the page reads back, with its count.
-pub const PRINTED: [(&str, usize); 44] = [
+pub const PRINTED: [(&str, usize); 46] = [
     ("preset", 20),
     ("edges", 60),
     ("ty", 31),
@@ -46,6 +46,7 @@ pub const PRINTED: [(&str, usize); 44] = [
     ("edgeDistortion", 90),
     ("worstPairs", 6),
     ("spreadRows", 12),
+    ("firstGap", 1),
     ("treePath", 26),
     ("neighbors", 3),
     ("held", 7),
@@ -56,6 +57,7 @@ pub const PRINTED: [(&str, usize); 44] = [
     ("baseline", 3),
     ("curvature", 40),
     ("curvePoints", 744),
+    ("negativeSpread", 1),
     ("parallels", 375),
     ("meridians", 900),
     ("sphereMap", 62),
@@ -178,6 +180,8 @@ pub struct Hyper {
     pub fits: Vec<Fit>,
     /// Per space: the end distortion of each of the three starts, and the spread.
     pub spread_rows: Vec<[f64; 4]>,
+    /// The plane's end less the disk's on the first start.
+    pub first_gap: f64,
     /// The other two starts' mean distortion by step: sphere, sphere, plane, plane, disk, disk.
     pub other_means: Vec<Vec<f64>>,
     /// The geodesic from the root to the last leaf in the disk; the three nodes nearest node 2 along the disk.
@@ -190,6 +194,8 @@ pub struct Hyper {
     pub baseline: [f64; 3],
     /// The curvature control, one per curvature of the preset.
     pub curves: Vec<Curve>,
+    /// The largest less the smallest mean distortion of the rows from -1/16 to -1.
+    pub negative_spread: f64,
     pub parallels: Vec<Vec<P3>>,
     pub meridians: Vec<Vec<P3>>,
     /// The sphere embedding on the sphere's map: longitude and latitude, degrees.
@@ -312,6 +318,7 @@ pub fn run() -> Result<Hyper, String> {
         room: rows(v("room")),
         fits,
         spread_rows: rows(v("spreadRows")),
+        first_gap: one("firstGap"),
         other_means: v("otherMeans").chunks(steps_plus).map(|c| c.to_vec()).collect(),
         tree_path: rows(v("treePath")),
         neighbors: ints("neighbors"),
@@ -319,6 +326,7 @@ pub fn run() -> Result<Hyper, String> {
         train: ints("train"),
         baseline: [b[0], b[1], b[2]],
         curves,
+        negative_spread: one("negativeSpread"),
         parallels: lines(v("parallels"), 25),
         meridians: lines(v("meridians"), 25),
         sphere_map: rows(v("sphereMap")),

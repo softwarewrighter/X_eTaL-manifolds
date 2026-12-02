@@ -26,4 +26,47 @@ found: At the start of training: what the stack does to a signal, layer by layer
 found: Trained: the same task at four depths
 found: The page trained again
 found: Part 2: the H2 table, every kind at every depth
+symbol: x + F(x), explained as "One stream: x becomes x + F(x)"
+symbol: F(x) = tanh(W x), explained as "with W a seeded 4 by 4 matrix"
+symbol: tanh, explained as "tanh squeezes each number into -1 to 1"
+symbol: H X + b F(a' X), explained as "n streams, X with n rows: X becomes"
+symbol: a' X, explained as "is the weighted sum of the rows with weights a (here each 1/n: the mean)"
+symbol: b F, explained as "writes that row to each stream with weight b (here each 1)"
+symbol: n^2 - (2 n - 1) = (n - 1)^2, explained as "entries free: for n = 3, nine entries, five independent sums, four free"
+symbol: H(t) = (1 - t) I + t J / n, explained as "I the identity, J the matrix of ones, t from 0 to 1"
+symbol: 1 - t, explained as "along every difference, which it shrinks by 1 - t"
+symbol: D = J / 3 - I, explained as "its rows and columns sum to 0, so every sum stays 1"
+symbol: E = P - P', explained as "P the cyclic shift (stream 1 to 2, 2 to 3, 3 to 1) and P' that shift reversed"
+symbol: (p, 1 - p), explained as "p from 0 to 1: the identity at p = 1, the swap at p = 0"
+symbol: H^m v, explained as "A signal of n streams of one number each, v, mixed m times by H is"
+symbol: (1' H^m v) / n, explained as "1' the row of ones, so 1' w is the sum of w"
+symbol: U' V, explained as "the one nearest the free A in the sum of squared entry differences, its polar factor"
+symbol: A = U' diag(s) V, explained as "A's singular value decomposition"
+symbol: U', explained as "U' is U turned so its rows become columns"
+symbol: H'H - I, explained as "error against orthogonal (the largest entry of"
+symbol: T, explained as "each made from a layer's n by n trained numbers T"
+symbol: H = I + T, explained as "the plain residual, H = I; free"
+symbol: exp(z I + T), explained as "the exponential of each entry on its own, written"
+symbol: z, explained as "z a pull toward the identity"
+symbol: e^z / (e^z + 3), explained as "at T = 0, exp(z I) is already doubly stochastic, its diagonal"
+symbol: H = (I - K)^-1 (I + K), explained as "the Cayley transform"
+symbol: K = (T - T') / 2, explained as "of the skew-symmetric"
+symbol: r = a' X, explained as "r a row of d numbers per example"
+symbol: F = tanh(r W + beta), explained as "W d by d, beta d numbers, a dense layer: each output a weighted sum of the inputs plus a constant"
+symbol: G, explained as "Write G for the gradient of the loss with respect to the streams above a layer"
+symbol: H' G, explained as "H turned so its rows become columns"
+symbol: G X', explained as "and the gradient of H is G X'"
+symbol: M' Y = G (H + I)', explained as "so Y is the inverse of M turned, applied to G (H + I)'"
+symbol: M = I - K, explained as "through the Cayley transform, with M = I - K"
+symbol: F(mean), explained as "each given the layer's output F(mean)"
 cross-reference links: 80, dead: none
+controls: 3 groups of buttons, 24 glossary words
+control: the point t on the path from the identity to uniform mixing: t = 0.0 / t = 0.1 / t = 0.2 / t = 0.3 / t = 0.4 / t = 0.5 / t = 0.6 / t = 0.7 / t = 0.8 / t = 0.9 / t = 1.0
+control: the depth of the stack: the number of layers: 4 layers / 8 layers / 16 layers / 32 layers
+control: the depth of the stack: the number of layers: 4 layers / 8 layers / 16 layers / 32 layers
+keyboard: Tab reached 43 of 43 buttons and turning views
+keyboard: Enter on "t = 0.0": pressed, the page changed
+keyboard: Enter on the first glossary word: opened
+touch: a tap on "4 layers": pressed
+touch: a tap on the second glossary word: opened
+walk: ok

@@ -11,6 +11,7 @@ ok: the plain first step is the hand arithmetic
 ok: Newton's first step reaches the floor
 5.289999999999999 3.0
 0.8220261235975242 0.6535898384862249
+48.428752304730345 22.3178199723612
 ok: the counts on the sphere are near what the contraction factors say (the steps to shrink the start's distance to the tolerance)
 ok: Newton's direction reaches the target in one step; the plain step takes more
 ok: the loss never rises along either path

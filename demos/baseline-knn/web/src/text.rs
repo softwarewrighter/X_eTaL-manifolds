@@ -14,30 +14,30 @@ pub const QUESTION: [&str; 3] = [
 ];
 
 pub const BACKGROUND: [&str; 4] = [
-    "A **data set** here is a list of points, each a list of numbers, and a label for each point (its class, 1 to k). The experiment kit makes three from explicit seeds, so that every page that asks for them gets the same numbers: **flat clusters** (points scattered about a few centers, in the plane and in five dimensions); **directions** (points that point one of four ways, near or far from the middle: the length carries nothing); and a **tree** of 31 nodes, with the distance between any two nodes counted along the tree, each node's class its branch, and a plain layout of the tree in the plane.",
+    "A **data set** here is a list of points, each a list of numbers, and a label for each point (its class, 1 up to the number of classes). The experiment kit makes three from explicit seeds, so that every page that asks for them gets the same numbers: **flat clusters** (points scattered about a few centers, in the plane and in five dimensions); **directions** (points that point one of four ways, near or far from the middle: the length carries nothing); and a **tree** of 31 nodes, with the distance between any two nodes counted along the tree, each node's class its branch, and a plain layout of the tree in the plane.",
     "A **split** holds out a quarter of the points, chosen by a seed, and trains on the rest; the held-out points are guessed and the share guessed right is the **accuracy**.",
-    "A run's **record** is what the experiment schema says: the accuracy, how many points were held out, how many numbers were trained (here none), and the operations counted (one distance per held-out point per training point, each of d coordinates). Runtime is measured apart and is in no record.",
-    "**Distortion** measures how badly a picture keeps a set of distances: over every pair of nodes, the fraction by which the picture's distance is too long or too short, averaged, and at worst (the [distortion|distortion] of the glossary, Manifold's).",
+    "A run's **record** is the same short list for every run of this repository: the accuracy, how many points were held out, how many numbers were trained (here none), and the operations counted (one distance per held-out point per training point, each of d coordinates). Runtime is measured apart and is in no record.",
+    "**Distortion** measures how badly a picture keeps a set of distances: over every pair of nodes, the fraction by which the picture's distance is too long or too short, averaged, and at worst (the [distortion|distortion] of the glossary, computed by this repository's Manifold library).",
 ];
 
 pub const RATIONALE: [&str; 2] = [
-    "Fix everything but the geometry first: the data, the split, the method, the record. Then run the plainest geometry and write its numbers down. A later comparison that cannot beat this row on the same data has a [null result|null-result], and says so; one that beats it says by how much, against the spread over seeds.",
+    "Fix everything but the geometry first: the data, the split, the method, the record. Then run the plainest geometry and write its numbers down. A later comparison whose accuracy does not rise above this row on the same data has a [null result|null-result], and says so; one that rises above it says by how much, and how much of that one held-out point or one seed could account for.",
     "The three data sets were built to have three different structures on purpose, so that each later geometry has a set that matches it and two that do not: the sphere for the directions, the disk for the tree, the plane for the clusters. That is the first [hypothesis|hypothesis] (H1), and this page tests none of it; it measures the straight line on all three.",
 ];
 
 pub const PURPOSE: [&str; 2] = [
     "This page is the baseline row of the H1 table and a tour of the three data sets. Every point drawn, every label, every held-out point and guess, and every number in the record comes from the X_eTaL program at the bottom, run in your browser when the page opened.",
-    "It compares no geometries; its one comparison is on the directional set, between the points as they are and the same points with their lengths dropped (put onto the unit sphere), both still under the straight line, which measures what the lengths cost. The figures are marked [measured or analytical|measured-analytical]: all of them here are measured.",
+    "It compares no geometries; its one comparison is on the directional set, between the points as they are and the same points with their lengths dropped (put onto the unit sphere), both still under the straight line, which measures what the lengths cost. The figures are marked [measured or analytical|measured-analytical]: the points, guesses and numbers are measured; the tree's layout is analytical, the nodes placed by a formula, not fitted or learned.",
 ];
 
 pub const INTUITION: [&str; 1] = [
-    "Three kinds of structure a data set can have. Blobs: points gathered about a few centers, where the nearest points to a point are its own kind, and the straight line is a fine ruler. Directions: points that point the same way but sit near or far from the middle, where the straight line mixes the pointing with the distance from the middle and is a muddled ruler. A family tree: cousins are near in the tree and far on any flat page the tree is drawn on, and a ruler on the page is a poor copy of the tree's.",
+    "Three kinds of structure a data set can have. Blobs: points gathered about a few centers, where the nearest points to a point are mostly its own kind, and the straight line follows the structure. Directions: points that point the same way but sit near or far from the middle, where the straight line mixes the pointing with the distance from the middle, which carries nothing about the class. A family tree: two cousins in different branches can sit side by side on a flat page the tree is drawn on and still be far apart in the tree, so distances on the page and along the tree disagree.",
 ];
 
 pub const MATHEMATICS: [&str; 3] = [
     "**k nearest neighbors.** For a held-out point x and the training points y, the straight-line distance is sqrt(sum over coordinates of (x_i - y_i)^2). The k training points with the smallest distance are found (k = 5, or 3 on the tree's 31 nodes); the label most of them have is the guess; on a tie, the smallest label. Accuracy is the number guessed right divided by the number held out.",
     "**The split.** n seeded uniform numbers are drawn and their order taken: a seeded shuffle of the rows. The first quarter is held out, the rest trained on. The seed is 11 for every set, so the split depends on the set's size and the seed alone.",
-    "**Distortion.** For a layout with straight-line distances E and a tree with distances T along it, over the pairs of different nodes: |E / T - 1|, averaged, and its largest value. 0 when every distance is kept; 1 for a pair twice or half as far as it should be.",
+    "**Distortion.** For a layout with straight-line distances E and a tree with distances T along it, over the pairs of different nodes: |E / T - 1|, averaged, and its largest value. 0 when every distance is kept; 1 for a pair twice as far as it should be; 0.5 for a pair half as far.",
 ];
 
 pub const EXPERIMENT: [&str; 2] = [
@@ -50,23 +50,25 @@ pub const RUN: [&str; 1] = [
 ];
 
 pub const ANALYSIS: [&str; 2] = [
-    "The record, one row per run, every cell measured: the accuracy, the held-out count, the numbers trained and the operations. The sentences under it are the shell's: what moved between two runs, with no verdict. The one comparison is the directions with their lengths kept against dropped.",
-    "What the numbers say: the straight line gets nine in ten of the flat clusters and nearly all of them in five dimensions; three in four of the directions, and a little more with the lengths dropped, so the lengths, which carry nothing, cost a little; every node of the tree's layout, because its halves give the branch away, while the layout keeps the tree's distances to within a fifth on average and four fifths at worst. Nothing here counts for or against H1: no geometry has been compared yet.",
+    "The record, one row per run, every cell measured: the accuracy, the held-out count, the numbers trained and the operations. The sentences under it are written by the page's shared code from the measured numbers: what moved between two runs, with no verdict. The one comparison is the directions with their lengths kept against dropped.",
+    "What the numbers say: the straight line gets nine in ten of the flat clusters and nearly all of them in five dimensions; three in four of the directions, and 0.775 with the lengths dropped: a difference of one held-out point of 40, on one split seed, within what one point can move, so it says nothing yet about what the lengths cost; every node of the tree's layout, because its halves give the branch away, while the layout keeps the tree's distances to within a fifth on average and four fifths at worst. Nothing here counts for or against H1: no geometry has been compared yet.",
 ];
 
 pub const EXTENSION: [&str; 2] = [
-    "The directional set's gain from dropping the lengths is not yet the sphere's own distance (the angle between points); representation-explorer measures the angle, the first test of H1. The tree's layout is a picture, not an embedding fitted to its distances; fitting one in the plane, on the sphere and in the Poincare disk at the same dimension and measuring each distortion is what the hyperbolic page does, after Nickel and Kiela (2017) and Gu, Sala, Gunel and Re (2019), read at source (docs/papers.md).",
+    "The directional set's one-point difference from dropping the lengths is not yet the sphere's own distance (the angle between points); representation-explorer measures the angle, the first test of H1. The tree's layout is a picture, not an embedding fitted to its distances; fitting one in the plane, on the sphere and in the Poincare disk at the same dimension and measuring each distortion is what representation-explorer, part 2, does, after Nickel and Kiela (2017) and Gu, Sala, Gunel and Re (2019), read at source (docs/papers.md).",
     "What this page does not establish: that any of these structures is in a real data set. The three were built to have them; a real data set's structure is measured, not assumed.",
 ];
 
 pub const SUMMARY: [&str; 2] = [
-    "Nearest neighbors by the straight line, on three data sets with a known structure, the same split and seeds: 0.90 and 0.97 on the flat clusters, 0.75 on the directions and 0.775 with their lengths dropped, 1.0 on the tree's layout whose distortion against the tree is 0.18 on average and 0.80 at worst. These are the first row of the H1 table (docs/experiments.md).",
+    "Nearest neighbors by the straight line, on three data sets with a known structure, the same split and seeds: 0.90 and 0.97 on the flat clusters, 0.75 on the directions and 0.775 with their lengths dropped (one held-out point apart, on one seed), 1.0 on the tree's layout whose distortion against the tree is 0.18 on average and 0.80 at worst. These are the first row of the H1 table (docs/experiments.md).",
     "The kit behind them, the Kit library and the written-out split, record and comparison, is what every later page holds equal, so that its comparison is between geometries and not between data handling.",
 ];
 
-pub const NEXT: [&str; 2] = [
-    "representation-explorer, part 1: the sphere's distance against the straight line on the directional and the flat sets, with these rows as the baseline.",
-    "representation-explorer, part 2: the plane, the sphere and the Poincare disk fitted to the tree at the same dimension; the distortion of each against the layout's 0.18 and 0.80.",
+pub const NEXT: [&str; 4] = [
+    "representation-explorer, part 1, live: the sphere's distance against the straight line on the directional and the flat sets, with these rows as the baseline.",
+    "representation-explorer, part 2, live: the plane, the sphere and the Poincare disk fitted to the tree at the same dimension; the distortion of each against the layout's 0.18 and 0.80.",
+    "optimization-explorer, mhc-explorer and dynamics-explorer, each live in two parts: the metric of an optimizer's step and steps that stay on the sphere; the mixing matrices of residual streams; a flow in flat space and one held to the sphere.",
+    "manifold-tour and sphere-hello, live: what a manifold is, on five of them; and six points on the sphere, two distances and two means.",
 ];
 
 pub const CODE: [&str; 2] = [

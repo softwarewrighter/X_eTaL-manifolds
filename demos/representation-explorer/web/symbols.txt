@@ -1,0 +1,34 @@
+# Each symbol the page shows, and the words on the page that explain it
+# (scripts/browser-check.py checks both are there).
+p_i :: For two points p and q with coordinates p_i and q_i
+sqrt(sum of (p_i - q_i)^2) :: the straight line is
+p . q / (|p| |q|) :: The cosine of the angle between them is
+|p| :: their lengths |p| and |q| are the straight line from the origin to each
+pi / 2 :: a quarter turn is pi / 2, about 1.57
+k :: the label most of its k nearest training points have
+2 atan2 of |u - v| and |u + v| :: where atan2 of a and b is the angle whose tangent is a / b
+p + t (q - p) :: In the flat space the shortest path from p to q is the segment
+2 sin(angle / 2) :: the chord between the same two points, straight through the inside
+2 / (1 - r^2) :: measured so that a step near the rim counts for far more than the same step near the middle
+2 pi sinh L :: a circle of radius L has length
+sinh x = (e^x - e^-x) / 2 :: which grows like e^x / 2
+tanh x = sinh x / cosh x :: between -1 and 1; asinh, acosh and atanh undo them
+h = tanh(x W1) :: With x a point's coordinates, W1 a 3 by 8 (or 4 by 8) matrix whose last row is a bias
+z = h W2 :: the probabilities are softmax(z), each exp(z_c) over their sum
+(loss(w + h) - loss(w - h)) / 2h :: at five weights, h = 0.00001
+d(u, v) = 2 asinh(|u - v| / sqrt((1 - |u|^2) (1 - |v|^2))) :: For two points u and v inside the unit disk, with |u - v| the plain distance between them
+acosh(1 + 2 |u - v|^2 / ((1 - |u|^2) (1 - |v|^2))) :: the form Nickel and Kiela write
+2 atanh r :: From the middle to a point at plain radius r it is
+u (+) v :: Mobius addition, the disk's own way of adding
+(E / D - 1)^2 :: E the distance along the space and D the tree's
+|E / D - 1| :: The mean distortion (the mean of
+W_ij :: The gradient by the distances is a matrix W
+(1 - |P_i|^2)^2 / 4 :: the metric's correction, which makes a step near the rim small
+P - lr G :: with G the gradient by the points and lr the learning rate (how far each step goes)
+cos(t) P + sin(t) G / t :: with t = lr |G|, which stays on the sphere
+tanh(lambda |v| / 2) v / |v| :: with v = -lr G and lambda = 2 / (1 - |P|^2), which stays inside
+K :: A sphere of curvature K > 0 is the unit sphere with every length times its radius 1 / sqrt K
+lr sqrt |K| :: the scaling of the distances up and of the coordinates down cancel in the gradient
+2^L :: Level L of a tree of branching 2 has 2^L nodes, every one L edges from the root
+tanh(L / 2) :: L measured along the disk, as the table above measures it: plain radius
+z = |u - v| / sqrt((1 - |u|^2) (1 - |v|^2)) :: u and v, worked in full

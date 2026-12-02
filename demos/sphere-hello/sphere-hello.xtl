@@ -38,6 +38,9 @@ u:o_rders := { D ->
 }
 byChord := u:o_rders chord
 byArc := u:o_rders arc
+## How many of the six points have their neighbors in the same order
+## by both distances.
+sameOrders := '+ r_/ '& r_/_2 byChord = byArc
 
 ## The plain mean of the points, coordinate by coordinate, and its
 ## length (how far inside the sphere it is); the mean on the sphere
@@ -47,6 +50,36 @@ plain := ('+ r_/ P) / 6.0
 plainLength := s_qrt '+ r_/ plain * plain
 onSphere := mf:s_phereMean P
 apart := (mf:s_phereProject plain) mf:s_phereDistance onSphere
+## The two means' lengths (the plain mean, the mean on the sphere)
+## and how far inside the sphere each is: 1 less its length.
+meanLengths := plainLength c_at s_qrt '+ r_/ onSphere ^ 2.0
+insides := 1.0 - meanLengths
+## Whether the steps reached a point where the arrows cancel: the
+## length of the average of the arrows from the mean on the sphere to
+## the six points (the leftover; 0 at a mean). And each point's
+## distance along the sphere from that mean: one beyond a quarter turn
+## (pi / 2) means the six are not all within the half of the sphere
+## centered on it, where the mean on the sphere may not be unique.
+(arrowSum, _) := 6 '{ (s, k) -> (s + onSphere mf:s_phereArrow k s_elect P, k + 1) } p_ower (0.0 0.0 0.0, 1)
+leftover := s_qrt '+ r_/ (arrowSum / 6.0) ^ 2.0
+fromMean := '{ k -> onSphere mf:s_phereDistance k s_elect P } e_ach r_ange 6
+quarter := (p_i @) / 2.0
+beyond := '+ r_/ fromMean > quarter
+
+## For the page, every pair: the ratio of the great circle to the
+## chord (0 on the diagonal, a point and itself), and 2 sin of half
+## the great circle, which is the chord again; the widest chord, the
+## widest great circle and the widest gap between them over all pairs.
+ratio := arc / chord + f_loat chord = 0.0
+halfSin := 2.0 * s_in arc / 2.0
+widest := ('m_ax r_/ r_avel chord) c_at ('m_ax r_/ r_avel arc) c_at 'm_ax r_/ r_avel arc - chord
+
+## The chord of points 1 and 2 worked in full: the differences
+## coordinate by coordinate, their squares, the sum, its square root.
+workedDiff := (1 s_elect P) - 2 s_elect P
+workedSq := workedDiff ^ 2.0
+workedSum := '+ r_/ workedSq
+workedChord := s_qrt workedSum
 
 ## For the page: the great-circle arc between every pair (13 points
 ## each, the 15 pairs in order 1-2, 1-3, ... 5-6), the points on the
@@ -79,10 +112,21 @@ arc
 ## The widest gap between the two, over all the pairs, and the widest arc.
 'm_ax r_/ r_avel arc - chord
 'm_ax r_/ r_avel arc
+## The ratio of the great circle to the chord, pair by pair, and the
+## widest chord, great circle and gap.
+ratio
+widest
+## The chord of points 1 and 2 worked in full.
+workedDiff
+workedSq
+workedSum
+workedChord
+"the worked chord is the chord of points 1 and 2" ch:t_est workedChord ch:n_ear 1 s_elect 2 s_elect_2 chord
 
 ### The same neighbors
 byChord
 "the chord and the arc order every point's neighbors the same way" ch:t_est byChord ch:i_s byArc
+sameOrders
 
 ### Two means
 plain
@@ -91,5 +135,13 @@ plainLength
 onSphere
 "the mean on the sphere is on the sphere" ch:t_est 0.0 ch:n_ear mf:s_phereOff onSphere
 apart
+meanLengths
+insides
+## The leftover arrow at the mean, and each point's distance from it.
+leftover
+"the arrows cancel at the mean on the sphere" ch:t_est 1 ch:i_s 1e-9 > leftover
+fromMean
+quarter
+beyond
 "the arcs are on the sphere, 13 points each" ch:t_est 195 3 ch:i_s s_hape arcs
 "the wire lines are on the sphere" ch:t_est 0.0 ch:n_ear 'm_ax r_/ (mf:s_phereOff parallels) c_at mf:s_phereOff meridians

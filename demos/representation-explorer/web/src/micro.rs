@@ -11,7 +11,7 @@ pub fn core() -> &'static str {
 }
 
 /// Every array the page reads back, with its count.
-pub const PRINTED: [(&str, usize); 56] = [
+pub const PRINTED: [(&str, usize); 58] = [
     ("F", 240),
     ("fy", 120),
     ("Fu", 240),
@@ -37,6 +37,7 @@ pub const PRINTED: [(&str, usize); 56] = [
     ("chord", 39),
     ("arcLength", 1),
     ("chordLength", 1),
+    ("chordFromAngle", 1),
     ("plainMean", 12),
     ("unitMean", 12),
     ("sphereMean", 12),
@@ -56,6 +57,7 @@ pub const PRINTED: [(&str, usize); 56] = [
     ("mapHalf", 288),
     ("mapOne", 288),
     ("mapTwo", 288),
+    ("mapDiffer", 3),
     ("lossFlatRaw", 301),
     ("lossFlatUnit", 301),
     ("lossDirRaw", 301),
@@ -167,6 +169,8 @@ pub struct Explorer {
     pub chord: Vec<P3>,
     pub arc_length: f64,
     pub chord_length: f64,
+    /// The chord from the angle alone, 2 sin(angle / 2).
+    pub chord_from_angle: f64,
     /// Per class of the directions: the plain mean, the plain mean of the unit points, the mean on the sphere; the lengths of the two plain means; the angle between the mean on the sphere and the plain mean put onto it.
     pub plain_mean: Vec<P3>,
     pub unit_mean: Vec<P3>,
@@ -183,6 +187,8 @@ pub struct Explorer {
     pub map_half: Vec<usize>,
     pub map_one: Vec<usize>,
     pub map_two: Vec<usize>,
+    /// How many of the 288 cells differ from the angle's at length 0.5, 1 and 2.
+    pub map_differ: Vec<usize>,
     /// The training loss by step (301 each): flat raw, flat unit, directions raw, directions unit.
     pub losses: Vec<Vec<f64>>,
     pub convergence: Vec<Convergence>,
@@ -259,6 +265,7 @@ pub fn run() -> Result<Explorer, String> {
         chord: rows(v("chord")),
         arc_length: one("arcLength"),
         chord_length: one("chordLength"),
+        chord_from_angle: one("chordFromAngle"),
         plain_mean: rows(v("plainMean")),
         unit_mean: rows(v("unitMean")),
         sphere_mean: rows(v("sphereMean")),
@@ -272,6 +279,7 @@ pub fn run() -> Result<Explorer, String> {
         map_half: ints("mapHalf"),
         map_one: ints("mapOne"),
         map_two: ints("mapTwo"),
+        map_differ: ints("mapDiffer"),
         losses: ["lossFlatRaw", "lossFlatUnit", "lossDirRaw", "lossDirUnit"].iter().map(|n| v(n).to_vec()).collect(),
         convergence: v("convergence").chunks(3).map(|r| Convergence { start: r[0], end: r[1], steps_to_target: r[2] }).collect(),
         distortion: v("distortion").chunks(3).map(|r| Distortion { scale: r[0], mean: r[1], worst: r[2] }).collect(),

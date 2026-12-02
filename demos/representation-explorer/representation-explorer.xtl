@@ -35,10 +35,11 @@ u:s_plit := { (seed, n) -> order := g_rade kt:u_niform (seed, n); h := n d_iv 4;
 ## under the straight-line distance (Learn's k_nn), the held-out
 ## quarter guessed from the rest; the record (the held-out accuracy,
 ## how many held out, the numbers trained, none, and the operations:
-## one distance per held-out point per training point, d each), then
-## the held-out rows and the guesses. For points on the unit sphere
-## the straight line orders neighbors as the angle does (checked
-## below), so on them this is nearest neighbors under the angle.
+## one multiply-add per coordinate, per held-out point per training
+## point), then the held-out rows and the guesses. For points on the
+## unit sphere the straight line orders neighbors as the angle does
+## (checked below), so on them this is nearest neighbors under the
+## angle.
 u:r_un := { (X, y, k, seed) ->
   (train, held) := u:s_plit (seed, f_irst s_hape X)
   guess := (k, train s_elect X, train s_elect y) ml:k_nn held s_elect X
@@ -112,6 +113,9 @@ arc := (1 s_elect Du, 41 s_elect Du) mf:s_phereArc 12
 chord := (1 s_elect Du, 41 s_elect Du) u:s_egment 12
 arcLength := (1 s_elect Du) mf:s_phereDistance 41 s_elect Du
 chordLength := (1 s_elect Du) u:s_traight 41 s_elect Du
+## The chord again from the angle alone, 2 sin(angle / 2), which the
+## chord's length agrees with (checked below).
+chordFromAngle := 2.0 * s_in arcLength / 2.0
 
 # -- a mean in each space
 ## For each class of the directions set, one row per class: the plain
@@ -171,6 +175,9 @@ mapAngle := (k, dTrain s_elect Du, dTrain s_elect dy) ml:k_nn gridS
 mapHalf := (k, dTrain s_elect D, dTrain s_elect dy) ml:k_nn 0.5 * gridS
 mapOne := (k, dTrain s_elect D, dTrain s_elect dy) ml:k_nn gridS
 mapTwo := (k, dTrain s_elect D, dTrain s_elect dy) ml:k_nn 2.0 * gridS
+## How many of the 288 cells the straight line at length 0.5, 1 and 2
+## gives another class than the angle does.
+mapDiffer := ('+ r_/ mapHalf != mapAngle) c_at ('+ r_/ mapOne != mapAngle) c_at '+ r_/ mapTwo != mapAngle
 
 # -- the run: a small classifier on each representation
 ## The same network on both representations of a set: one hidden
@@ -304,6 +311,7 @@ distances
 "the chord's middle is inside the sphere" ch:t_est 1 ch:i_s 0.0 < mf:s_phereOff 7 s_elect chord
 arcLength c_at chordLength
 "the arc is the longer" ch:t_est 1 ch:i_s arcLength > chordLength
+"the chord is 2 sin(angle / 2)" ch:t_est chordLength ch:n_ear chordFromAngle
 
 ### A mean in each space
 plainMean

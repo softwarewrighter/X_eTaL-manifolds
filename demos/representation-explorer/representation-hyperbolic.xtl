@@ -215,6 +215,10 @@ worstPairs := 3 2 r_eshape (u:w_orst spherePairs) c_at (u:w_orst flatPairs) c_at
 u:e_nd := { L -> 2 s_elect (steps + 1) s_elect L }
 u:s_pread := { (a, b, c) -> v := a c_at b c_at c; v c_at ('m_ax r_/ v) - 'm_in r_/ v }
 spreadRows := 3 4 r_eshape (u:s_pread (u:e_nd sphereLog, u:e_nd sphereLog2, u:e_nd sphereLog3)) c_at (u:s_pread (u:e_nd flatLog, u:e_nd flatLog2, u:e_nd flatLog3)) c_at u:s_pread (u:e_nd ballLog, u:e_nd ballLog2, u:e_nd ballLog3)
+## The difference on the first start, the plane's end less the
+## disk's, which the rule in the research questions sets against the
+## disk's spread.
+firstGap := (1 s_elect 2 s_elect spreadRows) - 1 s_elect 3 s_elect spreadRows
 
 # -- a path and a node's neighbors in the disk
 ## In the first start's disk embedding: the geodesic from the root
@@ -281,6 +285,10 @@ u:f_itAt := { K -> K = 1.0 ? (sphereC, sphereLog); K = 0.0 ? (flatC, flatLog); K
 } p_ower (0 r_eshape 0.0, 0 r_eshape 0.0, 1)
 curvature := ((t_ally curvatures) c_at 5) r_eshape curveRows
 curvePoints := (((t_ally curvatures) * n) c_at 3) r_eshape curveFlat
+## How far apart the rows from -1/16 to -1 (the fifth to the seventh)
+## lie: the largest of their mean distortions less the smallest.
+negativeMeans := 2 s_elect_2 4 d_rop 7 t_ake curvature
+negativeSpread := ('m_ax r_/ negativeMeans) - 'm_in r_/ negativeMeans
 
 ## For the page: the sphere's wire lines and the sphere embedding's
 ## map (longitude and latitude, degrees).

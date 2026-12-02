@@ -20,4 +20,32 @@ found: 0.0978
 found: 6 of 6
 found: html: class="numbers comparison"
 found: html: data-aside="mf:s_phereMean"
-cross-reference links: 36, dead: none
+symbol: p and q, explained as "Two points p and q on the unit sphere, each three numbers with sum of squares 1"
+symbol: sqrt((p1 - q1)^2 + (p2 - q2)^2 + (p3 - q3)^2), explained as "The chord is the straight line between them"
+symbol: 2 atan2(|p - q|, |p + q|), explained as "the length of the difference and the length of the sum are the two legs of a right triangle"
+symbol: atan2(y, x), explained as "is the angle of the arrow to the point (x, y), the arctangent of y / x made to work in every quarter of the plane"
+symbol: radians, explained as "in radians (a quarter turn is 1.57)"
+symbol: chord = 2 sin(arc / 2), explained as "a longer arc is a longer chord every time, and that is why the two rank neighbors alike"
+symbol: 2 sin(arc / 2), explained as "is the chord again, computed from the great circle"
+symbol: (p + q + ...) / 6, explained as "is the average coordinate by coordinate"
+symbol: m, explained as "is the point m on the sphere whose summed squared arcs to the six points is least"
+symbol: x, explained as "A point here is three numbers, a place in a room"
+symbol: length, explained as "how far inside is 1 minus its length"
+symbol: e-16, explained as "zero, to the rounding of the arithmetic"
+symbol: latitude 90, explained as "each point by its longitude and latitude (the program's, in degrees)"
+symbol: s_phereDistances, explained as "s_phereDistances for the great circles"
+symbol: u:c_hords, explained as "u:c_hords for the chords"
+symbol: s_phereMean, explained as "s_phereMean for the mean on the sphere"
+symbol: s_phereProject, explained as "s_phereProject to put a point onto the sphere"
+symbol: workedChord, explained as "Every number here is printed by the program"
+symbol: mf, explained as "giving it a short name of its choice, here mf"
+cross-reference links: 41, dead: none
+controls: 1 groups of buttons, 4 glossary words
+control: the pair of points to read: 1 and 2 / 1 and 3 / 1 and 4 / 1 and 5 / 1 and 6 / 2 and 3 / 2 and 4 / 2 and 5 / 2 and 6 / 3 and 4 / 3 and 5 / 3 and 6 / 4 and 5 / 4 and 6 / 5 and 6
+keyboard: Tab reached 20 of 20 buttons and turning views
+keyboard: Enter on "1 and 3": pressed, the page changed
+keyboard: Enter on the first glossary word: opened
+keyboard: an arrow key on the turning view turned it
+touch: a tap on "1 and 2": pressed
+touch: a tap on the second glossary word: opened
+walk: ok

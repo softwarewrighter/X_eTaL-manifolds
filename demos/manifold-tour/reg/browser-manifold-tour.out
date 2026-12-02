@@ -24,4 +24,36 @@ found: turned 308 degrees round and 20 degrees toward you
 found: html: class="wire"
 found: html: class="geo"
 found: html: class="numbers comparison"
+symbol: (p1, p2, p3), explained as "between two points p and q, each a list of numbers"
+symbol: p1 - q1, explained as "take each difference p1 - q1, p2 - q2, p3 - q3, square it, add the three squares, and take the square root"
+symbol: 2 atan2(|p - q|, |p + q|), explained as "the length of the difference p - q and the length of the sum p + q are two sides of a right triangle whose angle is half the one wanted"
+symbol: atan2, explained as "atan2 gives that half-angle from the two sides"
+symbol: radians, explained as "the angle between them at the middle, in radians"
+symbol: (t cos t, h, t sin t), explained as "t is how far round the spiral and how far from the axis at once, h how far up"
+symbol: (t sqrt(1 + t squared) + asinh t) / 2, explained as "The length along the spiral from the middle to t is"
+symbol: sqrt(1 + t squared), explained as "the integral of the spiral's speed"
+symbol: (-p) (+) q = ((1 + 2 u.v + |v|^2) u + (1 - |u|^2) v) / (1 + 2 u.v + |u|^2 |v|^2), explained as "where seeing q from p is the disk's own addition"
+symbol: u = -p and v = q, explained as "the length of q seen from p"
+symbol: 2 atanh, explained as "near the middle this is twice the plain distance and toward the rim it grows without bound"
+symbol: u round the hole, explained as "Its map is a square of two angles, u round the hole and v round the tube"
+symbol: v = 0, explained as "v round the tube: 0 is the outer ring (orange), 180 the inner (green)"
+symbol: 2 pi (R + r) and 2 pi (R - r), explained as "R from the middle of the hole to the middle of the tube, r the tube's"
+symbol: p, q near it, explained as "Three points are placed by their longitude and latitude in degrees"
+symbol: Three points: a, then b, explained as "then c one full turn farther round at the same height"
+symbol: t and h are the inputs, explained as "along is computed"
+symbol: s and t near the rim, explained as "s' and t' the same two drawn in toward the middle"
+symbol: x on paper, explained as "The disk's ruler is laid along a diameter"
+symbol: 2 pi, explained as "the angle in radians: along the circle, distance is length on this line"
+symbol: H1, explained as "the geometry that matches the data's structure helps"
+symbol: workedDiff, explained as "Every number below is printed by the program"
+symbol: asinh, explained as "asinh is the inverse of the hyperbolic sine"
+symbol: atanh, explained as "atanh is the inverse of the hyperbolic tangent"
+symbol: u.v, explained as "u.v the dot product (the sum of the products of matching coordinates)"
+symbol: R + r, explained as "With R the distance from the middle of the hole to the middle of the tube and r the tube's radius"
 cross-reference links: 43, dead: none
+controls: 0 groups of buttons, 23 glossary words
+keyboard: Tab reached 27 of 27 buttons and turning views
+keyboard: Enter on the first glossary word: opened
+keyboard: an arrow key on the turning view turned it
+touch: a tap on the second glossary word: opened
+walk: ok

@@ -6,6 +6,27 @@ one row per run, every number from a reg-rs baseline of the demo named
 more and helped nothing (plan, principle 3). Begun by step
 experiment-kit with the baseline row; the explorers add theirs.
 
+## The verdicts at a glance
+
+Each hypothesis's test, what counts for and against it and what is
+held equal were written in `docs/research-questions.md` before its
+first run; the sections below give the tables. Everything is at toy
+scale (tens to hundreds of points, at most a few hundred weights, one
+to three seeds): nothing here says what happens in a large model.
+
+| Question | Verdict in plain words | Null results | Reproduce |
+| -------- | ---------------------- | ------------ | --------- |
+| H1: a geometry matching the data's structure helps a representation | Partly. On the clusters the matching flat space scores higher and the crossed sphere costs (for H1). On the directions the sphere gains one held-out point of 40 under nearest neighbors (within one point) and ties under a network (against, by the rule). On the tree the Poincare disk keeps distances with the least distortion on every start, but within the spread over starts of the plane (against, by the letter of the rule). | the directions under a network; the tree's distortion margin against the plane | `just run baseline-knn`; `just run representation-explorer` and `just run representation-explorer representation-hyperbolic.xtl` (presets `presets/*.txt`) |
+| Optimization (the area's question: does the metric of a step change the path and the cost?) | Yes on the path and the step count, on one fixed loss and on a small model with one input badly scaled; no in multiplies on well-scaled data, where the natural step's fewer steps cost more in all. | the natural step and the diagonal on clean data | `just run optimization-explorer` and `... optimization-training.xtl` (`presets/metrics.txt`, `presets/training.txt`) |
+| H2: a constraint on a transformation keeps a deep network stable | First half holds: free mixing's gain grows with depth (272 at 32 layers) while doubly stochastic and orthogonal stay within [0.5, 2]. Second half holds against free mixing (which stopped training at 16 and 32 layers) and is open against the plain residual: no constraint differed beyond the seeds' range but the orthogonal stack's accuracy at 8 layers, by one point of 18. | the constraints against the plain residual at this scale | `just run mhc-explorer`; `just run mhc-explorer mhc-depth.xtl` (records `data/`, remade by `just train mhc-explorer`) |
+| Dynamics (the area's question: does the kind of field, and how it is stepped, decide whether a state settles?) | Yes for these linear fields and this game: a field from a loss has no curl and a zero loop sum and its plain steps settle; the rotation and the two-player game, stepped plainly, spiral out; taking turns stays bounded, a look-ahead step settles. A learned field held to the sphere keeps every state on it at 1.3 times the multiplies, with the same held-out accuracy as a flat one. | holding a learned flow to the sphere, for accuracy | `just run dynamics-explorer`; `just run dynamics-explorer dynamics-flows.xtl` (records `data/`, remade by `just train dynamics-explorer`) |
+| H3: geometry learned with the model | Not tested in this saga. What the explorers suggest for it is in its section. | | |
+
+Every command reproduces its numbers exactly: the programs are
+deterministic (fixed seeds, presets as data), the reg-rs baselines
+pin their output, and the two demos with offline trainings check their
+records by training again.
+
 ## H1: a geometry that matches the data's structure helps a representation
 
 The three data sets of the kit (`libs/Kit`), split the same seeded way
@@ -363,4 +384,13 @@ Dupont, Doucet and Teh's (2019): a flow's paths cannot cross.
 
 ## H3: geometry learned with the model
 
-No rows yet (Saga 2).
+No rows yet: no geometry was learned with a model in the first
+saga. What the explorers suggest for a test of it (a conjecture, not
+a measurement): the optimization explorer's model paid for its metric
+only when the data were badly scaled, so a learned metric is to be
+judged against a fixed rescaling of the inputs first; representation
+explorer's control of curvature (the tree's distortion lowest near
+-1/4, within the spread of starts from -1/16 to -1) gives a learned
+curvature its baseline: it should land in that band, and its accuracy
+be compared, since a matching distortion did not decide accuracy
+there.

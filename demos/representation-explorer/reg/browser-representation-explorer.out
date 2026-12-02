@@ -31,4 +31,48 @@ found: Curvature as a control
 found: H1: three data sets by three spaces
 found: html: data-aside="mf:b_allDistances"
 found: html: data-aside="ml:l_ogistic"
-cross-reference links: 101, dead: none
+symbol: p_i, explained as "For two points p and q with coordinates p_i and q_i"
+symbol: sqrt(sum of (p_i - q_i)^2), explained as "the straight line is"
+symbol: p . q / (|p| |q|), explained as "The cosine of the angle between them is"
+symbol: |p|, explained as "their lengths |p| and |q| are the straight line from the origin to each"
+symbol: pi / 2, explained as "a quarter turn is pi / 2, about 1.57"
+symbol: k, explained as "the label most of its k nearest training points have"
+symbol: 2 atan2 of |u - v| and |u + v|, explained as "where atan2 of a and b is the angle whose tangent is a / b"
+symbol: p + t (q - p), explained as "In the flat space the shortest path from p to q is the segment"
+symbol: 2 sin(angle / 2), explained as "the chord between the same two points, straight through the inside"
+symbol: 2 / (1 - r^2), explained as "measured so that a step near the rim counts for far more than the same step near the middle"
+symbol: 2 pi sinh L, explained as "a circle of radius L has length"
+symbol: sinh x = (e^x - e^-x) / 2, explained as "which grows like e^x / 2"
+symbol: tanh x = sinh x / cosh x, explained as "between -1 and 1; asinh, acosh and atanh undo them"
+symbol: h = tanh(x W1), explained as "With x a point's coordinates, W1 a 3 by 8 (or 4 by 8) matrix whose last row is a bias"
+symbol: z = h W2, explained as "the probabilities are softmax(z), each exp(z_c) over their sum"
+symbol: (loss(w + h) - loss(w - h)) / 2h, explained as "at five weights, h = 0.00001"
+symbol: d(u, v) = 2 asinh(|u - v| / sqrt((1 - |u|^2) (1 - |v|^2))), explained as "For two points u and v inside the unit disk, with |u - v| the plain distance between them"
+symbol: acosh(1 + 2 |u - v|^2 / ((1 - |u|^2) (1 - |v|^2))), explained as "the form Nickel and Kiela write"
+symbol: 2 atanh r, explained as "From the middle to a point at plain radius r it is"
+symbol: u (+) v, explained as "Mobius addition, the disk's own way of adding"
+symbol: (E / D - 1)^2, explained as "E the distance along the space and D the tree's"
+symbol: |E / D - 1|, explained as "The mean distortion (the mean of"
+symbol: W_ij, explained as "The gradient by the distances is a matrix W"
+symbol: (1 - |P_i|^2)^2 / 4, explained as "the metric's correction, which makes a step near the rim small"
+symbol: P - lr G, explained as "with G the gradient by the points and lr the learning rate (how far each step goes)"
+symbol: cos(t) P + sin(t) G / t, explained as "with t = lr |G|, which stays on the sphere"
+symbol: tanh(lambda |v| / 2) v / |v|, explained as "with v = -lr G and lambda = 2 / (1 - |P|^2), which stays inside"
+symbol: K, explained as "A sphere of curvature K > 0 is the unit sphere with every length times its radius 1 / sqrt K"
+symbol: lr sqrt |K|, explained as "the scaling of the distances up and of the coordinates down cancel in the gradient"
+symbol: 2^L, explained as "Level L of a tree of branching 2 has 2^L nodes, every one L edges from the root"
+symbol: tanh(L / 2), explained as "L measured along the disk, as the table above measures it: plain radius"
+symbol: z = |u - v| / sqrt((1 - |u|^2) (1 - |v|^2)), explained as "u and v, worked in full"
+cross-reference links: 103, dead: none
+controls: 4 groups of buttons, 28 glossary words
+control: the distance for the flat clusters: flat: the straight line / the sphere: the angle
+control: the representation of the directions: flat: the straight line / the sphere: the angle
+control: the distance the map's boundary is drawn under: the angle / the straight line, at length 0.5 / the straight line, at length 1 / the straight line, at length 2
+control: the curvature the fit is shown at: 1 / 0.25 / 0.0625 / 0 / -0.0625 / -0.25 / -1 / -4
+keyboard: Tab reached 47 of 47 buttons and turning views
+keyboard: Enter on "the sphere: the angle": pressed, the page changed
+keyboard: Enter on the first glossary word: opened
+keyboard: an arrow key on the turning view turned it
+touch: a tap on "1": pressed
+touch: a tap on the second glossary word: opened
+walk: ok

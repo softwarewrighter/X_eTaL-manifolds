@@ -60,6 +60,8 @@ fn the_comparisons_hold_on_the_numbers() {
     assert!(o.gradient_gap < 1e-8 && o.quotient_gap < 1e-8);
     assert!((o.plain_first.eta - o.plain_first.dot / o.plain_first.den).abs() < 1e-12 && o.start_parts[0] + o.start_parts[1] == 2.0 * o.plain.loss[0]);
     assert!(o.contraction[0] > o.contraction[1] && o.contraction[1] > 0.0 && o.contraction[0] < 1.0);
+    // The counts the factors predict, which the page sets beside the measured ones: the flat step's and the exact step's, each within three.
+    assert!((o.predicted[0] - o.climbs[2].record[2]).abs() < 3.0 && (o.predicted[1] - o.climbs[0].record[2]).abs() < 3.0);
     // The climbs: every point on the sphere, all three within the tolerance at the end, the flat step off the sphere.
     let on = |q: &[f64; 3]| ((q[0] * q[0] + q[1] * q[1] + q[2] * q[2]).sqrt() - 1.0).abs() < 1e-9;
     assert_eq!(WAYS.len(), o.climbs.len());
