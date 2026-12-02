@@ -1,0 +1,1 @@
+papers.md: candidate papers for Sagas 4 and 5, abstracts only; plan.md: Saga 4 readings, Saga 5 readings before platos-transfer, a Grassmann measure proposed for H4 (an open question); step platos-transfer's prompt extended

@@ -1,0 +1,1 @@
+Record the Grassmann and shared-representation candidate papers (docs/papers.md) and the proposed Grassmann measure for H4 (docs/plan.md), docs only (the user, 2026-12-02).
