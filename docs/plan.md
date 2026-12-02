@@ -559,8 +559,9 @@ runs them.
   Converges in the Platonic Representation Hypothesis? Structure over
   Geometry" (arXiv 2609.27252, with its critique 2610.20286) bears on
   part 2's mutual k-nearest neighbors.
-- Proposed 2026-12-02, for the user to decide before part 2 runs (an
-  open question below): a Grassmann measure beside the rotation. Each
+- Decided 2026-12-02 (the user approved it, before part 2 runs; H4's
+  measures in `docs/research-questions.md` now include it): a
+  Grassmann measure beside the rotation. Each
   network's centered keys, one column per hidden unit, span a subspace
   of the space of facts (24 dimensions here), whatever the hidden
   width; the principal angles between the two spans are the
@@ -571,8 +572,9 @@ runs them.
   H4 claims), and a single scale on top (what transfers facts in the
   post). Spans that agree while Procrustes fails would mean a general
   linear relation, part 1's constructed case, measured on trained
-  networks. If taken, it is added to H4's measures in
-  `docs/research-questions.md` before part 2 runs, never after.
+  networks. Measured over all 24 facts' undamaged keys (over the 18
+  fitted, spans of 10 and 12 dimensions would be forced to share at
+  least 5), against the random-key control's angles as chance.
 
 Deferred, and the reason a repository of its own may follow: real
 models' activations (paired subject-token activations exported with
@@ -583,13 +585,8 @@ X_eTaL-gpu, not here.
 
 ## Open questions (for the user)
 
-- Saga 5, before step platos-transfer: add the Grassmann measure
-  (principal angles between the two networks' key spans in the space
-  of facts, the canonical correlations) to H4's measures? Proposed
-  2026-12-02 in Saga 5's section; it separates "the same span" from
-  "related by a rotation" on trained networks.
-
-Each saga's planning step and step lab-review put new ones here. Carried from the first saga's review (step lab-review,
+None at the moment (the Grassmann measure for H4, asked 2026-12-02,
+was approved the same day and is in H4). Each saga's planning step and step lab-review put new ones here. Carried from the first saga's review (step lab-review,
 for the next saga's planning, not questions yet): Mixing's stack
 against X_eTaL-ML's Hyper-Connections library (GM11; rebase on it or
 say why not, before Saga 3); the cold readings' findings listed but not

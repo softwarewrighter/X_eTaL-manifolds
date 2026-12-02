@@ -225,6 +225,29 @@ training pairs and on held-out pairs; the orthogonality error of the
 map; for the rank sweep, recovery against k; cost (multiplies to fit
 and to apply).
 
+**The Grassmann measure** (added 2026-12-02 by the user's decision,
+before any run of part 2: `plan.md`, Saga 5). Each network's centered
+keys for all 24 facts, before the damage, one column per hidden unit,
+span a subspace of the space of facts (of dimension at most 23 once
+centered: at most 10 and 12 here, whatever the widths). The principal
+angles between the two spans are measured: orthonormal bases of each
+(left singular vectors by `mx:s_vd`, cut to the numerical rank, ask
+GL10's workaround) and the singular values of one basis turned onto
+the other, which are the angles' cosines and the canonical
+correlations CCA reports; reported whole, with the Grassmann distance
+(the norm of the angles), for each seed, the same for each control
+(random keys of the same widths, shuffled pairs: the facts of one
+network permuted). It reads three nested levels: the same span
+(necessary for the claim, and what any invertible linear map between
+the networks also gives), matching bases (the rotation claimed) and
+one scale (what carries facts). Two cautions written before the run:
+spans of dimensions p and q in n dimensions always share p + q - n
+directions, which is why all 24 facts are used and not the 18 fitted
+(10 + 12 dimensions in 17 would share at least 5); and two random
+spans of these sizes are far from orthogonal, so only agreement
+beyond the random-key control's counts, never a cosine near 1 by
+itself.
+
 **Counts for H4.** Across the seeds, the rotation's recovery is above
 every control's by more than the controls' spread (random rotations,
 shuffled pairs and random keys at chance or near 0), on held-out
@@ -235,7 +258,12 @@ of the fit.
 spread on held-out facts; or it holds only for facts whose answers
 were in the fit (then the map carries answers, not representations);
 or it needs the affine map, ridge, while the rotation fails (then
-the relation is linear but not a rotation and a scale).
+the relation is linear but not a rotation and a scale; the Grassmann
+measure then shows the spans agreeing beyond the controls while the
+rotation does not carry facts); or the spans agree no better than the
+random-key control's (then no linear map carries the representation,
+and any recovery the rotation shows is the construction's, not
+shared geometry).
 
 **Leaves it open.** The rotation recovers some facts but ridge or the
 least-squares scale recovers clearly more (the post's finding was the
