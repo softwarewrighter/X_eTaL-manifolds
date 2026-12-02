@@ -13,6 +13,7 @@ archive), `pin` a move of the X_eTaL-ML or X_eTaL-libraries pin.
 
 ## 2026-12-02
 
+- `plan` Saga 5 planned (step platos-planning): `docs/platos-key-plan.md`; H4 written in `docs/research-questions.md` before any run; the post's linked prior work read at source in `docs/papers.md` (the platonic representation hypothesis, CKA, key-value memories, ROME, recall, linear maps between languages, Wasserstein Procrustes, hidden knowledge, transferred interventions) and the post's scale settled (recipient over donor, as in `docs/platos-key.org`); the document checked at the pin (runs and lints unchanged, (5, 5) at seed 1: no pin move); the user's choices: the document's own network and its size, five seeds; asks GL10, GL11, GM12, GM13
 - `chore` saga geometry-lab archived; saga platos-key created from docs/plan.md, its planning step first
 - `chore` saga step lab-review closed, saga geometry-lab complete
 - `demo` the release's review (step lab-review): every live page read cold from its rendered text alone, about 120 findings, each fixed or listed in the new `docs/review.md`; every number a page had computed in Rust for a finding is now printed by its program (sphere-hello's chord and worked chord, baseline-knn's worst pair and one held-out point worked in full, representation-explorer's chord, map counts and gaps, optimization-explorer's predicted step counts); figures that are formulas marked analytical; the later pages presented as live on every page; verdict words, overclaims and process words removed

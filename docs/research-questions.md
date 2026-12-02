@@ -7,7 +7,7 @@ The one question every demo serves (docs/plan.md):
 > learns and performs inference?
 
 Five research areas carve it up; three hypotheses, H1 to H3, are what
-the first release tests. For each hypothesis, before any run: the
+the first release tests, and a fourth, H4, Saga 5's. For each hypothesis, before any run: the
 experiment, the data, the choices compared, the measures, the budget
 held equal, and what result counts for it, against it, or leaves it
 open (plan, principle 3: a null result is a result). The experiment
@@ -173,6 +173,75 @@ bought nothing a choice would not have).
 **Leaves it open.** The learned c wins on loss and the distortion also
 improves: H3's first half holds and its second (the deception) is not
 seen on this data.
+
+## H4: independently trained models share a representation up to a rotation and a scale
+
+Written 2026-12-02, before any run of the demo (step platos-planning
+of Saga 5), from the Hazy Research post "Plato's Key" (read at
+source, `docs/papers.md`) and the user's literate experiment
+`docs/platos-key.org`, whose one run (seed 1: five damaged facts,
+five recovered) is the starting point and is not counted for or
+against H4: it was seen before this was written.
+
+**Claim.** Two small networks trained independently on the same facts
+(different seeds, different hidden widths) build hidden
+representations (keys: the first layer's output for each fact) that
+are related, closely enough to carry facts across, by a rotation and
+one scale fitted on paired training facts (orthogonal Procrustes on
+centered keys). A fact the recipient answers correctly whose key has
+been damaged is answered correctly again when the donor's key for it,
+mapped by that rotation and scale, is put in its place, with the
+recipient's later weights unchanged. This is the post's claim at toy
+scale; the toy tests the mechanism, not the post's numbers.
+
+**Experiment** (Saga 5, demos/platos-key, part 2; part 1 checks the
+fitting itself on constructed data with known answers). The
+document's facts (one-hot subjects, 12 answers), two two-layer
+networks of hidden widths 10 and 12, trained to the same budget;
+facts split by fact into train (the pairs the map is fitted on),
+validation and test, and a second split holding out whole answers
+(classes) as well; the recipient's keys damaged for the test facts as
+the document does it (its first-layer weights for those facts
+replaced by random values, the later weights kept).
+
+**Compared, on the same keys, splits, seeds and budget.** The rotation
+and scale (Procrustes, by the SVD); ridge regression, an affine map
+(plain and rescaled to the recipient's spread); the rotation with a
+least-squares scale; the rotation inside the top k principal
+components, k swept; no alignment (the donor's keys as they are,
+where the widths allow, and otherwise padded).
+
+**Controls.** The self-swap, the recipient's own undamaged key, as the
+reference (the most the map could restore); random rotations and
+shuffled pairs (the map fitted on mismatched facts); random keys of
+the recipient's spread; five seeds of the whole pipeline (data split,
+both initializations, the damage).
+
+**Measures.** Recovery: of the test facts the recipient answered
+correctly before the damage and wrongly after it, the share answered
+correctly through the mapped key (hits over count; undefined when the
+count is 0, reported as such); per fact; the fit's residual on the
+training pairs and on held-out pairs; the orthogonality error of the
+map; for the rank sweep, recovery against k; cost (multiplies to fit
+and to apply).
+
+**Counts for H4.** Across the seeds, the rotation's recovery is above
+every control's by more than the controls' spread (random rotations,
+shuffled pairs and random keys at chance or near 0), on held-out
+facts; and it holds, possibly lower, when whole answers are held out
+of the fit.
+
+**Counts against H4.** The rotation's recovery is within the controls'
+spread on held-out facts; or it holds only for facts whose answers
+were in the fit (then the map carries answers, not representations);
+or it needs the affine map, ridge, while the rotation fails (then
+the relation is linear but not a rotation and a scale).
+
+**Leaves it open.** The rotation recovers some facts but ridge or the
+least-squares scale recovers clearly more (the post's finding was the
+reverse); recovery varies so much over seeds that five cannot settle
+it; or every map recovers everything (the toy is too easy to tell the
+maps apart, and a harder construction is the next step).
 
 ## The experiment schema
 

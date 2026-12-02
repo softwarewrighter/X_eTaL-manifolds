@@ -201,6 +201,7 @@ Stated in full, with measures and what would count against each, in
 | H1 | Geometry matching: a representation space whose geometry matches the structure of the task can improve learning efficiency or generalization | Euclidean, spherical and hyperbolic embeddings on flat, directional and hierarchical data, at equal dimension and budget | 1 |
 | H2 | Geometric constraints: constraining a network's transformations can improve numerical stability and the propagation of information | plain residual, unconstrained, doubly stochastic and orthogonal mixing in small residual networks of growing depth | 1 |
 | H3 | Adaptive geometry: learning geometric properties jointly with the model's parameters can beat a fixed geometry on heterogeneous tasks | fixed, trainable and mixed curvature on the same data; task loss set against geometric distortion | 2 |
+| H4 | Shared geometry: independently trained models build representations related by a rotation and a scale closely enough to carry facts across (the Plato's Key post, at toy scale) | Procrustes against ridge, a least-squares scale, a PCA subspace and no alignment, with self-swap, random and shuffled controls, five seeds, held-out facts and answers | 5 |
 
 ## The demo portfolio
 
@@ -524,6 +525,14 @@ runs them.
   epochs each, about 50 seconds on a debug build) is done offline and
   replayed on the page, as dynamics-explorer's part 2 does; the page
   shows the actual matrices and measurements, never simulated ones.
+- Planned at step platos-planning (2026-12-02), in
+  `docs/platos-key-plan.md`: the document runs and lints at the pin
+  unchanged (no pin move); the post's scale is the recipient's spread
+  over the donor's, as in the document; the user chose the document's
+  own network and training step over Net, and the document's size
+  run for five seeds; H4 written before any run; asks GL10, GL11 (the
+  SVD cut to its rank, Procrustes), GM12 (ridge) and GM13 (Net's
+  hidden layer and a plain step).
 - Steps, settled by the planning step with the user: a planning step
   (the sources read, H4 and what would count against it written, the
   asks, `docs/platos-key-plan.md`); the demo's part 1, exact alignment

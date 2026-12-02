@@ -1,6 +1,6 @@
 number = 1
 slug = "platos-planning"
-status = "pending"
+status = "in-progress"
 description = "Step platos-planning (docs/plan.md, Saga 5 platos-key; the user, 2026-12-02: ..."
 role = "production"
 context_files = []

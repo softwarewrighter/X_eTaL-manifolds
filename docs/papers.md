@@ -744,8 +744,8 @@ search on arXiv only: others may have been missed.
 ## Sources for Saga 5, platos-key
 
 Named by the user's literate experiment `docs/platos-key.org`
-(2026-12-02). The post is read at source; the prior work it links is
-not yet read, and is for the saga's planning step (rule 7).
+(2026-12-02). The post and the prior work it links are read at source
+(rule 7), each at the depth its row says.
 
 - **Plato's Key.** Cheng, Liu, Yau, Re. Hazy Research blog,
   2026-11-25, https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key.
@@ -781,17 +781,64 @@ not yet read, and is for the saga's planning step (rule 7).
   relation; 1,463 of 2,600 misses qualify, rotated donor keys recover
   267 (18%), no control more than 1.1%. The claim is hedged as
   functional evidence for the platonic representation hypothesis, the
-  dark-memory result a proof of concept, factual recall only. To
-  check at the planning step: the scale is reported as the donor's
-  norm over the recipient's, the inverse of the user's document and
-  of what maps the donor's spread onto the recipient's.
-- Prior work the post links, not yet read: the platonic
-  representation hypothesis (arXiv 2405.07987), geometric similarity
-  of separately trained networks (1905.00414), feed-forward layers as
-  key-value memories (2012.14913), keys (2202.05262), values
-  (2304.14767), ridge maps (1309.4168), the trained MLP map
-  (2503.04429), Wasserstein Procrustes (1805.11222), dark memories
-  (2503.15299); titles and authors to be read from their pages.
+  dark-memory result a proof of concept, factual recall only. The
+  scale is the recipient's spread over the donor's, s = |Z~_B|_F /
+  |Z~_A|_F (checked in the equation's layout and its label, step
+  platos-planning: a plain text scrape reads the fraction upside down),
+  as in the user's document; the post adds that rescaling makes ridge
+  competitive while a least-squares scale never helps, since
+  "least-squares fits underestimate" the recipient's usual scale.
+
+Prior work the post links, read 2026-12-02 (step platos-planning, by
+an agent, at the depth each row says):
+
+- **The Platonic Representation Hypothesis.** Huh, Cheung, Wang,
+  Isola. arXiv 2405.07987 (2024). **Paper read** (main text and
+  appendix A). The claim: networks trained on different objectives,
+  data and modalities converge toward a shared statistical model of
+  reality in their representations. Measured by mutual k-nearest
+  neighbors (the share of each item's k nearest neighbors, k = 10,
+  that two models agree on), not by a map; stronger models align more.
+  Stated limits: scores stay low (about 0.16 across modalities), the
+  formal argument covers only bijective observations, the metrics are
+  debated. It fits no rotation: the post tests the hypothesis by
+  function, H4 here at toy scale.
+- **Similarity of Neural Network Representations Revisited.**
+  Kornblith, Norouzi, Lee, Hinton. arXiv 1905.00414 (ICML 2019).
+  **Paper read.** A similarity index should be unchanged by rotations
+  and one scale but not by every invertible linear map (exactly the
+  rotation and scale's freedom); linear CKA; networks differing only
+  in their start match layer for layer by CKA 99.3% of the time.
+- **Transformer Feed-Forward Layers Are Key-Value Memories.** Geva,
+  Schuster, Berant, Levy. arXiv 2012.14913 (EMNLP 2021). **Abstract
+  only.** Why the transported vector is called a key.
+- **Locating and Editing Factual Associations in GPT.** Meng, Bau,
+  Andonian, Belinkov. arXiv 2202.05262 (NeurIPS 2022). **Abstract
+  only.** Middle-layer MLPs at the subject's last token carry the
+  fact: where the post takes its keys.
+- **Dissecting Recall of Factual Associations in Auto-Regressive
+  Language Models.** Geva, Bastings, Filippova, Globerson. arXiv
+  2304.14767 (EMNLP 2023). **Abstract only.** Recall in three
+  stages, the later layers reading the attribute out of the subject's
+  state: why a swapped key brings the recipient's own answer.
+- **Exploiting Similarities among Languages for Machine Translation.**
+  Mikolov, Le, Sutskever. arXiv 1309.4168 (2013). **Paper read.** A
+  plain linear map between word spaces fitted on a seed dictionary;
+  the post's ridge baseline.
+- **Unsupervised Alignment of Embeddings with Wasserstein
+  Procrustes.** Grave, Joulin, Berthet. arXiv 1805.11222. **Paper
+  read.** Procrustes in closed form (U V' from the SVD), and its
+  version without pairs, the matching found with the rotation; the
+  post's no-pairs baseline (87% of the rotation). Not planned here.
+- **Inside-Out: Hidden Factual Knowledge in LLMs.** Gekhman, Ben
+  David, Orgad, et al. arXiv 2503.15299 (COLM 2025). **Abstract
+  only.** Models hold more facts than they say (about 40% more by
+  probes): the post's dark memories.
+- **Activation Space Interventions Can Be Transferred Between Large
+  Language Models.** Oozeer, Nathawani, Prakash, et al. arXiv
+  2503.04429 (ICML 2025). **Main text partly read.** A trained
+  autoencoder map between models' activations, reported better than
+  an affine one: the opposite of the post's finding for rotations.
 - **Plato's Key Verification** (a Google Gemini conversation, the
   user's PDF of 2026-12-01, 32 pages; not tracked here). **Read in
   full** (2026-12-02): not a source but the starting point of

@@ -1,7 +1,7 @@
 number = 3
 slug = "platos-transfer"
 status = "pending"
-description = "Step platos-transfer (docs/platos-key-plan.md; H4). Build demos/platos-key pa..."
+description = "Step platos-transfer (docs/platos-key-plan.md, part 2; H4 in docs/research-qu..."
 role = "production"
 context_files = []
 created_at = "2026-12-02T01:01:12"
