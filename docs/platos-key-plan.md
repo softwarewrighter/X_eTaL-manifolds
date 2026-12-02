@@ -109,6 +109,13 @@ The document's experiment with H4's comparison and controls:
   recovery against rank, the keys of both networks in a common view
   after the map; the null results stated (rule 5).
 
+Before this step (2026-12-02): the displacement-geometry and
+structure-over-geometry papers are read at source (`docs/papers.md`,
+"Candidates for Sagas 4 and 5"), and the user decides on the proposed
+Grassmann measure (`plan.md`, Saga 5 and the open questions):
+principal angles between the two networks' key spans in the space of
+facts, which would be added to H4's measures before this step runs.
+
 ### Review (step platos-review)
 
 The page read cold, `docs/experiments.md`'s H4 section with the

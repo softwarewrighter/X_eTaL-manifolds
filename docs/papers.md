@@ -853,6 +853,104 @@ an agent, at the depth each row says):
   is the valid code). Its numbers are to
   be checked against the post before any is repeated as the post's.
 
+## Candidates for Sagas 4 and 5: subspaces and shared representations
+
+Found 2026-12-02 by an agent asked which paper about Grassmann
+manifolds is closest to this repository, starting from a chatbot's
+list the user pasted (chatbot citations are unverified until each is
+looked up: two of its machine-learning papers were confirmed, the
+rest not checked). Each row was checked on the web that day, from the
+search results and the paper's abstract or publisher page only:
+**abstract** in the catalog's terms, none read at source yet. Nothing
+is built on them until they are (rule 7); each row says which step
+reads it.
+
+### Grassmann geometry, for Saga 4
+
+- **A Grassmann manifold handbook: basic geometry and computational
+  aspects.** Thomas Bendokat, Ralf Zimmermann, P.-A. Absil. Advances
+  in Computational Mathematics 50, article 6 (online 2024-01-05; a
+  correction, doi 10.1007/s10444-024-10115-w, March 2024); arXiv
+  2011.13699 (v1 November 2020, v3 November 2023).
+  <https://doi.org/10.1007/s10444-023-10090-8>,
+  <https://arxiv.org/abs/2011.13699>. **Abstract.** The Grassmannian
+  as orthogonal projectors and as a quotient of the orthogonal group;
+  the computations matrix algorithms need: exponential and logarithm
+  maps (a modified algorithm for the logarithm), geodesics, parallel
+  transport in the projector view, the exponential's derivative.
+  Here: the formulas of Saga 4's first demo (PCA as descent on the
+  Grassmann manifold, principal angles to the true subspace), to be
+  read at source at that saga's planning step, beside Absil and
+  Boumal (whose conventions it follows).
+- **The Geometry of Algorithms with Orthogonality Constraints.** Alan
+  Edelman, Tomas A. Arias, Steven T. Smith. SIAM Journal on Matrix
+  Analysis and Applications 20(2):303-353, 1998; doi
+  10.1137/S0895479895290954; arXiv physics/9806030.
+  <https://arxiv.org/abs/physics/9806030>. **Abstract.** Newton and
+  conjugate-gradient methods on the Stiefel and Grassmann manifolds,
+  for the symmetric eigenvalue problem among others. Here: the
+  algorithms behind "PCA as descent", read at source at Saga 4's
+  planning step.
+- **Attention Is Not What You Need: Grassmann Flows as an
+  Attention-Free Alternative for Sequence Modeling.** Zhang Chong.
+  arXiv 2512.19428 (2025-12-22). <https://arxiv.org/abs/2512.19428>.
+  **Abstract.** A sequence model with no attention weights: the hidden
+  state moves as low-rank subspaces deformed across layers and local
+  windows; models of 13 to 18 million parameters reach Wikitext-2
+  perplexities within about 10 to 15 percent of size-matched
+  Transformers. A single-author preprint. Here: a candidate for Saga
+  4's later demos at toy scale (the one paper where a hidden state is
+  a moving subspace); not planned.
+- **On the Latent Information Geometry of the Grassmann Manifold.**
+  Lorenzo Cazzella, Soren Hauberg, Georgios Arvanitidis, Matteo
+  Matteucci. AISTATS 2026, PMLR 300:1306-1314.
+  <https://proceedings.mlr.press/v300/cazzella26a.html>. **Abstract.**
+  Generative models whose outputs are subspaces, with a matrix Bingham
+  likelihood; the Fisher-Rao metric pulled back to the latent space;
+  tested on vehicular wireless channels. Here: background only.
+
+### Shared representations and shared subspaces, for Saga 5 and beyond
+
+- **Displacement Geometry Captures Platonic Shared Reality Across
+  Models and Modalities.** arXiv 2609.24209 (NeurIPS 2026).
+  <https://arxiv.org/abs/2609.24209>. **Abstract.** Over 44 vision and
+  language encoders, what models share is the direction between two
+  samples (their displacement), preserved after one orthogonal
+  alignment, not the samples' positions; it predicts that fine-tuning
+  keeps pointwise similarity and collapses displacement. Here: the
+  closest recent paper to H4's map (one orthogonal alignment); read at
+  source before step platos-transfer, whose part 2 could compare
+  differences of keys as well as keys.
+- **What Converges in the Platonic Representation Hypothesis?
+  Structure over Geometry.** Junwon You, Mihyun Jang, Sangwoo Mo,
+  Jae-Hun Jung. arXiv 2609.27252 (2026-09-23).
+  <https://arxiv.org/abs/2609.27252>. **Abstract.** Which samples are
+  related (relational structure) converges across models after
+  calibration; distances and similarities (metric geometry) much
+  less. A critique, "From Plato to Aristotle" (arXiv 2610.20286,
+  **abstract**), argues its spanning-tree measure mostly repeats
+  one-nearest-neighbor overlap. Here: part 2's mutual k-nearest
+  neighbors beside recovery; read at source with the critique before
+  step platos-transfer.
+- **The Universal Weight Subspace Hypothesis.** Prakhar Kaushik,
+  Shravan Chaudhari, Ankit Vaidya, Rama Chellappa, Alan Yuille. arXiv
+  2512.05117 (December 2025). <https://arxiv.org/abs/2512.05117>.
+  **Abstract.** Over about 1,100 models (about 500 Mistral-7B LoRA
+  adapters, 500 vision transformers, 50 LLaMA-8B), the weights share
+  a few principal directions; adapters projected into that subspace
+  keep their performance. Its follow-up, **EigenLoRAx** (Kaushik et
+  al., arXiv 2502.04700, **abstract**), adapts in the shared
+  subspace. Here: Plato's Key's question asked of weights; its object
+  is a point on the Grassmann manifold. For Saga 4's
+  geometric-weight-updates, whose boundary with X_eTaL-fine-tuning's
+  shared subspaces is settled with the user then.
+- **Similarity of Neural Network Models: A Survey of Functional and
+  Representational Measures.** Klabunde et al. ACM Computing Surveys
+  (2025), doi 10.1145/3728458.
+  <https://dl.acm.org/doi/10.1145/3728458>. **Abstract.** The measures
+  compared, angle-based and CKA among them; where a measure for H4 is
+  chosen.
+
 ## Corrections to docs/research.txt and docs/plan.md, collected
 
 1. "Birkhoff Geometry of mHC": no "information retention" quantity;
