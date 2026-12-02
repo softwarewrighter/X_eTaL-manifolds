@@ -9,6 +9,9 @@ Extensible Typed Array Language: small experiments that change the
 shape of the space a model works in and measure what that does, with
 every number computed by a short array program you can read.
 
+**Blog series: [Deep Learning](https://blog.softwarewrighter.com/series/#deep-learning)** -- research papers
+reproduced and analyzed in X_eTaL.
+
 ## Summary
 
 A neural network is usually described with vectors, matrices and
