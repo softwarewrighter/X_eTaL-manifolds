@@ -13,6 +13,7 @@ archive), `pin` a move of the X_eTaL-ML or X_eTaL-libraries pin.
 
 ## 2026-12-02
 
+- `chore` saga step platos-planning closed
 - `plan` Saga 5 planned (step platos-planning): `docs/platos-key-plan.md`; H4 written in `docs/research-questions.md` before any run; the post's linked prior work read at source in `docs/papers.md` (the platonic representation hypothesis, CKA, key-value memories, ROME, recall, linear maps between languages, Wasserstein Procrustes, hidden knowledge, transferred interventions) and the post's scale settled (recipient over donor, as in `docs/platos-key.org`); the document checked at the pin (runs and lints unchanged, (5, 5) at seed 1: no pin move); the user's choices: the document's own network and its size, five seeds; asks GL10, GL11, GM12, GM13
 - `chore` saga geometry-lab archived; saga platos-key created from docs/plan.md, its planning step first
 - `chore` saga step lab-review closed, saga geometry-lab complete

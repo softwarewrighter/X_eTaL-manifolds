@@ -1,0 +1,1 @@
+Saga 5 planned: docs/platos-key-plan.md; H4 written before any run; the post's nine linked papers read with their depth in docs/papers.md; the scale settled (recipient over donor); the document runs and lints unchanged at the pin ((5,5) at seed 1), no pin move; the user chose the document's MLP and its size for five seeds; asks GL10, GL11, GM12, GM13; steps 2 and 3 refined
