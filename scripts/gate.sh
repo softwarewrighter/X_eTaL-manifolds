@@ -127,6 +127,8 @@ fi
 # American spellings only (the checker checks itself first).
 "$root/scripts/py" "$root/scripts/check-spelling.py" --self-test
 "$root/scripts/py" "$root/scripts/check-spelling.py"
+"$root/scripts/py" "$root/scripts/check-changes.py" --self-test
+"$root/scripts/py" "$root/scripts/check-changes.py"
 # ASCII-only markdown: every .md tracked or new, but CLAUDE.md (AGENTS.md
 # is its link; the agentrail briefing it holds is not ASCII) and the saga's.
 md=()
