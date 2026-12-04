@@ -1,0 +1,15 @@
+[package]
+name = "platos-key-web"
+description = "Plato's Key, part 1: the map between two models' keys (center, the rotation from the SVD, the ratio of spreads) fitted on constructed keys with known answers and compared with ridge, a least-squares scale and no alignment; the subspace swept in rank; maps chained"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+site = { path = "../../../shared/site" }
+lesson = { path = "../../../work/xetal-ml/shared/lesson" }
+microscope = { path = "../../../work/xetal-ml/shared/microscope" }
+yew = { version = "0.21", features = ["csr"] }
+console_error_panic_hook = "0.1"
+
+[workspace]

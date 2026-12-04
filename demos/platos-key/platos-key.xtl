@@ -1,0 +1,343 @@
+#!/usr/bin/env xetal
+## Plato's Key, part 1: exact alignment. The map of Plato's Key (the
+## Hazy Research post, 2026-11-25) from one model's keys to another's:
+## center both, find the rotation by the SVD of their cross product,
+## scale by the ratio of their spreads. Fitted here on constructed keys
+## whose answer is known, so that each map's error can be read: the
+## rotation and scale against a rotation with a least-squares scale,
+## ridge regression and no alignment, on five constructed recipients
+## (a rotation and a scale, the same with noise, a reflection, a general
+## linear map, a rank-deficient donor); the map cut to the top k
+## principal components, swept in k; and maps chained A to B to C
+## against A to C. Built from docs/platos-key.org, blocks 2 to 5 (the
+## user's literate document), with Matrix's SVD in place of the
+## document's own Jacobi SVD.
+"mx:" u_se< "Matrix"
+"kt:" u_se< "Kit"
+"ch:" u_se< "Check"
+
+# -- the geometry (docs/platos-key.org, "Geometry")
+## A matrix of keys is d by N: one column per fact, one row per
+## coordinate. The program's own words, each one line, as in the
+## document.
+u:m_atmul := { a b -> a '+ '* i_nner b }
+u:f_rob := { a -> s_qrt '+ r_/ r_avel a * a }
+u:i_dentity := { n -> f_loat (r_ange n) '= t_able r_ange n }
+u:f_eatureMean := { z -> ('+ r_/_2 z) / f_loat 2 s_elect s_hape z }
+u:e_xpand := { v n -> v '* t_able n r_eshape 1.0 }
+u:c_enterWith := { z mu -> z - mu u:e_xpand (2 s_elect s_hape z) }
+u:u_ncenter := { z mu -> z + mu u:e_xpand (2 s_elect s_hape z) }
+u:c_enter := { z ->
+  mu := u:f_eatureMean z
+  (mu, z u:c_enterWith mu)
+}
+
+## `u:t_urn (n, i, j, t)`: the n by n rotation by the angle t in the
+## plane of coordinates i and j, the others left alone (to build the
+## constructed recipients).
+u:t_urn := { (n, i, j, t) ->
+  ei := f_loat (r_ange n) = i
+  ej := f_loat (r_ange n) = j
+  pp := (ei '* t_able ei) + ej '* t_able ej
+  q := (ej '* t_able ei) - ei '* t_able ej
+  ((u:i_dentity n) + ((c_os t) - 1.0) * pp) + (s_in t) * q
+}
+
+# -- the maps
+## `tol u:r_ankCut m`: the SVD of m cut to its numerical rank: the
+## singular values above tol times the largest, and their rows of u and
+## v (Matrix's s_vd gives u and v as rows). Asked of X_eTaL-libraries
+## as GL10; written out here meanwhile.
+u:r_ankCut := { tol m ->
+  (u, s, v) := mx:s_vd m
+  k := '+ r_/ s > tol * 'm_ax r_/ s
+  (k t_ake u, k t_ake s, k t_ake v)
+}
+
+## `xb u:p_rocrustes xa`: the orthogonal Procrustes rotation from the
+## centered keys xa to xb: U V' from the SVD of xb xa' (the post's R),
+## cut to the numerical rank. Asked as GL11; written out here.
+u:p_rocrustes := { xb xa ->
+  (u, _, v) := 0.000000001 u:r_ankCut xb u:m_atmul o_\ xa
+  (o_\ u) u:m_atmul v
+}
+
+## The affine form of a map, (W, b) with the map z -> W z + b
+## (docs/platos-key.org, "Affine composition"); applying it; composing
+## two, without assuming the intermediate means agree.
+u:a_ffine := { (ma, mb, r, s) ->
+  w := s * r
+  (w, mb - w u:m_atmul ma)
+}
+u:a_pplyAffine := { (w, b) z -> (w u:m_atmul z) u:u_ncenter b }
+u:c_ompose := { (wab, bab) (wbc, bbc) ->
+  (wbc u:m_atmul wab, bbc + wbc u:m_atmul bab)
+}
+
+## `za u:k_ey zb`: Plato's Key: centered on each side's training mean,
+## the Procrustes rotation, the scale the recipient's spread over the
+## donor's (Frobenius norms of the centered keys); as an affine map.
+u:k_ey := { za zb ->
+  (ma, xa) := u:c_enter za
+  (mb, xb) := u:c_enter zb
+  r := xb u:p_rocrustes xa
+  u:a_ffine (ma, mb, r, (u:f_rob xb) / u:f_rob xa)
+}
+
+## `za u:k_eyLeastSquares zb`: the same rotation with the scale that
+## makes the training error least, trace(R' xb xa') / |xa|^2.
+u:k_eyLeastSquares := { za zb ->
+  (ma, xa) := u:c_enter za
+  (mb, xb) := u:c_enter zb
+  r := xb u:p_rocrustes xa
+  num := '+ r_/ r_avel (r u:m_atmul xa) * xb
+  u:a_ffine (ma, mb, r, num / '+ r_/ r_avel xa * xa)
+}
+
+## `u:r_idge (za, zb, lambda)`: ridge regression, any linear map W:
+## W = xb xa' (xa xa' + lambda I)^-1, by the normal equations (Matrix's
+## s_olve). Asked of X_eTaL-ML's Learn as GM12; written out here.
+u:r_idge := { (za, zb, lambda) ->
+  (ma, xa) := u:c_enter za
+  (mb, xb) := u:c_enter zb
+  g := (xa u:m_atmul o_\ xa) + lambda * u:i_dentity t_ally xa
+  w := o_\ (o_\ xb u:m_atmul o_\ xa) mx:s_olve g
+  (w, mb - w u:m_atmul ma)
+}
+
+## `u:n_one d`: no alignment: the donor's keys used as they are.
+u:n_one := { d -> (u:i_dentity d, d r_eshape 0.0) }
+
+## `(w, b) u:e_rror (zp, yp, mb)`: a map's error on held-out facts: the
+## distance from the mapped donor keys to the recipient's own, over the
+## recipient's spread about its training mean (Frobenius norms). 0 is
+## exact; 1 is as far as the training mean.
+u:e_rror := { (w, b) (zp, yp, mb) -> (u:f_rob yp - (w, b) u:a_pplyAffine zp) / u:f_rob yp u:c_enterWith mb }
+
+# -- centering and the Frobenius norm, worked (docs/platos-key.org, "Geometry")
+z := 2 4 r_eshape 1.0 2.0 3.0 4.0 10.0 20.0 30.0 40.0
+(mu, zc) := u:c_enter z
+## The sum of the squares of the centered numbers, and its square root.
+squares := '+ r_/ r_avel zc * zc
+norm := u:f_rob zc
+
+# -- the two-dimensional rotation in closed form (docs/platos-key.org, "Exact two-dimensional alignment")
+## For centered X and Y, M = Y X'; the proper rotation that maximizes
+## trace(R' M) is cos and sin of the angle of (a, b), a = M11 + M22 and
+## b = M21 - M12. It excludes reflections by construction.
+u:r_otation2 := { m ->
+  (a, b) := ((1 s_elect (1 s_elect m)) + 2 s_elect (2 s_elect m), (1 s_elect (2 s_elect m)) - 2 s_elect (1 s_elect m))
+  h := s_qrt (a * a) + b * b
+  c := a / h
+  s := b / h
+  2 2 r_eshape c c_at (n_eg s) c_at s c_at c
+}
+u:f_it2 := { za zb ->
+  (ma, xa) := u:c_enter za
+  (mb, xb) := u:c_enter zb
+  u:a_ffine (ma, mb, u:r_otation2 (xb u:m_atmul o_\ xa), (u:f_rob xb) / u:f_rob xa)
+}
+## The document's four donor points, the recipient a quarter turn of
+## them scaled by 2.5 and moved to (10, -4); two probe points not used
+## in the fit. For the reflection: the document's points spread
+## equally both ways, so a reflection of them is equally far from every
+## rotation and the closed form has no answer (the document's guard
+## stops on it); the reflected recipient is made from the same points
+## spread twice as far along the first coordinate, turned, scaled,
+## its second coordinate negated.
+flat := 2 4 r_eshape -1.0 1.0 0.0 0.0 0.0 0.0 -1.0 1.0
+flatWide := 2 4 r_eshape -2.0 2.0 0.0 0.0 0.0 0.0 -1.0 1.0
+quarter := 2 2 r_eshape 0.0 -1.0 1.0 0.0
+mirror := 2 2 r_eshape 1.0 0.0 0.0 -1.0
+flatB := (2.5 * quarter u:m_atmul flat) u:u_ncenter 10.0 -4.0
+flatR := (2.5 * mirror u:m_atmul quarter u:m_atmul flatWide) u:u_ncenter 10.0 -4.0
+flatProbe := 2 2 r_eshape 0.5 -0.7 0.8 0.3
+flatProbeB := (2.5 * quarter u:m_atmul flatProbe) u:u_ncenter 10.0 -4.0
+flatProbeR := (2.5 * mirror u:m_atmul quarter u:m_atmul flatProbe) u:u_ncenter 10.0 -4.0
+closedB := flat u:f_it2 flatB
+svdB := flat u:k_ey flatB
+closedR := flatWide u:f_it2 flatR
+svdR := flatWide u:k_ey flatR
+## (the rotation found, the scale) of each, and each error on the probes.
+flatScale := 2.5
+(wClosedB, _) := closedB
+(wSvdB, _) := svdB
+(wClosedR, _) := closedR
+(wSvdR, _) := svdR
+flatW := (u:f_rob wClosedB - 2.5 * quarter) c_at (u:f_rob wSvdB - 2.5 * quarter) c_at (u:f_rob wClosedR - 2.5 * mirror u:m_atmul quarter) c_at u:f_rob wSvdR - 2.5 * mirror u:m_atmul quarter
+flatE := (closedB u:e_rror (flatProbe, flatProbeB, 10.0 -4.0)) c_at (svdB u:e_rror (flatProbe, flatProbeB, 10.0 -4.0)) c_at (closedR u:e_rror (flatProbe, flatProbeR, 10.0 -4.0)) c_at svdR u:e_rror (flatProbe, flatProbeR, 10.0 -4.0)
+flatFits := o_\ 2 4 r_eshape flatW c_at flatE
+## The probes mapped by each, for the picture: closed form and SVD on
+## the turned recipient, then on the reflected one.
+flatMapped := (closedB u:a_pplyAffine flatProbe) c_at (svdB u:a_pplyAffine flatProbe) c_at (closedR u:a_pplyAffine flatProbe) c_at svdR u:a_pplyAffine flatProbe
+
+# -- five constructed recipients, four maps
+## The donor: 24 facts' keys in three dimensions, spread 3, 1.5 and 0.7
+## along its axes (seed 21), its mean at (1, -2, 0.5). The first 18
+## facts fit each map; the last 6 are held out and measure it.
+fitIds := r_ange 18
+probeIds := 18 + r_ange 6
+donor := (((3.0 1.5 0.7) u:e_xpand 24) * kt:n_ormals (21, 3, 24)) u:u_ncenter 1.0 -2.0 0.5
+## The rank-deficient donor: its third coordinate half the first less
+## the second, so its centered keys span a plane.
+flatDonor := donor a_mend (3, (0.5 * 1 s_elect donor) - 2 s_elect donor)
+turn := (u:t_urn (3, 1, 2, 0.9)) u:m_atmul u:t_urn (3, 2, 3, 0.6)
+reflect := (u:i_dentity 3) - 2.0 * (f_loat (r_ange 3) = 3) '* t_able f_loat (r_ange 3) = 3
+stretch := turn u:m_atmul ((u:i_dentity 3) * (2.5 1.0 0.3) u:e_xpand 3) u:m_atmul u:t_urn (3, 1, 3, 1.1)
+centerB := 4.0 -2.0 1.0
+## The recipients, in order: a rotation and a scale of 2.5; the same
+## plus noise of spread 0.3 (seed 22); a reflection then that rotation
+## and scale; a general linear map (singular values 2.5, 1 and 0.3,
+## not a scaled rotation); the rotation and scale of the rank-deficient
+## donor.
+recipients := 15 24 r_eshape ((2.5 * turn u:m_atmul donor) u:u_ncenter centerB) c_at (((2.5 * turn u:m_atmul donor) + 0.3 * kt:n_ormals (22, 3, 24)) u:u_ncenter centerB) c_at ((2.5 * turn u:m_atmul reflect u:m_atmul donor) u:u_ncenter centerB) c_at ((stretch u:m_atmul donor) u:u_ncenter centerB) c_at (2.5 * turn u:m_atmul flatDonor) u:u_ncenter centerB
+donors := 15 24 r_eshape donor c_at donor c_at donor c_at donor c_at flatDonor
+
+## `u:c_ase c`: case c (1 to 5): the four maps fitted on the 18 facts
+## (Plato's Key; the rotation with the least-squares scale; ridge,
+## lambda 1; no alignment), as one row: their 4 errors on the 6 held
+## out; the key's scale and how far its rotation is from orthogonal,
+## |R'R - I|; the 6 mapped by each map (4 times 3 by 6, for the
+## picture).
+u:c_ase := { c ->
+  rows := ((c - 1) * 3) + r_ange 3
+  a := rows s_elect donors
+  b := rows s_elect recipients
+  (za, zb) := (fitIds s_elect_2 a, fitIds s_elect_2 b)
+  (zp, yp) := (probeIds s_elect_2 a, probeIds s_elect_2 b)
+  mb := u:f_eatureMean zb
+  key := za u:k_ey zb
+  least := za u:k_eyLeastSquares zb
+  ridge := u:r_idge (za, zb, 1.0)
+  none := u:n_one 3
+  errs := (key u:e_rror (zp, yp, mb)) c_at (least u:e_rror (zp, yp, mb)) c_at (ridge u:e_rror (zp, yp, mb)) c_at none u:e_rror (zp, yp, mb)
+  (_, xa) := u:c_enter za
+  (_, xb) := u:c_enter zb
+  r := xb u:p_rocrustes xa
+  facts := ((u:f_rob xb) / u:f_rob xa) c_at u:f_rob ((o_\ r) u:m_atmul r) - u:i_dentity 3
+  errs c_at facts c_at (r_avel key u:a_pplyAffine zp) c_at (r_avel least u:a_pplyAffine zp) c_at (r_avel ridge u:a_pplyAffine zp) c_at r_avel none u:a_pplyAffine zp
+}
+cases := 5 78 r_eshape (u:c_ase 1) c_at (u:c_ase 2) c_at (u:c_ase 3) c_at (u:c_ase 4) c_at u:c_ase 5
+## The errors: one row per recipient, one column per map.
+errors := 4 t_ake_2 cases
+## The key's (scale, |R'R - I|) per recipient.
+keyFacts := 2 t_ake_2 4 d_rop_2 cases
+## The 6 held-out facts mapped by each map, per recipient (4 maps, 3 by 6 each).
+mapped := 6 d_rop_2 cases
+## The rank-deficient donor: the singular values of xb xa' (the third
+## numerically zero), and the rank the cut keeps.
+(_, flatXa) := u:c_enter fitIds s_elect_2 flatDonor
+(_, flatXb) := u:c_enter fitIds s_elect_2 (12 + r_ange 3) s_elect recipients
+(_, rankSing, _) := mx:s_vd flatXb u:m_atmul o_\ flatXa
+(_, rankKept, _) := 0.000000001 u:r_ankCut flatXb u:m_atmul o_\ flatXa
+rankCut := t_ally rankKept
+
+# -- the PCA subspace, swept in rank (docs/platos-key.org, "PCA compression")
+## Six dimensions, 40 facts (seed 31), spread 3, 2, 1.2, 0.6, 0.3 and
+## 0.1 along the donor's axes; the recipient a rotation of it (from the
+## SVD of a seeded matrix, seed 32), scale 1.8, noise 0.05 (seed 33).
+## 30 fit the map, 10 measure it.
+wide := (((3.0 2.0 1.2 0.6 0.3 0.1) u:e_xpand 40) * kt:n_ormals (31, 6, 40)) u:u_ncenter 1.0 0.0 -1.0 2.0 0.5 -0.5
+(spinU, _, spinV) := mx:s_vd kt:n_ormals (32, 6, 6)
+spin := (o_\ spinU) u:m_atmul spinV
+wideB := ((1.8 * spin u:m_atmul wide) + 0.05 * kt:n_ormals (33, 6, 40)) u:u_ncenter 0.0 3.0 1.0 -1.0 2.0 0.0
+(wideA, wideZb) := ((r_ange 30) s_elect_2 wide, (r_ange 30) s_elect_2 wideB)
+(wideP, wideYp) := ((30 + r_ange 10) s_elect_2 wide, (30 + r_ange 10) s_elect_2 wideB)
+
+## `xa u:p_ca k`: the top k principal directions of the centered keys
+## xa, as the columns of a d by k matrix (Matrix's s_vd).
+u:p_ca := { xa k ->
+  (u, _, _) := mx:s_vd xa
+  o_\ k t_ake u
+}
+## `u:f_itSubspace (za, zb, k)`: the map in the top k components of each
+## side: both projected, the rotation and scale fitted between the
+## projections, mapped back into the recipient's k directions; the
+## recipient's other components stay at its training mean.
+u:f_itSubspace := { (za, zb, k) ->
+  (ma, xa) := u:c_enter za
+  (mb, xb) := u:c_enter zb
+  pa := xa u:p_ca k
+  pb := xb u:p_ca k
+  ca := (o_\ pa) u:m_atmul xa
+  cb := (o_\ pb) u:m_atmul xb
+  r := cb u:p_rocrustes ca
+  u:a_ffine (ma, mb, pb u:m_atmul r u:m_atmul o_\ pa, (u:f_rob cb) / u:f_rob ca)
+}
+## For each k from 1 to 6: the held-out error, and the share of the
+## donor's spread its top k directions keep (sum of the k largest
+## squared singular values over the sum of all).
+wideMb := u:f_eatureMean wideZb
+sweep := '{ k -> (u:f_itSubspace (wideA, wideZb, k)) u:e_rror (wideP, wideYp, wideMb) } e_ach r_ange 6
+(_, wideXa) := u:c_enter wideA
+(_, wideSing, _) := mx:s_vd wideXa
+kept := ('+ s_\ wideSing * wideSing) / '+ r_/ wideSing * wideSing
+
+# -- maps chained A to B to C (docs/platos-key.org, "Affine composition")
+## A the donor; B the noisy recipient (case 2); C half of B turned in
+## the plane of coordinates 1 and 3, plus noise 0.2 (seed 23), its mean
+## at (3, 7, -1). Each map fitted on the 18 facts; A to B then B to C,
+## composed, against A to C fitted directly.
+chainB := (3 + r_ange 3) s_elect recipients
+chainC := ((0.5 * (u:t_urn (3, 1, 3, 1.3)) u:m_atmul chainB) + 0.2 * kt:n_ormals (23, 3, 24)) u:u_ncenter 3.0 7.0 -1.0
+(ca, cb, cc) := (fitIds s_elect_2 donor, fitIds s_elect_2 chainB, fitIds s_elect_2 chainC)
+(pa, pc) := (probeIds s_elect_2 donor, probeIds s_elect_2 chainC)
+ab := ca u:k_ey cb
+bc := cb u:k_ey cc
+ac := ca u:k_ey cc
+abc := ab u:c_ompose bc
+mc := u:f_eatureMean cc
+## The composed map against the two maps applied in turn (an identity
+## of algebra); the error of the chain, of A to C directly, and how far
+## the two land apart, over C's spread.
+chain := (u:f_rob (abc u:a_pplyAffine pa) - bc u:a_pplyAffine ab u:a_pplyAffine pa) c_at (abc u:e_rror (pa, pc, mc)) c_at (ac u:e_rror (pa, pc, mc)) c_at (u:f_rob (abc u:a_pplyAffine pa) - ac u:a_pplyAffine pa) / u:f_rob pc u:c_enterWith mc
+chainMapped := (r_avel abc u:a_pplyAffine pa) c_at r_avel ac u:a_pplyAffine pa
+# -- end of the core
+
+### Centering and the Frobenius norm, worked
+mu
+zc
+squares
+norm
+"the centered norm is sqrt(505)" ch:t_est (s_qrt 505.0) ch:n_ear norm
+"the centered keys have mean 0" ch:t_est 0.0 0.0 ch:n_ear u:f_eatureMean zc
+
+### The two-dimensional rotation: the closed form against the SVD
+## Rows: the closed form on the turned recipient, the SVD fit on it, the
+## closed form on the reflected one, the SVD fit on it; columns: how far
+## the map's W is from the true one, the error on the two probes.
+flatFits
+"the closed form and the SVD both find the turn" ch:t_est 0.0 0.0 0.0 0.0 ch:n_ear r_avel 2 t_ake flatFits
+"the SVD finds the reflection" ch:t_est 0.0 0.0 ch:n_ear 4 s_elect flatFits
+"the closed form, which excludes reflections, does not" ch:t_est 1 ch:i_s 0.5 < 2 s_elect 3 s_elect flatFits
+flatMapped
+
+### Five recipients, four maps
+## Rows: rotation and scale; with noise; a reflection; a general linear
+## map; a rank-deficient donor. Columns: Plato's Key, the least-squares
+## scale, ridge, no alignment. The error on the 6 held-out facts.
+errors
+"an exact rotation and scale: the key and its least-squares scale recover it" ch:t_est 0.0 0.0 ch:n_ear 2 t_ake 1 s_elect errors
+"the reflection: the SVD fit recovers it" ch:t_est 0.0 ch:n_ear 1 s_elect 3 s_elect errors
+"the general linear map: ridge comes closer than the rotation" ch:t_est 1 ch:i_s (3 s_elect 4 s_elect errors) < 1 s_elect 4 s_elect errors
+"the rank-deficient donor: the cut key recovers the held-out facts" ch:t_est 0.0 ch:n_ear 1 s_elect 5 s_elect errors
+"no alignment is far off everywhere" ch:t_est 1 1 1 1 1 ch:i_s 0.5 < 4 s_elect_2 errors
+## The key's scale and |R'R - I| per recipient.
+keyFacts
+## The rank-deficient case: the singular values, the rank kept.
+rankSing
+rankCut
+"the cut keeps rank 2" ch:t_est 2 ch:i_s rankCut
+mapped
+recipients
+donors
+
+### The PCA subspace, swept in rank
+sweep
+kept
+"the full rank matches the noise floor and the error falls with k" ch:t_est 1 ch:i_s (6 s_elect sweep) < 1 s_elect sweep
+
+### Chained maps
+chain
+"the composed map is the two applied in turn" ch:t_est 0.0 ch:n_ear 1 s_elect chain
+chainMapped

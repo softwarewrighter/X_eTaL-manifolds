@@ -21,6 +21,7 @@ to three seeds): nothing here says what happens in a large model.
 | H2: a constraint on a transformation keeps a deep network stable | First half holds: free mixing's gain grows with depth (272 at 32 layers) while doubly stochastic and orthogonal stay within [0.5, 2]. Second half holds against free mixing (which stopped training at 16 and 32 layers) and is open against the plain residual: no constraint differed beyond the seeds' range but the orthogonal stack's accuracy at 8 layers, by one point of 18. | the constraints against the plain residual at this scale | `just run mhc-explorer`; `just run mhc-explorer mhc-depth.xtl` (records `data/`, remade by `just train mhc-explorer`) |
 | Dynamics (the area's question: does the kind of field, and how it is stepped, decide whether a state settles?) | Yes for these linear fields and this game: a field from a loss has no curl and a zero loop sum and its plain steps settle; the rotation and the two-player game, stepped plainly, spiral out; taking turns stays bounded, a look-ahead step settles. A learned field held to the sphere keeps every state on it at 1.3 times the multiplies, with the same held-out accuracy as a flat one. | holding a learned flow to the sphere, for accuracy | `just run dynamics-explorer`; `just run dynamics-explorer dynamics-flows.xtl` (records `data/`, remade by `just train dynamics-explorer`) |
 | H3: geometry learned with the model | Not tested in this saga. What the explorers suggest for it is in its section. | | |
+| H4: independently trained models' keys are related by a rotation and a scale | Not yet tested: part 1 is constructed keys, where the map's behavior is known by design; part 2's trained networks are the test. | | `just run platos-key` (part 1) |
 
 Every command reproduces its numbers exactly: the programs are
 deterministic (fixed seeds, presets as data), the reg-rs baselines
@@ -394,3 +395,33 @@ explorer's control of curvature (the tree's distortion lowest near
 curvature its baseline: it should land in that band, and its accuracy
 be compared, since a matching distortion did not decide accuracy
 there.
+
+## H4: independently trained models' keys are related by a rotation and a scale
+
+No verdict: part 1 (`demos/platos-key`, step platos-alignment) maps
+constructed keys, whose relation is set by formula, to show what each
+map can recover before part 2 measures trained networks. Errors on the
+6 held-out facts, |mapped - recipient|_F over |recipient - mean|_F
+(baseline `demos/platos-key/reg/cli-platos-key.out`, seed 1):
+
+| recipient | Plato's Key | least-squares scale | ridge (lambda 1) | no alignment |
+| --------- | ----------- | ------------------- | ---------------- | ------------ |
+| a turn and a scale of 2.5 | 5e-16 | 5e-16 | 0.0231 | 1.374 |
+| the same, noise 0.3 | 0.0715 | 0.0704 | 0.0668 | 1.387 |
+| a mirror image | 4e-16 | 7e-16 | 0.0231 | 1.387 |
+| a general linear map (2.5, 1, 0.3) | 0.5228 | 0.4994 | 0.0351 | 1.282 |
+| a donor in a plane | 4e-16 | 2e-16 | 0.0091 | 1.503 |
+
+Against what was written before the run (`docs/platos-key-plan.md`):
+each map recovers an exact turn and scale (ridge to 0.023, its penalty
+shrinking the map); the SVD fit finds the mirror image and the
+two-dimensional closed form cannot (probe error 1.409); on the general
+linear map ridge recovers it and the rotation cannot, the constructed
+form of the case against H4's mechanism; on the flat donor the SVD cut
+to rank 2 maps the held-out facts exactly, its rotation semi-orthogonal
+(|R'R - I| = 1.0). One prediction did not hold: from the post, the
+least-squares scale was to carry less over with noise; here it misses
+by 0.0704 against the ratio of norms' 0.0715. In the top k of six principal directions the
+error falls from 0.694 to 0.0194; a chain A to B to C lands 0.001 from
+A to C fitted directly. Part 2 reads trained networks against these
+cases.

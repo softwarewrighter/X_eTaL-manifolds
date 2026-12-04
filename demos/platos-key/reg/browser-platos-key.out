@@ -1,0 +1,47 @@
+page: loaded
+frame: question
+frame: background
+frame: rationale
+frame: purpose
+frame: intuition
+frame: mathematics
+frame: experiment
+frame: run
+frame: analysis
+frame: extension
+frame: summary
+frame: next
+errors: none
+found: Worked in full: centering and the Frobenius norm
+found: The plane: the closed form against the SVD
+found: Five recipients, four maps
+found: Fewer directions: the map in the top k principal components
+found: Chained maps: A to B to C against A to C
+found: The library functions behind the maps
+found: the cut keeps 2 of them
+found: html: class="numbers comparison"
+found: html: class="controls"
+found: Here it misses by less than the ratio of norms
+symbol: Y X' = U S V', explained as "With X the donor's centered keys and Y the recipient's"
+symbol: R = U V', explained as "Among all orthogonal matrices, U V' makes the sum of squared distances"
+symbol: s = |Y| / |X|, explained as "the recipient's Frobenius norm over the donor's"
+symbol: mu_A, explained as "with mu_A and mu_B the two sides' means over the fitted facts"
+symbol: trace(R' Y X') / |X|^2, explained as "the scale that makes the fitted error least"
+symbol: W = Y X' (X X' + lambda I)^-1, explained as "Ridge takes any linear"
+symbol: P_B s R P_A', explained as "with R fitted between the projected keys"
+symbol: W z + b, explained as "with W = s R and b = mu_B - W mu_A"
+symbol: W_bc W_ab z + (W_bc b_ab + b_bc), explained as "two compose as"
+symbol: |W - true W|, explained as "how far each fit's matrix (the scale times the rotation) lies from the one the recipient was made with"
+symbol: |R'R - I|, explained as "its rotation is"
+symbol: k = 1, explained as "The map is fitted in the top k principal directions of each side"
+cross-reference links: 40, dead: none
+controls: 2 groups of buttons, 12 glossary words
+control: the constructed recipient: a rotation and a scale / the same, with noise / a reflection / a general linear map / a rank-deficient donor
+control: the map from the donor's keys: Plato's Key (rotation, ratio of spreads) / rotation, least-squares scale / ridge, lambda 1 / no alignment
+keyboard: Tab reached 23 of 23 buttons and turning views
+keyboard: Enter on "the same, with noise": pressed, the page changed
+keyboard: Enter on the first glossary word: opened
+keyboard: an arrow key on the turning view turned it
+touch: a tap on "rotation, least-squares scale": pressed
+touch: a tap on the second glossary word: opened
+walk: ok

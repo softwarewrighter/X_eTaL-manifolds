@@ -1,0 +1,3 @@
+command = "scripts/browser-check.sh platos-key"
+exit_code = 0
+desc = "platos-key: the built page run in headless Chrome shows X_eTaL's results"

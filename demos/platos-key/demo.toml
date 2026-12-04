@@ -1,0 +1,17 @@
+# One demo's description: read by scripts/demos.py for the tests, the
+# README's demo list and the live catalog (pages/index.html).
+slug = "platos-key"            # the directory name, demos/<slug>/
+title = "Plato's Key: one rotation between two models' keys"
+summary = "Part 1, the map on constructed keys: centering and the Frobenius norm worked in full; the two-dimensional closed-form rotation against the SVD fit, equal on a turned recipient, the closed form unable to follow a mirrored one; four maps (Plato's Key's rotation with the ratio of spreads, the rotation with the least-squares scale, ridge, no alignment) fitted on 18 facts and measured on 6 held out, on five recipients made from one donor: a turn and a scale, the same with noise, a mirror image, a general linear map, and a donor whose keys lie in a plane; the map in the top k principal directions of a six-dimensional pair for k from 1 to 6; the affine maps composed, A to B to C against A to C. The keys are constructed, not learned: part 2 trains the networks."
+concepts = ["key", "centering", "Frobenius norm", "orthogonal Procrustes", "singular value decomposition", "rotation and reflection", "semi-orthogonal", "ridge regression", "principal components", "affine map", "held-out facts"]
+status = "live"              # draft | live | deferred
+order = 80
+track = "representation"     # start | representation | optimization | constraints | dynamics | adaptive (docs/plan.md, Tracks)
+# Every demo compares (docs/plan.md, G5): the ML problem, two or more
+# geometric choices compared on it, and the hypothesis it bears on.
+problem = "mapping one model's keys for facts onto another's: a map fitted on some facts and measured on facts it was not fitted on, on key sets whose relation is known by construction"
+compares = ["Plato's Key (the Procrustes rotation from the SVD, the scale the ratio of Frobenius norms)", "the same rotation with the least-squares scale", "ridge regression (any linear map, lambda 1)", "no alignment (the donor's keys as they are)"]
+hypothesis = "H4"
+needs = ["GL10", "GL11", "GM12"]  # written out: the SVD cut to its rank (GL10), the Procrustes rotation (GL11), ridge regression (GM12)
+line = "(o_\\ u) u:m_atmul v"
+why = "The Procrustes rotation, the heart of the map: U V' from the SVD of the recipient's centered keys times the donor's, Matrix's s_vd giving U and V as rows, so U' times V."

@@ -1,0 +1,11 @@
+# Text the page shows only after X_eTaL has run (scripts/browser-check.sh).
+Worked in full: centering and the Frobenius norm
+The plane: the closed form against the SVD
+Five recipients, four maps
+Fewer directions: the map in the top k principal components
+Chained maps: A to B to C against A to C
+The library functions behind the maps
+the cut keeps 2 of them
+html: class="numbers comparison"
+html: class="controls"
+Here it misses by less than the ratio of norms

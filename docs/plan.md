@@ -548,6 +548,18 @@ runs them.
   asks, `docs/platos-key-plan.md`); the demo's part 1, exact alignment
   on constructed data; part 2, memory transfer between two trained
   models with every control; a review step.
+- Done at step platos-alignment (2026-12-04): part 1 live,
+  `demos/platos-key`, built from the document's centering, 2D rotation,
+  PCA subspace and composition blocks with `mx:s_vd` in place of its
+  Jacobi SVD (GL10, GL11 and GM12 written out). On five constructed
+  recipients the rotation recovers a turn and scale and a mirror image
+  to rounding, ridge comes within 0.035 of a general linear map that
+  the rotation misses by 0.52, and the SVD cut to rank 2 maps a flat
+  donor exactly (semi-orthogonal); the closed form cannot follow a
+  mirror image; chained maps land 0.001 from the direct one. One
+  prediction did not hold: with noise the least-squares scale misses by
+  0.0704 against the ratio of norms' 0.0715 (the post: it carries less). No H4
+  verdict: the keys are constructed (`docs/experiments.md`, H4).
 
 - Found 2026-12-02 (`docs/papers.md`, "Candidates for Sagas 4 and 5",
   abstracts only): two recent papers on what independently trained

@@ -1,6 +1,6 @@
 number = 2
 slug = "platos-alignment"
-status = "pending"
+status = "in-progress"
 description = "Step platos-alignment (docs/platos-key-plan.md, part 1). Build demos/platos-k..."
 role = "production"
 context_files = []

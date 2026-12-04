@@ -1,0 +1,14 @@
+# Each symbol the page shows, and the words on the page that explain it
+# (scripts/browser-check.py checks both are there).
+Y X' = U S V' :: With X the donor's centered keys and Y the recipient's
+R = U V' :: Among all orthogonal matrices, U V' makes the sum of squared distances
+s = |Y| / |X| :: the recipient's Frobenius norm over the donor's
+mu_A :: with mu_A and mu_B the two sides' means over the fitted facts
+trace(R' Y X') / |X|^2 :: the scale that makes the fitted error least
+W = Y X' (X X' + lambda I)^-1 :: Ridge takes any linear
+P_B s R P_A' :: with R fitted between the projected keys
+W z + b :: with W = s R and b = mu_B - W mu_A
+W_bc W_ab z + (W_bc b_ab + b_bc) :: two compose as
+|W - true W| :: how far each fit's matrix (the scale times the rotation) lies from the one the recipient was made with
+|R'R - I| :: its rotation is
+k = 1 :: The map is fitted in the top k principal directions of each side

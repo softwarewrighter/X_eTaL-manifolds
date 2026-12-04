@@ -1,0 +1,3 @@
+command = '"$XETAL" run --seed 1 --draw "$XETAL_DRAW" platos-key.xtl'
+exit_code = 0
+desc = "platos-key: platos-key.xtl run by the pinned xetal CLI"
