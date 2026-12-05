@@ -15,6 +15,8 @@ archive), `pin` a move of the X_eTaL-ML or X_eTaL-libraries pin.
 
 ## 2026-12-04
 
+- `chore` saga step platos-alignment closed
+
 - `demo` platos-key part 1, live (step platos-alignment): Plato's Key's map on constructed keys, built from `docs/platos-key.org` blocks 2 to 5 with Matrix's `mx:s_vd` in place of the document's Jacobi SVD; centering and the Frobenius norm worked in full; the 2D closed form against the SVD fit on a turned and a mirrored recipient; Plato's Key, the least-squares scale, ridge and no alignment on five constructed recipients (a turn and a scale, with noise, a mirror image, a general linear map, a donor in a plane), fitted on 18 facts and measured on 6 held out, turning in three dimensions; the PCA subspace fit swept in rank; affine maps composed and chained; the twelve frames, symbols, browser and CLI baselines (new, reviewed before blessing), screenshot; GL10, GL11 and GM12 written out (`u:r_ankCut`, `u:p_rocrustes`, `u:r_idge`); one prediction did not hold (with noise the least-squares scale misses by less than the ratio of norms); glossary rows for key, centering, Frobenius norm, rotation and reflection, Procrustes, semi-orthogonal, SVD, ridge, principal components and affine map; `scripts/demos.py` accepts H4; `docs/experiments.md` gains H4's section (no verdict: constructed keys)
 
 ## 2026-12-02

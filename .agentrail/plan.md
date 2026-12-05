@@ -399,7 +399,17 @@ first demo would be PCA as descent on the Grassmann manifold of
 subspaces (the leading eigenvector's climb of optimization-explorer,
 part 1, from one vector to r), a step that stays on the manifold
 against a flat step repaired by orthonormalizing, measured by the
-principal angles to the true subspace.
+principal angles to the true subspace. Its planning step reads
+at source (2026-12-02 candidates, `docs/papers.md`): Bendokat,
+Zimmermann and Absil's Grassmann manifold handbook (the exponential
+and logarithm maps, geodesics, principal angles, in Absil's
+conventions) and Edelman, Arias and Smith (1998, Newton and conjugate
+gradient on Grassmann and Stiefel, the algorithms of "PCA as
+descent"); it considers, at toy scale, a sequence model whose hidden
+state is a moving subspace (arXiv 2512.19428), and for
+geometric-weight-updates the universal weight subspace hypothesis
+(arXiv 2512.05117: shared principal directions across about 500 LoRA
+adapters), whose boundary with X_eTaL-fine-tuning is settled then.
 
 The research's P2 demos, the most exploratory. Opens with a planning
 step (`docs/topology-plan.md`).
@@ -538,6 +548,45 @@ runs them.
   asks, `docs/platos-key-plan.md`); the demo's part 1, exact alignment
   on constructed data; part 2, memory transfer between two trained
   models with every control; a review step.
+- Done at step platos-alignment (2026-12-04): part 1 live,
+  `demos/platos-key`, built from the document's centering, 2D rotation,
+  PCA subspace and composition blocks with `mx:s_vd` in place of its
+  Jacobi SVD (GL10, GL11 and GM12 written out). On five constructed
+  recipients the rotation recovers a turn and scale and a mirror image
+  to rounding, ridge comes within 0.035 of a general linear map that
+  the rotation misses by 0.52, and the SVD cut to rank 2 maps a flat
+  donor exactly (semi-orthogonal); the closed form cannot follow a
+  mirror image; chained maps land 0.001 from the direct one. One
+  prediction did not hold: with noise the least-squares scale misses by
+  0.0704 against the ratio of norms' 0.0715 (the post: it carries less). No H4
+  verdict: the keys are constructed (`docs/experiments.md`, H4).
+
+- Found 2026-12-02 (`docs/papers.md`, "Candidates for Sagas 4 and 5",
+  abstracts only): two recent papers on what independently trained
+  models share are read at source before step platos-transfer.
+  "Displacement Geometry Captures Platonic Shared Reality" (arXiv
+  2609.24209, NeurIPS 2026) finds the directions between samples
+  shared after one orthogonal alignment, H4's kind of map, and
+  suggests comparing differences of keys as well as keys; "What
+  Converges in the Platonic Representation Hypothesis? Structure over
+  Geometry" (arXiv 2609.27252, with its critique 2610.20286) bears on
+  part 2's mutual k-nearest neighbors.
+- Decided 2026-12-02 (the user approved it, before part 2 runs; H4's
+  measures in `docs/research-questions.md` now include it): a
+  Grassmann measure beside the rotation. Each
+  network's centered keys, one column per hidden unit, span a subspace
+  of the space of facts (24 dimensions here), whatever the hidden
+  width; the principal angles between the two spans are the
+  canonical correlations CCA reports, one SVD by `mx:s_vd`. Three
+  nested levels then tell the cases apart: the same span (necessary
+  for H4, and also what any invertible linear map between the
+  networks gives), the same span with matching bases (the rotation
+  H4 claims), and a single scale on top (what transfers facts in the
+  post). Spans that agree while Procrustes fails would mean a general
+  linear relation, part 1's constructed case, measured on trained
+  networks. Measured over all 24 facts' undamaged keys (over the 18
+  fitted, spans of 10 and 12 dimensions would be forced to share at
+  least 5), against the random-key control's angles as chance.
 
 Deferred, and the reason a repository of its own may follow: real
 models' activations (paired subject-token activations exported with
@@ -548,8 +597,8 @@ X_eTaL-gpu, not here.
 
 ## Open questions (for the user)
 
-None at the moment. Each saga's planning step and step lab-review put
-new ones here. Carried from the first saga's review (step lab-review,
+None at the moment (the Grassmann measure for H4, asked 2026-12-02,
+was approved the same day and is in H4). Each saga's planning step and step lab-review put new ones here. Carried from the first saga's review (step lab-review,
 for the next saga's planning, not questions yet): Mixing's stack
 against X_eTaL-ML's Hyper-Connections library (GM11; rebase on it or
 say why not, before Saga 3); the cold readings' findings listed but not
