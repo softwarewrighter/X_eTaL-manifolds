@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Optimization explorer</title>
+  
+<script type="module">
+import init, * as bindings from '/X_eTaL-manifolds/optimization-explorer/optimization-explorer-web-4529d7e3d6823563.js';
+const wasm = await init({ module_or_path: '/X_eTaL-manifolds/optimization-explorer/optimization-explorer-web-4529d7e3d6823563_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  
+  <link rel="icon" href="/X_eTaL-manifolds/optimization-explorer/favicon-a11bc0a2bcd81290.ico" integrity="sha384-xOjSLs9ZRBKy2hF6zlqNv+0U86E4BqZOJy7H7a4GXSVwDQMNie0D851/sRBSYI9a"/>
+  <link rel="stylesheet" href="/X_eTaL-manifolds/optimization-explorer/microscope-22257fd62318e7bf.css" integrity="sha384-HhCElH/+Dn/dCD6BMktfya0hcEUbJTzOz+U+aDZwhSMfcwqIb3L1cSWYSUVqWKI9"/>
+  <link rel="stylesheet" href="/X_eTaL-manifolds/optimization-explorer/lesson-34dbb6604bad61b6.css" integrity="sha384-32SC5tV26l0GhJMT87oR5gbnsMRFCC06TJaqmsZHp85+UZcym11aTJ1QM8DDyxW+"/>
+  <link rel="stylesheet" href="/X_eTaL-manifolds/optimization-explorer/site-ddd98f9cf651962e.css" integrity="sha384-N2tC05JEkGNmZNrlxfmRhTKjb5wZPBlI5uCGIJHOab/+rIm8qKpBXDStI62oCCrS"/>
+<link rel="modulepreload" href="/X_eTaL-manifolds/optimization-explorer/optimization-explorer-web-4529d7e3d6823563.js" crossorigin="anonymous" integrity="sha384-2c4KUxJuPg8lr3X72iayDh4ciJpXS9pxcHTc802zEzOP9k68C6C7Op+pWDiQsU7Z"><link rel="preload" href="/X_eTaL-manifolds/optimization-explorer/optimization-explorer-web-4529d7e3d6823563_bg.wasm" crossorigin="anonymous" integrity="sha384-+Cs7gUaE/Bw0JWH9yvEoPky6nSWe1xa2er1wD26JAX6cHHY+SVfEhVLJNeIeRBsN" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>
