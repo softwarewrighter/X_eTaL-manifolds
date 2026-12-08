@@ -72,7 +72,7 @@ pub const SUMMARY: [&str; 2] = [
 ];
 
 pub const NEXT: [&str; 3] = [
-    "Part 2 (to come): two networks trained on the same 24 facts, one damaged, the facts read again through the other's keys; every map against the self-swap, random rotations, shuffled pairs and random keys, for five seeds; H4's result, null or not.",
+    "Part 2, the other page of this demo (its link is at the top): two networks trained on the same 24 facts, one damaged, the facts read again through the other's keys; every map against the recipient's own key, random rotations, shuffled pairs and random keys, for five seeds; H4's result.",
     "The literate document this demo is built from, docs/platos-key.org (Plato's Key in X_eTaL), on GitHub; the link is in the code section below.",
     "The other pages: representation-explorer (flat, the sphere and the disk as spaces for a representation), mhc-explorer (orthogonal and doubly stochastic mixing), and the rest in the catalog.",
 ];

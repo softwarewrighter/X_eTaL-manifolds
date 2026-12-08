@@ -1,0 +1,20 @@
+transfer preset: two small networks trained on the same facts, and the
+memory carried from one to the other (data, not code: the program keeps
+the numbers in this order and drops every word; no word may hold a
+digit)
+facts 24
+answers 12
+donor hidden width 10
+recipient hidden width 12
+facts held out of the fit 6
+answers held out of the fit 3
+epochs 1200
+rate 0.35
+weight decay 0.0001
+damage scale 3.5
+ridge lambda 1
+draws per control 5
+seeds 5
+largest neighbor count 5
+rank tolerance 0.000000001
+page epochs 20

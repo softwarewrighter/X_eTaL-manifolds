@@ -1,0 +1,11 @@
+# The offline runs of platos-key, part 2: train/train.sh, from platos-transfer.xtl.
+xetal_ml = 39f9ebe667686cbdb63e54f3d31808c77c6aa41b
+xetal_libraries = 3465af308b0794fd54768912b43efe53935292fe
+model = 396aaa8084f87038d568f8148c29f0c47311299b  # platos-transfer.xtl up to the end of the model
+preset = 667626557fd92136fb5f9ec4bd8009d986525606
+# seconds per run on the machine that made them (not a result: all five ran at once)
+# seed1 6
+# seed2 7
+# seed3 7
+# seed4 7
+# seed5 7

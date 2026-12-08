@@ -1,6 +1,6 @@
 [package]
 name = "platos-key-web"
-description = "Plato's Key, part 1: the map between two models' keys (center, the rotation from the SVD, the ratio of spreads) fitted on constructed keys with known answers and compared with ridge, a least-squares scale and no alignment; the subspace swept in rank; maps chained"
+description = "Plato's Key: part 1, the map between two models' keys fitted on constructed keys with known answers against ridge, a least-squares scale and no alignment; part 2, memory carried between two trained networks under each map and control, for five seeds"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
@@ -10,6 +10,12 @@ site = { path = "../../../shared/site" }
 lesson = { path = "../../../work/xetal-ml/shared/lesson" }
 microscope = { path = "../../../work/xetal-ml/shared/microscope" }
 yew = { version = "0.21", features = ["csr"] }
+gloo-timers = "0.3"
 console_error_panic_hook = "0.1"
+
+# The X_eTaL interpreter optimized even in tests: part 2 reads its
+# records, trains each seed's first epochs again and measures it.
+[profile.dev.package."*"]
+opt-level = 3
 
 [workspace]

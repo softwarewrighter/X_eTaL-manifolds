@@ -587,6 +587,27 @@ runs them.
   networks. Measured over all 24 facts' undamaged keys (over the 18
   fitted, spans of 10 and 12 dimensions would be forced to share at
   least 5), against the random-key control's angles as chance.
+- Done at step platos-transfer (2026-12-08): the three papers read at
+  source first (`docs/papers.md`; the displacement paper's venue is
+  not confirmed, and its whitened map without a scale agrees with the
+  post's on centered keys, so part 2 keeps the post's map; the critique
+  shows the spanning-tree overlap mostly repeats one-nearest-neighbor
+  overlap, so part 2 reports mutual neighbors at several k and no
+  tree). Part 2 live at `platos-key/?part=2` (the same app as part 1,
+  its own twelve frames: the build makes one app per demo):
+  `platos-transfer.xtl`, trained offline by `train/train.sh` for
+  `--seed 1` to `5` (seed 1 the document's run, checked by its own
+  draws; every record trained again on the command line, the first 20
+  steps on the page, which runs one seed after another, about 7
+  seconds each in a browser, since the five together take half a
+  minute). Results (`docs/experiments.md`, H4, part 2): with six facts
+  held out the rotation gives back 21 of 26, ridge 22, no alignment 0,
+  the controls 1.6 to 2.2; with three whole answers held out every map
+  0 of 25, which meets a condition against H4 written before the run;
+  every fact has the same nearest fact in both networks, and the
+  spans' Grassmann distance is 0.80 to 1.23 against about 2.7 for
+  random keys. The verdict is the review's. Asks GL1, GL9 and GM13
+  name part 2's workarounds.
 
 Deferred, and the reason a repository of its own may follow: real
 models' activations (paired subject-token activations exported with

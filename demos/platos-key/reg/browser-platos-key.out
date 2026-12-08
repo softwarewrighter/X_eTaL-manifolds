@@ -22,6 +22,7 @@ found: the cut keeps 2 of them
 found: html: class="numbers comparison"
 found: html: class="controls"
 found: Here it misses by less than the ratio of norms
+found: Part 2: memory carried between two trained networks
 symbol: Y X' = U S V', explained as "With X the donor's centered keys and Y the recipient's"
 symbol: R = U V', explained as "Among all orthogonal matrices, U V' makes the sum of squared distances"
 symbol: s = |Y| / |X|, explained as "the recipient's Frobenius norm over the donor's"
@@ -35,6 +36,33 @@ symbol: |W - true W|, explained as "how far each fit's matrix (the scale times t
 symbol: |R'R - I|, explained as "its rotation is"
 symbol: k = 1, explained as "The map is fitted in the top k principal directions of each side"
 cross-reference links: 40, dead: none
+at ?part=2:
+page: loaded
+frame: question
+frame: background
+frame: rationale
+frame: purpose
+frame: intuition
+frame: mathematics
+frame: experiment
+frame: run
+frame: analysis
+frame: extension
+frame: summary
+frame: next
+errors: none
+found: All 5 seeds run.
+found: Seed 1: the two networks trained
+found: Which facts came back, map by map
+found: Both networks' keys in one view
+found: Fewer directions: the rotation in the top k components
+found: Seed 1: the two networks' keys compared, with no map
+found: six facts held out, over 5 seeds: 26 facts count. Plato's Key gives back 21
+found: three whole answers held out, over 5 seeds: 25 facts count. Plato's Key gives back 0
+found: The keys as geometry, before any damage
+found: html: class="numbers comparison"
+found: html: class="controls"
+cross-reference links: 59, dead: none
 controls: 2 groups of buttons, 12 glossary words
 control: the constructed recipient: a rotation and a scale / the same, with noise / a reflection / a general linear map / a rank-deficient donor
 control: the map from the donor's keys: Plato's Key (rotation, ratio of spreads) / rotation, least-squares scale / ridge, lambda 1 / no alignment

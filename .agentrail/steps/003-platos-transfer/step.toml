@@ -1,6 +1,6 @@
 number = 3
 slug = "platos-transfer"
-status = "pending"
+status = "in-progress"
 description = "Step platos-transfer (docs/platos-key-plan.md, part 2; H4 in docs/research-qu..."
 role = "production"
 context_files = []

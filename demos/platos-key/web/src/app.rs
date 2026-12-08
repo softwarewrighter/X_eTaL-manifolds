@@ -313,8 +313,17 @@ fn library_asides() -> Html {
     </> }
 }
 
+/// The page: part 2 when opened at ?part=2, part 1 otherwise.
 #[function_component(App)]
 pub fn app() -> Html {
+    match lesson::link::param("part").as_deref() {
+        Some("2") => html! { <crate::part2::Part2 /> },
+        _ => html! { <Part1 /> },
+    }
+}
+
+#[function_component(Part1)]
+fn part1() -> Html {
     let base = use_memo((), |_| run().map(std::rc::Rc::new));
     let src = program();
     let linker = Linker::of(&src);
@@ -341,7 +350,7 @@ pub fn app() -> Html {
                 <p class="hint">{ prose(text::HINT) }</p>
                 <p class="prose"><b>{ text::QUESTION[0] }</b></p>
                 { for text::QUESTION[1..].iter().map(|s| p(s)) }
-                <p class="links"><a href={POST}>{ "The Plato's Key post (Hazy Research, 2026-11-25)" }</a>{ " · " }<a href={DOCUMENT}>{ "The literate document this demo is built from: Plato's Key in X_eTaL (docs/platos-key.org)" }</a></p>
+                <p class="links"><a href="?part=2">{ "Part 2: memory carried between two trained networks" }</a>{ " · " }<a href={POST}>{ "The Plato's Key post (Hazy Research, 2026-11-25)" }</a>{ " · " }<a href={DOCUMENT}>{ "The literate document this demo is built from: Plato's Key in X_eTaL (docs/platos-key.org)" }</a></p>
             </> }) }
             { frame(Frame::Background, "What you need to know first", html! { <>{ for text::BACKGROUND.iter().map(|s| p(s)) }</> }) }
             { frame(Frame::Rationale, "The idea: build the answer, then see which map finds it", html! { <>{ for text::RATIONALE.iter().map(|s| p(s)) }</> }) }

@@ -21,11 +21,11 @@ to three seeds): nothing here says what happens in a large model.
 | H2: a constraint on a transformation keeps a deep network stable | First half holds: free mixing's gain grows with depth (272 at 32 layers) while doubly stochastic and orthogonal stay within [0.5, 2]. Second half holds against free mixing (which stopped training at 16 and 32 layers) and is open against the plain residual: no constraint differed beyond the seeds' range but the orthogonal stack's accuracy at 8 layers, by one point of 18. | the constraints against the plain residual at this scale | `just run mhc-explorer`; `just run mhc-explorer mhc-depth.xtl` (records `data/`, remade by `just train mhc-explorer`) |
 | Dynamics (the area's question: does the kind of field, and how it is stepped, decide whether a state settles?) | Yes for these linear fields and this game: a field from a loss has no curl and a zero loop sum and its plain steps settle; the rotation and the two-player game, stepped plainly, spiral out; taking turns stays bounded, a look-ahead step settles. A learned field held to the sphere keeps every state on it at 1.3 times the multiplies, with the same held-out accuracy as a flat one. | holding a learned flow to the sphere, for accuracy | `just run dynamics-explorer`; `just run dynamics-explorer dynamics-flows.xtl` (records `data/`, remade by `just train dynamics-explorer`) |
 | H3: geometry learned with the model | Not tested in this saga. What the explorers suggest for it is in its section. | | |
-| H4: independently trained models' keys are related by a rotation and a scale | Not yet tested: part 1 is constructed keys, where the map's behavior is known by design; part 2's trained networks are the test. | | `just run platos-key` (part 1) |
+| H4: independently trained models' keys are related by a rotation and a scale | Measured at toy scale (part 2, five seeds); the verdict is stated at the demo's review. A condition against, written before the run, is met: with three whole answers held out of the fit no map gives back a fact (0 of 25). With six facts held out (their answers in the fit) the rotation gives back 21 of 26, ridge 22, the controls at most 2.2; the two networks' key spans agree far beyond random keys'. | ridge against the rotation (one fact apart over five seeds); every map with whole answers held out | `just run platos-key` (part 1) and `just run platos-key platos-transfer.xtl` (part 2; records `data/`, remade by `just train platos-key`) |
 
 Every command reproduces its numbers exactly: the programs are
 deterministic (fixed seeds, presets as data), the reg-rs baselines
-pin their output, and the two demos with offline trainings check their
+pin their output, and the three demos with offline trainings check their
 records by training again.
 
 ## H1: a geometry that matches the data's structure helps a representation
@@ -398,6 +398,8 @@ there.
 
 ## H4: independently trained models' keys are related by a rotation and a scale
 
+### Part 1: constructed keys
+
 No verdict: part 1 (`demos/platos-key`, step platos-alignment) maps
 constructed keys, whose relation is set by formula, to show what each
 map can recover before part 2 measures trained networks. Errors on the
@@ -425,3 +427,84 @@ by 0.0704 against the ratio of norms' 0.0715. In the top k of six principal dire
 error falls from 0.694 to 0.0194; a chain A to B to C lands 0.001 from
 A to C fitted directly. Part 2 reads trained networks against these
 cases.
+
+### Part 2: two trained networks, five seeds
+
+Step platos-transfer, `demos/platos-key/platos-transfer.xtl`, against
+what H4 wrote before this part's first run
+(`docs/research-questions.md`). Two networks of the literate
+document's form (`docs/platos-key.org`), hidden widths 10 and 12,
+trained apart on the same 24 facts (one-hot subjects, 12 answers, each
+answer two facts) for 1,200 steps of plain gradient descent at rate
+0.35 with weight decay 0.0001, offline for `--seed 1` to `5`
+(`data/transfer-seedS.txt`; the command line trains every record again
+and seed 1's starts are that run's own draws: the document's run). The
+recipient's first-layer weights for 6 held-out facts replaced by random
+numbers (scale 3.5), its readout checked unchanged; every map fitted on
+the other 18 facts; a fact counts when the recipient answered it right
+before the damage and wrong after. Controls drawn 5 times each.
+Baseline `demos/platos-key/reg/cli-platos-transfer.out`.
+
+Both networks answer all 24 facts in every seed; the training step's
+gradient agrees with central differences to 2.8e-11.
+
+Hits over the count, pooled over the five seeds:
+
+| map or control | six facts held out | three whole answers held out |
+| -------------- | ------------------ | ---------------------------- |
+| Plato's Key (rotation, ratio of spreads) | 21 / 26 = 0.808 | 0 / 25 |
+| rotation, least-squares scale | 21 / 26 = 0.808 | 0 / 25 |
+| ridge (lambda 1) | 22 / 26 = 0.846 | 0 / 25 |
+| ridge rescaled | 22 / 26 = 0.846 | 0 / 25 |
+| no alignment | 0 / 26 | 0 / 25 |
+| the recipient's own key (reference) | 26 / 26 | 25 / 25 |
+| random rotations (control) | 2.0 / 26 = 0.077 | 1.0 / 25 = 0.040 |
+| shuffled pairs (control) | 2.2 / 26 = 0.085 | 1.4 / 25 = 0.056 |
+| random keys (control) | 1.6 / 26 = 0.062 | 1.6 / 25 = 0.064 |
+
+Per seed, six facts held out (count 5, 5, 6, 5, 5): Plato's Key 5, 4,
+6, 2, 4; ridge 5, 5, 6, 2, 4; each control at most 1 in any seed. The
+rotation in the top k principal components with six facts held out
+rises to the full rotation's hits by k = 10 (seed 1: 0, 0, 0, 1, 1, 2,
+1, 3, 5, 5 for k = 1 to 10); with whole answers held out it gives 0 for
+every k and seed but seed 4 at k = 10 (2 of 6). Plato's Key's residual
+on the held-out pairs is 0.61 to 1.10 of the recipient's spread
+(against 0.49 to 0.65 on the fitted pairs), its scale 0.996 to 1.040,
+its rotation orthogonal to 5e-15: facts come back because their mapped
+keys land nearer the right answer than any other, not on their places.
+
+The keys as geometry, before any damage (no map): every fact has the
+same nearest fact in both networks (mutual nearest neighbors at k = 1:
+1.0 in every seed, against 0 to 0.083 shuffled, chance 0.043); at
+k = 5, 0.27 to 0.43 against 0.20 to 0.24 shuffled (chance 0.217). The
+principal angles between the two key spans over all 24 facts: cosines
+from 0.9999 down to between 0.51 and 0.80, Grassmann distances 0.80,
+1.23, 0.83, 0.88 and 0.87, against 2.70 to 2.82 for random keys of the
+same widths and 2.59 to 2.75 with one network's facts shuffled.
+
+Against the conditions written before the run:
+
+- For H4: the rotation's recovery on held-out facts stands above every
+  control's by far more than their spread, in every seed (met); and it
+  holds, possibly lower, with whole answers held out (not met: 0 of
+  25).
+- Against H4: it holds only for facts whose answers were in the fit,
+  "then the map carries answers, not representations" (met). Within
+  the controls' spread (not met). Needs ridge while the rotation fails
+  (not met: ridge gives back one fact more over five seeds). The spans
+  agree no more than random keys' (not met: they agree far more).
+- Leaves it open: ridge clearly above the rotation (not seen: one fact
+  in 26); recovery too varied over seeds to settle (seed 4 gives back
+  2 of 5, the others 4 to 6); every map recovering everything (not
+  seen).
+
+What these networks allow, written after the run: their subjects are
+one-hot, so a key carries nothing about a fact but what training put
+there, and each answer has only two facts, so a network learns where
+each answer's facts go and nothing that would place an answer it has
+not been fitted on. The two networks share their geometry (same
+nearest fact, near spans) and a rotation carries a fact whose answer's
+region the map has seen; it cannot place a region it has not. Whether
+that holds for networks whose subjects have features, or for the
+post's language models, is not measured here. The verdict is the
+demo's review's (step platos-review).

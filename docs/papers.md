@@ -912,26 +912,90 @@ reads it.
 ### Shared representations and shared subspaces, for Saga 5 and beyond
 
 - **Displacement Geometry Captures Platonic Shared Reality Across
-  Models and Modalities.** arXiv 2609.24209 (NeurIPS 2026).
-  <https://arxiv.org/abs/2609.24209>. **Abstract.** Over 44 vision and
-  language encoders, what models share is the direction between two
-  samples (their displacement), preserved after one orthogonal
-  alignment, not the samples' positions; it predicts that fine-tuning
-  keeps pointwise similarity and collapses displacement. Here: the
-  closest recent paper to H4's map (one orthogonal alignment); read at
-  source before step platos-transfer, whose part 2 could compare
-  differences of keys as well as keys.
+  Models and Modalities.** Chenming Shang, Yujin Tang, Jun Jie Ou
+  Yang, Ruize Xu, Adam Breuer, Nikhil Singh (Dartmouth). arXiv
+  2609.24209, v1 2026-09-21, v2 2026-11-09 (read); no venue on the
+  arXiv page (the earlier "NeurIPS 2026" here, from a search result,
+  is not confirmed). <https://arxiv.org/abs/2609.24209>; code at
+  github.com/BreuerLabs/Platonic_Representation_Displacement. **Read
+  at source** (2026-12-08, step platos-transfer, by an agent: the
+  HTML of v2, sections 1 to 4.3 and the method's equations word for
+  word; sections 4.4 to 6 and the appendices only in summary, so the
+  limitations below are the summary's). Representations f_m(i), the
+  displacement d_m(i, j) = f_m(i) - f_m(j). Each model centered,
+  reduced by PCA to a common 500 dimensions and whitened (appendix
+  C); one rigid map, R = U V' from the SVD of X_a' X_b (equation 3),
+  "rotation and reflection only, with no scaling", fitted on 10,000
+  matched items and measured on a disjoint 10,000; each model's mean
+  restored after. Three cosines over 10,000 pairs: pointwise cos(a_i,
+  b_i), cross-model cos(a_i - a_j, b_i - b_j) (the displacement's),
+  and a control cos(a_i - b_i, a_j - b_j). Over 44 encoders (25
+  vision, 19 language): at the concept level cross-model 0.73, 0.91,
+  0.49 (vision-vision, language-language, vision-language) against
+  pointwise 0.41, 0.36, 0.25; at the sample level 0.45, 0.73, 0.31
+  against 0.31, 0.36, 0.19; near 0 for randomly initialized networks;
+  the control 0.87 to 0.96 even for random networks, so not taken as
+  evidence. Fine-tuning keeps pointwise and lowers cross-model
+  similarity (abstract and section 1; the section 4.5 numbers only in
+  summary). Limitations (summary): 44 models; mutual k-nearest
+  neighbors and CKA not measured; one global orthogonal map may miss
+  local structure; training data may overlap. Here: its map is H4's
+  rotation without the scale and with whitening, which is not
+  invariant under a rotation unless the two covariances are related by
+  it; part 2 keeps the post's unwhitened map. A worked note (the
+  agent's and checked here, not the paper's): if b_i = s R a_i + t
+  exactly, both the displacement cosine and the pointwise cosine of
+  centered keys are 1, so on centered keys the two say the same thing
+  and differ only through the means, which H4's map centers away; part
+  2 therefore measures centered keys and does not add the displacement
+  cosine.
 - **What Converges in the Platonic Representation Hypothesis?
   Structure over Geometry.** Junwon You, Mihyun Jang, Sangwoo Mo,
-  Jae-Hun Jung. arXiv 2609.27252 (2026-09-23).
-  <https://arxiv.org/abs/2609.27252>. **Abstract.** Which samples are
-  related (relational structure) converges across models after
-  calibration; distances and similarities (metric geometry) much
-  less. A critique, "From Plato to Aristotle" (arXiv 2610.20286,
-  **abstract**), argues its spanning-tree measure mostly repeats
-  one-nearest-neighbor overlap. Here: part 2's mutual k-nearest
-  neighbors beside recovery; read at source with the critique before
-  step platos-transfer.
+  Jae-Hun Jung. arXiv 2609.27252, v1 2026-09-23 (the only version; no
+  venue). <https://arxiv.org/abs/2609.27252>. **Read at source**
+  (2026-12-08, step platos-transfer, by an agent: the HTML, sections 1
+  to 5 word for word; the appendices only in summary). Mutual
+  k-nearest neighbors, S = (1/n) sum_i |N_k^X(i) and N_k^Y(i)| / k
+  (equation 1), k = 10 on n = 1,024, k not justified; the overlap of
+  the two minimum spanning trees over n - 1 (equation 2, the H0
+  skeleton of the Vietoris-Rips filtration); distance-aware versions
+  that weight each shared neighbor or edge by exp(-|log D~_X - log
+  D~_Y| / tau), distances over their 90th percentile (equations 3 to
+  5). Calibration (equations 7 and 8): the maximum over layer pairs
+  against the same maximum after 500 random permutations of one
+  model's samples, T_cal = max((T - c) / (1 - c), 0) with c the 95%
+  quantile. Over 204 language-vision pairs: calibrated neighbor and
+  tree overlaps agree (Spearman 0.968); as tau shrinks, 85.6% (local)
+  and 83.0% (global) of the overlap is left at tau = 1, 5.8% and 5.5%
+  at 0.01: which items are near converges, their distances much less.
+  Limitations (section 5): one kind of global structure (H0), a fixed
+  form of metric agreement, one Riemannian approximation.
+- **From Plato to Aristotle: Toward a General Theory of
+  Representation Hypotheses.** Dai Shi, Andi Han, Xiaoyu Li, Luke
+  Thompson, Jose Miguel Hernandez-Lobato (Cambridge, Sydney, UNSW).
+  arXiv 2610.20286, v1 2026-10-14, a preprint under review.
+  <https://arxiv.org/abs/2610.20286>. **Read at source** (2026-12-08,
+  step platos-transfer: the PDF's pages 1 to 6 read here, the
+  abstract, the introduction, sections 2 and 3.1 to 3.2; its proofs
+  and experiments not read). The measures of the four studies (the
+  platonic representation hypothesis, its calibrated "Aristotelian"
+  reading, "Back into Plato's Cave", Structure over Geometry) are
+  criteria on a lattice ordered by strength, all distances at the top
+  and neighbor sets near the bottom, so the studies disagree because
+  they test different criteria (the Lattice Representation Hypothesis).
+  Proposition 2: every minimum spanning tree contains the
+  nearest-neighbor forest, which is at least half its edges, so the
+  tree overlap is bounded below by the one-nearest-neighbor overlap
+  (about 88% of the shared tree edges on the studied pairs); theorem
+  1: neighbor overlap counts the items pushed across the k-th
+  neighbor's boundary, so it depends on k against the number of items
+  (k/m), and a fixed k on more items compares at a finer scale.
+  Here, with the structure-over-geometry paper: part 2 reports mutual
+  k-nearest neighbors at several k beside the chance level k / (n - 1)
+  (with n = 24, k = 1, 3, 5 give 0.043, 0.130, 0.217; the agent's
+  derivation, checked here) and a permutation control, and does not
+  add the spanning-tree overlap, which on these readings mostly
+  repeats k = 1.
 - **The Universal Weight Subspace Hypothesis.** Prakhar Kaushik,
   Shravan Chaudhari, Ankit Vaidya, Rama Chellappa, Alan Yuille. arXiv
   2512.05117 (December 2025). <https://arxiv.org/abs/2512.05117>.

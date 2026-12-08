@@ -1,0 +1,519 @@
+#!/usr/bin/env xetal
+## Plato's Key, part 2: memory transfer. Two small networks trained
+## independently on the same 24 facts (docs/platos-key.org, "Neural
+## associative memory" and "Independently trained MLP experiment"):
+## a donor of hidden width 10 and a recipient of width 12, each a
+## two-layer network whose first layer gives a fact's key. The
+## recipient's keys for some facts are damaged, its later weights kept;
+## a map fitted on the other facts carries the donor's keys for the
+## damaged ones into the recipient, and the recipient answers through
+## them. Compared, on the same keys, splits and seeds: Plato's Key (the
+## rotation and the ratio of spreads), the rotation with a
+## least-squares scale, ridge (plain and rescaled), no alignment, and
+## the rotation in the top k principal components; against the
+## controls (the recipient's own key, random rotations, shuffled
+## pairs, random keys). Beside the recovery: mutual k-nearest neighbors
+## between the two networks' keys, and the principal angles between
+## their spans (H4, docs/research-questions.md). Five seeds, each with
+## two splits: six facts held out, and three whole answers held out.
+## The trainings run offline (train/train.sh, from this program up to
+## "# -- end of the model"); the rest reads their records back.
+"mx:" u_se< "Matrix"
+"kt:" u_se< "Kit"
+"tr:" u_se< "Trig"
+"ch:" u_se< "Check"
+
+# -- the preset
+## Numbers in order, words dropped (the preset reader is GL9's, written
+## out): facts, answers, the two hidden widths, facts held out, answers
+## held out, epochs, rate, weight decay, the damage's scale, ridge's
+## lambda, draws per control, seeds, the largest neighbor count, the
+## rank tolerance, the epochs the page trains again.
+text := []N_GET "presets/transfer.txt"
+preset := n_umbers (w_here text m_ember? "0123456789.- \n") s_elect text
+nf := f_loor 1 s_elect preset
+na := f_loor 2 s_elect preset
+ha := f_loor 3 s_elect preset
+hb := f_loor 4 s_elect preset
+held := f_loor 5 s_elect preset
+heldAnswers := f_loor 6 s_elect preset
+epochs := f_loor 7 s_elect preset
+rate := 8 s_elect preset
+wd := 9 s_elect preset
+damage := 10 s_elect preset
+lambda := 11 s_elect preset
+draws := f_loor 12 s_elect preset
+seeds := f_loor 13 s_elect preset
+kmax := f_loor 14 s_elect preset
+tol := 15 s_elect preset
+pageEpochs := f_loor 16 s_elect preset
+
+# -- the geometry (as in part 1, docs/platos-key.org, "Geometry")
+## A matrix of keys is d by N: one column per fact, one row per
+## coordinate.
+u:m_atmul := { a b -> a '+ '* i_nner b }
+u:f_rob := { a -> s_qrt '+ r_/ r_avel a * a }
+u:i_dentity := { n -> f_loat (r_ange n) '= t_able r_ange n }
+u:f_eatureMean := { z -> ('+ r_/_2 z) / f_loat 2 s_elect s_hape z }
+u:e_xpand := { v n -> v '* t_able n r_eshape 1.0 }
+u:c_enterWith := { z mu -> z - mu u:e_xpand (2 s_elect s_hape z) }
+u:u_ncenter := { z mu -> z + mu u:e_xpand (2 s_elect s_hape z) }
+u:c_enter := { z ->
+  mu := u:f_eatureMean z
+  (mu, z u:c_enterWith mu)
+}
+
+# -- the facts (docs/platos-key.org, "Independently trained MLP experiment")
+## Fact i is a one-hot subject (column i of the identity) and an answer,
+## 1 + (3 + 5 (i - 1)) mod 12: each of the 12 answers belongs to two
+## facts, i and i + 12.
+x := u:i_dentity nf
+targets := 1 + (3 + 5 * o_ffsets nf) m_od na
+y := f_loat (r_ange na) '= t_able targets
+
+# -- the networks (docs/platos-key.org, "Neural associative memory")
+## A model is (W1, b1, W2, b2). Its keys are the first layer's output,
+## tanh(W1 x + b1), one column per fact; its readout the logits W2 z +
+## b2. The step is the document's (plain gradient descent on the mean
+## cross-entropy, with weight decay), here also giving the loss before
+## the step. X_eTaL-ML's Net trains by Adam and cannot yet return a
+## hidden layer (ask GM13): the document's network is written out.
+u:k_eys := { (w1, b1, _, _) x -> t_anh (w1 u:m_atmul x) u:u_ncenter b1 }
+u:r_eadout := { (_, _, w2, b2) z -> (w2 u:m_atmul z) u:u_ncenter b2 }
+u:f_orward := { model x -> model u:r_eadout (model u:k_eys x) }
+u:s_oftmax := { x ->
+  e := e_xp x - 'm_ax r_/ x
+  e / '+ r_/ e
+}
+u:s_oftmaxCols := { z -> o_\ 1 'u:s_oftmax r_ank o_\ z }
+## `u:s_tep (model, x, y, lr, wd)`: the document's training step, and
+## the mean cross-entropy of the model before it.
+u:s_tep := { ((w1, b1, w2, b2), x, y, lr, wd) ->
+  model := (w1, b1, w2, b2)
+  z := model u:k_eys x
+  probs := u:s_oftmaxCols (model u:r_eadout z)
+  n := f_loat 2 s_elect s_hape x
+  loss := (0.0 - '+ r_/ r_avel y * l_og probs) / n
+  dl := (probs - y) / n
+  dw2 := (dl u:m_atmul o_\ z) + wd * w2
+  db2 := '+ r_/_2 dl
+  dz := (o_\ w2) u:m_atmul dl
+  dp := dz * 1.0 - z * z
+  dw1 := (dp u:m_atmul o_\ x) + wd * w1
+  db1 := '+ r_/_2 dp
+  ((w1 - lr * dw1, b1 - lr * db1, w2 - lr * dw2, b2 - lr * db2), loss)
+}
+## `u:t_rain (model, ep)`: ep steps on the 24 facts; the model at the
+## end, and the loss before each step and after the last.
+u:t_rain := { (model, ep) ->
+  (m, L) := ep '{ (m, L) -> (m2, l) := u:s_tep (m, x, y, rate, wd); (m2, L c_at l) } p_ower (model, 0 r_eshape 0.0)
+  (_, l) := u:s_tep (m, x, y, rate, wd)
+  (m, L c_at l)
+}
+u:a_rgmax := { v -> f_irst w_here v = 'm_ax r_/ v }
+u:p_redictions := { logits -> 1 'u:a_rgmax r_ank o_\ logits }
+u:a_ccuracy := { logits y -> ('+ r_/ (u:p_redictions logits) = u:p_redictions y) / 2 s_elect s_hape y }
+
+# -- the trainings
+## The document's seeded draws (r_oll!, the run's --seed), in its
+## order: the donor's start, the recipient's start, then the damage
+## (the document's, for the facts held out); here one more draw after
+## it, the damage for the answers held out. Train/train.sh runs this
+## for --seed 1 to 5: seed 1 is the document's own run.
+u:r_andomMatrix! := { (rows, cols, scale) ->
+  unit := (f_loat r_oll! (rows c_at cols) r_eshape 1000000) / 1000000.0
+  scale * ((2.0 * unit) - 1.0)
+}
+u:i_nit! := { (inputs, hidden, outputs) ->
+  w1 := u:r_andomMatrix! (hidden, inputs, s_qrt 2.0 / f_loat inputs + hidden)
+  w2 := u:r_andomMatrix! (outputs, hidden, s_qrt 2.0 / f_loat hidden + outputs)
+  (w1, hidden r_eshape 0.0, w2, outputs r_eshape 0.0)
+}
+u:f_latten := { (w1, b1, w2, b2) -> (r_avel w1) c_at b1 c_at (r_avel w2) c_at b2 }
+## `u:r_ecord! (wa, wb)`: a run's record, for hidden widths wa and wb:
+## both starts, both damages, both trained models,
+## both losses by epoch.
+u:r_ecord! := { (wa, wb) ->
+  initA := u:i_nit! (nf, wa, na)
+  initB := u:i_nit! (nf, wb, na)
+  dam1 := u:r_andomMatrix! (wb, held, damage)
+  dam2 := u:r_andomMatrix! (wb, 2 * heldAnswers, damage)
+  (modelA, lossA) := u:t_rain (initA, epochs)
+  (modelB, lossB) := u:t_rain (initB, epochs)
+  (u:f_latten initA) c_at (u:f_latten initB) c_at (r_avel dam1) c_at (r_avel dam2) c_at (u:f_latten modelA) c_at (u:f_latten modelB) c_at lossA c_at lossB
+}
+# -- end of the model
+
+# -- the records read back
+## data/transfer-seedS.txt, as train/train.sh wrote it: the donor's
+## start (nA numbers), the recipient's (nB), the two damages (hb by
+## held each), the two trained models, the two losses by epoch.
+nA := (ha * nf) + ha + (na * ha) + na
+nB := (hb * nf) + hb + (na * hb) + na
+nDam := hb * held
+u:n_ame := { s -> s = 1 ? "1"; s = 2 ? "2"; s = 3 ? "3"; s = 4 ? "4"; "5" }
+u:r_ead := { s -> n_umbers []N_GET "data/transfer-seed" c_at (u:n_ame s) c_at ".txt" }
+## `u:u_nflatten (v, h)`: the model of hidden width h whose numbers are v.
+u:u_nflatten := { (v, h) ->
+  w1 := (h c_at nf) r_eshape (h * nf) t_ake v
+  b1 := h t_ake (h * nf) d_rop v
+  w2 := (na c_at h) r_eshape (na * h) t_ake (h * nf + 1) d_rop v
+  b2 := na t_ake (h * nf + 1 + na) d_rop v
+  (w1, b1, w2, b2)
+}
+u:p_art := { (rec, off, n) -> n t_ake off d_rop rec }
+u:s_tartA := { rec -> u:u_nflatten (u:p_art (rec, 0, nA), ha) }
+u:s_tartB := { rec -> u:u_nflatten (u:p_art (rec, nA, nB), hb) }
+u:d_amage := { (rec, j) -> o_\ (hb c_at held) r_eshape u:p_art (rec, nA + nB + nDam * j - 1, nDam) }
+u:m_odelA := { rec -> u:u_nflatten (u:p_art (rec, nA + nB + 2 * nDam, nA), ha) }
+u:m_odelB := { rec -> u:u_nflatten (u:p_art (rec, (2 * nA) + nB + 2 * nDam, nB), hb) }
+u:l_ossA := { rec -> u:p_art (rec, 2 * nA + nB + nDam, epochs + 1) }
+u:l_ossB := { rec -> u:p_art (rec, (2 * nA + nB + nDam) + epochs + 1, epochs + 1) }
+
+# -- the maps (as in part 1)
+## `tol u:r_ankCut m`: the SVD of m cut to its numerical rank (asked of
+## X_eTaL-libraries as GL10; written out here).
+u:r_ankCut := { tol m ->
+  (u, s, v) := mx:s_vd m
+  k := '+ r_/ s > tol * 'm_ax r_/ s
+  (k t_ake u, k t_ake s, k t_ake v)
+}
+## `xb u:p_rocrustes xa`: the orthogonal Procrustes rotation from the
+## centered keys xa to xb, U V' from the SVD of xb xa' cut to its rank
+## (asked as GL11). Between widths 10 and 12 it is 12 by 10, its
+## columns orthonormal (semi-orthogonal).
+u:p_rocrustes := { xb xa ->
+  (u, _, v) := tol u:r_ankCut xb u:m_atmul o_\ xa
+  (o_\ u) u:m_atmul v
+}
+## A map in affine form (W, b): z -> W z + b.
+u:a_ffine := { (ma, mb, r, s) ->
+  w := s * r
+  (w, mb - w u:m_atmul ma)
+}
+u:a_pplyAffine := { (w, b) z -> (w u:m_atmul z) u:u_ncenter b }
+## Plato's Key: centered on each side's training mean, the rotation,
+## the scale the recipient's spread over the donor's.
+u:k_ey := { za zb ->
+  (ma, xa) := u:c_enter za
+  (mb, xb) := u:c_enter zb
+  r := xb u:p_rocrustes xa
+  u:a_ffine (ma, mb, r, (u:f_rob xb) / u:f_rob xa)
+}
+## `(r, xa) u:l_eastSquares xb`: the scale that makes the training
+## error of the rotation r least, trace(R' xb xa') / |xa|^2 (the
+## rotation is fitted once and shared with the key).
+u:l_eastSquares := { (r, xa) xb -> ('+ r_/ r_avel (r u:m_atmul xa) * xb) / '+ r_/ r_avel xa * xa }
+## Ridge regression, any linear map, by the normal equations (asked of
+## X_eTaL-ML's Learn as GM12).
+u:r_idge := { (za, zb, lambda) ->
+  (ma, xa) := u:c_enter za
+  (mb, xb) := u:c_enter zb
+  g := (xa u:m_atmul o_\ xa) + lambda * u:i_dentity t_ally xa
+  w := o_\ (o_\ xb u:m_atmul o_\ xa) mx:s_olve g
+  (w, mb - w u:m_atmul ma)
+}
+## Ridge rescaled: its W times the recipient's spread over the spread
+## of the mapped training keys, so the mapped keys are as spread as the
+## recipient's (the post's "ridge rescaled").
+u:r_escaled := { (za, zb, lambda) ->
+  (ma, xa) := u:c_enter za
+  (mb, xb) := u:c_enter zb
+  (w, _) := u:r_idge (za, zb, lambda)
+  c := (u:f_rob xb) / u:f_rob w u:m_atmul xa
+  (c * w, mb - (c * w) u:m_atmul ma)
+}
+## No alignment: the donor's 10 numbers put in the recipient's first
+## 10 coordinates, the other 2 set to 0.
+none := (ha t_ake_2 u:i_dentity hb, hb r_eshape 0.0)
+## `(w, b) u:e_rror (zp, yp, mb)`: the distance from the mapped donor
+## keys to the recipient's own, over the recipient's spread about its
+## training mean.
+u:e_rror := { (w, b) (zp, yp, mb) -> (u:f_rob yp - (w, b) u:a_pplyAffine zp) / u:f_rob yp u:c_enterWith mb }
+
+# -- the splits
+## Split 1 holds out 6 facts: for seed 1 the document's (19 to 24),
+## for the others 6 drawn by the seed (Kit's u_niform, seed 100 + s).
+## Split 2 holds out 3 whole answers (drawn with seed 200 + s), so the
+## 6 facts that have them: no fact with a held-out answer is in the
+## fit. The fit is every other fact (18).
+u:p_robe := { (s, j) ->
+  j = 2 ? w_here targets m_ember? heldAnswers t_ake g_rade kt:u_niform (200 + s, na)
+  s = 1 ? (nf - held) + r_ange held
+  p := held t_ake g_rade kt:u_niform (100 + s, nf)
+  (g_rade p) s_elect p
+}
+## `seedOf (c, s, j, d)`: the seed of draw d of control c for seed s and
+## split j, so every draw is its own.
+u:s_eedOf := { (c, s, j, d) -> (10000 * c) + (100 * s) + (10 * j) + d }
+
+# -- recovery
+## `(damagedB, eligible, truth) u:h_it z`: for each held-out fact, 1
+## when it counts (answered right before the damage, wrong after) and
+## the damaged recipient answers it right through the key z put in
+## place of its own; else 0.
+u:h_it := { (damagedB, eligible, truth) z -> f_loat eligible & truth = u:p_redictions damagedB u:r_eadout z }
+
+## `u:t_rial (s, j)`: seed s, split j. One row of 82 numbers: whether
+## the readout is unchanged by the damage (1), the count (facts that
+## count), the key's scale and |R'R - I|, its residual on the 18
+## fitted pairs and on the 6 held out (over the recipient's spread);
+## the 6 held-out facts; which count; then for each fact, the hits of
+## Plato's Key, the least-squares scale, ridge, ridge rescaled, no
+## alignment, and the controls (the recipient's own key, random
+## rotations, shuffled pairs, random keys: for these the share of the
+## draws that hit); then the hits, summed over the facts, of the
+## rotation in the top k components for k from 1 to 10.
+u:t_rial := { (s, j) ->
+  rec := u:r_ead s
+  modelA := u:m_odelA rec
+  modelB := u:m_odelB rec
+  probe := u:p_robe (s, j)
+  fit := w_here 0 = (r_ange nf) m_ember? probe
+  (w1b, b1b, w2b, b2b) := modelB
+  damagedB := (w1b a_mend_2 (probe, u:d_amage (rec, j)), b1b, w2b, b2b)
+  (_, _, w2c, b2c) := damagedB
+  kept := f_loat (w2b, b2b) m_atch (w2c, b2c)
+  kA := modelA u:k_eys x
+  kB := modelB u:k_eys x
+  kD := damagedB u:k_eys x
+  (za, zb) := (fit s_elect_2 kA, fit s_elect_2 kD)
+  (zp, yp) := (probe s_elect_2 kA, probe s_elect_2 kB)
+  truth := probe s_elect targets
+  normal := u:p_redictions modelB u:r_eadout yp
+  damaged := u:p_redictions damagedB u:r_eadout probe s_elect_2 kD
+  eligible := (normal = truth) & damaged != truth
+  ctx := (damagedB, eligible, truth)
+  (ma, xa) := u:c_enter za
+  (mb, xb) := u:c_enter zb
+  ## Plato's Key (za u:k_ey zb), its rotation fitted once and shared
+  ## with the least-squares scale.
+  r := xb u:p_rocrustes xa
+  scale := (u:f_rob xb) / u:f_rob xa
+  key := u:a_ffine (ma, mb, r, scale)
+  least := u:a_ffine (ma, mb, r, (r, xa) u:l_eastSquares xb)
+  orth := u:f_rob ((o_\ r) u:m_atmul r) - u:i_dentity ha
+  residFit := (u:f_rob zb - key u:a_pplyAffine za) / u:f_rob xb
+  residHeld := key u:e_rror (zp, yp, mb)
+  maps := (ctx u:h_it key u:a_pplyAffine zp) c_at (ctx u:h_it least u:a_pplyAffine zp) c_at (ctx u:h_it (u:r_idge (za, zb, lambda)) u:a_pplyAffine zp) c_at (ctx u:h_it (u:r_escaled (za, zb, lambda)) u:a_pplyAffine zp) c_at ctx u:h_it none u:a_pplyAffine zp
+  self := ctx u:h_it yp
+  n := t_ally probe
+  (_, rot) := draws '{ (d, acc) -> q := o_\ mx:o_rthonormal kt:n_ormals (u:s_eedOf (1, s, j, d), ha, hb); (d + 1, acc + ctx u:h_it (u:a_ffine (ma, mb, q, scale)) u:a_pplyAffine zp) } p_ower (1, n r_eshape 0.0)
+  (_, shuf) := draws '{ (d, acc) -> p := g_rade kt:u_niform (u:s_eedOf (2, s, j, d), t_ally fit); (d + 1, acc + ctx u:h_it ((p s_elect_2 za) u:k_ey zb) u:a_pplyAffine zp) } p_ower (1, n r_eshape 0.0)
+  c := (u:f_rob xb) / s_qrt f_loat hb * t_ally fit
+  (_, rand) := draws '{ (d, acc) -> (d + 1, acc + ctx u:h_it (c * kt:n_ormals (u:s_eedOf (3, s, j, d), hb, n)) u:u_ncenter mb) } p_ower (1, n r_eshape 0.0)
+  (ua, _, _) := mx:s_vd xa
+  (ub, _, _) := mx:s_vd xb
+  sweep := '{ k ->
+    pa := o_\ k t_ake ua
+    pb := o_\ k t_ake ub
+    ca := (o_\ pa) u:m_atmul xa
+    cb := (o_\ pb) u:m_atmul xb
+    rk := cb u:p_rocrustes ca
+    '+ r_/ ctx u:h_it (u:a_ffine (ma, mb, pb u:m_atmul rk u:m_atmul o_\ pa, (u:f_rob cb) / u:f_rob ca)) u:a_pplyAffine zp
+  } e_ach r_ange ha
+  head := kept c_at (f_loat '+ r_/ eligible) c_at scale c_at orth c_at residFit c_at residHeld
+  head c_at (f_loat probe) c_at (f_loat eligible) c_at maps c_at self c_at (rot / f_loat draws) c_at (shuf / f_loat draws) c_at (rand / f_loat draws) c_at sweep
+}
+
+# -- the keys as geometry: neighbors and spans
+## `u:d_istances k`: the squared distances between the facts' keys (the
+## columns of k), each fact's distance to itself made large so it is
+## never its own neighbor.
+u:d_istances := { k ->
+  g := (o_\ k) u:m_atmul k
+  sq := '+ r_/ k * k
+  ((sq '+ t_able sq) - 2.0 * g) + 1000000.0 * u:i_dentity nf
+}
+## `u:m_utual (da, db, k)`: mutual k-nearest neighbors (the platonic
+## representation paper's measure): for each fact, how many of its k
+## nearest facts by one network's keys are among its k nearest by the
+## other's, over k, averaged over the facts. By chance k / (nf - 1).
+u:m_utual := { (da, db, k) -> (f_loat '+ r_/ '{ i -> '+ r_/ (k t_ake g_rade i s_elect da) m_ember? k t_ake g_rade i s_elect db } e_ach r_ange nf) / f_loat k * nf }
+## `u:c_entered z`: the keys less their mean.
+u:c_entered := { z -> (_, xc) := u:c_enter z; xc }
+## `u:s_pan z`: an orthonormal basis, as rows, of the span the centered
+## keys z give the facts: each row of z (one hidden unit over the 24
+## facts) a vector in the space of facts. The right singular vectors of
+## the SVD cut to its numerical rank (GL10's workaround), with the left
+## ones (the directions in the network's own space, for the view).
+u:s_pan := { z ->
+  (u, _, v) := tol u:r_ankCut u:c_entered z
+  (u, v)
+}
+## `u:a_ngles (qa, qb)`: the principal angles' cosines between two spans
+## (orthonormal bases as rows): the singular values of qa qb', largest
+## first, at most 1; and the Grassmann distance, the length of the
+## angles.
+u:a_ngles := { (qa, qb) ->
+  c := (mx:s_ingular qa u:m_atmul o_\ qb) m_in 1.0
+  t := tr:a_cos c
+  c c_at s_qrt '+ r_/ t * t
+}
+
+## `u:s_eedRow s`: seed s. Both networks' accuracy on the 24 facts and
+## the ranks of their centered keys; mutual k-nearest neighbors for k
+## from 1 to kmax, then the same for the shuffled control (the
+## recipient's facts permuted, the mean of the draws); the principal
+## angles' cosines and the Grassmann distance, then the same for random
+## keys of the same widths and for the shuffled control (means of the
+## draws, the cosines in order); the view (the recipient's keys and
+## the donor's mapped by Plato's Key fitted on split 1, both in the
+## recipient's top 3 principal directions, about its mean); both
+## losses by epoch; then the two trials.
+u:s_eedRow := { s ->
+  rec := u:r_ead s
+  modelA := u:m_odelA rec
+  modelB := u:m_odelB rec
+  kA := modelA u:k_eys x
+  kB := modelB u:k_eys x
+  acc := ((modelA u:f_orward x) u:a_ccuracy y) c_at (modelB u:f_orward x) u:a_ccuracy y
+  (_, qa) := u:s_pan kA
+  (ub, qb) := u:s_pan kB
+  ranks := f_loat (t_ally qa) c_at t_ally qb
+  da := u:d_istances kA
+  db := u:d_istances kB
+  ks := r_ange kmax
+  knn := '{ k -> u:m_utual (da, db, k) } e_ach ks
+  ## The shuffled control's permutations of the facts, one per draw, end to end.
+  (_, pp) := draws '{ (d, ps) -> (d + 1, ps c_at g_rade kt:u_niform (u:s_eedOf (4, s, 0, d), nf)) } p_ower (1, 0 r_eshape 0)
+  knnShuf := '{ k -> ('+ r_/ '{ d -> p := nf t_ake (nf * d - 1) d_rop pp; u:m_utual (da, p s_elect p s_elect_2 db, k) } e_ach r_ange draws) / f_loat draws } e_ach ks
+  ang := u:a_ngles (qa, qb)
+  m := 1 + ha m_in hb
+  (_, angRand) := draws '{ (d, sum) -> ra := mx:o_rthonormal u:c_entered kt:n_ormals (u:s_eedOf (5, s, 0, d), ha, nf); rb := mx:o_rthonormal u:c_entered kt:n_ormals (u:s_eedOf (6, s, 0, d), hb, nf); (d + 1, sum + u:a_ngles (ra, rb)) } p_ower (1, m r_eshape 0.0)
+  (_, angShuf) := draws '{ (d, sum) -> p := nf t_ake (nf * d - 1) d_rop pp; (d + 1, sum + u:a_ngles (qa, p s_elect_2 qb)) } p_ower (1, m r_eshape 0.0)
+  fit1 := w_here 0 = (r_ange nf) m_ember? u:p_robe (s, 1)
+  key := (fit1 s_elect_2 kA) u:k_ey fit1 s_elect_2 kB
+  mB := u:f_eatureMean kB
+  u3 := 3 t_ake ub
+  view := (r_avel u3 u:m_atmul kB u:c_enterWith mB) c_at r_avel u3 u:m_atmul (key u:a_pplyAffine kA) u:c_enterWith mB
+  acc c_at ranks c_at knn c_at knnShuf c_at ang c_at (angRand / f_loat draws) c_at (angShuf / f_loat draws) c_at view c_at (u:l_ossA rec) c_at (u:l_ossB rec) c_at (u:t_rial (s, 1)) c_at u:t_rial (s, 2)
+}
+
+# -- the gradient checked
+## The step's gradient (what it takes away at rate 1) against central
+## differences of the loss it descends, the mean cross-entropy plus
+## wd / 2 times |W1|^2 + |W2|^2, at the donor's start of seed 1, at
+## two coordinates of each of W1, b1, W2 and b2.
+u:o_bjective := { v ->
+  m := u:u_nflatten (v, ha)
+  (_, l) := u:s_tep (m, x, y, 0.0, wd)
+  (w1, _, w2, _) := m
+  l + (0.5 * wd) * ('+ r_/ r_avel w1 * w1) + '+ r_/ r_avel w2 * w2
+}
+v0 := u:p_art (u:r_ead 1, 0, nA)
+(m1, _) := u:s_tep (u:u_nflatten (v0, ha), x, y, 1.0, wd)
+grad := v0 - u:f_latten m1
+checked := 1 c_at 200 c_at ((ha * nf) + 1) c_at ((ha * nf) + ha) c_at ((ha * nf) + ha + 1) c_at ((ha * nf) + ha + na * ha) c_at (nA - na - 1) c_at nA
+gradientGap := 'm_ax r_/ '{ i -> e := 0.00001 * f_loat (r_ange nA) = i; a_bs (((u:o_bjective v0 + e) - u:o_bjective v0 - e) / 0.00002) - i s_elect grad } e_ach checked
+
+## `u:p_ageGap s`: the page trains seed s's two networks again for
+## their first pageEpochs epochs from the recorded starts: the largest
+## difference from the recorded losses (0 when the record is this
+## program's training).
+u:p_ageGap := { s ->
+  rec := u:r_ead s
+  (_, la) := u:t_rain (u:s_tartA rec, pageEpochs)
+  (_, lb) := u:t_rain (u:s_tartB rec, pageEpochs)
+  'm_ax r_/ a_bs (la c_at lb) - ((pageEpochs + 1) t_ake u:l_ossA rec) c_at (pageEpochs + 1) t_ake u:l_ossB rec
+}
+## The lengths of a seed's row, in order (u:s_eedRow), and of a trial's.
+rowParts := 2 c_at 2 c_at kmax c_at kmax c_at (ha + 1) c_at (ha + 1) c_at (ha + 1) c_at (6 * nf) c_at (epochs + 1) c_at epochs + 1
+trialLength := 6 + (2 * held) + (9 * held) + ha
+# -- end of the core
+
+### The preset
+preset
+
+### The gradient of the training step
+"the step's gradient agrees with central differences" ch:t_est 1 ch:i_s gradientGap < 0.0000001
+gradientGap
+
+### The records
+## Seed 1's draws, made here with this run's --seed 1, are the
+## record's: the document's own run. One statement each: a line runs
+## right to left, so one line would draw them in reverse.
+drawA := u:f_latten u:i_nit! (nf, ha, na)
+drawB := u:f_latten u:i_nit! (nf, hb, na)
+draw1 := r_avel u:r_andomMatrix! (hb, held, damage)
+draw2 := r_avel u:r_andomMatrix! (hb, 2 * heldAnswers, damage)
+drawn := drawA c_at drawB c_at draw1 c_at draw2
+"seed 1's starts and damages are this run's draws" ch:t_est 1 ch:i_s '& r_/ drawn = (t_ally drawn) t_ake u:r_ead 1
+"the page's first epochs of every seed equal the records" ch:t_est 1 ch:i_s 0.000000000001 > 'm_ax r_/ 'u:p_ageGap e_ach r_ange seeds
+## The whole of each training again (about half a minute): every
+## record is this program's own run.
+u:w_hole := { s ->
+  rec := u:r_ead s
+  (ma, la) := u:t_rain (u:s_tartA rec, epochs)
+  (mb, lb) := u:t_rain (u:s_tartB rec, epochs)
+  'm_ax r_/ a_bs ((u:f_latten ma) c_at (u:f_latten mb) c_at la c_at lb) - u:p_art (rec, nA + nB + 2 * nDam, nA + nB + 2 * epochs + 1)
+}
+"every record is the program's own training, weights and losses" ch:t_est 1 ch:i_s 0.000000000001 > 'm_ax r_/ 'u:w_hole e_ach r_ange seeds
+
+### Five seeds
+## Every seed's row (u:s_eedRow), one row per seed.
+rowLength := ('+ r_/ rowParts) + 2 * trialLength
+(_, allRows) := seeds '{ (s, acc) -> (s + 1, acc c_at u:s_eedRow s) } p_ower (1, 0 r_eshape 0.0)
+rows := (seeds c_at rowLength) r_eshape allRows
+u:c_ols := { (off, n) -> n t_ake_2 off d_rop_2 rows }
+## Per seed: both networks' accuracy on the 24 facts, the ranks of their centered keys.
+u:c_ols (0, 4)
+"both networks answer all 24 facts, every seed" ch:t_est 1 ch:i_s '& r_/ r_avel 1.0 = u:c_ols (0, 2)
+"the centered keys have full rank, 10 and 12, every seed" ch:t_est 1 ch:i_s '& r_/ r_avel (u:c_ols (2, 2)) = (seeds c_at 2) r_eshape f_loat ha c_at hb
+
+### Mutual k-nearest neighbors between the two networks' keys
+## Per seed, k from 1 to 5; then the shuffled control (the mean of its
+## draws); then chance, k / 23.
+u:c_ols (4, kmax)
+u:c_ols (4 + kmax, kmax)
+(f_loat r_ange kmax) / f_loat nf - 1
+
+### The principal angles between the two networks' spans
+## Per seed: the 10 cosines, largest first, then the Grassmann
+## distance; then random keys of the same widths; then the shuffled
+## control (means of the draws).
+angOff := 4 + 2 * kmax
+u:c_ols (angOff, ha + 1)
+u:c_ols (angOff + ha + 1, ha + 1)
+u:c_ols (angOff + 2 * ha + 1, ha + 1)
+
+### Recovery
+## For each split (1: six facts held out; 2: three whole answers held
+## out), per seed: whether the readout is unchanged, the count (facts
+## answered right before the damage and wrong after), the key's scale
+## and |R'R - I|, its residual on the fitted and on the held-out pairs
+## (over the recipient's spread); the held-out facts; which count.
+## Then the hits, summed over the held-out facts, per seed, of Plato's
+## Key, the least-squares scale, ridge, ridge rescaled, no alignment,
+## and the controls: the recipient's own key, random rotations,
+## shuffled pairs, random keys (the controls' means of their draws).
+## Then, over the five seeds, the hits over the count, each map and
+## control. Then the hits of the rotation in the top k components, k
+## from 1 to 10, per seed.
+u:m_apHits := { off ->
+  (_, h) := 9 '{ (m, acc) -> (m + 1, acc c_at '+ r_/_2 u:c_ols (off + 6 + (2 * held) + held * m - 1, held)) } p_ower (1, 0 r_eshape 0.0)
+  o_\ (9 c_at seeds) r_eshape h
+}
+off1 := '+ r_/ rowParts
+off2 := off1 + trialLength
+count1 := r_avel u:c_ols (off1 + 1, 1)
+count2 := r_avel u:c_ols (off2 + 1, 1)
+"the damage leaves the recipient's readout unchanged, every seed and split" ch:t_est 1 ch:i_s '& r_/ 1.0 = (r_avel u:c_ols (off1, 1)) c_at r_avel u:c_ols (off2, 1)
+"the recipient's own key recovers every fact that counts (the reference)" ch:t_est 1 ch:i_s '& r_/ (count1 c_at count2) = (6 s_elect_2 u:m_apHits off1) c_at 6 s_elect_2 u:m_apHits off2
+
+#### Split 1: six facts held out
+u:c_ols (off1, 6)
+u:c_ols (off1 + 6, held)
+u:c_ols (off1 + 6 + held, held)
+u:m_apHits off1
+('+ r_/ u:m_apHits off1) / '+ r_/ count1
+u:c_ols (off1 + 6 + 11 * held, ha)
+"seed 1, the document's split: five facts count, Plato's Key recovers all five" ch:t_est 5.0 5.0 ch:n_ear (1 s_elect count1) c_at 1 s_elect 1 s_elect u:m_apHits off1
+
+#### Split 2: three whole answers held out
+u:c_ols (off2, 6)
+u:c_ols (off2 + 6, held)
+u:c_ols (off2 + 6 + held, held)
+u:m_apHits off2
+('+ r_/ u:m_apHits off2) / '+ r_/ count2
+u:c_ols (off2 + 6 + 11 * held, ha)

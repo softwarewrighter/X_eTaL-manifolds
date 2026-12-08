@@ -9,3 +9,17 @@ the cut keeps 2 of them
 html: class="numbers comparison"
 html: class="controls"
 Here it misses by less than the ratio of norms
+Part 2: memory carried between two trained networks
+# Part 2, the page opened at ?part=2, after every seed has run.
+@ ?part=2
+All 5 seeds run.
+Seed 1: the two networks trained
+Which facts came back, map by map
+Both networks' keys in one view
+Fewer directions: the rotation in the top k components
+Seed 1: the two networks' keys compared, with no map
+six facts held out, over 5 seeds: 26 facts count. Plato's Key gives back 21
+three whole answers held out, over 5 seeds: 25 facts count. Plato's Key gives back 0
+The keys as geometry, before any damage
+html: class="numbers comparison"
+html: class="controls"
