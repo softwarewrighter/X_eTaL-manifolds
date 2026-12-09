@@ -22,6 +22,7 @@ to three seeds): nothing here says what happens in a large model.
 | Dynamics (the area's question: does the kind of field, and how it is stepped, decide whether a state settles?) | Yes for these linear fields and this game: a field from a loss has no curl and a zero loop sum and its plain steps settle; the rotation and the two-player game, stepped plainly, spiral out; taking turns stays bounded, a look-ahead step settles. A learned field held to the sphere keeps every state on it at 1.3 times the multiplies, with the same held-out accuracy as a flat one. | holding a learned flow to the sphere, for accuracy | `just run dynamics-explorer`; `just run dynamics-explorer dynamics-flows.xtl` (records `data/`, remade by `just train dynamics-explorer`) |
 | H3: geometry learned with the model | Not tested in this saga. What the explorers suggest for it is in its section. | | |
 | H4: independently trained models' keys are related by a rotation and a scale | Against, as written, at toy scale (five seeds). A condition against, written before the run, is met: with three whole answers held out of the fit no map gives back a fact (0 of 25), so the map carries answers, not representations. With six facts held out (their answers in the fit) the rotation gives back 21 of 26 against the controls' 2.2 at most. The two networks' geometry agrees beyond random controls, but no more than the answers alone explain: each fact's nearest fact is its answer's partner in both, and each network's span lies nearer the span of the answers (0.26 to 0.75 for the donor) than the two networks lie to each other (0.80 to 1.23). Ridge gives back as much (22 of 26): no sign that the rotation is the right map rather than one that works. One-hot subjects with two facts per answer may be why; that is not tested. | ridge against the rotation (one fact apart over five seeds); every map with whole answers held out | `just run platos-key` (part 1) and `just run platos-key platos-transfer.xtl` (part 2; records `data/`, remade by `just train platos-key`) |
+| H5: a subspace is learned best as a point of the Grassmann manifold | No verdict yet: part 1 of two run. On the exact problem, at one rate for every method, the steps held to the manifold took fewer steps than the repaired flat step on every gap (51 to 70 against 83 to 113 on the middle gap), the exponential map and the QR retraction within one step of each other, conjugate gradient on the manifold 9 to 19 everywhere; the unrepaired flat step lost its plane on every start. On the narrow gap the fixed-rate steps ran out of the budget of 200 on some starts. Part 2 (noisy samples) and the review give the verdict. | none so far; the rate was not tuned per method | `just run grassmann-pca` |
 
 Every command reproduces its numbers exactly: the programs are
 deterministic (fixed seeds, presets as data), the reg-rs baselines
@@ -545,3 +546,52 @@ controls' range over seeds, at most 1 fact, is how this review reads
 "their spread", which H4 did not define), but ridge does as well, so
 nothing here singles out the rotation. Not established: anything about networks whose subjects
 have features, with more facts per answer, or about language models.
+
+## H5: a subspace is learned best as a point of the Grassmann manifold
+
+### Part 1: the exact problem
+
+`demos/grassmann-pca` (step grassmann-descent; baseline
+`demos/grassmann-pca/reg/cli-grassmann-pca.out`). The plane of the top
+two eigenvectors of a 6 by 6 covariance with eigenvalues 4, 3, then c
+times 1, 0.6, 0.4, 0.2 (c = 2.7, 2, 1: the narrow, middle and wide
+gaps), climbed to on tr(Y'AY) from five random starts (seeds 1 to 5)
+at the rate 0.1 (chosen on the middle gap and kept), budget 200 steps.
+Steps to a Grassmann distance of 1e-6, the fewest to the most over the
+five starts (over 200: not within the budget):
+
+| method | narrow gap | middle gap | wide gap | largest \|Y'Y - I\| (middle) | plane lost |
+| ------ | ---------- | ---------- | -------- | ------------------------------ | ---------- |
+| flat step, not repaired | over 200 | 83 to 113 | 40 to 53 | 3.7e101 | 15 of 15 |
+| flat step, repaired (Gram-Schmidt) | over 200 | 83 to 113 | 40 to 53 | 3.1e-16 | 0 |
+| Riemannian step, QR retraction | 181 to over 200 | 51 to 70 | 24 to 32 | 3.2e-16 | 0 |
+| Riemannian step, exponential map | 180 to over 200 | 51 to 70 | 24 to 32 | 5.0e-16 | 0 |
+| conjugate gradient on the manifold | 15 to 19 | 12 to 14 | 9 to 11 | 3.3e-16 | 0 |
+
+The control: 1000 random planes lie 1.4568 from the answer on average,
+0.4705 at the nearest.
+
+Against what was written before the run (`docs/research-questions.md`,
+H5):
+
+- For: the unrepaired flat step lost its plane (its columns' smaller
+  singular value under 1e-9 of the larger) on all 15 starts, though on
+  the middle and wide gaps it came within 1e-6 first, its plane the
+  repaired one's until then. The exponential map and the QR retraction
+  differed by at most one step on any start.
+- Not against, as measured: the repaired flat step took more steps
+  than the Riemannian ones on every gap, not as few. But at one rate
+  for all: by a reading of the algebra (not measured), the repaired
+  step moves the plane by the Riemannian step shrunk by about (I + 2
+  lr Y'AY)^-1, so a rate tuned per method could close the gap. Edelman
+  et al.'s finding (a flat method with QR about as fast) is not
+  contradicted by an untuned race.
+- Open: on the narrow gap the fixed-rate steps, Riemannian or not, ran
+  out of the budget on some starts, and only conjugate gradient
+  arrived everywhere: the gap sets the pace of the plain steps.
+- Conjugate gradient levels off around 1e-8, wandering at times up to
+  1e-6 after arriving: its line search compares values of f, which
+  near the top differ only by rounding past about 1e-8 (a reading of
+  the curves).
+- Not measured in part 1: operations per step (the hypothesis's last
+  measure); counted in part 2.

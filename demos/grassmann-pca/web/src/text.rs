@@ -1,0 +1,93 @@
+//! The page's prose, for a reader with new eyes. `[shown|id]` marks a
+//! word that opens its plain explanation (docs/glossary.md); `**words**`
+//! is bold. A test checks every mark names an idea and no sentence
+//! passes a verdict. Measured numbers are put in by the page from the
+//! run; the few written here are the settings of the construction.
+
+pub const LEDE: &str = "Principal component analysis finds the few directions along which data spreads most. Its answer is not a list of numbers but a flat piece of the space, a subspace, and the set of all such pieces is a curved space of its own, the Grassmann manifold. This page climbs to the answer five ways, from the same starts at the same rate, and counts the steps.";
+
+pub const HINT: &str = "New to this? A word with a dotted underline opens a plain explanation when you click it (or press Enter on it); click again to close it. A number such as 3.1e-16 is 3.1 times ten to the power -16: zero but for the computer's rounding. The three-dimensional picture turns when you drag it, press the arrow keys once it has the focus, or swipe; the buttons choose the step, the gap and the start. Turning and choosing change no number.";
+
+pub const QUESTION: [&str; 3] = [
+    "When what a model learns is a direction, or a plane of directions, does it matter how a step moves it?",
+    "Finding the top principal directions of data is the oldest such problem: the answer is a plane, not a point, and any two perpendicular arrows in that plane describe it equally well. A step that changes the arrows but not the plane has done nothing.",
+    "So should a step be taken on the plane itself, as a point of the space of planes, or on the arrows, mending them afterward? And does it matter which of the ways of stepping on the space of planes is used?",
+];
+
+pub const BACKGROUND: [&str; 4] = [
+    "The data's spread is summed up by its [covariance|covariance] A, a symmetric 6 by 6 table. Its [eigenvectors|eigenvector] are the [principal components|principal-components], and the plane of the two with the largest eigenvalues is the answer. Here A is built from chosen eigenvalues, so the answer is known before any step.",
+    "A plane through the origin in 6 dimensions is held by a 6 by 2 matrix Y whose two columns are [orthonormal|orthonormal]: unit length, at right angles. Any other such pair in the same plane is another Y for the same plane. The set of all these planes is the [Grassmann manifold|stiefel-grassmann] Gr(6, 2), of 2 times 4 = 8 dimensions; the set of the pairs themselves is the Stiefel manifold.",
+    "The answer makes tr(Y'AY), the spread of the data within the plane, as large as it can be: 4 + 3 = 7 here. A [gradient|riemannian-gradient] step climbs it. How far two planes are apart is measured by their [principal angles|principal-angles], the angles at which they meet, and the distance is the length of the list of those angles. It does not change when the arrows inside a plane are turned, which is why it is the measure used throughout.",
+    "How hard the problem is depends on the [eigengap|eigengap]: how far the third eigenvalue is below the second. Three are tried: narrow (2.7 under 3), middle (2) and wide (1).",
+];
+
+pub const RATIONALE: [&str; 2] = [
+    "If a step works on the arrows, part of it turns the arrows inside their own plane and moves nothing, and nothing keeps them orthonormal unless something mends them. If it works on the plane, it keeps only the part of the gradient that tilts the plane (the [horizontal part|horizontal-space]) and moves along the space of planes.",
+    "Edelman, Arias and Smith (1998) wrote down the steps on the Grassmann manifold, and Bendokat, Zimmermann and Absil's handbook (2023) the formulas used here. The first paper also reports, on its own small example, that a flat method whose directions are mended by re-orthonormalizing converges about as fast as one that follows the manifold. This page measures the same question on a covariance whose answer is known.",
+];
+
+pub const PURPOSE: [&str; 3] = [
+    "It tests a hypothesis written before the run (H5, docs/research-questions.md): when what is learned is a subspace, a step that moves the subspace learns it in fewer steps and more reliably than a flat step on the matrix, and which step keeps it on the manifold matters little.",
+    "It is part 1 of two: the exact problem, the covariance known and the gradient exact. Part 2 learns the same plane from samples, one at a time, where noise may change the picture. Nothing is trained here but the climb itself.",
+    "It is not a fast PCA: a library computes the answer directly from the eigenvectors, as the program does to measure each method against it.",
+];
+
+pub const INTUITION: [&str; 2] = [
+    "In three dimensions a plane through the origin is a sheet of glass pinned at its center. Tilting it toward the plane that holds the most spread is the climb; spinning it about its own perpendicular changes the arrows drawn on it but not the sheet. The picture below shows the sheet tilting toward the answer, step by step.",
+    "A flat step pushes the two arrows uphill separately. Both lean toward the one direction of greatest spread, so left alone they grow and close up like scissors until the computer can no longer tell them apart: the plane they span is lost to rounding. Mending them after each step (making them orthonormal again) prevents that; stepping on the space of planes does not let it start.",
+];
+
+pub const MATHEMATICS: [&str; 6] = [
+    "**Notation.** Y' is the transpose of Y (rows and columns swapped); Y'Y = I says the columns are orthonormal, I the identity; tr(M), the trace, is the sum of M's diagonal; |M| is the Frobenius norm, the square root of the sum of the squares of M's numbers. A is the covariance, n = 6 its size, p = 2 the plane's dimension.",
+    "**The objective and its gradient.** f(Y) = tr(Y'AY), whose plain gradient is G = 2AY. On the Grassmann manifold the gradient is its horizontal part, (I - Y Y') G: what is left of G after its part inside the plane, which would only turn the arrows (Edelman et al. equation 70; the handbook's section 3.3).",
+    "**The five steps, at the rate lr = 0.1.** The flat step: Y + lr G, nothing more. The flat step repaired: Y + lr G, then Gram-Schmidt on its columns. The Riemannian step with the QR retraction: Y + D with D = lr times the horizontal part, then Gram-Schmidt. The Riemannian step by the [exponential map|exponential-map]: with the thin SVD D = Q S V', the new Y is Y V cos(S) V' + Q sin(S) V' (the handbook's equation 3.10), the exact step along the [geodesic|geodesic].",
+    "**Conjugate gradient on the manifold** (Edelman et al. section 3.3). Each step goes along a direction H as far as a line search says (the [line search|line-search] maximizes f along the geodesic). The next direction is the new gradient plus gamma times the old direction carried to the new point by [parallel transport|parallel-transport]; gamma = <G_new - tG_old, G_new> / <G_old, G_old> (Polak and Ribiere), with tG_old the old gradient carried along. It starts afresh every p(n - p) = 8 steps.",
+    "**The measure.** The principal angles between Y's plane and the answer's: the angle whose cosine is a singular value of Y'Z and whose sine is the matching one of (I - Y Y') Z; the distance is the length of the list of angles, 0 for the same plane, at most sqrt(2) pi / 2 = 2.22 for planes at right angles. A run counts as arrived when the distance is under 1e-6.",
+    "**What can be lost.** The flat step's columns are not kept orthonormal, so to measure its plane the program orthonormalizes a copy. When the smaller of the columns' two singular values falls under 1e-9 of the larger (their spread), the second direction is lost to rounding and the distance is not read: the page then says the plane was lost. |Y'Y - I| at the end says how far each method's columns are from orthonormal.",
+];
+
+pub const EXPERIMENT: [&str; 3] = [
+    "The covariance: eigenvalues 4 and 3, then c times 1, 0.6, 0.4 and 0.2 with c = 2.7, 2 or 1 (the three gaps), its eigenvectors a seeded rotation (seed 41). The starts: five random planes (seeds 1 to 5, Kit's random subspace). The budget: 200 steps. The rate, 0.1, chosen on the middle gap and kept.",
+    "Written before the run (H5): counts for, every step held to the manifold reaches the plane and the flat step with no repair does not or takes clearly more steps, the exponential map and the QR retraction within the seeds' spread of each other; counts against, the flat step repaired reaches the plane in as few steps as the Riemannian ones (then the manifold's machinery adds cost and nothing else).",
+    "The control: 1000 random planes (seeds 101 to 1100), whose distance to the answer is what knowing nothing gives, so no distance is read without it.",
+];
+
+pub const RUN: [&str; 1] = [
+    "Nothing is trained but the climbs: 75 of them (5 methods, 3 gaps, 5 starts) of up to 200 steps, run by X_eTaL in this page, one gap at a time after the page is drawn. One step is worked in full first, and the plane in three dimensions shows the exponential map's climb on a 3 by 3 covariance (eigenvalues 3, 2 and 1).",
+];
+
+pub const ANALYSIS: [&str; 3] = [
+    "Read the table by method: the fewest and the most steps over the five starts for each gap (201 means the budget ran out), the largest |Y'Y - I| at the end, and the starts on which the plane was lost.",
+    "Conjugate gradient's curves level off around 1e-8, wandering at times up toward 1e-6 (steps to 1e-6 counts the first arrival), rather than going on down to rounding. Its line search compares values of f, and near the top f changes with the square of the distance: once the distance is about 1e-8, the changes are about 1e-16 of f, the computer's rounding, and the search can no longer tell which way is up. This is a reading of the curves, not a separate measurement; a line search that compares slopes instead of values would not stop there.",
+    "Whatever the hypothesis's verdict, it is the review's (step topology-review), with both parts measured: this page reports what part 1 found.",
+];
+
+pub const EXTENSION: [&str; 3] = [
+    "The same rate does not mean the same step: the repaired flat step's move of the plane is the Riemannian step's shrunk by about (I + 2 lr Y'AY)^-1 (this page's reading of the algebra, not measured here), so a fair race would tune each method's rate, which part 1 does not.",
+    "Newton's method on the Grassmann manifold (Edelman et al. section 4.8) converges faster still near the answer, at the cost of a linear solve each step; it is not run here.",
+    "Part 2 asks the same question with noise: the plane learned from samples streamed one at a time, Oja's flat rule against a stochastic step on the manifold.",
+];
+
+pub const SUMMARY: [&str; 2] = [
+    "The plane of the top two principal directions was climbed to five ways. The table and the per-start curves above say how many steps each took on each gap, whether its columns stayed orthonormal, and whether its plane survived.",
+    "What the numbers mean for the question, a subspace learned as a point of the Grassmann manifold, is read against what was written before the run, in the analysis above and in docs/experiments.md.",
+];
+
+pub const NEXT: [&str; 3] = [
+    "Part 2: the same plane learned from samples, where the step's geometry meets noise.",
+    "The review of the saga reads both parts against H5 and gives the verdict.",
+    "Later demos of this saga use the same words of the Manifold library for networks' layers (topology-and-dimension) and for low-rank weight updates (geometric-weight-updates).",
+];
+
+pub const CODE: [&str; 2] = [
+    "How to read it: X_eTaL evaluates right to left; a name with a colon is a library's: mx: Matrix and ch: Check, X_eTaL-libraries'; mf: Manifold and kt: Kit, this repository's. The g_rassmann words are Manifold's, after the handbook and Edelman et al.; principal angles are asked of Matrix as GL12, written in Manifold meanwhile.",
+    "The page runs the program's core with one line per array it shows; the command line runs the same core and then its checks.",
+];
+
+pub fn all() -> Vec<&'static str> {
+    let mut v = vec![LEDE, HINT];
+    for group in [&QUESTION[..], &BACKGROUND[..], &RATIONALE[..], &PURPOSE[..], &INTUITION[..], &MATHEMATICS[..], &EXPERIMENT[..], &RUN[..], &ANALYSIS[..], &EXTENSION[..], &SUMMARY[..], &NEXT[..], &CODE[..]] {
+        v.extend_from_slice(group);
+    }
+    v
+}

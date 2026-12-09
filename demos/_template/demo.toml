@@ -11,7 +11,7 @@ track = "representation"     # start | representation | optimization | constrain
 # geometric choices compared on it, and the hypothesis it bears on.
 problem = "classification by nearest neighbors"
 compares = ["flat space", "the sphere"]
-hypothesis = "none"          # H1 | H2 | H3 | none
+hypothesis = "none"          # H1 to H7 (docs/research-questions.md) | none
 # intro = true               # an introduction may compare fewer than two
 needs = []                   # asks (docs/xetal-*-asks.md) it waits on or works around
 # Optional, shown on the catalog card: the demo's key line of X_eTaL

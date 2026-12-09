@@ -1,0 +1,21 @@
+[package]
+name = "grassmann-pca-web"
+description = "PCA as descent on the Grassmann manifold: the top two principal directions of a known covariance found by a flat step, the flat step repaired, the Riemannian step by the QR retraction and by the exponential map, and conjugate gradient on the manifold, from the same starts at the same rate"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+site = { path = "../../../shared/site" }
+lesson = { path = "../../../work/xetal-ml/shared/lesson" }
+microscope = { path = "../../../work/xetal-ml/shared/microscope" }
+yew = { version = "0.21", features = ["csr"] }
+gloo-timers = "0.3"
+console_error_panic_hook = "0.1"
+
+# The X_eTaL interpreter optimized even in tests: the program runs
+# 75 descents of 200 steps.
+[profile.dev.package."*"]
+opt-level = 3
+
+[workspace]

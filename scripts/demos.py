@@ -8,7 +8,7 @@
 
 Every demo compares (docs/plan.md, G5): its demo.toml names the ML
 `problem`, the geometric choices it `compares` (two or more), its
-`track` and the `hypothesis` it bears on (H1 to H4, or "none"). An
+`track` and the `hypothesis` it bears on (H1 to H7, or "none"). An
 introduction, `intro = true`, may compare fewer than two.
 
 Directories starting with "_" (the template) are not demos.
@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STATUSES = {"draft", "live", "deferred"}
 # The tracks of docs/plan.md ("Research areas and tracks").
 TRACKS = {"start", "representation", "optimization", "constraints", "dynamics", "adaptive"}
-HYPOTHESES = {"H1", "H2", "H3", "H4", "none"}
+HYPOTHESES = {"H1", "H2", "H3", "H4", "H5", "H6", "H7", "none"}
 # The sections that frame a demo's README, as its page is framed.
 # The arc of a page (plan, principle 6; CLAUDE.md rule 9), as a demo's
 # README has it too: the shell's framing parts and this repository's.

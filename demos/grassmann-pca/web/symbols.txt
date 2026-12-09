@@ -1,0 +1,9 @@
+# Each symbol the page shows, and the words on the page that explain it
+# (scripts/browser-check.py checks both are there).
+tr(Y'AY) :: the spread of the data within the plane
+G = 2AY :: whose plain gradient is
+(I - Y Y') G :: the gradient is its horizontal part
+Y V cos(S) V' + Q sin(S) V' :: the exact step along the
+|Y'Y - I| :: how far each method's columns are from orthonormal
+Gr(6, 2) :: The set of all these planes
+lr = 0.1 :: The five steps, at the rate

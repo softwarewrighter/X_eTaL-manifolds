@@ -417,6 +417,19 @@ weight-shared (geometric-weight-updates, H7), topology-review.
   needed Matrix's SVD factor completed at the cut locus); Kit's
   `s_ubspace`, the chance control; glossary rows for the horizontal
   space and parallel transport.
+- Done at step grassmann-descent (2026-12-09): grassmann-pca part 1,
+  live. Five methods (flat, flat repaired, Riemannian by the QR
+  retraction and by the exponential map, conjugate gradient on the
+  manifold) on three eigengaps from five starts at one rate: conjugate
+  gradient 9 to 19 steps to 1e-6, the two Riemannian steps within one
+  step of each other (51 to 70 on the middle gap), the repaired flat
+  step 83 to 113, the unrepaired one losing its plane on all 15
+  starts; on the narrow gap the fixed-rate steps run out of the 200
+  steps on some starts (`docs/experiments.md`, H5 part 1). The page
+  runs each gap after it is drawn (a few seconds each). Not
+  counted: operations per step, moved to step grassmann-streaming with
+  a per-method rate. `scripts/demos.py` accepts H5 to H7; glossary rows
+  covariance, eigengap, step size, conjugate gradient, orthonormal.
 
 Order (the user, 2026-11-24): consider this saga before Sagas 2 and
 3. Decided at step lab-review (the user, 2026-12-01), from the first

@@ -1,0 +1,3 @@
+command = "scripts/browser-check.sh grassmann-pca"
+exit_code = 0
+desc = "grassmann-pca: the built page run in headless Chrome shows X_eTaL's results"

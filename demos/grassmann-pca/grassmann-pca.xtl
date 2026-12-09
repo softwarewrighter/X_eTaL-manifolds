@@ -1,0 +1,231 @@
+#!/usr/bin/env xetal
+## PCA as descent on the Grassmann manifold, part 1: the top two
+## principal directions of a known 6 by 6 covariance, found as the
+## largest tr(Y'AY) over 6 by 2 matrices Y with orthonormal columns
+## (equivalently over the 2-dimensional subspaces they span), by five
+## steps from the same starts at the same rate: a flat gradient step
+## with nothing to hold Y orthonormal; the flat step repaired by
+## orthonormalizing; the Riemannian step (the gradient's part that moves
+## the subspace) by the QR retraction; the same by the exponential
+## map; conjugate gradient on the manifold (Edelman, Arias and Smith
+## 1998, section 3.3). Three gaps between the second and third
+## eigenvalues; five seeded starts; the answer from the eigenvectors
+## the covariance was built from; a random subspace as the chance
+## level. Manifold's g_rassmann words, after Bendokat, Zimmermann and
+## Absil's handbook; docs/research-questions.md, H5.
+"mf:" u_se< "Manifold"
+"mx:" u_se< "Matrix"
+"kt:" u_se< "Kit"
+"ch:" u_se< "Check"
+
+## The settings: 6 dimensions, a subspace of 2, the rate (chosen on the
+## middle gap and kept), the steps allowed, the distance that counts as
+## found, the starts' seeds.
+n := 6
+p := 2
+lr := 0.1
+budget := 200
+tol := 0.000001
+seeds := 1 2 3 4 5
+
+## The covariance A = Q diag(lam) Q': Q a seeded rotation (the right
+## singular vectors of a table of normal numbers, seed 41), its first
+## two columns the answer. The eigenvalues 4 and 3, then c times 1, 0.6,
+## 0.4, 0.2: the gap between the second and third is set by c, 2.7, 2
+## or 1 (the third over the second 0.9, 0.67, 0.33: narrow, middle,
+## wide).
+(qu, _, _) := mx:s_vd kt:n_ormals (41, n, n)
+Q := o_\ qu
+truth := 1 2 s_elect_2 Q
+gaps := 2.7 2.0 1.0
+u:e_igen := { c -> 4.0 3.0 c_at c * 1.0 0.6 0.4 0.2 }
+u:c_ovariance := { c -> (Q * (s_hape Q) r_eshape u:e_igen c) mx:m_ul o_\ Q }
+
+## The objective, its plain gradient, and the distance to the answer
+## (of the span of Y's columns, whatever its basis: the flat step's
+## columns are not orthonormal, so they are orthonormalized for the
+## measurement only). When Y's columns have become so nearly parallel
+## that the smaller of its two singular values is under 1e-9 of the
+## larger, the second direction is lost to rounding and no span can be
+## read: the distance is then recorded as -1. `u:s_pread Y` is that
+## ratio, 1 for orthonormal columns.
+u:o_bjective := { A Y -> '+ r_/ mx:d_iag (o_\ Y) mx:m_ul A mx:m_ul Y }
+u:g_radient := { A Y -> 2.0 * A mx:m_ul Y }
+u:s_pread := { Y -> (_, s, _) := mx:s_vd Y; (-1 t_ake s) / 1 t_ake s }
+u:m_iss := { Y -> 0.000000001 > f_irst u:s_pread Y ? -1.0; truth mf:g_rassmannDistance mf:g_rassmannProject Y }
+
+## `(m, A) u:s_tep Y`: one step of method m (1 to 4) up the objective.
+u:s_tep := { (m, A) Y ->
+  g := A u:g_radient Y
+  m = 1 ? Y + lr * g
+  m = 2 ? mf:g_rassmannProject Y + lr * g
+  m = 3 ? Y mf:g_rassmannRetract lr * Y mf:g_rassmannTangent g
+  Y mf:g_rassmannStep lr * Y mf:g_rassmannTangent g
+}
+
+## Conjugate gradient on the manifold (Edelman et al. section 3.3, for
+## a maximum): the line search along the geodesic from Y in the
+## direction H; the gradient there; H and the old gradient carried
+## along (their equations 82 and 83, Manifold's g_rassmannTransport);
+## the new direction G1 + gamma tH with Polak-Ribiere's gamma, restarted
+## every p(n - p) = 8 steps. The line search: along the geodesic Y(t) =
+## W cos(S t) + U sin(S t), W = Y V, for H = U S V', the objective is
+## the sum over i of a_i cos^2(s_i t) + b_i sin^2(s_i t) + c_i sin(2 s_i
+## t), a_i, b_i, c_i the diagonals of W'AW, U'AU and W'AU (this
+## program's derivation from the geodesic's formula, as the columns of
+## Y(t) stay orthonormal), maximized by golden-section search over 0 to
+## pi / (2 s_1), the distance to the cut locus.
+u:a_long := { (a, b, c, s) t -> '+ r_/ (a * (c_os s * t) ^ 2) + (b * (s_in s * t) ^ 2) + c * s_in 2.0 * s * t }
+u:l_ine := { (A, Y, H) ->
+  (hu, s, hv) := mx:s_vd H
+  W := Y mx:m_ul o_\ hv
+  U := o_\ hu
+  a := mx:d_iag (o_\ W) mx:m_ul A mx:m_ul W
+  b := mx:d_iag (o_\ U) mx:m_ul A mx:m_ul U
+  c := mx:d_iag (o_\ W) mx:m_ul A mx:m_ul U
+  k := (a, b, c, s)
+  r := 0.6180339887498949
+  top := 1.5707963267948966 / 0.000000000001 m_ax f_irst s
+  (lo, hi) := 60 '{ (l, h) -> x1 := h - r * h - l; x2 := l + r * h - l; (k u:a_long x1) < k u:a_long x2 ? (x1, h); (l, x2) } p_ower (0.0, top)
+  0.5 * lo + hi
+}
+u:c_g := { (A, k) (Y, G, H) ->
+  0.0 = '+ r_/ r_avel G * G ? (Y, G, H)
+  t := u:l_ine (A, Y, H)
+  Y1 := Y mf:g_rassmannStep t * H
+  G1 := Y1 mf:g_rassmannTangent A u:g_radient Y1
+  tH := (Y, H, t) mf:g_rassmannTransport H
+  tG := (Y, H, t) mf:g_rassmannTransport G
+  gamma := ('+ r_/ r_avel (G1 - tG) * G1) / '+ r_/ r_avel G * G
+  0 = k m_od 8 ? (Y1, G1, G1)
+  (Y1, G1, G1 + gamma * tH)
+}
+
+## `u:r_un (m, c, seed)`: method m (1 to 5) on the gap c from the start
+## of the seed: the distance to the answer at each of the 201 points
+## (the start and every step), then how far the last Y is from
+## orthonormal, |Y'Y - I|, and its spread (u:s_pread).
+u:r_un := { (m, c, seed) ->
+  A := u:c_ovariance c
+  Y0 := kt:s_ubspace (seed, n, p)
+  m = 5 ? u:r_unCg (A, Y0)
+  (Y, d) := budget '{ (Y, d) -> Z := (m, A) u:s_tep Y; (Z, d c_at u:m_iss Z) } p_ower (Y0, u:m_iss Y0)
+  d c_at (mf:g_rassmannOff Y) c_at u:s_pread Y
+}
+u:r_unCg := { (A, Y0) ->
+  G0 := Y0 mf:g_rassmannTangent A u:g_radient Y0
+  (Y, _, _, _, d) := budget '{ (Y, G, H, k, d) -> (Y1, G1, H1) := (A, k + 1) u:c_g (Y, G, H); (Y1, G1, H1, k + 1, d c_at u:m_iss Y1) } p_ower (Y0, G0, G0, 0, u:m_iss Y0)
+  d c_at (mf:g_rassmannOff Y) c_at u:s_pread Y
+}
+
+## `u:g_apRuns g`: the gap g's 25 runs (gap g of gaps, 1 to 3), method
+## by method, seed by seed, one row each of 203 numbers (201 distances,
+## |Y'Y - I|, the spread). The page runs one gap at a time.
+u:g_apRuns := { g ->
+  (_, all) := 25 '{ (i, acc) -> (i + 1, acc c_at u:r_un (1 + i d_iv 5, g s_elect gaps, 1 + i m_od 5)) } p_ower (0, 0 r_eshape 0.0)
+  25 203 r_eshape all
+}
+## `u:r_eached d`: for rows of distances, the steps each took to come
+## within tol of the answer (the first step at that distance; budget +
+## 1 if it never did, or if its span was lost, -1, before).
+u:r_eached := { d -> '+ r_/_2 '& s_\_2 (d >= tol) | d < 0.0 }
+## `u:l_ostAt d`: for rows of distances, the step at which the span was
+## lost (the first -1), 201 if it never was.
+u:l_ostAt := { d -> '+ r_/_2 '& s_\_2 d >= 0.0 }
+## `u:s_ummary rows`: a gap's 25 runs summed up, 21 numbers: for each
+## method (1 to 5) the fewest and the most steps to 1e-6 over the five
+## seeds (201: not within the budget), the largest |Y'Y - I| at the
+## end, the number of seeds whose span was lost; then the largest
+## difference, seed by seed, between the steps of the QR retraction and
+## of the exponential map.
+u:s_ummary := { rows ->
+  R := 5 5 r_eshape f_loat u:r_eached 201 t_ake_2 rows
+  lost := 5 5 r_eshape f_loat 201 > u:l_ostAt 201 t_ake_2 rows
+  ('m_in r_/_2 R) c_at ('m_ax r_/_2 R) c_at ('m_ax r_/_2 5 5 r_eshape 202 s_elect_2 rows) c_at ('+ r_/_2 lost) c_at 'm_ax r_/ a_bs (3 s_elect R) - 4 s_elect R
+}
+## The chance level: the distance from the answer to 1000 random
+## subspaces (seeds 101 to 1100): their mean and the smallest.
+u:c_hance := { u -> c := '{ s -> truth mf:g_rassmannDistance kt:s_ubspace (s, n, p) } e_ach 100 + r_ange 1000; (('+ r_/ c) / 1000.0) c_at 'm_in r_/ c }
+## The eigenvalues, per gap.
+spectra := 3 6 r_eshape (u:e_igen 2.7) c_at (u:e_igen 2.0) c_at u:e_igen 1.0
+
+## One step worked in full: the exponential-map step (method 4) from
+## seed 1's start on the middle gap: the start Y, the plain gradient
+## 2AY, its tangent part, the step D = lr times it, D's singular values
+## s and the cosines and sines of s, the new Y, and the distance to the
+## answer before and after (56 numbers in all: Y, 2AY, its tangent
+## part and Y1 12 each, row by row; s, cos s and sin s 2 each; the two
+## distances).
+u:w_orked := { u ->
+  A := u:c_ovariance 2.0
+  Y := kt:s_ubspace (1, n, p)
+  G := A u:g_radient Y
+  T := Y mf:g_rassmannTangent G
+  D := lr * T
+  (_, s, _) := mx:s_vd D
+  Y1 := Y mf:g_rassmannStep D
+  (r_avel Y) c_at (r_avel G) c_at (r_avel T) c_at s c_at (c_os s) c_at (s_in s) c_at (r_avel Y1) c_at (u:m_iss Y) c_at u:m_iss Y1
+}
+
+## The picture: the same climb in 3 dimensions, a plane (p = 2) turning
+## toward the plane of a 3 by 3 covariance's two leading eigenvectors
+## (eigenvalues 3, 2 and 1, its eigenvectors a seeded rotation, seed
+## 43), from a seeded start (seed 44): 16 planes, the start and 15
+## exponential-map steps at the same rate, each as its two orthonormal
+## columns (6 numbers), then the answer's two columns.
+(q3u, _, _) := mx:s_vd kt:n_ormals (43, 3, 3)
+Q3 := o_\ q3u
+A3 := (Q3 * 3 3 r_eshape 3.0 2.0 1.0) mx:m_ul o_\ Q3
+(_, climbed) := 15 '{ (Y, acc) -> Z := Y mf:g_rassmannStep lr * Y mf:g_rassmannTangent A3 u:g_radient Y; (Z, acc c_at r_avel Z) } p_ower (kt:s_ubspace (44, 3, 2), r_avel kt:s_ubspace (44, 3, 2))
+planes := 16 6 r_eshape climbed
+planeTruth := r_avel 1 2 s_elect_2 Q3
+## Each plane drawn as a square: the corners c1 + c2, c1 - c2, -c1 -
+## c2 and -c1 + c2 of its two columns (12 numbers per plane, corner by
+## corner), and the answer's.
+u:c_orners := { v -> c1 := 1 3 5 s_elect v; c2 := 2 4 6 s_elect v; (c1 + c2) c_at (c1 - c2) c_at (0.0 - c1 + c2) c_at c2 - c1 }
+(_, cornered) := 16 '{ (k, acc) -> (k + 1, acc c_at u:c_orners k s_elect planes) } p_ower (1, 0 r_eshape 0.0)
+planeCorners := 16 12 r_eshape cornered
+truthCorners := u:c_orners planeTruth
+planeMiss := '{ k -> (1 2 s_elect_2 Q3) mf:g_rassmannDistance 3 2 r_eshape k s_elect planes } e_ach r_ange 16
+# -- end of the core
+
+## Every run: the three gaps' rows, gap by gap (75 rows of 203).
+runs := 75 203 r_eshape (u:g_apRuns 1) c_at (u:g_apRuns 2) c_at u:g_apRuns 3
+dists := 201 t_ake_2 runs
+offs := 202 s_elect_2 runs
+spreads := 203 s_elect_2 runs
+reached := u:r_eached dists
+lost := u:l_ostAt dists
+
+### The covariances and the answer
+spectra
+"the answer is orthonormal" ch:t_est 0.0 ch:n_ear mf:g_rassmannOff truth
+"tr(Y'AY) at the answer is 4 + 3" ch:t_est 7.0 ch:n_ear (u:c_ovariance 2.0) u:o_bjective truth
+
+### Distances to the answer by step (5 methods by 3 gaps by 5 seeds)
+dists
+offs
+spreads
+reached
+lost
+u:s_ummary 25 t_ake runs
+u:s_ummary 25 t_ake 25 d_rop runs
+u:s_ummary -25 t_ake runs
+"every method held to the manifold ends on it" ch:t_est 1 ch:i_s 0.000000001 > 'm_ax r_/ 60 d_rop offs
+
+"conjugate gradient comes within 1e-6 on every gap and seed" ch:t_est 1 ch:i_s '& r_/ 201 > -15 t_ake reached
+
+### The chance level: the mean and the smallest distance of 1000 random subspaces
+u:c_hance 0
+
+### One step worked in full
+u:w_orked 0
+worked := u:w_orked 0
+"the worked step goes as far as D is long" ch:t_est (s_qrt '+ r_/ (2 t_ake 36 d_rop worked) ^ 2) ch:n_ear (6 2 r_eshape 12 t_ake worked) mf:g_rassmannDistance 6 2 r_eshape 12 t_ake 42 d_rop worked
+
+### The plane in 3 dimensions
+planes
+planeTruth
+planeCorners
+truthCorners
+planeMiss

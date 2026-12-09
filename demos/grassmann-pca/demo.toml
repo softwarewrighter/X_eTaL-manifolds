@@ -1,0 +1,17 @@
+# One demo's description: read by scripts/demos.py for the tests, the
+# README's demo list and the live catalog (pages/index.html).
+slug = "grassmann-pca"            # the directory name, demos/<slug>/
+title = "PCA as descent on the Grassmann manifold"
+summary = "Part 1, the exact problem: the plane of the top two principal directions of a known 6 by 6 covariance, climbed to from five random starts at one rate (0.1) on three eigengaps by five methods: the flat step, the flat step repaired by Gram-Schmidt, the Riemannian step by the QR retraction and by the exponential map, and conjugate gradient on the manifold. One exponential-map step worked in full, and the plane tilting toward the answer in three dimensions. Conjugate gradient comes within 1e-6 in 9 to 19 steps; the two Riemannian steps in 24 to 201 and within one step of each other; the repaired flat step takes more steps at the same rate (40 to 201), and the unrepaired one loses its plane to rounding on every start, its columns' norms growing past 1e100. Against 1000 random planes, 1.46 from the answer on average."
+concepts = ["Grassmann manifold", "Stiefel manifold", "covariance", "eigengap", "principal components", "orthonormal columns", "horizontal space", "Riemannian gradient", "exponential map", "retraction", "parallel transport", "conjugate gradient", "line search", "principal angles", "step size"]
+status = "live"              # draft | live | deferred
+order = 90
+track = "optimization"       # start | representation | optimization | constraints | dynamics | adaptive (docs/plan.md, Tracks)
+# Every demo compares (docs/plan.md, G5): the ML problem, two or more
+# geometric choices compared on it, and the hypothesis it bears on.
+problem = "principal component analysis as an optimization: the plane of a covariance's top two eigenvectors found by climbing tr(Y'AY), the answer known by construction, measured by the Grassmann distance to it"
+compares = ["the flat step on the 6 by 2 matrix, not repaired", "the flat step repaired by Gram-Schmidt", "the Riemannian step with the QR retraction", "the Riemannian step by the exponential map", "conjugate gradient on the Grassmann manifold (exact line search along the geodesic, parallel transport)", "the chance level: 1000 random planes"]
+hypothesis = "H5"
+needs = ["GL12"]  # written out: principal angles in Manifold's g_rassmannAngles until Matrix has them (GL12)
+line = "Y mf:g_rassmannStep lr * Y mf:g_rassmannTangent A u:g_radient Y"
+why = "One step on the Grassmann manifold: the plain gradient 2AY, its horizontal part, scaled by the rate, followed along the geodesic by the exponential map."

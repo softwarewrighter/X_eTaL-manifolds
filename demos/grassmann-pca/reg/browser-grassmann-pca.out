@@ -1,0 +1,42 @@
+page: loaded
+frame: question
+frame: background
+frame: rationale
+frame: purpose
+frame: intuition
+frame: mathematics
+frame: experiment
+frame: run
+frame: analysis
+frame: extension
+frame: summary
+frame: next
+errors: none
+found: Worked in full: one step by the exponential map
+found: The plane in three dimensions, tilting toward the answer
+found: Five methods, three gaps, five starts
+found: All 3 gaps run.
+found: The library functions behind the steps
+found: Conjugate gradient came within 1e-6 in
+found: lost its plane on 5, 5 and 5 of the 5 starts
+found: html: class="numbers comparison"
+found: html: class="controls"
+symbol: tr(Y'AY), explained as "the spread of the data within the plane"
+symbol: G = 2AY, explained as "whose plain gradient is"
+symbol: (I - Y Y') G, explained as "the gradient is its horizontal part"
+symbol: Y V cos(S) V' + Q sin(S) V', explained as "the exact step along the"
+symbol: |Y'Y - I|, explained as "how far each method's columns are from orthonormal"
+symbol: Gr(6, 2), explained as "The set of all these planes"
+symbol: lr = 0.1, explained as "The five steps, at the rate"
+cross-reference links: 51, dead: none
+controls: 3 groups of buttons, 13 glossary words
+control: the step shown: the start / after 5 steps / after 10 steps / after 15 steps
+control: the gap: narrow gap (third over second 0.9) / middle gap (0.67) / wide gap (0.33)
+control: the start: start 1 / start 2 / start 3 / start 4 / start 5
+keyboard: Tab reached 26 of 26 buttons and turning views
+keyboard: Enter on "the start": pressed, the page changed
+keyboard: Enter on the first glossary word: opened
+keyboard: an arrow key on the turning view turned it
+touch: a tap on "start 2": pressed
+touch: a tap on the second glossary word: opened
+walk: ok

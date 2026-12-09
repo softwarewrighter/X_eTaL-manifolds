@@ -1,0 +1,10 @@
+# Text the page shows only after X_eTaL has run (scripts/browser-check.sh).
+Worked in full: one step by the exponential map
+The plane in three dimensions, tilting toward the answer
+Five methods, three gaps, five starts
+All 3 gaps run.
+The library functions behind the steps
+Conjugate gradient came within 1e-6 in
+lost its plane on 5, 5 and 5 of the 5 starts
+html: class="numbers comparison"
+html: class="controls"
