@@ -58,7 +58,7 @@ Checked at the pins (X_eTaL-libraries 3465af3; X_eTaL-ML 39f9ebe).
 | the QR retraction, and the Stiefel retraction for weight updates | Manifold | Matrix's `mx:o_rthonormal` (modified Gram-Schmidt on rows, twice: the Q of a QR with a positive diagonal) | new in Manifold, a line on `o_rthonormal` of the transpose |
 | parallel transport of a direction along the geodesic (Edelman et al. 68), for conjugate gradient | Manifold | no | new |
 | the Grassmann distance | Manifold | no | new, from the principal angles |
-| principal angles between two subspaces | X_eTaL-libraries, Matrix (general linear algebra: a repository with no interest in manifolds computes canonical correlations) | no | **GL12**, asked at this step; meanwhile a private helper in Manifold (as Mixing's Sinkhorn is for GL3), the form platos-key's `u:a_ngles` used, with the small angles taken from sines (the handbook warns only of cosines above 1) |
+| principal angles between two subspaces | X_eTaL-libraries, Matrix (general linear algebra: a repository with no interest in manifolds computes canonical correlations) | no | **GL12**, asked at this step; meanwhile Manifold's `g_rassmannAngles` (step grassmann-library), each angle from its cosine and its sine by the arctangent, so a small angle keeps its digits (the handbook warns only of cosines above 1) |
 | the SVD cut to its rank | Matrix | no | GL10 (open), written where used |
 | a random subspace (the chance control) | Kit | Kit's `n_ormals` | new in Kit: seeded normals orthonormalized |
 | linked and unlinked rings | Kit (this repository's data with known structure) | no | new in Kit, step topology-rings; the Swiss roll is Manifold's `r_ollPoints` |

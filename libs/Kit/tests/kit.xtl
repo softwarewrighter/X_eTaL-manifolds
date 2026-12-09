@@ -78,3 +78,9 @@ L := kt:t_reeLayout (4, 2)
 dist := T mf:d_istortion u:c_hords L
 "the layout distorts the tree's distances by a sixth on average" ch:t_est 1 ch:i_s (1 s_elect dist) > 0.15
 "and the worst pair by four fifths" ch:t_est 1 ch:i_s (2 s_elect dist) > 0.75
+
+# A random subspace: orthonormal columns, the same for the same seed,
+# another for another seed.
+"a random subspace has orthonormal columns" ch:t_est 0.0 ch:n_ear mf:g_rassmannOff kt:s_ubspace (7, 5, 2)
+"the same seed gives the same subspace" ch:t_est 0.0 ch:n_ear (kt:s_ubspace (7, 5, 2)) mf:g_rassmannDistance kt:s_ubspace (7, 5, 2)
+"another seed another subspace" ch:t_est 1 ch:i_s 0.1 < (kt:s_ubspace (7, 5, 2)) mf:g_rassmannDistance kt:s_ubspace (8, 5, 2)

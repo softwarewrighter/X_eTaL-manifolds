@@ -40,3 +40,6 @@ ok: tree layout: each node on the circle of its depth
 ok: tree layout: the leaves of a branch share its half of the plane
 ok: the layout distorts the tree's distances by a sixth on average
 ok: and the worst pair by four fifths
+ok: a random subspace has orthonormal columns
+ok: the same seed gives the same subspace
+ok: another seed another subspace

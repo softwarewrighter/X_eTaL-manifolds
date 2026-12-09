@@ -408,6 +408,16 @@ grassmann-streaming (grassmann-pca, H5), topology-rings and
 topology-graphs (topology-and-dimension, H6), weight-subspaces and
 weight-shared (geometric-weight-updates, H7), topology-review.
 
+- Done at step grassmann-library (2026-12-09): Manifold's Grassmann and
+  Stiefel words (`g_rassmannProject`, `Off`, `Tangent`, `Step`,
+  `Retract`, `Angles`, `Distance`, `Arrow`, `Transport`, `Descend`;
+  `s_tiefelTangent`, `s_tiefelRetract`), from the handbook and Edelman
+  et al., 34 checks in `libs/Manifold/tests/grassmann.xtl` (the
+  gradient of tr(Y'AY) against central differences; the logarithm
+  needed Matrix's SVD factor completed at the cut locus); Kit's
+  `s_ubspace`, the chance control; glossary rows for the horizontal
+  space and parallel transport.
+
 Order (the user, 2026-11-24): consider this saga before Sagas 2 and
 3. Decided at step lab-review (the user, 2026-12-01), from the first
 saga's results: this saga is run before Sagas 2 and 3 (and, since

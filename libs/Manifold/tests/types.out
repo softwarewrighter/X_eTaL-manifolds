@@ -38,3 +38,15 @@ l:f_latDistances : Num a => a -> Float
 l:f_latDistancesGradient : (Num a, Num b) => a -> b -> Float
 l:s_phereDistancesGradient : (Num a, Num b) => a -> b -> Float
 l:b_allDistancesGradient : (Num a, Num b) => a -> b -> Float
+l:g_rassmannProject : Num a => a -> Float
+l:g_rassmannOff : Num a => a -> Float
+l:g_rassmannTangent : Float -> Float -> Float
+l:g_rassmannStep : Num a => Float -> a -> Float
+l:g_rassmannRetract : (Num a, Num b) => a -> b -> Float
+l:g_rassmannAngles : Float -> Float -> Float
+l:g_rassmannDistance : Float -> Float -> Float
+l:g_rassmannArrow : Float -> Float -> Float
+l:g_rassmannTransport : (Num a, Num b) => (Float, a, b) -> Float -> Float
+l:g_rassmannDescend : Num a => a -> (Float, Float) -> Float
+l:s_tiefelTangent : Float -> Float -> Float
+l:s_tiefelRetract : (Num a, Num b) => a -> b -> Float

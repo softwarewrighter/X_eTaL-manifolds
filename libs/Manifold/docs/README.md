@@ -6,8 +6,11 @@ the space, putting a point onto it, the tangent part of a vector at a
 point, a step from a point along a tangent vector that stays on the
 space and the arrow that undoes it, a mean that stays on the space,
 how far off it a point is; the points of each space at given
-coordinates of its map, for drawing it; and the distortion of an
-embedding's distances against the distances they should keep.
+coordinates of its map, for drawing it; the distortion of an
+embedding's distances against the distances they should keep; and the
+Grassmann manifold of subspaces (with the Stiefel manifold of their
+orthonormal bases): its step, retraction, arrow, distance, principal
+angles and parallel transport.
 
 ```
 "mf:" u_se< "Manifold"
@@ -16,7 +19,8 @@ embedding's distances against the distances they should keep.
 Put each library's `src/` directory on `XETAL_PATH` (`just path`
 prints them; see the [README](../../../README.md)); `mf:` is the
 recommended alias. Manifold uses Trig (X_eTaL-libraries) for
-`tr:a_tan2`, `tr:a_sinh` and `tr:a_tanh`.
+`tr:a_tan2`, `tr:a_sinh`, `tr:a_tanh` and `tr:a_sin`, and Matrix for
+the Grassmann words (`mx:s_vd`, `mx:o_rthonormal`, `mx:m_ul`).
 
 ## How things are named
 
@@ -203,6 +207,37 @@ straight-line distances of a layout, or the great-circle distances
 of a set on the sphere, or the ball's. Multiplying every distance by
 2 gives 1 1; halving gives 0.5 0.5.
 
+## The Grassmann manifold and the Stiefel manifold
+
+A point of Gr(n, p), a p-dimensional subspace of n dimensions, is held
+as an n by p matrix Y with orthonormal columns that span it (a point
+of the Stiefel manifold); Y R for an orthogonal R holds the same
+subspace, and every word gives the same subspace whichever basis it is
+given. A tangent vector at Y is an n by p matrix D with Y'D = 0 (the
+horizontal space). The formulas: Bendokat, Zimmermann and Absil, "A
+Grassmann manifold handbook" (arXiv 2011.13699 v3), and Edelman, Arias
+and Smith (SIAM J. Matrix Anal. Appl., 1998), both rows of
+`docs/papers.md`.
+
+| Function | Type | What |
+| -------- | ---- | ---- |
+| `mf:g_rassmannProject Y` | `Num a => a -> Float` | an orthonormal basis of the span of Y's columns (Gram-Schmidt, Matrix's `o_rthonormal`: the Q of a QR with a positive diagonal); dependent columns refused |
+| `mf:g_rassmannOff Y` | `Num a => a -> Float` | the Frobenius norm of Y'Y - I: how far from orthonormal |
+| `Y mf:g_rassmannTangent G` | `Float -> Float -> Float` | (I - Y Y') G, the part of G that moves the subspace (handbook 3.4): the Riemannian gradient of a function of the subspace from its plain gradient |
+| `Y mf:g_rassmannStep D` | `Num a => Float -> a -> Float` | the exponential map (handbook 3.10; Edelman et al. 65): with D = Q S V', Y V cos(S) V' + Q sin(S) V', orthonormalized again |
+| `Y mf:g_rassmannRetract D` | `(Num a, Num b) => a -> b -> Float` | the QR retraction: Y + D orthonormalized; agrees with the step to first order |
+| `Y mf:g_rassmannAngles Z` | `Float -> Float -> Float` | the principal angles, smallest first, each from its cosine (a singular value of Y'Z) and its sine (one of (I - Y Y') Z) by the arctangent, so a small angle keeps its digits; GL12's workaround |
+| `Y mf:g_rassmannDistance Z` | `Float -> Float -> Float` | the length of the vector of principal angles (handbook 5.3) |
+| `Y mf:g_rassmannArrow Z` | `Float -> Float -> Float` | the logarithm (handbook Algorithm 3), the tangent vector at Y the step carries to Z; at the cut locus (an angle of pi/2) one of the shortest |
+| `(Y, H, t) mf:g_rassmannTransport D` | `(Num a, Num b) => (Float, a, b) -> Float -> Float` | D carried along the geodesic from Y in the direction H for a time t (Edelman et al. 68) |
+| `lr mf:g_rassmannDescend (Y, G)` | `Num a => a -> (Float, Float) -> Float` | a gradient step on the manifold: against the tangent part of G, by the step |
+| `Y mf:s_tiefelTangent G` | `Float -> Float -> Float` | G - Y sym(Y'G), the Stiefel tangent part, which keeps the turns of the basis |
+| `Y mf:s_tiefelRetract D` | `(Num a, Num b) => a -> b -> Float` | the QR retraction, the same map as `g_rassmannRetract` read as a basis |
+
+Matrix's SVD gives a zero row for a singular value of 0; the logarithm
+completes that factor to an orthonormal basis (Gram-Schmidt on the
+identity's rows), which the alignment at the cut locus needs.
+
 ## Examples
 
 From `../demos/sphere.xtl` (`P` is the three axes, one per row;
@@ -269,6 +304,19 @@ pair left out at D = 0.
 `../tests/flow.xtl`: the flow held to the sphere and its gradients,
 as above.
 
+`../tests/grassmann.xtl`: every result that is a subspace checked as a
+subspace (its distance to the expected one): projecting keeps the
+span; tangent vectors are horizontal and a turn of the basis has no
+tangent part; the step lands on the manifold, goes as far as D is
+long and does not depend on the basis; the arrow undoes the step
+inside pi/2 and is right at the cut locus; a small angle (1e-8) is
+found to full precision; the retraction is within |D|^2 of the step;
+transport keeps vectors tangent, their lengths and inner products,
+and carries the geodesic's velocity to its velocity (by central
+differences); the gradient of tr(Y'AY) agrees with central
+differences; descent reaches the span of the two leading eigenvectors
+on the manifold; a Stiefel tangent vector has Y'D skew.
+
 ## Demos
 
 - [`demos/sphere.xtl`](../demos/sphere.xtl): three points, their
@@ -291,4 +339,8 @@ Definition 6.1), as the hyperbolic neural networks of Ganea,
 Becigneul and Hofmann (NeurIPS 2018, their equations 6 to 15) write
 them at c = 1; the Swiss roll is the data manifold of Tenenbaum, de
 Silva and Langford's Isomap (Science 2000, their Figure 3), in the
-coordinates everyone uses. Each is a row of `docs/papers.md`.
+coordinates everyone uses. The Grassmann and Stiefel words follow
+Bendokat, Zimmermann and Absil's handbook (arXiv 2011.13699 v3) and
+Edelman, Arias and Smith (1998), read at source; the arctangent form
+of the principal angles is this library's (the handbook takes the
+arccos). Each is a row of `docs/papers.md`.

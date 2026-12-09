@@ -59,6 +59,19 @@ l:n_ormal := { (seed, n) ->
 ## 3 2
 l:n_ormals := { (seed, rows, cols) -> (rows c_at cols) r_eshape l:n_ormal (seed, rows * cols) }
 
+## `s_ubspace (seed, n, p)`: a random p-dimensional subspace of n
+## dimensions, as an n by p matrix with orthonormal columns (a point of
+## the Grassmann manifold): the span of n_ormals (seed, n, p), whose
+## distribution does not change under any rotation, orthonormalized by
+## Manifold's g_rassmannProject. The chance control of a principal
+## angle: how close a subspace drawn with no knowledge of the answer
+## lands.
+## >> "kt:" u_se< "Kit"
+## >> "mf:" u_se< "Manifold"
+## >> 0.000000001 > mf:g_rassmannOff kt:s_ubspace (7, 5, 2)
+## 1
+l:s_ubspace := { (seed, n, p) -> mf:g_rassmannProject l:n_ormals (seed, n, p) }
+
 ### Flat clusters
 
 ## `f_lat (seed, k, n, d, spread)`: k Gaussian clusters of n points

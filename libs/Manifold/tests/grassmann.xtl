@@ -1,0 +1,96 @@
+#!/usr/bin/env xetal
+# Manifold: the Grassmann and Stiefel words. A point is an orthonormal
+# basis of a subspace; every result that is a subspace is checked as a
+# subspace (its distance to the expected one), so a word is not
+# charged for the basis it returns. The constraint (Y'Y = I) is
+# measured after every step; the exponential map and the logarithm
+# invert each other inside the injectivity radius (pi/2); the gradient
+# of tr(Y'AY) is checked against central differences; transport keeps
+# vectors tangent and keeps their inner products.
+# Run with "just run-lib Manifold grassmann".
+"mf:" u_se< "Manifold"
+"mx:" u_se< "Matrix"
+"ch:" u_se< "Check"
+
+u:i_nner := { a b -> '+ r_/ r_avel (f_loat a) * f_loat b }
+Y := mf:g_rassmannProject 4 2 r_eshape 1.0 0.2 0.3 1.0 -0.5 0.4 0.1 -0.3
+R := 2 2 r_eshape 0.6 -0.8 0.8 0.6                       # a turn of the basis
+D := Y mf:g_rassmannTangent 4 2 r_eshape 0.2 -0.1 0.4 0.3 -0.2 0.5 0.6 0.1
+small := 0.001 * D
+
+# Project: orthonormal columns with the same span; an orthonormal Y back unchanged.
+"projecting gives orthonormal columns" ch:t_est 0.0 ch:n_ear mf:g_rassmannOff Y
+"an orthonormal basis comes back unchanged" ch:t_est (r_avel Y) ch:n_ear r_avel mf:g_rassmannProject Y
+"projecting keeps the span" ch:t_est 0.0 ch:n_ear Y mf:g_rassmannDistance mf:g_rassmannProject (4 2 r_eshape 1.0 0.2 0.3 1.0 -0.5 0.4 0.1 -0.3) mx:m_ul 2 2 r_eshape 2.0 1.0 0.0 3.0
+
+# Tangent: horizontal (Y'D = 0), and a turn inside the span is no move.
+"a tangent vector is horizontal" ch:t_est 0.0 0.0 0.0 0.0 ch:n_ear r_avel (o_\ Y) mx:m_ul D
+"the tangent part of a tangent vector is itself" ch:t_est (r_avel D) ch:n_ear r_avel Y mf:g_rassmannTangent D
+"a change of basis has no tangent part" ch:t_est 0.0 ch:n_ear 'm_ax r_/ a_bs r_avel Y mf:g_rassmannTangent Y mx:m_ul R
+
+# Angles and distance: of a basis change none; a small angle to full precision.
+"another basis of the same subspace is at distance 0" ch:t_est 0.0 ch:n_ear Y mf:g_rassmannDistance Y mx:m_ul R
+x2 := 3 2 r_eshape 1.0 0.0 0.0 1.0 0.0 0.0
+tiny := 3 2 r_eshape 1.0 0.0 0.0 c_at (c_os 0.00000001) c_at 0.0 c_at s_in 0.00000001
+"an angle of 1e-8 is found to full precision" ch:t_est 1 ch:i_s 0.000000000000001 > a_bs 0.00000001 - 2 s_elect x2 mf:g_rassmannAngles tiny
+far := 3 2 r_eshape 1.0 0.0 0.0 0.0 0.0 1.0
+"a plane turned a quarter turn about its first axis: angles 0 and pi/2" ch:t_est 0.0 1.5707963267948966 ch:n_ear x2 mf:g_rassmannAngles far
+"the angles do not depend on the order" ch:t_est (x2 mf:g_rassmannAngles tiny) ch:n_ear tiny mf:g_rassmannAngles x2
+
+# Step (the exponential map): on the manifold, as far as D is long.
+Y1 := Y mf:g_rassmannStep D
+"the step lands on the manifold" ch:t_est 0.0 ch:n_ear mf:g_rassmannOff Y1
+"the step goes as far as D is long" ch:t_est (s_qrt D u:i_nner D) ch:n_ear Y mf:g_rassmannDistance Y1
+"a zero step goes nowhere" ch:t_est 0.0 ch:n_ear Y mf:g_rassmannDistance Y mf:g_rassmannStep 0.0 * D
+"the step does not depend on the basis" ch:t_est 0.0 ch:n_ear Y1 mf:g_rassmannDistance (Y mx:m_ul R) mf:g_rassmannStep D mx:m_ul R
+
+# Arrow (the logarithm) undoes the step inside pi/2, and back.
+"the arrow to the step's end is the step" ch:t_est (r_avel D) ch:n_ear r_avel Y mf:g_rassmannArrow Y1
+"the arrow to another basis of the end is the same" ch:t_est (r_avel D) ch:n_ear r_avel Y mf:g_rassmannArrow Y1 mx:m_ul R
+Z := mf:g_rassmannProject 4 2 r_eshape 0.3 1.0 1.0 -0.2 0.2 0.7 -0.4 0.5
+"stepping along the arrow reaches the subspace" ch:t_est 0.0 ch:n_ear Z mf:g_rassmannDistance Y mf:g_rassmannStep Y mf:g_rassmannArrow Z
+"the arrow is horizontal" ch:t_est 0.0 ch:n_ear 'm_ax r_/ a_bs r_avel (o_\ Y) mx:m_ul Y mf:g_rassmannArrow Z
+"the arrow is as long as the distance" ch:t_est (Y mf:g_rassmannDistance Z) ch:n_ear s_qrt (Y mf:g_rassmannArrow Z) u:i_nner Y mf:g_rassmannArrow Z
+"at the cut locus (an angle of pi/2) the arrow is one of the shortest" ch:t_est 0.0 1.5707963267948966 ch:n_ear r_avel (2 1 r_eshape 1.0 0.0) mf:g_rassmannArrow 2 1 r_eshape 0.0 1.0
+
+# Retract: on the manifold, and agreeing with the step to first order.
+"the retraction lands on the manifold" ch:t_est 0.0 ch:n_ear mf:g_rassmannOff Y mf:g_rassmannRetract D
+gap := (Y mf:g_rassmannRetract small) mf:g_rassmannDistance Y mf:g_rassmannStep small
+"for a small D the retraction is within |D|^2 of the step" ch:t_est 1 ch:i_s gap < small u:i_nner small
+"the Stiefel retraction is the same map" ch:t_est (r_avel Y mf:g_rassmannRetract D) ch:n_ear r_avel Y mf:s_tiefelRetract D
+
+# Transport: tangent at the end, inner products kept, and the geodesic's
+# own velocity carried is its velocity at the end (central differences).
+E := Y mf:g_rassmannTangent 4 2 r_eshape -0.3 0.2 0.1 0.6 0.5 -0.4 0.2 0.3
+tD := (Y, D, 1.0) mf:g_rassmannTransport D
+tE := (Y, D, 1.0) mf:g_rassmannTransport E
+"transport lands tangent at the end" ch:t_est 0.0 ch:n_ear 'm_ax r_/ a_bs r_avel (o_\ Y1) mx:m_ul tE
+"transport keeps lengths" ch:t_est (E u:i_nner E) ch:n_ear tE u:i_nner tE
+"transport keeps inner products" ch:t_est (D u:i_nner E) ch:n_ear tD u:i_nner tE
+h := 0.00001
+velocity := ((Y mf:g_rassmannStep (1.0 + h) * D) - Y mf:g_rassmannStep (1.0 - h) * D) / 2.0 * h
+"the geodesic's carried direction is its velocity" ch:t_est 1 ch:i_s 0.000001 > 'm_ax r_/ a_bs r_avel velocity - tD
+
+# The gradient of f(Y) = tr(Y'AY), which depends on the span only: the
+# tangent part of 2 A Y, checked along a horizontal direction against
+# central differences of f along the retraction.
+A := 4 4 r_eshape 5.0 1.0 0.0 0.5 1.0 4.0 0.3 0.0 0.0 0.3 2.0 0.2 0.5 0.0 0.2 1.0
+u:o_bjective := { Q -> '+ r_/ mx:d_iag (o_\ Q) mx:m_ul A mx:m_ul Q }
+grad := Y mf:g_rassmannTangent 2.0 * A mx:m_ul Y
+central := ((u:o_bjective Y mf:g_rassmannRetract h * E) - u:o_bjective Y mf:g_rassmannRetract (0.0 - h) * E) / 2.0 * h
+"the gradient agrees with central differences" ch:t_est 1 ch:i_s 0.00000001 > a_bs central - grad u:i_nner E
+"f does not depend on the basis" ch:t_est (u:o_bjective Y) ch:n_ear u:o_bjective Y mx:m_ul R
+
+# Descend: climbing f (descending -f) reaches the span of A's two
+# leading eigenvectors, on the manifold all the way.
+top := o_\ 2 t_ake mx:e_igenvectors A
+Yn := 300 '{ Q -> 0.1 mf:g_rassmannDescend (Q, -2.0 * A mx:m_ul Q) } p_ower Y
+"300 steps reach the leading subspace" ch:t_est 1 ch:i_s 0.000001 > top mf:g_rassmannDistance Yn
+"and stay on the manifold" ch:t_est 0.0 ch:n_ear mf:g_rassmannOff Yn
+"f there is the sum of the two largest eigenvalues" ch:t_est ('+ r_/ 2 t_ake mx:e_igenvalues A) ch:n_ear u:o_bjective Yn
+
+# Stiefel: the tangent part keeps a turn inside the span (Y'D skew).
+S := Y mf:s_tiefelTangent 4 2 r_eshape 0.2 -0.1 0.4 0.3 -0.2 0.5 0.6 0.1
+K := (o_\ Y) mx:m_ul S
+"a Stiefel tangent vector has Y'D skew" ch:t_est 0.0 0.0 0.0 0.0 ch:n_ear r_avel K + o_\ K
+"and keeps a turn of the basis that the Grassmann tangent drops" ch:t_est 1 ch:i_s 0.01 < 'm_ax r_/ a_bs r_avel Y mf:s_tiefelTangent Y mx:m_ul 2 2 r_eshape 0.0 -1.0 1.0 0.0

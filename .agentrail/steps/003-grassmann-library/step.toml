@@ -1,6 +1,6 @@
 number = 3
 slug = "grassmann-library"
-status = "pending"
+status = "in-progress"
 description = "Step grassmann-library (docs/topology-plan.md; H5 to H7 in docs/research-ques..."
 role = "production"
 context_files = []

@@ -6,8 +6,11 @@ the space, putting a point onto it, the tangent part of a vector at a
 point, a step from a point along a tangent vector that stays on the
 space and the arrow that undoes it, a mean that stays on the space,
 how far off it a point is; the points of each space at given
-coordinates of its map, for drawing it; and the distortion of an
-embedding's distances against those it should keep.
+coordinates of its map, for drawing it; the distortion of an
+embedding's distances against those it should keep; and the Grassmann
+manifold of subspaces, with the Stiefel manifold of their bases: the
+step, the retraction, the arrow, the distance, the principal angles
+and parallel transport.
 
 ```
 "mf:" u_se< "Manifold"

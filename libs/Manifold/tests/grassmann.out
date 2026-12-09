@@ -1,0 +1,34 @@
+ok: projecting gives orthonormal columns
+ok: an orthonormal basis comes back unchanged
+ok: projecting keeps the span
+ok: a tangent vector is horizontal
+ok: the tangent part of a tangent vector is itself
+ok: a change of basis has no tangent part
+ok: another basis of the same subspace is at distance 0
+ok: an angle of 1e-8 is found to full precision
+ok: a plane turned a quarter turn about its first axis: angles 0 and pi/2
+ok: the angles do not depend on the order
+ok: the step lands on the manifold
+ok: the step goes as far as D is long
+ok: a zero step goes nowhere
+ok: the step does not depend on the basis
+ok: the arrow to the step's end is the step
+ok: the arrow to another basis of the end is the same
+ok: stepping along the arrow reaches the subspace
+ok: the arrow is horizontal
+ok: the arrow is as long as the distance
+ok: at the cut locus (an angle of pi/2) the arrow is one of the shortest
+ok: the retraction lands on the manifold
+ok: for a small D the retraction is within |D|^2 of the step
+ok: the Stiefel retraction is the same map
+ok: transport lands tangent at the end
+ok: transport keeps lengths
+ok: transport keeps inner products
+ok: the geodesic's carried direction is its velocity
+ok: the gradient agrees with central differences
+ok: f does not depend on the basis
+ok: 300 steps reach the leading subspace
+ok: and stay on the manifold
+ok: f there is the sum of the two largest eigenvalues
+ok: a Stiefel tangent vector has Y'D skew
+ok: and keeps a turn of the basis that the Grassmann tangent drops

@@ -5,7 +5,9 @@
 ## that stays on the space and the arrow that undoes it, a mean that
 ## stays on the space, how far off it a point is; the points of each
 ## space at given coordinates of its map, for drawing it; and the
-## distortion of an embedding's distances against those it should keep.
+## distortion of an embedding's distances against those it should keep;
+## and the Grassmann manifold of subspaces (with the Stiefel manifold of
+## their orthonormal bases): the g_rassmann and s_tiefel words below.
 ## Import it with an alias of your choice: "mf:" u_se< "Manifold".
 ## Put libs/Manifold/src on XETAL_PATH ("just path"); the reference is libs/Manifold/docs.
 ## Names with l: are exported; those under h: are private to this file.
@@ -29,6 +31,7 @@
 ## same in all three. Every result is a Float.
 
 "tr:" u_se< "Trig"
+"mx:" u_se< "Matrix"
 
 ### Vectors
 
@@ -824,3 +827,192 @@ l:b_allDistancesGradient := { W P ->
   plain := ((('+ r_/_2 E) + F / a) h:s_caleRows Q) - E '+ '* i_nner Q
   Q l:b_allTangent plain
 }
+
+### The Grassmann manifold and the Stiefel manifold
+
+## A point of the Grassmann manifold Gr(n, p) is a p-dimensional
+## subspace of the n-dimensional room. It is held as an n by p matrix Y
+## whose columns are orthonormal (Y'Y = I, a point of the Stiefel
+## manifold) and span it; Y R for any p by p orthogonal R holds the
+## same subspace, so every word here gives the same subspace whichever
+## basis it is given (a distance does not change; a basis returned may).
+## A tangent vector at Y is an n by p matrix D with Y'D = 0 (the
+## horizontal space: moving the basis inside its own span moves no
+## subspace). The formulas are those of Bendokat, Zimmermann and Absil,
+## "A Grassmann manifold handbook" (arXiv 2011.13699, v3), and Edelman,
+## Arias and Smith, "The geometry of algorithms with orthogonality
+## constraints" (1998), cited at each word; `docs/papers.md`.
+
+## Each column of M scaled by the matching item of v.
+h:s_caleCols := { M v -> M * (s_hape M) r_eshape f_loat v }
+## M's transpose times N.
+h:t_m := { M N -> (o_\ M) mx:m_ul N }
+
+## Rows of u (orthonormal, or 0 for a singular value of 0, as Matrix's
+## s_vd gives them) made a whole orthonormal basis: the zero rows, last,
+## replaced by Gram-Schmidt on the identity's rows. At the cut locus
+## (a principal angle of pi/2) the logarithm's alignment needs it.
+h:c_omplete := { u ->
+  k := '+ r_/ 0.0 < '+ r_/_2 u * u
+  (t_ally u) t_ake mx:o_rthonormal (k t_ake u) c_at f_loat mx:i_dentity 2 s_elect s_hape u
+}
+
+## `g_rassmannProject Y`: an orthonormal basis of the span of Y's
+## columns, the same size as Y: Gram-Schmidt on the columns in order
+## (Matrix's o_rthonormal, the Q of a QR with a positive diagonal), so
+## a Y that is already orthonormal comes back unchanged. Columns that
+## are dependent (a span of fewer than p dimensions) are refused.
+## >> "mf:" u_se< "Manifold"
+## >> mf:g_rassmannProject 3 2 r_eshape 2.0 0.0 0.0 3.0 0.0 0.0
+## 1.0 0.0
+## 0.0 1.0
+## 0.0 0.0
+l:g_rassmannProject := { Y ->
+  q := mx:o_rthonormal o_\ f_loat Y
+  (t_ally q) < 2 s_elect s_hape Y ? @ p_anic< "the columns are dependent: they span fewer dimensions than there are columns"
+  o_\ q
+}
+
+## `g_rassmannOff Y`: how far Y's columns are from orthonormal, the
+## Frobenius norm of Y'Y - I: 0 for a point of the Stiefel manifold.
+## >> "mf:" u_se< "Manifold"
+## >> mf:g_rassmannOff 2 1 r_eshape 0.6 0.8
+## 0.0
+l:g_rassmannOff := { Y ->
+  G := Y h:t_m Y
+  s_qrt '+ r_/ r_avel (G - mx:i_dentity t_ally G) ^ 2
+}
+
+## `Y g_rassmannTangent G`: the part of G (an n by p matrix) that moves
+## the subspace, (I - Y Y') G (the handbook's horizontal projection,
+## equation 3.4): what is left of G after its part inside Y's span. The
+## gradient of a function of the subspace is the tangent part of its
+## plain gradient (handbook section 3.3; Edelman et al. equation 70).
+## >> "mf:" u_se< "Manifold"
+## >> (3 1 r_eshape 1.0 0.0 0.0) mf:g_rassmannTangent 3 1 r_eshape 2.0 3.0 0.0
+## 0.0
+## 3.0
+## 0.0
+l:g_rassmannTangent := { Y G -> (f_loat G) - Y mx:m_ul Y h:t_m G }
+
+## `Y g_rassmannStep D`: the subspace reached from Y along the tangent
+## vector D, as far as D is long (the exponential map, the handbook's
+## equation 3.10, Edelman et al. equation 65): with the thin SVD D = Q
+## S V', Y V cos(S) V' + Q sin(S) V', its columns orthonormalized
+## again so that no rounding takes them off (g_rassmannProject). A zero
+## D goes nowhere. (A quarter turn of the x axis toward y is the y
+## axis; the x left over is cos of a quarter turn, 0 up to rounding.)
+## >> "mf:" u_se< "Manifold"
+## >> (2 1 r_eshape 1.0 0.0) mf:g_rassmannStep 2 1 r_eshape 0.0 1.5707963267948966
+## 0.00000000000000006123233995736766
+##                                1.0
+l:g_rassmannStep := { Y D ->
+  (u, s, v) := mx:s_vd f_loat D
+  turned := ((Y mx:m_ul o_\ v) h:s_caleCols c_os s) + (o_\ u) h:s_caleCols s_in s
+  l:g_rassmannProject turned mx:m_ul v
+}
+
+## `Y g_rassmannRetract D`: the cheap step from Y along D: Y + D with
+## its columns orthonormalized (the QR retraction). It agrees with
+## g_rassmannStep to first order in D and costs a Gram-Schmidt in place
+## of an SVD, a sine and a cosine.
+## >> "mf:" u_se< "Manifold"
+## >> (2 1 r_eshape 1.0 0.0) mf:g_rassmannRetract 2 1 r_eshape 0.0 1.0
+## 0.7071067811865475
+## 0.7071067811865475
+l:g_rassmannRetract := { Y D -> l:g_rassmannProject (f_loat Y) + f_loat D }
+
+## `Y g_rassmannAngles Z`: the principal angles between the subspaces
+## Y and Z (each with orthonormal columns, the same p), smallest first,
+## from 0 to pi/2: the angle whose cosine is a singular value of Y'Z
+## and whose sine is the matching one of (I - Y Y') Z (handbook section
+## 5.1 takes the arccos; the arctangent of the two keeps a small angle
+## to full precision, where an arccos near 1 loses half its digits).
+## Asked of X_eTaL-libraries' Matrix as GL12; here meanwhile.
+## >> "mf:" u_se< "Manifold"
+## >> (3 2 r_eshape 1.0 0.0 0.0 1.0 0.0 0.0) mf:g_rassmannAngles 3 2 r_eshape 1.0 0.0 0.0 0.0 0.0 1.0
+## 0.0 1.5707963267948966
+l:g_rassmannAngles := { Y Z ->
+  (_, c, _) := mx:s_vd Y h:t_m Z
+  (_, s, _) := mx:s_vd Y l:g_rassmannTangent Z
+  (r_ev s) tr:a_tan2 c
+}
+
+## `Y g_rassmannDistance Z`: the distance between the subspaces along
+## the Grassmann manifold, the length of the vector of principal angles
+## (handbook equation 5.3): 0 for the same subspace whatever its basis,
+## at most sqrt(p) pi / 2.
+## >> "mf:" u_se< "Manifold"
+## >> (3 2 r_eshape 1.0 0.0 0.0 1.0 0.0 0.0) mf:g_rassmannDistance 3 2 r_eshape 0.0 1.0 1.0 0.0 0.0 0.0
+## 0.0
+l:g_rassmannDistance := { Y Z -> h:n_orm Y l:g_rassmannAngles Z }
+
+## `Y g_rassmannArrow Z`: the tangent vector at Y that g_rassmannStep
+## carries to Z's subspace (the logarithm, the handbook's Algorithm 3):
+## the SVD Z'Y = Q~ S~ R~', Z turned to Y's basis Z* = Z Q~ R~', the
+## thin SVD (I - Y Y') Z* = Q^ S^ R', and the arrow Q^ arcsin(S^) R'.
+## Its length is the distance; it is unique unless some principal
+## angle is pi/2 (the cut locus, the handbook's Theorem 5: then this is
+## one of several shortest).
+## >> "mf:" u_se< "Manifold"
+## >> (2 1 r_eshape 1.0 0.0) mf:g_rassmannArrow 2 1 r_eshape 0.0 1.0
+##                0.0
+## 1.5707963267948966
+l:g_rassmannArrow := { Y Z ->
+  (u, _, v) := mx:s_vd Z h:t_m Y
+  aligned := Z mx:m_ul (o_\ h:c_omplete u) mx:m_ul v
+  (q, s, r) := mx:s_vd Y l:g_rassmannTangent aligned
+  ((o_\ q) h:s_caleCols tr:a_sin 1.0 m_in s) mx:m_ul r
+}
+
+## `(Y, H, t) g_rassmannTransport D`: the tangent vector D at Y carried
+## along the geodesic from Y in the direction H for a time t, keeping
+## its length and its angles to other carried vectors (parallel
+## transport, Edelman et al. equation 68): with the thin SVD H = U S
+## V', D - Y V sin(S t) U'D + U (cos(S t) - I) U'D, a tangent vector at
+## Y g_rassmannStep t H. Conjugate gradient on the manifold carries its
+## last direction this way (Edelman et al. section 3.3).
+## >> "mf:" u_se< "Manifold"
+## >> (2 1 r_eshape 1.0 0.0, 2 1 r_eshape 0.0 1.0, 1.5707963267948966) mf:g_rassmannTransport 2 1 r_eshape 0.0 1.0
+##                               -1.0
+## 0.00000000000000011102230246251565
+l:g_rassmannTransport := { (Y, H, t) D ->
+  (u, s, v) := mx:s_vd f_loat H
+  U := o_\ u
+  a := (f_loat t) * s
+  along := ((Y mx:m_ul o_\ v) h:s_caleCols 0.0 - s_in a) + U h:s_caleCols (c_os a) - 1.0
+  (f_loat D) + along mx:m_ul U h:t_m D
+}
+
+## `lr g_rassmannDescend (Y, G)`: one step of gradient descent on the
+## Grassmann manifold: against the tangent part of the plain gradient
+## G, at the rate lr, by the exponential map. To climb, give -G.
+## >> "mf:" u_se< "Manifold"
+## >> 0.5 mf:g_rassmannDescend (2 1 r_eshape 1.0 0.0, 2 1 r_eshape 5.0 0.0)
+## 1.0
+## 0.0
+l:g_rassmannDescend := { lr (Y, G) -> Y l:g_rassmannStep (0.0 - f_loat lr) * Y l:g_rassmannTangent G }
+
+## `Y s_tiefelTangent G`: the part of G tangent to the Stiefel manifold
+## at Y (the orthonormal bases themselves, not their spans): G - Y
+## sym(Y'G), sym(A) = (A + A') / 2 (handbook equation 2.9; Absil
+## section 3.6.1 for the Euclidean metric). Unlike the Grassmann
+## tangent it keeps the part that turns the basis inside its span.
+## >> "mf:" u_se< "Manifold"
+## >> (2 1 r_eshape 1.0 0.0) mf:s_tiefelTangent 2 1 r_eshape 2.0 3.0
+## 0.0
+## 3.0
+l:s_tiefelTangent := { Y G ->
+  A := Y h:t_m G
+  (f_loat G) - Y mx:m_ul 0.5 * A + o_\ A
+}
+
+## `Y s_tiefelRetract D`: the QR retraction on the Stiefel manifold, Y
+## + D with its columns orthonormalized in order (the same as
+## g_rassmannRetract: one map serves both, read as a basis here and
+## as its span there).
+## >> "mf:" u_se< "Manifold"
+## >> (2 1 r_eshape 1.0 0.0) mf:s_tiefelRetract 2 1 r_eshape 0.0 1.0
+## 0.7071067811865475
+## 0.7071067811865475
+l:s_tiefelRetract := { Y D -> Y l:g_rassmannRetract D }
