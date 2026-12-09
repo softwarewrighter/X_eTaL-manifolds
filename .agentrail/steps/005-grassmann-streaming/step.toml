@@ -1,6 +1,6 @@
 number = 5
 slug = "grassmann-streaming"
-status = "pending"
+status = "in-progress"
 description = "Step grassmann-streaming (docs/topology-plan.md; H5 to H7 in docs/research-qu..."
 role = "production"
 context_files = []

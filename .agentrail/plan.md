@@ -430,6 +430,20 @@ weight-shared (geometric-weight-updates, H7), topology-review.
   counted: operations per step, moved to step grassmann-streaming with
   a per-method rate. `scripts/demos.py` accepts H5 to H7; glossary rows
   covariance, eigengap, step size, conjugate gradient, orthonormal.
+- Done at step grassmann-streaming (2026-12-09): grassmann-pca part 2,
+  live at `?part=2`: the plane from 1000 noisy samples by the repaired
+  flat step, Oja's rule (the Riemannian step with no retraction), the
+  QR retraction and the exponential map, on the same samples, two
+  rates, three gaps, five seeds; 120 runs offline (`train/train.sh`,
+  records in `data/`), read back by the page and the command line, two
+  redone by the command line and any one by the page. Oja's rule
+  settled as close as the Riemannian steps (against H5's part 2 as
+  written); the repaired flat step nearest on all 30 pairs. Carried
+  from part 1 and done here: the multiplies of every step (analytical,
+  from the code; conjugate gradient fewest in steps, most in
+  multiplies) and a grid of four rates for the repaired step and the
+  QR retraction (the QR retraction still fewer steps, 24 to 33 against
+  41 to 56). H5's verdict is topology-review's.
 
 Order (the user, 2026-11-24): consider this saga before Sagas 2 and
 3. Decided at step lab-review (the user, 2026-12-01), from the first

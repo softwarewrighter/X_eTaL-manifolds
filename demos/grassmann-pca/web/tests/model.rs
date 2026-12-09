@@ -2,7 +2,7 @@
 //! what it reads back is what the command line prints, the numbers are
 //! the construction's; and the new-eyes checks.
 
-use grassmann_pca_web::model::{core, first, first_program, gap, gap_program, SOURCE};
+use grassmann_pca_web::model::{core, first, first_program, gap, gap_program, rate, rate_program, SOURCE};
 
 fn golden_rows() -> Vec<Vec<f64>> {
     include_str!("../../reg/cli-grassmann-pca.out").lines().map(|l| l.split_whitespace().filter_map(|t| t.parse().ok()).collect()).collect()
@@ -11,7 +11,7 @@ fn golden_rows() -> Vec<Vec<f64>> {
 #[test]
 fn the_page_runs_the_command_lines_core() {
     assert!(SOURCE.contains(core()) && !core().contains("ch:t_est"));
-    assert!(first_program().starts_with(core()) && gap_program(2).starts_with(core()));
+    assert!(first_program().starts_with(core()) && gap_program(2).starts_with(core()) && rate_program(3).starts_with(core()));
 }
 
 #[test]
@@ -60,4 +60,18 @@ fn every_library_function_the_program_calls_is_found_in_its_source() {
     for (lib, name) in lesson::explain::calls(SOURCE) {
         assert!(lesson::explain::definition(&lib, &name).is_some(), "{lib}:{name}");
     }
+}
+
+#[test]
+fn the_costs_work_and_rates_are_what_the_command_line_prints() {
+    let rows = golden_rows();
+    let f = first().unwrap();
+    assert_eq!(f.costs, vec![96.0, 156.0, 204.0, 538.0, 4148.0]);
+    let middle = gap(2).unwrap();
+    assert!(rows.iter().any(|r| r == &middle.work), "{:?}", middle.work);
+    // The work is the measured steps times the counted cost.
+    assert_eq!(middle.work[2], middle.fewest[2] * f.costs[2]);
+    let r = rate(3).unwrap();
+    assert!(rows.iter().any(|row| row == &r.summary), "{:?}", r.summary);
+    assert_eq!(r.reached.len(), 10);
 }

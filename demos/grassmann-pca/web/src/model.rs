@@ -13,7 +13,7 @@ pub fn core() -> &'static str {
 }
 
 /// What the page reads back first, one array per line.
-pub const FIRST: [(&str, usize); 8] = [
+pub const FIRST: [(&str, usize); 9] = [
     ("spectra", 18),
     ("u:c_hance 0", 2),
     ("u:w_orked 0", 56),
@@ -22,6 +22,7 @@ pub const FIRST: [(&str, usize); 8] = [
     ("planeCorners", 192),
     ("truthCorners", 12),
     ("planeMiss", 16),
+    ("costs", 5),
 ];
 
 pub fn first_program() -> String {
@@ -35,10 +36,21 @@ pub fn first_program() -> String {
 /// What the page reads back for gap `g` (1 to 3).
 pub fn gap_program(g: usize) -> String {
     format!(
-        "{}# -- what the page reads back for gap {g}, one array per line\ngapRows := u:g_apRuns {g}\nr_avel gapRows\nr_avel u:r_eached 201 t_ake_2 gapRows\nr_avel u:l_ostAt 201 t_ake_2 gapRows\nr_avel u:s_ummary gapRows\n",
+        "{}# -- what the page reads back for gap {g}, one array per line\ngapRows := u:g_apRuns {g}\nr_avel gapRows\nr_avel u:r_eached 201 t_ake_2 gapRows\nr_avel u:l_ostAt 201 t_ake_2 gapRows\nr_avel u:s_ummary gapRows\nr_avel u:w_ork gapRows\n",
         core()
     )
 }
+
+/// What the page reads back for rate `k` (1 to 3) of the rate sweep.
+pub fn rate_program(k: usize) -> String {
+    format!(
+        "{}# -- what the page reads back for rate {k} of the sweep, one array per line\nrateRows := u:r_ateRuns {k}\nr_avel u:r_eached 201 t_ake_2 rateRows\nr_avel u:r_ateSummary rateRows\n",
+        core()
+    )
+}
+
+/// The rates of the sweep, in the program's order (0.1 is the gaps' runs).
+pub const RATES: [f64; 3] = [0.05, 0.2, 0.4];
 
 /// The five methods, in the program's order.
 pub const METHODS: [&str; 5] = [
@@ -86,6 +98,22 @@ pub struct First {
     pub truth_corners: [P3; 4],
     /// Each plane's distance to the answer's.
     pub plane_miss: Vec<f64>,
+    /// The multiplies of one step of each method.
+    pub costs: Vec<f64>,
+}
+
+/// One rate of the sweep on the middle gap: the steps to 1e-6 of the
+/// repaired flat step's five seeds, then the QR retraction's; and the
+/// fewest and the most of each (repaired, QR, repaired, QR).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Rate {
+    pub reached: Vec<f64>,
+    pub summary: Vec<f64>,
+}
+
+pub fn rate(k: usize) -> Result<Rate, String> {
+    let out = output(&rate_program(k), 2)?;
+    Ok(Rate { reached: numbers::<f64>(&out[0], 10)?, summary: numbers::<f64>(&out[1], 4)? })
 }
 
 /// One descent: the distance to the answer at the start and after each
@@ -110,6 +138,8 @@ pub struct Gap {
     pub worst_off: Vec<f64>,
     pub lost_seeds: Vec<f64>,
     pub retract_vs_exp: f64,
+    /// The multiplies to 1e-6, the fewest then the most per method (-1: not every seed arrived).
+    pub work: Vec<f64>,
 }
 
 impl Gap {
@@ -154,15 +184,17 @@ pub fn first() -> Result<First, String> {
         corners: got[5].chunks(12).map(square).collect(),
         truth_corners: square(&got[6]),
         plane_miss: got[7].clone(),
+        costs: got[8].clone(),
     })
 }
 
 pub fn gap(g: usize) -> Result<Gap, String> {
-    let out = output(&gap_program(g), 4)?;
+    let out = output(&gap_program(g), 5)?;
     let rows = numbers::<f64>(&out[0], 25 * 203)?;
     let reached = numbers::<f64>(&out[1], 25)?;
     let lost = numbers::<f64>(&out[2], 25)?;
     let sum = numbers::<f64>(&out[3], 21)?;
+    let work = numbers::<f64>(&out[4], 10)?;
     let runs = (0..25)
         .map(|i| {
             let r = &rows[i * 203..(i + 1) * 203];
@@ -176,5 +208,6 @@ pub fn gap(g: usize) -> Result<Gap, String> {
         worst_off: sum[10..15].to_vec(),
         lost_seeds: sum[15..20].to_vec(),
         retract_vs_exp: sum[20],
+        work,
     })
 }

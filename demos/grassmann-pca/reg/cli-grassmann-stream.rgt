@@ -1,0 +1,3 @@
+command = '"$XETAL" run --seed 1 --draw "$XETAL_DRAW" grassmann-stream.xtl'
+exit_code = 0
+desc = "grassmann-pca: grassmann-stream.xtl run by the pinned xetal CLI"

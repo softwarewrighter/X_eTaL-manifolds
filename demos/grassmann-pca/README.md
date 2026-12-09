@@ -5,8 +5,13 @@ spreads most. Its answer is a plane, not a list of numbers, and the
 set of all planes is a curved space of its own, the Grassmann
 manifold. Part 1, the exact problem: the plane of the top two
 principal directions of a known covariance, climbed to five ways from
-the same starts at the same rate, and the steps counted. Live at
-[softwarewrighter.github.io/X_eTaL-manifolds/grassmann-pca](https://softwarewrighter.github.io/X_eTaL-manifolds/grassmann-pca/).
+the same starts at the same rate, the steps and their multiplies
+counted. Part 2, from samples: the same plane learned from noisy
+samples one at a time by four steps on the same samples. Live at
+[softwarewrighter.github.io/X_eTaL-manifolds/grassmann-pca](https://softwarewrighter.github.io/X_eTaL-manifolds/grassmann-pca/)
+(part 1) and
+[.../grassmann-pca/?part=2](https://softwarewrighter.github.io/X_eTaL-manifolds/grassmann-pca/?part=2)
+(part 2).
 
 ## The question
 
@@ -14,7 +19,8 @@ When what a model learns is a direction, or a plane of directions,
 does it matter how a step moves it? Should a step be taken on the
 plane itself, as a point of the space of planes, or on two arrows that
 span it, mending them afterward? And does it matter which way of
-stepping on the space of planes is used?
+stepping on the space of planes is used? And when each step sees only
+one noisy sample (part 2), does the geometry help more or less?
 
 ## Background
 
@@ -99,21 +105,43 @@ lost.
 - Three eigengaps: eigenvalues 4, 3, then c times 1, 0.6, 0.4, 0.2
   with c = 2.7 (narrow), 2 (middle) or 1 (wide); the eigenvectors a
   seeded rotation (seed 41).
+- The rate tried per method: the repaired flat step and the QR
+  retraction again on the middle gap at 0.05, 0.2 and 0.4.
+- The cost: the multiplies of one step of each method, counted from
+  the code as written (analytical; Matrix's SVD counted at 3 Jacobi
+  sweeps, an assumption), and to 1e-6 (the measured steps times it).
 - The control: 1000 random planes (seeds 101 to 1100), the distance
   knowing nothing gives.
+- Part 2: the samples x = Q diag(sqrt(lambda)) z of each seed (Kit's
+  normals, seed 1000 + the seed), 1000 per run, the same for every
+  method: the repaired flat step (Gram-Schmidt on Y + eta x x'Y),
+  Oja's rule (Y + eta (I - Y Y') x x'Y: the Riemannian step with no
+  retraction), the QR retraction and the exponential map of that step;
+  rates 0.01 and 0.05; the three gaps; five seeds; the settled
+  distance (the mean of the last 10 of 41 readings, the last 250
+  samples).
 - Written before the run: counts for H5, every step held to the
   manifold reaches the plane and the unrepaired flat step does not or
   takes clearly more steps, the exponential map and the QR retraction
   within the seeds' spread of each other; counts against, the repaired
   flat step reaching the plane in as few steps as the Riemannian ones.
+  Part 2: for, the Riemannian step's settled distance below Oja's by
+  more than the seeds' spread; against, Oja's rule as close.
 
 ## The run
 
 Nothing is trained but the climbs: 75 of them of up to 200 steps. The
 page runs one exponential-map step worked in full and the climb in
 three dimensions first (a 3 by 3 covariance, eigenvalues 3, 2 and 1,
-15 steps), then each gap's 25 climbs after the page is drawn, about
-a few seconds each in the browser.
+15 steps), then each gap's 25 climbs and the three more rates after
+the page is drawn, a few seconds each in the browser. Part 2's 120
+runs take about a minute and a half of one processor, so they are run
+offline by `train/train.sh` (`just train grassmann-pca`), by the same
+program cut after its model, into `data/stream-rK-gG.txt`
+(`data/runs.txt` names the commits and the program); the page and the
+command line read the records back, the command line redoes two runs
+and checks they equal their records, and the page redoes any run on
+request.
 
 ## The program
 
@@ -125,7 +153,16 @@ steps (`u:s_tep`); conjugate gradient (`u:a_long`, `u:l_ine`, `u:c_g`,
 to 1e-6 and to a lost plane (`u:r_eached`, `u:l_ostAt`) and a gap's
 summary (`u:s_ummary`); the chance level (`u:c_hance`); the worked
 step (`u:w_orked`); the plane in three dimensions (`planes`,
-`u:c_orners`). Then the printed sections and five checks.
+`u:c_orners`); the rate sweep (`u:r_ateRuns`, `u:r_ateSummary`);
+the multiplies (`u:g_s`, `u:s_vdCost`, `u:c_ost`, `u:w_ork`). Then
+the printed sections and six checks.
+
+[`grassmann-stream.xtl`](grassmann-stream.xtl): the settings; the
+samples (`u:s_amples`); the four stochastic steps (`u:s_tep`); a run
+(`u:r_un`) and a record (`u:r_ecord`); the multiplies (`u:c_ost`), up
+to the end of the model; then the records read back, the settled
+distances and the summaries (`u:s_ummary`), the chance level; then the
+printed sections and three checks.
 
 ## How it works
 
@@ -144,10 +181,10 @@ within the budget of 200):
 
 | method | narrow gap | middle gap | wide gap |
 |---|---|---|---|
-| flat step, not repaired | 201 (plane lost) | 83 to 113 | 40 to 53 |
-| flat step, repaired | 201 | 83 to 113 | 40 to 53 |
-| Riemannian, QR retraction | 181 to 201 | 51 to 70 | 24 to 32 |
-| Riemannian, exponential map | 180 to 201 | 51 to 70 | 24 to 32 |
+| flat step, not repaired | over 200 (plane lost) | 83 to 113 | 40 to 53 |
+| flat step, repaired | over 200 | 83 to 113 | 40 to 53 |
+| Riemannian, QR retraction | 181 to over 200 | 51 to 70 | 24 to 32 |
+| Riemannian, exponential map | 180 to over 200 | 51 to 70 | 24 to 32 |
 | conjugate gradient | 15 to 19 | 12 to 14 | 9 to 11 |
 
 - The unrepaired flat step's plane is the repaired one's until its
@@ -166,25 +203,59 @@ within the budget of 200):
   there).
 - Random planes lie 1.4568 from the answer on average and 0.4705 at
   the nearest of 1000.
-- Limits: one rate, chosen on the middle gap, for every method. The
-  repaired flat step's move is the Riemannian step's shrunk by about
-  (I + 2 lr Y'AY)^-1 (a reading of the algebra, not measured here),
-  so a tuned rate could close its gap; this run does not tune it. The
-  verdict on H5 waits for part 2 and the review (`docs/experiments.md`).
+- The rate tried per method (middle gap, steps to 1e-6):
+
+  | method | 0.05 | 0.1 | 0.2 | 0.4 |
+  |---|---|---|---|---|
+  | flat step, repaired | 138 to 188 | 83 to 113 | 55 to 75 | 41 to 56 |
+  | Riemannian, QR retraction | 106 to 145 | 51 to 70 | 24 to 33 | over 200 |
+
+  Each at its own rate on this grid, the QR retraction still took
+  fewer steps (24 to 33 at 0.2) than the repaired flat step (41 to 56
+  at 0.4); at 0.4 the QR retraction no longer arrives, as the
+  repaired step's shorter move at the same rate (a reading of the
+  algebra) would let it take larger rates. A grid of four rates on one
+  gap, not a search.
+- Multiplies per step (analytical): flat 96, repaired 156, QR
+  retraction 204, exponential map 538, conjugate gradient 4,148. To
+  1e-6 on the middle gap (measured steps times that): QR retraction
+  10,404 to 14,280, repaired 12,948 to 17,628, exponential map 27,438
+  to 37,660, conjugate gradient 49,776 to 58,072: the fewest steps are
+  not the fewest multiplies.
+
+Part 2, the settled distance, the mean of five seeds:
+
+| method | rate 0.01: narrow | middle | wide | rate 0.05: narrow | middle | wide |
+|---|---|---|---|---|---|---|
+| flat step, repaired | 0.383 | 0.247 | 0.140 | 0.792 | 0.575 | 0.307 |
+| Oja's rule | 0.417 | 0.264 | 0.149 | 1.010 | 0.796 | 0.427 |
+| QR retraction | 0.416 | 0.264 | 0.149 | 1.005 | 0.747 | 0.410 |
+| exponential map | 0.416 | 0.264 | 0.149 | 1.024 | 0.797 | 0.428 |
+
+- On the same samples the repaired flat step settled nearer than the
+  QR retraction on all 30 rate, gap and seed pairs, and the QR
+  retraction nearer than Oja's rule on 29 of 30, but by at most 0.0021
+  at rate 0.01 and 0.077 at 0.05, against a spread over seeds of at
+  least 0.05 and up to 0.54: within the spread. Oja's columns drift
+  from orthonormal by up to 0.056 at 0.01 and 0.46 at 0.05.
+- Multiplies per sample: repaired 96, Oja 84, QR retraction 144,
+  exponential map 478.
+- The verdict on H5 is the saga review's (`docs/experiments.md`).
 
 ## Beyond this page
 
-- A fair race between the flat and the Riemannian steps tunes each
-  one's rate; part 1 does not.
+- A finer search of each method's rate, on every gap.
 - Newton's method on the Grassmann manifold (Edelman et al. section
   4.8) is not run.
-- Part 2: the plane learned from samples streamed one at a time, Oja's
-  flat rule against a stochastic step on the manifold.
+- Part 2 with a rate that falls as samples arrive, or matched by the
+  length each method moves the plane per sample; mini-batches.
 
 ## Run it
 
 ```bash
-just run grassmann-pca           # the program, its sections and checks
+just run grassmann-pca           # part 1, its sections and checks
+just run grassmann-pca grassmann-stream.xtl   # part 2, from the records
+just train grassmann-pca         # part 2's 120 offline runs, into data/
 just show grassmann-pca          # as a notebook
 just test-demo grassmann-pca     # CLI baseline, web tests, wasm build, browser check
 just serve grassmann-pca         # the page on port 3285
@@ -196,13 +267,17 @@ The plane of the top two principal directions was climbed to by five
 methods on three eigengaps. Conjugate gradient on the manifold came
 within 1e-6 in 9 to 19 steps everywhere; the two Riemannian steps did
 the same work at the same pace as each other; the repaired flat step
-took more steps at the same rate; the unrepaired flat step lost its
-plane every time. What this means for H5 is read with part 2.
+took more steps at the same rate, and still more at its own rate on
+a grid of four; the unrepaired flat step lost its plane every time;
+conjugate gradient's few steps cost the most multiplies. From noisy
+samples Oja's rule settled as close as the Riemannian steps, within
+the spread over seeds; the repaired flat step settled nearest on
+every pair, beyond the spread only at rate 0.05 on the wide gap. What this means for H5 is the review's.
 
 ## Next
 
-Part 2 (step grassmann-streaming): the same plane from noisy samples.
-Then the review of the saga reads both parts against H5.
+The saga's next demo, topology-and-dimension (H6). The review of the
+saga reads both parts of this one against H5.
 
 ## Workarounds
 

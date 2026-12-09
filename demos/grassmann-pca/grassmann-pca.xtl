@@ -54,13 +54,14 @@ u:g_radient := { A Y -> 2.0 * A mx:m_ul Y }
 u:s_pread := { Y -> (_, s, _) := mx:s_vd Y; (-1 t_ake s) / 1 t_ake s }
 u:m_iss := { Y -> 0.000000001 > f_irst u:s_pread Y ? -1.0; truth mf:g_rassmannDistance mf:g_rassmannProject Y }
 
-## `(m, A) u:s_tep Y`: one step of method m (1 to 4) up the objective.
-u:s_tep := { (m, A) Y ->
+## `(m, A, r) u:s_tep Y`: one step of method m (1 to 4) up the
+## objective at the rate r.
+u:s_tep := { (m, A, r) Y ->
   g := A u:g_radient Y
-  m = 1 ? Y + lr * g
-  m = 2 ? mf:g_rassmannProject Y + lr * g
-  m = 3 ? Y mf:g_rassmannRetract lr * Y mf:g_rassmannTangent g
-  Y mf:g_rassmannStep lr * Y mf:g_rassmannTangent g
+  m = 1 ? Y + r * g
+  m = 2 ? mf:g_rassmannProject Y + r * g
+  m = 3 ? Y mf:g_rassmannRetract r * Y mf:g_rassmannTangent g
+  Y mf:g_rassmannStep r * Y mf:g_rassmannTangent g
 }
 
 ## Conjugate gradient on the manifold (Edelman et al. section 3.3, for
@@ -102,15 +103,19 @@ u:c_g := { (A, k) (Y, G, H) ->
 }
 
 ## `u:r_un (m, c, seed)`: method m (1 to 5) on the gap c from the start
-## of the seed: the distance to the answer at each of the 201 points
-## (the start and every step), then how far the last Y is from
-## orthonormal, |Y'Y - I|, and its spread (u:s_pread).
-u:r_un := { (m, c, seed) ->
+## of the seed at the rate lr: the distance to the answer at each of
+## the 201 points (the start and every step), then how far the last Y
+## is from orthonormal, |Y'Y - I|, and its spread (u:s_pread).
+## `u:r_unAt (m, c, seed, r)` is the same at the rate r (methods 1 to 4).
+u:r_unAt := { (m, c, seed, r) ->
   A := u:c_ovariance c
   Y0 := kt:s_ubspace (seed, n, p)
-  m = 5 ? u:r_unCg (A, Y0)
-  (Y, d) := budget '{ (Y, d) -> Z := (m, A) u:s_tep Y; (Z, d c_at u:m_iss Z) } p_ower (Y0, u:m_iss Y0)
+  (Y, d) := budget '{ (Y, d) -> Z := (m, A, r) u:s_tep Y; (Z, d c_at u:m_iss Z) } p_ower (Y0, u:m_iss Y0)
   d c_at (mf:g_rassmannOff Y) c_at u:s_pread Y
+}
+u:r_un := { (m, c, seed) ->
+  m = 5 ? u:r_unCg (u:c_ovariance c, kt:s_ubspace (seed, n, p))
+  u:r_unAt (m, c, seed, lr)
 }
 u:r_unCg := { (A, Y0) ->
   G0 := Y0 mf:g_rassmannTangent A u:g_radient Y0
@@ -143,6 +148,71 @@ u:s_ummary := { rows ->
   lost := 5 5 r_eshape f_loat 201 > u:l_ostAt 201 t_ake_2 rows
   ('m_in r_/_2 R) c_at ('m_ax r_/_2 R) c_at ('m_ax r_/_2 5 5 r_eshape 202 s_elect_2 rows) c_at ('+ r_/_2 lost) c_at 'm_ax r_/ a_bs (3 s_elect R) - 4 s_elect R
 }
+## The rate tried per method: the repaired flat step (2) and the
+## QR retraction (3) on the middle gap at three more rates, 0.05, 0.2
+## and 0.4 (0.1 is the gaps' runs), five seeds each. `u:r_ateRuns k`:
+## rate k of those three, 10 rows of 203 (method 2's five seeds, then
+## method 3's). The page runs one rate at a time.
+rates := 0.05 0.2 0.4
+u:r_ateRuns := { k ->
+  (_, all) := 10 '{ (i, acc) -> (i + 1, acc c_at u:r_unAt (2 + i d_iv 5, 2.0, 1 + i m_od 5, k s_elect rates)) } p_ower (0, 0 r_eshape 0.0)
+  10 203 r_eshape all
+}
+
+## The multiplies of one step of each method (analytical, counted as
+## the program and the libraries do them; divisions counted with them,
+## additions, square roots, cosines and sines not; the measurement of
+## the distance not counted). For n by p matrices: a product of a by b
+## and b by c costs abc; Matrix's Gram-Schmidt (o_rthonormal, used by
+## g_rassmannProject and so by every repair, retraction and exponential
+## step) 2np(p - 1) + 3np (each column's projections twice, its length
+## twice and its division); Matrix's SVD of an n by p matrix by
+## one-sided Jacobi, per sweep p(p - 1)/2 rotations of 7n + 4p and a
+## check of p^2 n, then 3np + p^2, its sweeps counted as 3 (Jacobi stops
+## when the columns are orthogonal; 3 is this count's assumption, not
+## measured). The gradient 2AY: n^2 p + np; its horizontal part:
+## 2np^2. The exponential step: the SVD, Y V and the product with V' (2
+## np^2), the two column scalings (2np). Conjugate gradient as written
+## in u:c_g: the line search (the SVD of H, Y V, three products W'AW,
+## U'AU, W'AU of n^2 p + np^2 each, 60 golden-section rounds of two
+## evaluations of 9p and two of their own), the exponential step at
+## t H, the new gradient and its horizontal part, two transports (each
+## an SVD, 3np^2 + 2np + p) and Polak-Ribiere's gamma (3np).
+u:g_s := { (n, p) -> (2 * n * p * p - 1) + 3 * n * p }
+u:s_vdCost := { (n, p) -> rot := ((p * p - 1) d_iv 2) * (7 * n) + 4 * p; (3 * rot + p * p * n) + (3 * n * p) + p * p }
+u:c_ost := { (n, p) ->
+  grad := (n * n * p) + n * p
+  tan := 2 * n * p * p
+  gs := u:g_s (n, p)
+  svd := u:s_vdCost (n, p)
+  ex := svd + (2 * n * p * p) + (2 * n * p) + gs
+  flat := grad + n * p
+  line := svd + (n * p * p) + (3 * (n * n * p) + n * p * p) + 60 * 2 + 18 * p
+  transport := svd + (3 * n * p * p) + (2 * n * p) + p
+  cg := line + (n * p) + ex + grad + tan + (2 * transport) + 3 * n * p
+  flat c_at (flat + gs) c_at (grad + tan + (n * p) + gs) c_at (grad + tan + (n * p) + ex) c_at cg
+}
+
+costs := u:c_ost (n, p)
+## `u:w_ork rows`: a gap's 25 runs, the multiplies each method spent to
+## come within 1e-6: the fewest and the most over the five seeds, steps
+## times the cost of a step (-1 where a seed did not arrive within the
+## budget), 10 numbers.
+u:w_ork := { rows ->
+  R := 5 5 r_eshape f_loat u:r_eached 201 t_ake_2 rows
+  total := R * o_\ 5 5 r_eshape f_loat costs
+  never := f_loat R > f_loat budget
+  fewest := 'm_in r_/_2 total + never * 1.0e30
+  most := 'm_ax r_/_2 total
+  none := 'm_in r_/_2 never
+  some := 'm_ax r_/_2 never
+  ((fewest * 1.0 - none) - none) c_at (most * 1.0 - some) - some
+}
+## `u:r_ateSummary rows`: a rate's 10 runs, for the repaired flat step
+## and then the QR retraction the fewest and the most steps to 1e-6
+## (201: not within the budget), 4 numbers.
+u:r_ateSummary := { rows -> R := 2 5 r_eshape f_loat u:r_eached 201 t_ake_2 rows; ('m_in r_/_2 R) c_at 'm_ax r_/_2 R }
+
 ## The chance level: the distance from the answer to 1000 random
 ## subspaces (seeds 101 to 1100): their mean and the smallest.
 u:c_hance := { u -> c := '{ s -> truth mf:g_rassmannDistance kt:s_ubspace (s, n, p) } e_ach 100 + r_ange 1000; (('+ r_/ c) / 1000.0) c_at 'm_in r_/ c }
@@ -211,6 +281,17 @@ lost
 u:s_ummary 25 t_ake runs
 u:s_ummary 25 t_ake 25 d_rop runs
 u:s_ummary -25 t_ake runs
+### The multiplies of a step (flat, repaired, QR retraction, exponential map, conjugate gradient), and to 1e-6 per gap (fewest, then most; -1: not every seed arrived)
+costs
+"the counts at n = 6, p = 2 are the hand count" ch:t_est 96 156 204 538 4148 ch:i_s costs
+u:w_ork 25 t_ake runs
+u:w_ork 25 t_ake 25 d_rop runs
+u:w_ork -25 t_ake runs
+
+### The rate tried per method, middle gap (repaired flat step, then the QR retraction: fewest, most steps), at 0.05, 0.2 and 0.4
+u:r_ateSummary u:r_ateRuns 1
+u:r_ateSummary u:r_ateRuns 2
+u:r_ateSummary u:r_ateRuns 3
 "every method held to the manifold ends on it" ch:t_est 1 ch:i_s 0.000000001 > 'm_ax r_/ 60 d_rop offs
 
 "conjugate gradient comes within 1e-6 on every gap and seed" ch:t_est 1 ch:i_s '& r_/ 201 > -15 t_ake reached

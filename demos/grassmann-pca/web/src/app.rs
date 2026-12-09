@@ -17,7 +17,7 @@ use lesson::explain::definition;
 use microscope::turning::{Angle, Point, Scene, Segment, Turning};
 use site::{comparison, functions, mark, own_function, Cell, ANALYSIS, EXPERIMENT, EXTENSION, INTUITION, MATHEMATICS, RUN};
 
-use crate::model::{first, first_program, gap, gap_program, First, Gap, BUDGET, GAPS, METHODS, SEEDS};
+use crate::model::{first, first_program, gap, gap_program, rate, rate_program, First, Gap, Rate, BUDGET, GAPS, METHODS, RATES, SEEDS};
 use crate::text;
 
 fn show(x: f64) -> String {
@@ -236,7 +236,46 @@ fn descents(props: &DescentsProps) -> Html {
     }
 }
 
-fn analysis(f: &First, gaps: &[Gap]) -> Html {
+/// Multiplies to 1e-6, the fewest to the most over the starts.
+fn work(g: &Gap, m: usize) -> String {
+    let (lo, hi) = (g.work[m], g.work[5 + m]);
+    match (lo < 0.0, hi < 0.0) {
+        (true, _) => "no start arrived".to_string(),
+        (false, true) => format!("{} (not every start arrived)", lesson::arithmetic::commas(lo as usize)),
+        _ => format!("{} to {}", lesson::arithmetic::commas(lo as usize), lesson::arithmetic::commas(hi as usize)),
+    }
+}
+
+/// The rate tried per method on the middle gap: the repaired flat step
+/// and the QR retraction at 0.05, 0.1 (the gaps' runs), 0.2 and 0.4.
+fn rate_table(middle: &Gap, rates: &[Rate]) -> Html {
+    if rates.len() < RATES.len() {
+        return html! { <p class="notice" role="status">{ format!("{} of 3 more rates run on the middle gap; the table follows when the last is done.", rates.len()) }</p> };
+    }
+    let span = |lo: f64, hi: f64| if lo == hi { steps(lo) } else { format!("{} to {}", steps(lo), steps(hi)) };
+    // Columns in rate order: 0.05, 0.1, 0.2, 0.4; summary = fewest (repaired, QR), most (repaired, QR).
+    let cell = |k: usize, m: usize| -> String {
+        match k {
+            1 => span(middle.fewest[1 + m], middle.most[1 + m]),
+            _ => {
+                let r = &rates[if k == 0 { 0 } else { k - 1 }];
+                span(r.summary[m], r.summary[2 + m])
+            }
+        }
+    };
+    let rows: Vec<(&str, Vec<Cell>)> = [(METHODS[1], 0usize), (METHODS[2], 1)].iter().map(|(n, m)| (*n, (0..4).map(|k| Cell::measured(cell(k, *m))).collect())).collect();
+    let sentences = vec![
+        format!("At 0.4 the repaired flat step took {}, its fewest of the four rates; the QR retraction took {} there, and {} at 0.2.", cell(3, 0), cell(3, 1), cell(2, 1)),
+        "So with each method at the rate that suits it on this grid, the step held to the manifold still took fewer steps on the middle gap; the grid is four rates and one gap, not a search.".to_string(),
+    ];
+    html! { <>
+        <h3>{ "The rate tried per method, middle gap" }</h3>
+        { p("The same rate is not the same step, so the repaired flat step and the QR retraction were run again on the middle gap at three more rates, five starts each: steps to 1e-6 (over 200: the budget ran out).") }
+        { comparison(&["rate 0.05", "rate 0.1", "rate 0.2", "rate 0.4"], &rows, &sentences) }
+    </> }
+}
+
+fn analysis(f: &First, gaps: &[Gap], rates: &[Rate]) -> Html {
     if gaps.len() < GAPS.len() {
         return html! { <p class="notice" role="status">{ format!("{} of 3 gaps run; the record of all three follows when the last is done.", gaps.len()) }</p> };
     }
@@ -255,9 +294,24 @@ fn analysis(f: &First, gaps: &[Gap]) -> Html {
         format!("The flat step with no repair lost its plane on {}, {} and {} of the 5 starts, its |Y'Y - I| reaching {}; on the middle and wide gaps it came within 1e-6 first ({} and {} steps), on the narrow gap it did not.", narrow.lost_seeds[0], middle.lost_seeds[0], wide.lost_seeds[0], show(middle.worst_off[0]), range(middle, 0), range(wide, 0)),
         format!("Random planes lie {} from the answer on average and {} at the nearest of 1000: every distance above is read against those.", show(f.chance.0), show(f.chance.1)),
     ];
+    let cost_rows: Vec<(&str, Vec<Cell>)> = METHODS.iter().enumerate().map(|(m, n)| {
+        (*n, vec![
+            Cell::analytical(lesson::arithmetic::commas(f.costs[m] as usize)),
+            Cell::measured(work(narrow, m)),
+            Cell::measured(work(middle, m)),
+            Cell::measured(work(wide, m)),
+        ])
+    }).collect();
+    let cost_sentences = vec![
+        format!("Counted in multiplies, conjugate gradient's few steps cost more: {} a step against the QR retraction's {}, so on the middle gap it spent {} to arrive against the QR retraction's {} (the counts are analytical, read off the code; the steps are measured).", lesson::arithmetic::commas(f.costs[4] as usize), lesson::arithmetic::commas(f.costs[2] as usize), work(middle, 4), work(middle, 2)),
+    ];
     let measures = ["narrow gap: steps", "middle gap: steps", "wide gap: steps", "largest |Y'Y - I|, middle gap", "plane lost, middle gap"];
     html! { <>
         { comparison(&measures, &rows, &sentences) }
+        <h3>{ "What the steps cost" }</h3>
+        { p("The multiplies of one step (analytical, counted from the code), and the multiplies spent to come within 1e-6: the measured steps times that count, the fewest to the most over the five starts.") }
+        { comparison(&["multiplies per step", "to 1e-6, narrow gap", "to 1e-6, middle gap", "to 1e-6, wide gap"], &cost_rows, &cost_sentences) }
+        { rate_table(middle, rates) }
         { for text::ANALYSIS.iter().map(|s| p(s)) }
     </> }
 }
@@ -276,39 +330,64 @@ fn library_asides() -> Html {
     </> }
 }
 
+/// The page: part 2 when opened at ?part=2, part 1 otherwise.
 #[function_component(App)]
 pub fn app() -> Html {
+    match lesson::link::param("part").as_deref() {
+        Some("2") => html! { <crate::part2::Part2 /> },
+        _ => html! { <Part1 /> },
+    }
+}
+
+#[function_component(Part1)]
+fn part1() -> Html {
     let base = use_memo((), |_| first().map(Rc::new));
     // Each gap runs after the page is drawn, the next after the one
     // before, so the reader has the frames and each finished gap while
     // the others run.
+    // Then the three more rates of the sweep, the same way.
     let runs = use_state(Vec::<Result<Gap, String>>::new);
+    let rates = use_state(Vec::<Result<Rate, String>>::new);
     {
-        let runs = runs.clone();
-        let n = runs.len();
-        let go = n < GAPS.len() && runs.last().is_none_or(|r| r.is_ok());
-        use_effect_with(n, move |_| {
-            let timer = go.then(|| {
-                let runs = runs.clone();
-                Timeout::new(60, move || {
-                    let mut v = (*runs).clone();
-                    v.push(gap(n + 1));
-                    runs.set(v);
-                })
-            });
+        let (runs, rates) = (runs.clone(), rates.clone());
+        let (n, k) = (runs.len(), rates.len());
+        let ok = runs.iter().all(|r| r.is_ok()) && rates.iter().all(|r| r.is_ok());
+        use_effect_with((n, k), move |_| {
+            let timer = ok.then(|| {
+                if n < GAPS.len() {
+                    let runs = runs.clone();
+                    Some(Timeout::new(60, move || {
+                        let mut v = (*runs).clone();
+                        v.push(gap(n + 1));
+                        runs.set(v);
+                    }))
+                } else if k < RATES.len() {
+                    let rates = rates.clone();
+                    Some(Timeout::new(60, move || {
+                        let mut v = (*rates).clone();
+                        v.push(rate(k + 1));
+                        rates.set(v);
+                    }))
+                } else {
+                    None
+                }
+            }).flatten();
             move || drop(timer)
         });
     }
+    let swept: Vec<Rate> = rates.iter().filter_map(|r| r.as_ref().ok().cloned()).collect();
     let done: Vec<Gap> = runs.iter().filter_map(|r| r.as_ref().ok().cloned()).collect();
-    let failed = runs.iter().find_map(|r| r.as_ref().err().cloned());
+    let failed = runs.iter().find_map(|r| r.as_ref().err().cloned()).or_else(|| rates.iter().find_map(|r| r.as_ref().err().cloned()));
     // The code the page runs: the core and what it reads back first,
     // then the lines it adds for each gap (the same for all three).
     let src = first_program();
     let tail = gap_program(1)[crate::model::core().len()..].to_string();
-    let linker = Linker::of(&format!("{src}{tail}"));
+    let rate_tail = rate_program(1)[crate::model::core().len()..].to_string();
+    let linker = Linker::of(&format!("{src}{tail}{rate_tail}"));
     let status = match (&failed, done.len()) {
         (Some(e), _) => format!("X_eTaL stopped: {e}"),
-        (None, n) if n == GAPS.len() => "All 3 gaps run.".to_string(),
+        (None, n) if n == GAPS.len() && swept.len() == RATES.len() => "All 3 gaps run, and the 3 more rates.".to_string(),
+        (None, n) if n == GAPS.len() => format!("All 3 gaps run; {} of 3 more rates on the middle gap run, X_eTaL is running the next.", swept.len()),
         (None, n) => format!("{n} of 3 gaps run; X_eTaL is running the next (each gap is 25 descents of 200 steps)."),
     };
     let body = match &*base {
@@ -321,7 +400,7 @@ pub fn app() -> Html {
         </> },
     };
     let after = match &*base {
-        Ok(f) => analysis(f, &done),
+        Ok(f) => analysis(f, &done, &swept),
         Err(_) => html! {},
     };
     let texts = text::all();
@@ -333,6 +412,7 @@ pub fn app() -> Html {
                 <p class="hint">{ prose(text::HINT) }</p>
                 <p class="prose"><b>{ text::QUESTION[0] }</b></p>
                 { for text::QUESTION[1..].iter().map(|s| p(s)) }
+                <p class="links"><a href="?part=2">{ "Part 2: the same plane learned from noisy samples" }</a></p>
             </> }) }
             { frame(Frame::Background, "What you need to know first", html! { <>{ for text::BACKGROUND.iter().map(|s| p(s)) }</> }) }
             { frame(Frame::Rationale, "The idea: step on the plane, not on its arrows", html! { <>{ for text::RATIONALE.iter().map(|s| p(s)) }</> }) }
@@ -362,6 +442,8 @@ pub fn app() -> Html {
                 { linker.block(&src) }
                 { p("Then, for each gap g (here g = 1; the page runs it again with 2 and 3):") }
                 { linker.block(&tail) }
+                { p("Then, for each rate k of the sweep (here k = 1; the page runs it again with 2 and 3):") }
+                { linker.block(&rate_tail) }
                 <p class="links"><a href="../doc/demos-grassmann-pca-grassmann-pca.xtl.html">{ "This program in the cross-reference" }</a></p>
             </section>
         </main>

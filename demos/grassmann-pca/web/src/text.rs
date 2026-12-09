@@ -46,30 +46,31 @@ pub const MATHEMATICS: [&str; 6] = [
     "**What can be lost.** The flat step's columns are not kept orthonormal, so to measure its plane the program orthonormalizes a copy. When the smaller of the columns' two singular values falls under 1e-9 of the larger (their spread), the second direction is lost to rounding and the distance is not read: the page then says the plane was lost. |Y'Y - I| at the end says how far each method's columns are from orthonormal.",
 ];
 
-pub const EXPERIMENT: [&str; 3] = [
-    "The covariance: eigenvalues 4 and 3, then c times 1, 0.6, 0.4 and 0.2 with c = 2.7, 2 or 1 (the three gaps), its eigenvectors a seeded rotation (seed 41). The starts: five random planes (seeds 1 to 5, Kit's random subspace). The budget: 200 steps. The rate, 0.1, chosen on the middle gap and kept.",
+pub const EXPERIMENT: [&str; 4] = [
+    "The covariance: eigenvalues 4 and 3, then c times 1, 0.6, 0.4 and 0.2 with c = 2.7, 2 or 1 (the three gaps), its eigenvectors a seeded rotation (seed 41). The starts: five random planes (seeds 1 to 5, Kit's random subspace). The budget: 200 steps. The rate, 0.1, chosen on the middle gap and kept; then, because the same rate is not the same step, the repaired flat step and the QR retraction run again on the middle gap at 0.05, 0.2 and 0.4.",
     "Written before the run (H5): counts for, every step held to the manifold reaches the plane and the flat step with no repair does not or takes clearly more steps, the exponential map and the QR retraction within the seeds' spread of each other; counts against, the flat step repaired reaches the plane in as few steps as the Riemannian ones (then the manifold's machinery adds cost and nothing else).",
     "The control: 1000 random planes (seeds 101 to 1100), whose distance to the answer is what knowing nothing gives, so no distance is read without it.",
+    "The cost: the multiplies of one step of each method, counted from the code as written (analytical, not timed): a product of an a by b and a b by c matrix costs abc; Matrix's Gram-Schmidt, run twice on the columns, 2np(p - 1) + 3np; its SVD by one-sided Jacobi, counted at 3 sweeps (an assumption: Jacobi stops when the columns are orthogonal, and the program does not count its sweeps). Divisions are counted with the multiplies; additions, square roots, cosines and sines are not. The measurement of the distance is not counted.",
 ];
 
 pub const RUN: [&str; 1] = [
-    "Nothing is trained but the climbs: 75 of them (5 methods, 3 gaps, 5 starts) of up to 200 steps, run by X_eTaL in this page, one gap at a time after the page is drawn. One step is worked in full first, and the plane in three dimensions shows the exponential map's climb on a 3 by 3 covariance (eigenvalues 3, 2 and 1).",
+    "Nothing is trained but the climbs: 75 of them (5 methods, 3 gaps, 5 starts) of up to 200 steps, then 30 more for the rates, run by X_eTaL in this page, one gap or rate at a time after the page is drawn. One step is worked in full first, and the plane in three dimensions shows the exponential map's climb on a 3 by 3 covariance (eigenvalues 3, 2 and 1).",
 ];
 
 pub const ANALYSIS: [&str; 3] = [
-    "Read the table by method: the fewest and the most steps over the five starts for each gap (201 means the budget ran out), the largest |Y'Y - I| at the end, and the starts on which the plane was lost.",
+    "Read the table by method: the fewest and the most steps over the five starts for each gap (over 200 means the budget ran out), the largest |Y'Y - I| at the end and the starts on which the plane was lost; the table after it, what the steps cost.",
     "Conjugate gradient's curves level off around 1e-8, wandering at times up toward 1e-6 (steps to 1e-6 counts the first arrival), rather than going on down to rounding. Its line search compares values of f, and near the top f changes with the square of the distance: once the distance is about 1e-8, the changes are about 1e-16 of f, the computer's rounding, and the search can no longer tell which way is up. This is a reading of the curves, not a separate measurement; a line search that compares slopes instead of values would not stop there.",
     "Whatever the hypothesis's verdict, it is the review's (step topology-review), with both parts measured: this page reports what part 1 found.",
 ];
 
 pub const EXTENSION: [&str; 3] = [
-    "The same rate does not mean the same step: the repaired flat step's move of the plane is the Riemannian step's shrunk by about (I + 2 lr Y'AY)^-1 (this page's reading of the algebra, not measured here), so a fair race would tune each method's rate, which part 1 does not.",
+    "The same rate does not mean the same step: the repaired flat step's move of the plane is the Riemannian step's shrunk by about (I + 2 lr Y'AY)^-1 (this page's reading of the algebra, not measured as such). It would let the repaired step take larger rates, as the rate table shows it does at 0.4, where the QR retraction no longer arrives. The table is a grid of four rates on one gap, not a search for each method's own rate.",
     "Newton's method on the Grassmann manifold (Edelman et al. section 4.8) converges faster still near the answer, at the cost of a linear solve each step; it is not run here.",
-    "Part 2 asks the same question with noise: the plane learned from samples streamed one at a time, Oja's flat rule against a stochastic step on the manifold.",
+    "Part 2 asks the same question with noise: the plane learned from samples streamed one at a time, Oja's rule (which turns out to be the Riemannian step with nothing to put it back on the manifold) against the same step retracted, by the QR retraction and by the exponential map, and the repaired flat step. It is a second page: part 2.",
 ];
 
 pub const SUMMARY: [&str; 2] = [
-    "The plane of the top two principal directions was climbed to five ways. The table and the per-start curves above say how many steps each took on each gap, whether its columns stayed orthonormal, and whether its plane survived.",
+    "The plane of the top two principal directions was climbed to five ways. The table and the per-start curves above say how many steps each took on each gap, whether its columns stayed orthonormal, whether its plane survived, and what the steps cost in multiplies; the rate table says how the repaired flat step and the QR retraction fare at other rates.",
     "What the numbers mean for the question, a subspace learned as a point of the Grassmann manifold, is read against what was written before the run, in the analysis above and in docs/experiments.md.",
 ];
 

@@ -22,7 +22,7 @@ to three seeds): nothing here says what happens in a large model.
 | Dynamics (the area's question: does the kind of field, and how it is stepped, decide whether a state settles?) | Yes for these linear fields and this game: a field from a loss has no curl and a zero loop sum and its plain steps settle; the rotation and the two-player game, stepped plainly, spiral out; taking turns stays bounded, a look-ahead step settles. A learned field held to the sphere keeps every state on it at 1.3 times the multiplies, with the same held-out accuracy as a flat one. | holding a learned flow to the sphere, for accuracy | `just run dynamics-explorer`; `just run dynamics-explorer dynamics-flows.xtl` (records `data/`, remade by `just train dynamics-explorer`) |
 | H3: geometry learned with the model | Not tested in this saga. What the explorers suggest for it is in its section. | | |
 | H4: independently trained models' keys are related by a rotation and a scale | Against, as written, at toy scale (five seeds). A condition against, written before the run, is met: with three whole answers held out of the fit no map gives back a fact (0 of 25), so the map carries answers, not representations. With six facts held out (their answers in the fit) the rotation gives back 21 of 26 against the controls' 2.2 at most. The two networks' geometry agrees beyond random controls, but no more than the answers alone explain: each fact's nearest fact is its answer's partner in both, and each network's span lies nearer the span of the answers (0.26 to 0.75 for the donor) than the two networks lie to each other (0.80 to 1.23). Ridge gives back as much (22 of 26): no sign that the rotation is the right map rather than one that works. One-hot subjects with two facts per answer may be why; that is not tested. | ridge against the rotation (one fact apart over five seeds); every map with whole answers held out | `just run platos-key` (part 1) and `just run platos-key platos-transfer.xtl` (part 2; records `data/`, remade by `just train platos-key`) |
-| H5: a subspace is learned best as a point of the Grassmann manifold | No verdict yet: part 1 of two run. On the exact problem, at one rate for every method, the steps held to the manifold took fewer steps than the repaired flat step on every gap (51 to 70 against 83 to 113 on the middle gap), the exponential map and the QR retraction within one step of each other, conjugate gradient on the manifold 9 to 19 everywhere; the unrepaired flat step lost its plane on every start. On the narrow gap the fixed-rate steps ran out of the budget of 200 on some starts. Part 2 (noisy samples) and the review give the verdict. | none so far; the rate was not tuned per method | `just run grassmann-pca` |
+| H5: a subspace is learned best as a point of the Grassmann manifold | No verdict yet: both parts run, the verdict is the saga review's. Part 1 (exact): at one rate the steps held to the manifold took fewer steps than the repaired flat step on every gap, and still did with each at its own rate on a grid of four (24 to 33 against 41 to 56 on the middle gap); the exponential map and the QR retraction within one step of each other; the unrepaired flat step lost its plane on every start; conjugate gradient fewest in steps, most in multiplies. Part 2 (noisy samples): Oja's rule settled as close as the Riemannian steps, within the spread over seeds (a condition against, as written); on the same samples the repaired flat step settled nearest on all 30 pairs, beyond the spread only at rate 0.05 on the wide gap. | part 2: the Riemannian steps against Oja's rule and the repaired flat step | `just run grassmann-pca`; `just run grassmann-pca grassmann-stream.xtl` (records `data/`, remade by `just train grassmann-pca`) |
 
 Every command reproduces its numbers exactly: the programs are
 deterministic (fixed seeds, presets as data), the reg-rs baselines
@@ -580,12 +580,23 @@ H5):
   repaired one's until then. The exponential map and the QR retraction
   differed by at most one step on any start.
 - Not against, as measured: the repaired flat step took more steps
-  than the Riemannian ones on every gap, not as few. But at one rate
-  for all: by a reading of the algebra (not measured), the repaired
-  step moves the plane by the Riemannian step shrunk by about (I + 2
-  lr Y'AY)^-1, so a rate tuned per method could close the gap. Edelman
-  et al.'s finding (a flat method with QR about as fast) is not
-  contradicted by an untuned race.
+  than the Riemannian ones on every gap, not as few. At one rate for
+  all, that could be the step's size: by a reading of the algebra, the
+  repaired step moves the plane by the Riemannian step shrunk by about
+  (I + 2 lr Y'AY)^-1. So the two were run again on the middle gap at
+  0.05, 0.2 and 0.4 (step grassmann-streaming): steps to 1e-6
+
+  | method | 0.05 | 0.1 | 0.2 | 0.4 |
+  | ------ | ---- | --- | --- | --- |
+  | flat step, repaired | 138 to 188 | 83 to 113 | 55 to 75 | 41 to 56 |
+  | Riemannian step, QR retraction | 106 to 145 | 51 to 70 | 24 to 33 | over 200 |
+
+  Each at its own rate on this grid, the QR retraction took 24 to 33
+  steps and the repaired step 41 to 56; at 0.4 the QR retraction no
+  longer arrives, and the repaired step takes larger rates, as its
+  shorter move would let it. A grid of four rates on one gap, not a
+  search: Edelman et al.'s finding (a flat method with QR about as
+  fast) is not reproduced here, and not refuted beyond this grid.
 - Open: on the narrow gap the fixed-rate steps, Riemannian or not, ran
   out of the budget on some starts, and only conjugate gradient
   arrived everywhere: the gap sets the pace of the plain steps.
@@ -593,5 +604,57 @@ H5):
   1e-6 after arriving: its line search compares values of f, which
   near the top differ only by rounding past about 1e-8 (a reading of
   the curves).
-- Not measured in part 1: operations per step (the hypothesis's last
-  measure); counted in part 2.
+- Operations (counted at step grassmann-streaming, analytical, from
+  the code as written; Matrix's SVD at 3 Jacobi sweeps, an
+  assumption): multiplies per step 96 (flat), 156 (repaired), 204 (QR
+  retraction), 538 (exponential map), 4,148 (conjugate gradient, 2,280
+  of them its 60-round line search). To 1e-6 on the middle gap, the
+  measured steps times these: QR retraction 10,404 to 14,280, repaired
+  12,948 to 17,628, exponential map 27,438 to 37,660, conjugate
+  gradient 49,776 to 58,072. On the narrow gap only conjugate gradient
+  arrives on every start (62,220 to 78,812).
+
+### Part 2: from noisy samples
+
+`demos/grassmann-pca`, `grassmann-stream.xtl` (step grassmann-streaming;
+baseline `demos/grassmann-pca/reg/cli-grassmann-stream.out`; the 120
+runs offline, `data/stream-rK-gG.txt` by `just train grassmann-pca`,
+two redone by the command line and checked equal). The same
+covariances and starts as part 1; 1000 samples per run, x = Q
+diag(sqrt(lambda)) z (Kit's normals, seed 1000 + the seed), the same
+for every method; four steps on the sample's gradient x x'Y: the
+repaired flat step, Oja's rule (Y + eta (I - Y Y') x x'Y, the
+Riemannian step with no retraction), the QR retraction and the
+exponential map of that step. The settled distance: the mean of the
+last 10 of 41 readings (the last 250 samples). Mean of five seeds:
+
+| method | 0.01 narrow | 0.01 middle | 0.01 wide | 0.05 narrow | 0.05 middle | 0.05 wide |
+| ------ | ----------- | ----------- | --------- | ----------- | ----------- | --------- |
+| flat step, repaired | 0.383 | 0.247 | 0.140 | 0.792 | 0.575 | 0.307 |
+| Oja's rule | 0.417 | 0.264 | 0.149 | 1.010 | 0.796 | 0.427 |
+| Riemannian step, QR retraction | 0.416 | 0.264 | 0.149 | 1.005 | 0.747 | 0.410 |
+| Riemannian step, exponential map | 0.416 | 0.264 | 0.149 | 1.024 | 0.797 | 0.428 |
+
+Multiplies per sample (analytical): repaired 96, Oja 84, QR
+retraction 144, exponential map 478. Random planes: 1.4568 on average.
+
+Against what was written before the run (H5, part 2):
+
+- Against, as written: Oja's rule is as close as the Riemannian steps.
+  Seed by seed the QR retraction settled nearer than Oja's rule on 29
+  of 30 pairs, but by at most 0.0021 at rate 0.01 and 0.077 at 0.05,
+  while the spread over seeds of one method is at least 0.052 and up
+  to 0.54. The exponential map and the QR retraction within 0.0031 at
+  0.01 and 0.10 at 0.05.
+- Not foreseen: the repaired flat step settled nearer than the QR
+  retraction on all 30 pairs (by up to 0.077 at 0.01 and 0.43 at
+  0.05): within the spread over seeds at 0.01 and on the narrow and
+  middle gaps at 0.05, beyond it on the wide gap at 0.05 (0.14 against
+  0.12). The reading (not measured): at the same rate it moves the
+  plane less per sample, so it keeps less of each sample's noise; its
+  curves fall a little more slowly at the start (seen in the curves,
+  not counted). A rate matched by the move per sample would
+  separate the geometry from the step's size; not run.
+- Oja's columns drift from orthonormal by up to 0.056 at rate 0.01
+  and 0.46 at 0.05, with no effect on its plane's distance beyond the
+  QR retraction's at this budget.

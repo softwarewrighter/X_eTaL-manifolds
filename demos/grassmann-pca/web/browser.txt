@@ -2,9 +2,20 @@
 Worked in full: one step by the exponential map
 The plane in three dimensions, tilting toward the answer
 Five methods, three gaps, five starts
-All 3 gaps run.
+All 3 gaps run, and the 3 more rates.
+The rate tried per method, middle gap
+Counted in multiplies, conjugate gradient's few steps cost more
 The library functions behind the steps
 Conjugate gradient came within 1e-6 in
 lost its plane on 5, 5 and 5 of the 5 starts
+html: class="numbers comparison"
+html: class="controls"
+@ ?part=2
+Part 1: the exact problem
+The 120 runs' records read and measured.
+Four steps on the same samples
+Rate 0.01: settled distance, mean of five starts
+Rate 0.05: settled distance, mean of five starts
+settled nearer the answer than the QR retraction on 15 of the 15 starts and gaps
 html: class="numbers comparison"
 html: class="controls"

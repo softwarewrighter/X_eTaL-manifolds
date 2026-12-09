@@ -15,7 +15,9 @@ errors: none
 found: Worked in full: one step by the exponential map
 found: The plane in three dimensions, tilting toward the answer
 found: Five methods, three gaps, five starts
-found: All 3 gaps run.
+found: All 3 gaps run, and the 3 more rates.
+found: The rate tried per method, middle gap
+found: Counted in multiplies, conjugate gradient's few steps cost more
 found: The library functions behind the steps
 found: Conjugate gradient came within 1e-6 in
 found: lost its plane on 5, 5 and 5 of the 5 starts
@@ -29,6 +31,30 @@ symbol: |Y'Y - I|, explained as "how far each method's columns are from orthonor
 symbol: Gr(6, 2), explained as "The set of all these planes"
 symbol: lr = 0.1, explained as "The five steps, at the rate"
 cross-reference links: 51, dead: none
+at ?part=2:
+page: loaded
+frame: question
+frame: background
+frame: rationale
+frame: purpose
+frame: intuition
+frame: mathematics
+frame: experiment
+frame: run
+frame: analysis
+frame: extension
+frame: summary
+frame: next
+errors: none
+found: Part 1: the exact problem
+found: The 120 runs' records read and measured.
+found: Four steps on the same samples
+found: Rate 0.01: settled distance, mean of five starts
+found: Rate 0.05: settled distance, mean of five starts
+found: settled nearer the answer than the QR retraction on 15 of the 15 starts and gaps
+found: html: class="numbers comparison"
+found: html: class="controls"
+cross-reference links: 41, dead: none
 controls: 3 groups of buttons, 13 glossary words
 control: the step shown: the start / after 5 steps / after 10 steps / after 15 steps
 control: the gap: narrow gap (third over second 0.9) / middle gap (0.67) / wide gap (0.33)

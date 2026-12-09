@@ -1,0 +1,11 @@
+# The offline runs of grassmann-pca, part 2: train/train.sh, from grassmann-stream.xtl.
+xetal_ml = 39f9ebe667686cbdb63e54f3d31808c77c6aa41b
+xetal_libraries = 3465af308b0794fd54768912b43efe53935292fe
+model = 947e47373fc196bf73b2589eeb9e5e77061945d0  # grassmann-stream.xtl up to the end of the model
+# seconds per job on the machine that made them (not a result: all six ran at once)
+# r1-g1 15
+# r1-g2 15
+# r1-g3 15
+# r2-g1 15
+# r2-g2 15
+# r2-g3 15
