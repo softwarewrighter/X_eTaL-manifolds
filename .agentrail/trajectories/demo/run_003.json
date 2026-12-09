@@ -1,0 +1,11 @@
+{
+  "task_type": "demo",
+  "state": {
+    "number": 5,
+    "step": "grassmann-streaming"
+  },
+  "action": "X_eTaL stream program with offline train.sh records; Yew part 2 page with redo-in-browser; cost formulas and rate sweep in part 1; reg-rs baselines; gate",
+  "result": "success",
+  "reward": 1,
+  "timestamp": "2026-12-09T15:17:34"
+}
