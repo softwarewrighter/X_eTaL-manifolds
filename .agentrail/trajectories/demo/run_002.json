@@ -1,0 +1,11 @@
+{
+  "task_type": "demo",
+  "state": {
+    "number": 4,
+    "step": "grassmann-descent"
+  },
+  "action": "X_eTaL program on Manifold's Grassmann words; Yew page on the lesson shell with progressive Timeout runs; reg-rs CLI and browser baselines; full gate",
+  "result": "success",
+  "reward": 1,
+  "timestamp": "2026-12-09T12:59:41"
+}
