@@ -213,11 +213,11 @@ fn analysis(a: &Alignment) -> Html {
     let rows: Vec<(&str, Vec<Cell>)> = CASES.iter().zip(&a.cases).map(|(n, c)| (*n, c.errors.iter().map(|e| Cell::measured(show(*e))).collect())).collect();
     let e = |c: usize, m: usize| a.cases[c].errors[m];
     let sentences = vec![
-        format!("A rotation and a scale: Plato's Key misses by {}, the least-squares scale by {}, ridge by {}, no alignment by {}.", show(e(0, 0)), show(e(0, 1)), show(e(0, 2)), show(e(0, 3))),
-        format!("With noise of spread 0.3: Plato's Key misses by {}, the least-squares scale by {}, ridge by {}. Written before the run, from the post: the least-squares scale carries less over. {}", show(e(1, 0)), show(e(1, 1)), show(e(1, 2)), if e(1, 1) < e(1, 0) { "Here it misses by less than the ratio of norms, so that prediction did not hold on this constructed case." } else { "Here it misses by more than the ratio of norms, as predicted." }),
+        format!("A rotation and a scale: Plato's Key misses by {}, the least-squares scale by {}, ridge by {}, no alignment by {}. Ridge's small miss is its penalty, lambda = 1, shrinking the map; no alignment fits nothing.", show(e(0, 0)), show(e(0, 1)), show(e(0, 2)), show(e(0, 3))),
+        format!("With noise of spread 0.3: Plato's Key misses by {}, the least-squares scale by {}, ridge by {}. Written before the run, from the post: the least-squares scale carries less over. {}", show(e(1, 0)), show(e(1, 1)), show(e(1, 2)), if e(1, 1) < e(1, 0) { "Here it misses by less than Plato's Key, so that prediction is not observed on this constructed case; the gap is small, on one draw of the noise and six facts." } else { "Here it misses by more than Plato's Key, as predicted." }),
         format!("A reflection: Plato's Key misses by {}; the SVD's U V' is a mirror here.", show(e(2, 0))),
         format!("A general linear map: Plato's Key misses by {}, ridge by {}. No turn and one scale can follow a stretch of 2.5, 1 and 0.3; ridge, with nine numbers to fit in place of four, can.", show(e(3, 0)), show(e(3, 2))),
-        format!("A rank-deficient donor: the cross product's singular values are {}; the cut keeps {} of them, and the cut key misses by {}, its rotation {} from orthogonal: one direction dropped, the map semi-orthogonal.", a.rank_sing.iter().map(|s| show(*s)).collect::<Vec<_>>().join(", "), a.rank_cut, show(e(4, 0)), show(a.cases[4].defect)),
+        format!("A rank-deficient donor: the cross product's singular values are {}; the cut keeps {} of them, and the cut key misses by {}, its rotation {} from orthogonal: one direction dropped, the map orthogonal on the plane the donor spans (its factor of two columns semi-orthogonal).", a.rank_sing.iter().map(|s| show(*s)).collect::<Vec<_>>().join(", "), a.rank_cut, show(e(4, 0)), show(a.cases[4].defect)),
     ];
     html! { <>
         { comparison(&MAPS, &rows, &sentences) }
@@ -235,7 +235,7 @@ fn sweep(a: &Alignment) -> Html {
             { p("Six dimensions, 40 facts (30 fitted, 10 held out), the donor spread 3, 2, 1.2, 0.6, 0.3 and 0.1 along its axes, the recipient a turn of it scaled by 1.8 with noise of 0.05. The map is fitted in the top k principal directions of each side, the recipient's other directions left at its mean. Orange bars: the error on the held-out facts; gray bars: the share of the donor's spread its top k directions keep.") }
             <div class="figure">
                 <figure class="flat">
-                    <svg viewBox={format!("0 0 {} {}", 6.0 * 2.0 * bw + 60.0, h + 50.0)} role="img" aria-label="the error on the held-out facts and the share of spread kept, for k from 1 to 6">
+                    <svg viewBox={format!("0 0 {} {}", 6.0 * 2.0 * bw + 60.0, h + 50.0)} role="img" aria-label="the error on the held-out facts and the share of variance kept, for k from 1 to 6">
                         { for (0..6).map(|k| {
                             let x = 40.0 + k as f64 * 2.0 * bw;
                             let he = h * a.sweep[k] / top;
@@ -252,10 +252,10 @@ fn sweep(a: &Alignment) -> Html {
                 </figure>
                 <figure>
                     <table class="numbers">
-                        <tr><th>{ "k" }</th><th>{ "error" }</th><th>{ "spread kept" }</th></tr>
+                        <tr><th>{ "k" }</th><th>{ "error" }</th><th>{ "share of variance kept" }</th></tr>
                         { for (0..6).map(|k| html! { <tr><td>{ k + 1 }</td><td>{ show(a.sweep[k]) }</td><td>{ show(a.kept[k]) }</td></tr> }) }
                     </table>
-                    { p(&format!("{}, as the spread kept rose from {} to {}.", lesson::narrate::moved("From k = 1 to k = 6 the error", a.sweep[0], a.sweep[5]), show(a.kept[0]), show(a.kept[5]))) }
+                    { p(&format!("{}, as the share of variance kept rose from {} to {} (the error is not expected to equal the share lost).", lesson::narrate::moved("From k = 1 to k = 6 the error", a.sweep[0], a.sweep[5]), show(a.kept[0]), show(a.kept[5]))) }
                 </figure>
             </div>
         </section>
@@ -285,12 +285,12 @@ fn chain(props: &ChainProps) -> Html {
                 </figure>
                 <figure>
                     <table class="numbers">
-                        <tr><td>{ "the composed map against the two applied in turn" }</td><td>{ show(a.chain[0]) }</td></tr>
+                        <tr><td>{ "the composed map against the two applied in turn (absolute)" }</td><td>{ show(a.chain[0]) }</td></tr>
                         <tr><td>{ "the chain's error on C's held-out facts" }</td><td>{ show(a.chain[1]) }</td></tr>
                         <tr><td>{ "A to C's error" }</td><td>{ show(a.chain[2]) }</td></tr>
                         <tr><td>{ "how far the chain and A to C land apart, over C's spread" }</td><td>{ show(a.chain[3]) }</td></tr>
                     </table>
-                    { p("The first number is an identity of algebra: composing two affine maps is applying them in turn, whatever the mean in between. The last is a measurement: two maps fitted separately need not agree, and here the chain and the direct map land close together, each missing by about the noise.") }
+                    { p("The first number is an identity of algebra: composing two affine maps is applying them in turn, whatever the mean in between. The last is a measurement: two maps fitted separately need not agree, and here the chain and the direct map land close together.") }
                 </figure>
             </div>
         </section>

@@ -1,6 +1,6 @@
 number = 4
 slug = "platos-review"
-status = "pending"
+status = "in-progress"
 description = "Step platos-review (docs/plan.md Saga 5). The saga's acceptance pass: the pla..."
 role = "production"
 context_files = []

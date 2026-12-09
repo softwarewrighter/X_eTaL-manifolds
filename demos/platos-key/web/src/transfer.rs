@@ -31,7 +31,7 @@ pub fn core() -> &'static str {
 
 /// What the page reads back for seed `seed`, one array per line.
 pub fn tail(seed: usize) -> String {
-    format!("# -- what the page reads back, one array per line (seed {seed})\nr_avel preset\nr_avel gradientGap\nr_avel u:p_ageGap {seed}\nr_avel u:s_eedRow {seed}\n")
+    format!("# -- what the page reads back, one array per line (seed {seed})\nr_avel preset\nr_avel gradientGap\nr_avel u:p_ageGap {seed}\nr_avel u:s_eedRow {seed}\nr_avel u:w_orked {seed}\n")
 }
 
 pub fn program(seed: usize) -> String {
@@ -126,12 +126,56 @@ pub struct SeedRun {
     pub distance_random: f64,
     pub cosines_shuffled: Vec<f64>,
     pub distance_shuffled: f64,
+    /// The Grassmann distance from the donor's span and from the recipient's to the span of the answers alone.
+    pub to_answers: [f64; 2],
     /// The recipient's keys and the donor's mapped by Plato's Key, in the recipient's top three principal directions.
     pub view_b: Vec<P3>,
     pub view_a: Vec<P3>,
     pub loss_a: Vec<f64>,
     pub loss_b: Vec<f64>,
     pub trials: [Trial; 2],
+    pub worked: Worked,
+}
+
+/// One fact carried over in full (six facts held out): the first held-out fact that counts.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Worked {
+    pub fact: usize,
+    /// The donor's key z, its fitted mean mu_A, z - mu_A.
+    pub z: Vec<f64>,
+    pub mu_a: Vec<f64>,
+    pub centered: Vec<f64>,
+    pub scale: f64,
+    /// s R (z - mu_A), the recipient's fitted mean mu_B, the mapped key.
+    pub turned: Vec<f64>,
+    pub mu_b: Vec<f64>,
+    pub mapped: Vec<f64>,
+    /// The damaged recipient's 12 scores for the mapped key.
+    pub logits: Vec<f64>,
+    /// The answer the scores pick, the answer the damaged key picks, the true answer.
+    pub picked: usize,
+    pub damaged: usize,
+    pub truth: usize,
+}
+
+fn worked(v: &[f64], p: &Preset) -> Worked {
+    let mut c = Cursor { v, at: 0 };
+    let fact = c.take(1)[0] as usize;
+    let z = c.take(p.width_a).to_vec();
+    let mu_a = c.take(p.width_a).to_vec();
+    let centered = c.take(p.width_a).to_vec();
+    let scale = c.take(1)[0];
+    let turned = c.take(p.width_b).to_vec();
+    let mu_b = c.take(p.width_b).to_vec();
+    let mapped = c.take(p.width_b).to_vec();
+    let logits = c.take(p.answers).to_vec();
+    let a = c.take(3);
+    Worked { fact, z, mu_a, centered, scale, turned, mu_b, mapped, logits, picked: a[0] as usize, damaged: a[1] as usize, truth: a[2] as usize }
+}
+
+/// The length of the worked fact's line, from the preset.
+pub fn worked_length(p: &Preset) -> usize {
+    5 + 3 * p.width_a + 3 * p.width_b + p.answers
 }
 
 /// The columns of a 3 by n matrix given row-major, as points.
@@ -186,13 +230,13 @@ fn trial(c: &mut Cursor, p: &Preset) -> Trial {
 /// The length of a seed's row, from the preset.
 pub fn row_length(p: &Preset) -> usize {
     let trial = 6 + 11 * p.held + p.width_a;
-    4 + 2 * p.kmax + 3 * (p.width_a + 1) + 6 * p.facts + 2 * (p.epochs + 1) + 2 * trial
+    4 + 2 * p.kmax + 3 * (p.width_a + 1) + 2 + 6 * p.facts + 2 * (p.epochs + 1) + 2 * trial
 }
 
 pub fn run(seed: usize) -> Result<SeedRun, String> {
     let mut files = vec![(PRESET_PATH.to_string(), PRESET.to_string())];
     files.extend(RECORDS.iter().map(|(path, text)| (path.to_string(), text.to_string())));
-    let (out, _) = output_with(&files, &program(seed), 4)?;
+    let (out, _) = output_with(&files, &program(seed), 5)?;
     let p = preset(&numbers::<f64>(&out[0], 16).map_err(|e| format!("preset: {e}"))?);
     let gradient_gap = numbers::<f64>(&out[1], 1).map_err(|e| format!("gradientGap: {e}"))?[0];
     let page_gap = numbers::<f64>(&out[2], 1).map_err(|e| format!("pageGap: {e}"))?[0];
@@ -206,12 +250,14 @@ pub fn run(seed: usize) -> Result<SeedRun, String> {
     let ang = c.take(m + 1);
     let rnd = c.take(m + 1);
     let shf = c.take(m + 1);
+    let ans = c.take(2);
     let view_b = columns(c.take(3 * p.facts), p.facts);
     let view_a = columns(c.take(3 * p.facts), p.facts);
     let loss_a = c.take(p.epochs + 1).to_vec();
     let loss_b = c.take(p.epochs + 1).to_vec();
     let t1 = trial(&mut c, &p);
     let t2 = trial(&mut c, &p);
+    let w = numbers::<f64>(&out[4], worked_length(&p)).map_err(|e| format!("worked: {e}"))?;
     Ok(SeedRun {
         seed,
         gradient_gap,
@@ -226,11 +272,13 @@ pub fn run(seed: usize) -> Result<SeedRun, String> {
         distance_random: rnd[m],
         cosines_shuffled: shf[..m].to_vec(),
         distance_shuffled: shf[m],
+        to_answers: [ans[0], ans[1]],
         view_b,
         view_a,
         loss_a,
         loss_b,
         trials: [t1, t2],
+        worked: worked(&w, &p),
         preset: p,
     })
 }

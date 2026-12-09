@@ -377,7 +377,22 @@ positive definite, symplectic, sparse stochastic. They are not
 interchangeable: an orthogonal matrix may have negative entries, a
 doubly stochastic one may not.
 
-## Saga 4 -- topology-and-subspaces  [PLANNED: the third saga run, after Saga 5]
+## Saga 4 -- topology-and-subspaces  [NEXT: the third saga run]
+
+Settled with the user at step platos-review (2026-12-08), for its
+planning step: all three demos below are built, in this order: PCA as
+descent on the Grassmann manifold first, then topology-and-dimension,
+then geometric-weight-updates. The boundary with X_eTaL-fine-tuning:
+the geometry here, the adapters there (Stiefel and Grassmann steps on
+a toy low-rank update, measured as geometry, are this repository's;
+real adapters, LoRA training and the universal weight subspace's
+adapters stay in X_eTaL-fine-tuning). The Grassmann-flow sequence
+model (arXiv 2512.19428) is read and cataloged only; a demo of it only
+if the planning step finds a toy version cheap enough for the browser,
+brought back to the user. Steps: topology-planning (the papers read at
+source, the hypotheses written before any run, the asks,
+`docs/topology-plan.md`, the demos' steps added), then one step per
+demo part, then topology-review.
 
 Order (the user, 2026-11-24): consider this saga before Sagas 2 and
 3. Decided at step lab-review (the user, 2026-12-01), from the first
@@ -433,7 +448,7 @@ fine-tuning of large models, production-scale geometric networks,
 geometry-aware search without gradients (X_eTaL-fine-tuning's Saga 4
 is its home).
 
-## Saga 5 -- platos-key  [NEXT: the second saga run]
+## Saga 5 -- platos-key  [DONE: the second saga run, archived 2026-12-08]
 
 Added by the user (2026-12-02) from their literate experiment
 `docs/platos-key.org` ("Plato's Key in X_eTaL": activation geometry
@@ -608,6 +623,16 @@ runs them.
   spans' Grassmann distance is 0.80 to 1.23 against about 2.7 for
   random keys. The verdict is the review's. Asks GL1, GL9 and GM13
   name part 2's workarounds.
+- Done at step platos-review (2026-12-08): both pages read cold
+  (`docs/review.md`, Saga 5's review; every "fix" fixed or listed). One
+  finding changed the record: each answer has two facts, so the
+  networks' agreement at k = 1 is what the answers alone give, and a
+  control added after the run, said so, finds each network's span near
+  the span of the answers alone. Part 2 gained one fact carried over in
+  full, printed by the program. H4's verdict (`docs/experiments.md`):
+  against H4 as written, at toy scale: the map carries facts only when
+  their answers were in the fit, and the geometry the networks share is
+  about what the labels force. Saga 4 settled with the user (above).
 
 Deferred, and the reason a repository of its own may follow: real
 models' activations (paired subject-token activations exported with
@@ -618,8 +643,8 @@ X_eTaL-gpu, not here.
 
 ## Open questions (for the user)
 
-None at the moment (the Grassmann measure for H4, asked 2026-12-02,
-was approved the same day and is in H4). Each saga's planning step and step lab-review put new ones here. Carried from the first saga's review (step lab-review,
+None at the moment (Saga 4's scope, boundary and the sequence model
+were settled 2026-12-08, at step platos-review). Each saga's planning step and step lab-review put new ones here. Carried from the first saga's review (step lab-review,
 for the next saga's planning, not questions yet): Mixing's stack
 against X_eTaL-ML's Hyper-Connections library (GM11; rebase on it or
 say why not, before Saga 3); the cold readings' findings listed but not

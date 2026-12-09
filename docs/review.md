@@ -1,3 +1,8 @@
+# The reviews
+
+Each saga ends with its pages read cold. The first release's review
+comes first; Saga 5's, of platos-key, follows it.
+
 # The first release's review
 
 Every live page was read cold: a reviewer was given only the rendered
@@ -214,3 +219,109 @@ the two backward steps by Mixing's own `d_epthBack`. They stay.
   keys on a turning view) and by touch (`scripts/browser-walk.py`);
 - every program run twice and compared with its baseline
   (`scripts/replay.sh`, in `just gate --full`).
+
+# Saga 5's review: platos-key
+
+Step platos-review, 2026-12-08. Both parts were read cold, each by a
+reviewer given only the rendered text (part 2 after all five seeds
+had run), as in the first release's review. "fix" and "minor" as
+above; every finding is fixed unless it says otherwise.
+
+## Part 1: the map on constructed keys
+
+1. fix: a glossary mark shown raw ("[held out|held-out]"): a mark in
+   bold text is not rendered by the shell. Fixed, and a test now finds
+   any mark in bold on either page.
+2. fix: "that prediction did not hold" from a gap of 0.0704 against
+   0.0715 on one draw of noise and six facts. Fixed: "not observed on
+   this constructed case", with the gap's limits said. Open: the
+   least-squares scale itself is not printed beside the ratio of
+   spreads (the post's claim is that it underestimates the scale).
+3. fix: ridge's small miss on exact cases unexplained. Fixed: its
+   penalty, lambda = 1, shrinks the map; no alignment fits nothing.
+4. fix: the flat donor "works once the SVD is cut", though the uncut
+   map was not run. Fixed: "with the SVD cut to its rank, maps a donor
+   that spans only a plane". Not measured: the uncut map.
+5. fix: "semi-orthogonal" used of a square 3 by 3 matrix of rank 2,
+   against its own glossary row. Fixed: orthogonal on the plane the
+   donor spans, its factor of two columns semi-orthogonal; the
+   glossary's example is now part 2's 12 by 10 rotation.
+6. fix: H4 never stated on the page. Fixed: one sentence where the
+   purpose is said (both parts).
+7. fix: the transpose, the norm, trace, the inverse and orthonormal
+   unexplained. Fixed: a notation paragraph opens the mathematics
+   (both parts).
+8. fix: "spread kept" a share of variance, compared by the prose with
+   an error. Fixed: "share of variance kept", and the error is not
+   expected to equal the share lost.
+9. fix: one scale under three names. Fixed: "the ratio of spreads"
+   throughout (part 1's sentences and the demo README).
+10. fix: the SVD's glossary row said a symmetric matrix of positive
+    values has the same SVD and eigendecomposition. Fixed: positive
+    semidefinite.
+11. fix: the figure marks' rule unclear (constructed points analytical
+    in one figure, measured in another). Fixed: the page says a figure
+    of constructed points alone is analytical, one of where a map
+    lands them measured.
+12. fix: "each missing by about the noise" not shown. Fixed: dropped.
+13. fix: one row of the chain table absolute among relative ones.
+    Fixed: marked "(absolute)".
+14. to 25. minor: the precision of 0.694 against 0.6940 (left: the
+    sentence and the table come from the same number at two
+    precisions); "C half of B turned" (left); part 2 spoken of as to
+    come, fixed; "a self-swap" against "the recipient's own key",
+    fixed; different widths not covered here, now said; an error above
+    1 explained; PCA expanded at first use; Kit's role said (its
+    seeded draws); GL and GM explained; the e-notation explained in
+    the hint; the orthogonal group's row is the shared one (left); the
+    3D figures' labels run their numbers together in extracted text
+    (left: the shared turning view's labels).
+
+## Part 2: memory carried between two trained networks
+
+1. fix: "every fact has the same nearest fact in both networks" read
+   as shared geometry, though each answer has two facts and any
+   network that separates the answers puts a fact's partner nearest.
+   Fixed on the page, in the README and in `docs/experiments.md`, and
+   a control added, measured after the run and said so: the Grassmann
+   distance from each network's span to the span of the answers alone
+   (0.26 to 0.75 for the donor). The spans' agreement is about what
+   the answers give; the verdict on H4 says so.
+2. fix: "their spread", in the conditions written before the run, not
+   defined. Fixed: the page and the verdict say the review reads it
+   as the controls' range over the seeds, after the run.
+3. fix: the seed's glossary example ("five facts damaged"). Fixed: six
+   damaged, five counted, five recovered.
+4. fix: no calculation worked in full. Fixed: one fact carried over in
+   full, every number printed by the program (`u:w_orked`): the
+   donor's key, its mean, centered, the scale, the turned key, the
+   recipient's mean, the mapped key, the 12 scores, the answer picked.
+5. fix: |Y|, mu_A, mu_B, lambda I, P_A and P_B and the layout of X and
+   Y undefined. Fixed: the notation paragraph and the maps' paragraph.
+6. fix: the controls' fractional hits read as facts. Fixed: "on
+   average, over their 5 draws", in the sentence and the mathematics.
+7. fix: "carries most damaged facts back" hid the spread over seeds.
+   Fixed: the summary points to the per-seed columns, and the analysis
+   lists Plato's Key seed by seed.
+8. fix: the SVD's glossary row (as part 1, 10).
+9. to 22. minor: the principal components' example (0.88 for 0.87,
+   with the variances now shown), fixed; the control's and the
+   angles' examples now say which split and seed, fixed; the
+   semi-orthogonal example, fixed; "(n)" in the seed columns, now
+   "(count n)"; "count" as verb and noun (left: "count" is defined
+   where it is first used); the pooled cells' decimals (left: a whole
+   number is written whole); the sweep's split, now in its heading;
+   donor and recipient defined in the opening; "Plato's Key" for the
+   post and the map (left: the tables name the map in full); H4,
+   e-notation, now explained; the caution on spans spelled out; the
+   steps of recovery reworded; with whole answers held out, the page
+   now says every map gives back fewer than the controls' average.
+
+## Checked and found sound, Saga 5
+
+The readers checked, and found right: every pooled cell is the sum of
+its seeds; the seed 1 grid matches its table; the sweep, the angles
+and the worked centering match their sentences; the parameter counts;
+what was written before each run is kept apart from what was found;
+the limits (one-hot subjects, damage for dark memories, nothing about
+language models) are said; no verdict word.

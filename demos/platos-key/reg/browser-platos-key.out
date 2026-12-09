@@ -21,7 +21,7 @@ found: The library functions behind the maps
 found: the cut keeps 2 of them
 found: html: class="numbers comparison"
 found: html: class="controls"
-found: Here it misses by less than the ratio of norms
+found: Here it misses by less than Plato's Key
 found: Part 2: memory carried between two trained networks
 symbol: Y X' = U S V', explained as "With X the donor's centered keys and Y the recipient's"
 symbol: R = U V', explained as "Among all orthogonal matrices, U V' makes the sum of squared distances"
@@ -54,19 +54,22 @@ errors: none
 found: All 5 seeds run.
 found: Seed 1: the two networks trained
 found: Which facts came back, map by map
+found: Worked in full: seed 1, fact 19 carried over
+found: The largest score is answer 10's: the true answer
 found: Both networks' keys in one view
 found: Fewer directions: the rotation in the top k components
 found: Seed 1: the two networks' keys compared, with no map
 found: six facts held out, over 5 seeds: 26 facts count. Plato's Key gives back 21
 found: three whole answers held out, over 5 seeds: 25 facts count. Plato's Key gives back 0
 found: The keys as geometry, before any damage
+found: Grassmann distance to the answers' span: the donor
 found: html: class="numbers comparison"
 found: html: class="controls"
 cross-reference links: 59, dead: none
-controls: 2 groups of buttons, 12 glossary words
+controls: 2 groups of buttons, 13 glossary words
 control: the constructed recipient: a rotation and a scale / the same, with noise / a reflection / a general linear map / a rank-deficient donor
 control: the map from the donor's keys: Plato's Key (rotation, ratio of spreads) / rotation, least-squares scale / ridge, lambda 1 / no alignment
-keyboard: Tab reached 23 of 23 buttons and turning views
+keyboard: Tab reached 24 of 24 buttons and turning views
 keyboard: Enter on "the same, with noise": pressed, the page changed
 keyboard: Enter on the first glossary word: opened
 keyboard: an arrow key on the turning view turned it

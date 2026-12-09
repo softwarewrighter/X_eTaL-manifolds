@@ -21,7 +21,7 @@ to three seeds): nothing here says what happens in a large model.
 | H2: a constraint on a transformation keeps a deep network stable | First half holds: free mixing's gain grows with depth (272 at 32 layers) while doubly stochastic and orthogonal stay within [0.5, 2]. Second half holds against free mixing (which stopped training at 16 and 32 layers) and is open against the plain residual: no constraint differed beyond the seeds' range but the orthogonal stack's accuracy at 8 layers, by one point of 18. | the constraints against the plain residual at this scale | `just run mhc-explorer`; `just run mhc-explorer mhc-depth.xtl` (records `data/`, remade by `just train mhc-explorer`) |
 | Dynamics (the area's question: does the kind of field, and how it is stepped, decide whether a state settles?) | Yes for these linear fields and this game: a field from a loss has no curl and a zero loop sum and its plain steps settle; the rotation and the two-player game, stepped plainly, spiral out; taking turns stays bounded, a look-ahead step settles. A learned field held to the sphere keeps every state on it at 1.3 times the multiplies, with the same held-out accuracy as a flat one. | holding a learned flow to the sphere, for accuracy | `just run dynamics-explorer`; `just run dynamics-explorer dynamics-flows.xtl` (records `data/`, remade by `just train dynamics-explorer`) |
 | H3: geometry learned with the model | Not tested in this saga. What the explorers suggest for it is in its section. | | |
-| H4: independently trained models' keys are related by a rotation and a scale | Measured at toy scale (part 2, five seeds); the verdict is stated at the demo's review. A condition against, written before the run, is met: with three whole answers held out of the fit no map gives back a fact (0 of 25). With six facts held out (their answers in the fit) the rotation gives back 21 of 26, ridge 22, the controls at most 2.2; the two networks' key spans agree far beyond random keys'. | ridge against the rotation (one fact apart over five seeds); every map with whole answers held out | `just run platos-key` (part 1) and `just run platos-key platos-transfer.xtl` (part 2; records `data/`, remade by `just train platos-key`) |
+| H4: independently trained models' keys are related by a rotation and a scale | Against, as written, at toy scale (five seeds). A condition against, written before the run, is met: with three whole answers held out of the fit no map gives back a fact (0 of 25), so the map carries answers, not representations. With six facts held out (their answers in the fit) the rotation gives back 21 of 26 against the controls' 2.2 at most. The two networks' geometry agrees beyond random controls, but no more than the answers alone explain: each fact's nearest fact is its answer's partner in both, and each network's span lies nearer the span of the answers (0.26 to 0.75 for the donor) than the two networks lie to each other (0.80 to 1.23). Ridge gives back as much (22 of 26): no sign that the rotation is the right map rather than one that works. One-hot subjects with two facts per answer may be why; that is not tested. | ridge against the rotation (one fact apart over five seeds); every map with whole answers held out | `just run platos-key` (part 1) and `just run platos-key platos-transfer.xtl` (part 2; records `data/`, remade by `just train platos-key`) |
 
 Every command reproduces its numbers exactly: the programs are
 deterministic (fixed seeds, presets as data), the reg-rs baselines
@@ -482,6 +482,19 @@ from 0.9999 down to between 0.51 and 0.80, Grassmann distances 0.80,
 1.23, 0.83, 0.88 and 0.87, against 2.70 to 2.82 for random keys of the
 same widths and 2.59 to 2.75 with one network's facts shuffled.
 
+Added at the review (step platos-review), after a cold reading found
+that the answers alone could explain this agreement; a control
+measured after the run, and said so. Each answer belongs to two facts,
+so any network that separates the answers is likely to put a fact's
+partner nearest it: mutual neighbors at k = 1 say little. And each
+network's span lies near the span of the answers alone (the 24 facts'
+answers as one-hot lists, centered, 11 dimensions): Grassmann distance
+0.26, 0.75, 0.50, 0.61 and 0.32 for the donor, against 0.80 to 1.23
+between the two networks. The two spans are close because both are
+close to what the labels force, not by a measured agreement beyond it.
+Baseline `cli-platos-transfer.out`, "The spans against the answers'
+span"; the same section prints one fact carried over in full.
+
 Against the conditions written before the run:
 
 - For H4: the rotation's recovery on held-out facts stands above every
@@ -492,7 +505,7 @@ Against the conditions written before the run:
   "then the map carries answers, not representations" (met). Within
   the controls' spread (not met). Needs ridge while the rotation fails
   (not met: ridge gives back one fact more over five seeds). The spans
-  agree no more than random keys' (not met: they agree far more).
+  agree no more than random keys' (not met: they agree far more; but see the answers' span, added at the review).
 - Leaves it open: ridge clearly above the rotation (not seen: one fact
   in 26); recovery too varied over seeds to settle (seed 4 gives back
   2 of 5, the others 4 to 6); every map recovering everything (not
@@ -506,5 +519,20 @@ not been fitted on. The two networks share their geometry (same
 nearest fact, near spans) and a rotation carries a fact whose answer's
 region the map has seen; it cannot place a region it has not. Whether
 that holds for networks whose subjects have features, or for the
-post's language models, is not measured here. The verdict is the
-demo's review's (step platos-review).
+post's language models, is not measured here.
+
+**Verdict** (stated at the demo's review, step platos-review, from the
+conditions written before the run): against H4 as written, at toy
+scale. The claim is that a rotation and a scale relate the two
+networks' keys closely enough to carry facts across; they carry a
+fact only when the map was fitted on other facts with its answer, the
+condition H4 named as "the map carries answers, not representations".
+The geometry H4 predicts is there against random controls (the same
+nearest fact in all 24 facts and seeds, spans far nearer than random
+keys'), but no more than the answers alone would give it, by the
+control added at the review. With the answers in the fit the
+rotation's recovery stands far above every control in every seed (the
+controls' range over seeds, at most 1 fact, is how this review reads
+"their spread", which H4 did not define), but ridge does as well, so
+nothing here singles out the rotation. Not established: anything about networks whose subjects
+have features, with more facts per answer, or about language models.

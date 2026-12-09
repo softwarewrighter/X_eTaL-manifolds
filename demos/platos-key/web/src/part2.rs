@@ -187,6 +187,34 @@ fn sweep(s: &SeedRun, split: usize) -> Html {
     }
 }
 
+/// A list of numbers as the page writes them.
+fn list(v: &[f64]) -> String {
+    v.iter().map(|x| show(*x)).collect::<Vec<_>>().join(", ")
+}
+
+/// One fact carried over in full, every number printed by the program.
+fn worked(s: &SeedRun) -> Html {
+    let w = &s.worked;
+    let came = if w.picked == w.truth { "the true answer, so the fact comes back" } else { "not the true answer, so the fact does not come back" };
+    html! {
+        <section class="space" id="worked">
+            <h2>{ format!("Worked in full: seed {}, fact {} carried over", s.seed, w.fact) }{ mark(true) }</h2>
+            { p(&format!("Six facts held out; fact {} is the first of them that counts (the recipient answered it right, {}, before the damage, and its damaged key picks answer {}).", w.fact, w.truth, w.damaged)) }
+            <ol class="prose">
+                <li>{ format!("The donor's key for fact {}, its {} numbers: z = ({}).", w.fact, w.z.len(), list(&w.z)) }</li>
+                <li>{ format!("The donor's mean over the 18 fitted facts: mu_A = ({}).", list(&w.mu_a)) }</li>
+                <li>{ format!("Centered, z - mu_A = ({}).", list(&w.centered)) }</li>
+                <li>{ format!("The scale s = |Y| / |X| = {}; the rotation R (12 by 10, from the SVD of the fitted keys) turns the centered key into the recipient's 12 coordinates, and s R (z - mu_A) = ({}).", show(w.scale), list(&w.turned)) }</li>
+                <li>{ format!("The recipient's mean over the same 18 facts: mu_B = ({}).", list(&w.mu_b)) }</li>
+                <li>{ format!("The mapped key, mu_B + s R (z - mu_A) = ({}).", list(&w.mapped)) }</li>
+                <li>{ format!("Put in place of the damaged key, the recipient's unchanged second layer gives one score per answer: ({}).", list(&w.logits)) }</li>
+                <li>{ format!("The largest score is answer {}'s: {}.", w.picked, came) }</li>
+            </ol>
+            { p("Every number here is printed by the program (its worked lines); the rotation's 120 numbers are left out, its product shown.") }
+        </section>
+    }
+}
+
 /// The keys compared with no map: mutual neighbors and principal angles.
 fn geometry(s: &SeedRun) -> Html {
     let m = s.cosines.len();
@@ -203,7 +231,7 @@ fn geometry(s: &SeedRun) -> Html {
                         <tr><th>{ "k" }</th><th>{ "the two networks" }</th><th>{ "shuffled (control)" }</th><th>{ "chance, k / 23" }</th></tr>
                         { for (0..s.knn.len()).map(|k| html! { <tr><td>{ k + 1 }</td><td>{ show(s.knn[k]) }</td><td>{ show(s.knn_shuffled[k]) }</td><td>{ show(chance(k + 1)) }</td></tr> }) }
                     </table>
-                    { p(&format!("Mutual k-nearest neighbors over the 24 facts, before any damage. With k = 1, the share of facts whose nearest fact is the same in both networks is {}; for the shuffled control, {}.", show(s.knn[0]), show(s.knn_shuffled[0]))) }
+                    { p(&format!("Mutual k-nearest neighbors over the 24 facts, before any damage. With k = 1, the share of facts whose nearest fact is the same in both networks is {}; for the shuffled control, {}. Each answer belongs to two facts, and a network that tells the answers apart is likely to put a fact's partner nearest it, so agreement at k = 1 is what the answers alone would give; k of 2 and more say more.", show(s.knn[0]), show(s.knn_shuffled[0]))) }
                 </figure>
                 <figure class="flat">
                     <svg viewBox={format!("0 0 {w} {h}")} role="img" aria-label={format!("seed {}: the cosines of the principal angles between the two networks' spans, beside random keys' and the shuffled control's", s.seed)}>
@@ -215,7 +243,7 @@ fn geometry(s: &SeedRun) -> Html {
                         <polyline points={line(&s.cosines_random)} fill="none" stroke={RANDOM} stroke-width="2" />
                         <polyline points={line(&s.cosines_shuffled)} fill="none" stroke={RECIPIENT} stroke-width="2" stroke-dasharray="4 3" />
                     </svg>
-                    <figcaption>{ format!("The {m} cosines of the principal angles, largest first, left to right. Orange: the two networks' spans; gray: random keys of the same widths; blue dashed: the recipient's facts shuffled (means of 5 draws). Grassmann distances: {}, {} and {}.", show(s.distance), show(s.distance_random), show(s.distance_shuffled)) }{ mark(true) }</figcaption>
+                    <figcaption>{ format!("The {m} cosines of the principal angles, largest first, left to right. Orange: the two networks' spans; gray: random keys of the same widths; blue dashed: the recipient's facts shuffled (means of 5 draws). Grassmann distances: {}, {} and {}. From each network's span to the span of the answers alone (the 24 facts' answers as one-hot lists, centered: 11 dimensions), {} for the donor and {} for the recipient.", show(s.distance), show(s.distance_random), show(s.distance_shuffled), show(s.to_answers[0]), show(s.to_answers[1])) }{ mark(true) }</figcaption>
                 </figure>
             </div>
         </section>
@@ -228,7 +256,7 @@ fn analysis(runs: &[SeedRun]) -> Html {
     for split in 0..2 {
         let (pool, count) = pooled(runs, split);
         let mut measures: Vec<String> = vec!["hits / count, pooled".to_string()];
-        measures.extend(runs.iter().map(|s| format!("seed {} ({})", s.seed, s.trials[split].count)));
+        measures.extend(runs.iter().map(|s| format!("seed {} (count {})", s.seed, s.trials[split].count)));
         let names: Vec<&str> = measures.iter().map(|s| s.as_str()).collect();
         let rows: Vec<(&str, Vec<Cell>)> = ROWS.iter().enumerate().map(|(r, name)| {
             let mut cells = vec![Cell::measured(share(pool[r], count))];
@@ -238,7 +266,11 @@ fn analysis(runs: &[SeedRun]) -> Html {
         let ctl = pool[6].max(pool[7]).max(pool[8]);
         let sentences = vec![
             format!("{}, over {} seed{}: {} facts count. Plato's Key gives back {}, the least-squares scale {}, ridge {}, ridge rescaled {}, no alignment {}.", SPLITS[split], n, if n == 1 { "" } else { "s" }, count, hits(pool[0]), hits(pool[1]), hits(pool[2]), hits(pool[3]), hits(pool[4])),
-            format!("The controls give back {}, {} and {} (random rotations, shuffled pairs, random keys); the largest, {}, against Plato's Key's {}.", hits(pool[6]), hits(pool[7]), hits(pool[8]), hits(ctl), hits(pool[0])),
+            format!("The controls give back on average, over their 5 draws, {}, {} and {} facts (random rotations, shuffled pairs, random keys); the largest, {}, against Plato's Key's {}.", hits(pool[6]), hits(pool[7]), hits(pool[8]), hits(ctl), hits(pool[0])),
+            {
+                let per: Vec<String> = runs.iter().map(|s| format!("{} of {}", hits(s.trials[split].total(0)), s.trials[split].count)).collect();
+                format!("Plato's Key seed by seed: {}.{}", per.join(", "), if pool[0] < ctl { " Here every map but the reference gives back fewer than the controls' average." } else { "" })
+            },
         ];
         out.push(html! { <>
             <h3>{ SPLITS[split] }</h3>
@@ -251,12 +283,18 @@ fn analysis(runs: &[SeedRun]) -> Html {
         ("Grassmann distance: the networks", runs.iter().map(|s| Cell::measured(show(s.distance))).collect()),
         ("the same, random keys (control)", runs.iter().map(|s| Cell::measured(show(s.distance_random))).collect()),
         ("the same, shuffled (control)", runs.iter().map(|s| Cell::measured(show(s.distance_shuffled))).collect()),
+        ("Grassmann distance to the answers' span: the donor", runs.iter().map(|s| Cell::measured(show(s.to_answers[0]))).collect()),
+        ("the same: the recipient", runs.iter().map(|s| Cell::measured(show(s.to_answers[1]))).collect()),
     ];
     let seeds: Vec<String> = runs.iter().map(|s| format!("seed {}", s.seed)).collect();
     let seed_names: Vec<&str> = seeds.iter().map(|s| s.as_str()).collect();
     let largest = runs.iter().map(|s| s.distance).fold(0.0, f64::max);
     let smallest_random = runs.iter().map(|s| s.distance_random.min(s.distance_shuffled)).fold(f64::INFINITY, f64::min);
-    let geo_sentences = vec![format!("The networks' Grassmann distance is at most {} over these seeds; the controls' at least {}.", show(largest), show(smallest_random))];
+    let near = runs.iter().map(|s| s.to_answers[0].max(s.to_answers[1])).fold(0.0, f64::max);
+    let geo_sentences = vec![
+        format!("The networks' Grassmann distance is at most {} over these seeds; the controls' at least {}.", show(largest), show(smallest_random)),
+        format!("Each network's span lies at most {} from the span of the answers alone, which any network that separates the answers is pushed toward: how near the two spans are is about what the answers give, not more.", show(near)),
+    ];
     html! { <>
         { for out }
         <h3>{ "The keys as geometry, before any damage" }</h3>
@@ -363,6 +401,7 @@ pub fn part2() -> Html {
                         </figure>
                     </div>
                 </section>
+                { worked(s) }
                 <section class="space" id="view">
                     <h2>{ "Both networks' keys in one view" }</h2>
                     { p("The recipient's 24 keys (blue, the 6 held out in the first split numbered; gray, the others) and the donor's keys carried over by Plato's Key fitted on the first split's 18 facts (orange), in the recipient's top three principal directions about its mean; a red line joins each fact's two. The keys are undamaged here, so every fact has its true place.") }
@@ -379,7 +418,7 @@ pub fn part2() -> Html {
                     </div>
                 </section>
                 <section class="space" id="sweep">
-                    <h2>{ "Fewer directions: the rotation in the top k components" }</h2>
+                    <h2>{ format!("Fewer directions: the rotation in the top k components ({})", SPLITS[split]) }</h2>
                     { sweep(s, split) }
                 </section>
                 { geometry(s) }

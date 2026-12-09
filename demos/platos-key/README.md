@@ -282,6 +282,13 @@ k = 5, 0.27 to 0.43 against 0.20 to 0.24 shuffled (chance 0.217). The
 principal angles between the spans (10 cosines): 0.9999 down to 0.51
 to 0.80 for the smallest; Grassmann distances 0.80, 1.23, 0.83, 0.88,
 0.87 against 2.70 to 2.82 for random keys and 2.59 to 2.75 shuffled.
+Added at the review, a control measured after the run: each answer
+belongs to two facts, so agreement at k = 1 is what the answers alone
+would give; and each network's span lies near the span of the answers
+alone (the donor's 0.26 to 0.75 from it), nearer than the two networks
+lie to each other. One fact is carried over in full on the page and in
+the baseline (seed 1, fact 19: answer 10 through the map, 6 through
+the damaged key, 10 true).
 
 Against H4 as written before the run: with six facts held out the
 rotation stands far above every control in every seed, and ridge
@@ -289,7 +296,10 @@ recovers about as much (one fact more over the five seeds), so the
 relation is not shown to need more than a rotation; but with whole
 answers held out no map recovers anything, which meets the condition
 against: the map carries facts only when their answers were in the
-fit. The spans agree well beyond random keys. These networks'
+fit. The spans agree well beyond random keys, but no more than the
+answers' span explains. The verdict, stated at the demo's review
+(`docs/experiments.md`, H4): against H4 as written, at this scale.
+These networks'
 subjects are one-hot and each answer has two facts, so a network
 can only learn where each answer's facts go; that limit is named on
 the page.
@@ -312,7 +322,8 @@ neighbor sets agree across models far more than distances) and its
 critique (Shi and others, 2026: the spanning-tree overlap mostly
 repeats the one-nearest-neighbor overlap, so part 2 reports mutual
 neighbors at several k and no tree). Next for part 2: subjects with
-features, more facts per answer, wider networks.
+features, more facts per answer, wider networks, and a control that
+keeps the answers but nothing else.
 
 ## Run it
 
@@ -326,7 +337,7 @@ just serve platos-key         # the page on port 3285
 
 ## Summary
 
-On constructed keys the rotation from the SVD with the ratio of norms
+On constructed keys the rotation from the SVD with the ratio of spreads
 recovers an exact turn and scale, finds a mirror image the closed-form
 rotation cannot, and still maps a donor that spans only a plane once
 the SVD is cut to its rank. On a stretch that is not a turn, ridge
@@ -336,13 +347,15 @@ fitted directly. On two trained networks (part 2), the rotation
 carries most damaged facts back when their answers were among the
 fitted facts, far above the controls and with ridge about level, and
 none when whole answers are held out; the two networks' keys agree as
-geometry (nearest neighbors, spans) well beyond the controls.
+geometry (nearest neighbors, spans) beyond random controls, about as
+far as the answers alone make them. Against H4, at this scale.
 
 ## Next
 
-The demo's review: both pages read cold, H4's verdict in
-`docs/experiments.md`. Live now: representation-explorer and
-mhc-explorer.
+H4's verdict and the record of both parts: `docs/experiments.md`, H4.
+The cold readings of both pages: `docs/review.md`. Next for the
+repository: topology and subspaces (PCA as descent on the Grassmann
+manifold first).
 
 ## Workarounds
 
