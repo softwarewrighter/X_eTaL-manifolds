@@ -1,0 +1,9 @@
+number = 10
+slug = "topology-review"
+status = "pending"
+description = "Step topology-review: the saga's acceptance pass: grassmann-pca, topology-and..."
+role = "production"
+context_files = []
+created_at = "2026-12-09T11:40:05"
+task_type = "review"
+commits = []

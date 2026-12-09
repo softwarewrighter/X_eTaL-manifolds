@@ -7,7 +7,7 @@ The one question every demo serves (docs/plan.md):
 > learns and performs inference?
 
 Five research areas carve it up; three hypotheses, H1 to H3, are what
-the first release tests, and a fourth, H4, Saga 5's. For each hypothesis, before any run: the
+the first release tests, a fourth, H4, Saga 5's, and H5 to H7 Saga 4's. For each hypothesis, before any run: the
 experiment, the data, the choices compared, the measures, the budget
 held equal, and what result counts for it, against it, or leaves it
 open (plan, principle 3: a null result is a result). The experiment
@@ -270,6 +270,198 @@ least-squares scale recovers clearly more (the post's finding was the
 reverse); recovery varies so much over seeds that five cannot settle
 it; or every map recovers everything (the toy is too easy to tell the
 maps apart, and a harder construction is the next step).
+
+## H5: a subspace is learned best as a point of the Grassmann manifold
+
+Written 2026-12-09, before any run (step topology-planning of Saga 4),
+from Bendokat, Zimmermann and Absil's handbook and Edelman, Arias and
+Smith (both read at source, `docs/papers.md`) and optimization-explorer
+part 1, whose sphere is the case p = 1 (there the exponential map and
+the cheap retraction took the same number of steps, and the flat step
+repaired twice as many: seen before this was written, not counted).
+
+**Claim.** When what is learned is a subspace (the top p principal
+directions of data), its answer is a point of the Grassmann manifold
+Gr(n, p), not a matrix: a step that moves the subspace (the gradient's
+horizontal part, (I - Y Y') G, then a step that keeps the columns
+orthonormal) learns it in fewer steps and more reliably than a flat
+step on the matrix, and which step keeps it there (the exponential
+map along the geodesic, or a QR retraction) matters little.
+
+**Experiment** (demos/grassmann-pca). Part 1: a known covariance A
+(n = 6, p = 2; the gap between the p-th and (p+1)-th eigenvalues swept
+over three values), the top-p subspace found by ascent on tr(Y'AY)
+from the same starts: the flat gradient step with no repair; the flat
+step repaired by orthonormalizing (Matrix's Gram-Schmidt); the
+Riemannian step with a QR retraction; the Riemannian step by the
+exponential map (handbook 3.10); conjugate gradient on the manifold
+(Edelman et al. section 3.3, the line search along the geodesic). The
+same rate for the first four, chosen on one gap and kept. Part 2: the
+same subspace learned from samples streamed one at a time (no A
+formed): Oja's flat rule against the Riemannian stochastic step with
+a retraction, the same samples, rates and budget.
+
+**Controls.** The answer itself, from Matrix's eigenvectors (the
+reference every angle is measured to); a random p-dimensional subspace
+(the chance level of the principal angles, so no angle is read without
+it); five seeds of the starting point and, in part 2, of the samples.
+
+**Measures.** The principal angles to the true subspace and the
+Grassmann distance (their norm), by step: the measure that does not
+change when the basis turns, so a flat method is not charged for
+rotating its basis inside the right subspace; steps to a distance of
+1e-6 (part 1) and the distance after a budget (part 2); the columns'
+departure from orthonormal, |Y'Y - I|; operations counted per step.
+
+**Counts for H5.** Across the seeds and gaps, every step held to the
+manifold reaches the subspace, and the flat step with no repair does
+not or takes clearly more steps; in part 2, the Riemannian step's
+distance after the budget is below Oja's by more than the seeds'
+spread; the exponential map and the QR retraction within that spread
+of each other.
+
+**Counts against H5.** The flat step repaired reaches the subspace in
+as few steps as the Riemannian ones (Edelman et al. found their flat
+CG with QR as fast: then the manifold's machinery adds cost and
+nothing else, and the page says so); or in part 2 Oja's rule is as
+close after the budget (it normalizes implicitly at small rates).
+
+**Leaves it open.** The exponential map and the retraction differ by
+more than the seeds' spread (then the choice of step matters, against
+the claim's last clause, which is worth its own measurement); the
+gap decides everything (every method fast on a wide gap, all slow on
+a narrow one: then the problem, not the geometry, sets the rate).
+
+## H6: what a layer may do to a shape (bend, separate, add a dimension) decides what it can learn
+
+Written 2026-12-09, before any run (step topology-planning), from the
+Ricci-flow paper of Hehl, von Renesse and Weber and Augmented Neural
+ODEs (both read at source, `docs/papers.md`) and dynamics-explorer,
+whose flow on the circle could not change the circle's topology (seen
+before this was written, not counted).
+
+**Claim.** A flow in the data's own dimension is a smooth invertible
+map, so it can bend a shape but not cut, join or unlink it: on two
+linked rings in three dimensions it cannot make the classes separable
+by a plane, while the same flow with added dimensions, or a plain
+network whose layers may fold, can. And as a trained network
+separates the classes, its layers' neighborhood graphs change as a
+discrete Ricci flow does (Hehl et al.): edges in negatively curved
+regions stretch, positively curved ones contract, which an untrained
+network and one trained on shuffled labels do not show.
+
+**Experiment** (demos/topology-and-dimension). Part 1: two linked
+rings (and, as the easy case, two unlinked ones) in three dimensions,
+each class a ring; the classifier a linear read-out after: a flow in
+three dimensions (Euler steps of a small field, dynamics-explorer's,
+with the step small enough that each map stays invertible, checked);
+the same flow in four dimensions (Augmented Neural ODEs' added
+dimension, zero at the start); a plain two-layer ReLU network; the
+same budget of numbers trained and of steps. Part 2: a Swiss roll and
+the rings through a small ReLU network, each layer's k-nearest-neighbor
+graph, its Forman curvature (exact from degrees and triangles: the
+user's choice, 2026-12-09) and the paper's local coefficient, the
+correlation per vertex between the change of neighborhood distances
+across a layer and the neighborhood's curvature (negative meaning
+Ricci-flow-like); before and after training.
+
+**Controls.** Part 1: the unlinked rings (every method should
+separate them, so a failure on the linked ones is the topology's);
+each map's invertibility measured (the smallest Jacobian determinant
+over the points, its sign). Part 2, the lesson of platos-key: the
+same network untrained, and trained on shuffled labels to the same
+budget, so a curvature change that the labels alone force (any network
+that separates classes pulls each class together) is told apart from
+one the geometry shows; k swept (the graph's scale); five seeds.
+
+**Measures.** Accuracy, train and held out; the linking of the rings
+after each map (the classes' separability by a plane: the read-out's
+accuracy; and, for the picture, the rings drawn after each layer);
+the per-class connected components of each layer's graph (topology
+kept or changed); the Forman curvature's distribution by layer; the
+Ricci-flow coefficient, trained against the controls.
+
+**Counts for H6.** The three-dimensional flow stays near chance (or at
+the best a plane can do on linked rings, measured on the input) while
+remaining invertible, and the augmented flow and the ReLU network
+separate them, on every seed; the unlinked rings separated by all
+three. The coefficient is negative after training on most vertices
+and clearly below both controls' over the seeds.
+
+**Counts against H6.** The three-dimensional flow separates the linked
+rings while its maps stay invertible (then our discretization or our
+reading of "linked" is wrong, and the page says so); or the
+coefficient is as negative for shuffled labels or untrained networks
+(then at toy scale it measures something other than learning: degree
+correlation, which Hehl et al. name for a global coefficient, is the
+first suspect).
+
+**Leaves it open.** The flow separates only by losing invertibility
+(a large step), which the measure shows; the coefficient depends on k
+more than on training; Forman and the paper's Ollivier-Ricci could
+disagree, which this saga does not measure.
+
+## H7: a low-rank weight update is a subspace and its coefficients, and the subspace is what is learned
+
+Written 2026-12-09, before any run (step topology-planning), from the
+universal weight subspace paper (read at source, `docs/papers.md`),
+Absil's and Boumal's Stiefel and Grassmann chapters, and the boundary
+the user set (2026-12-08): the geometry here, the adapters in
+X_eTaL-fine-tuning.
+
+**Claim.** An update Delta W = B A of rank r is fixed, up to the
+factorization's gauge (B A = (B R)(R^-1 A)), by its column space, a
+point of Gr(m, r), and its coefficients in it: two factorizations that
+fit equally well reach the same subspace whatever their bases;
+holding the basis orthonormal (Stiefel) or stepping on the subspace
+(Grassmann) learns it as well as free factors, and keeping a fixed
+subspace learns only what lies in it. And the updates of several tasks
+share principal directions beyond chance only when their targets do.
+
+**Experiment** (demos/geometric-weight-updates). Part 1: a small
+linear (then two-layer) model, a frozen weight W0 and a target update
+of rank r = 2 in m = 8 (constructed, so its subspace is known);
+trained: free factors (B, A by plain gradient); a fixed random column
+space with trained coefficients; an orthonormal basis held to the
+Stiefel manifold by a retraction with free coefficients; the column
+space stepped on the Grassmann manifold with the coefficients solved;
+a rank that grows from 1 (a change of dimension, not a smooth
+deformation, said on the page). Part 2: about 20 tasks, half whose
+target updates share a 2-dimensional subspace and half that share
+nothing; each update trained; the shared subspace found as the paper
+does (the stacked updates centered, their top directions), but of
+Delta W, the gauge-invariant object.
+
+**Controls.** Part 1: the target's own subspace (the best a fixed
+subspace can do) and a random one; five seeds. Part 2: the same
+procedure on the tasks that share nothing, and on untrained updates
+(the initialization alone), which the paper does not run: shared
+directions found there are the procedure's, not the tasks'.
+
+**Measures.** Loss, train and held out; the principal angles from the
+learned column space to the target's; the factors' gauge (how far B
+and A drift while B A does not); numbers trained; steps to a loss.
+Part 2: the explained variance of the top directions and the angles
+to the true shared subspace, for sharing tasks against both controls.
+
+**Counts for H7.** Free, Stiefel and Grassmann updates reach the same
+column space (angles within the seeds' spread) at the same loss,
+their factors differing; the fixed random subspace stays at the loss
+its projection allows; in part 2 the sharing tasks' top directions lie
+near the true shared subspace and explain clearly more than the
+controls' do.
+
+**Counts against H7.** The free factors' column space differs from
+the constrained ones' at equal loss (then the subspace is not what is
+learned); or the non-sharing tasks and untrained updates show top
+directions as strong (then a shared subspace by this procedure says
+nothing about the tasks, and the page says what that means for the
+universal subspace claim at toy scale only).
+
+**Leaves it open.** The constrained steps differ in speed but not in
+the end point (the geometry changes the path, not the answer: worth
+saying, not a verdict); the rank that grows lands on r only with a
+threshold that decides the answer.
 
 ## The experiment schema
 

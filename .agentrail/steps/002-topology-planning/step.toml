@@ -1,6 +1,6 @@
 number = 2
 slug = "topology-planning"
-status = "pending"
+status = "in-progress"
 description = "Step topology-planning (docs/plan.md, Saga 4 topology-and-subspaces; settled ..."
 role = "production"
 context_files = []

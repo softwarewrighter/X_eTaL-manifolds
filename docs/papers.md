@@ -861,46 +861,113 @@ list the user pasted (chatbot citations are unverified until each is
 looked up: two of its machine-learning papers were confirmed, the
 rest not checked). Each row was checked on the web that day, from the
 search results and the paper's abstract or publisher page only:
-**abstract** in the catalog's terms, none read at source yet. Nothing
-is built on them until they are (rule 7); each row says which step
-reads it.
+**abstract** in the catalog's terms. Nothing is built on them until
+they are read at source (rule 7); each row says which step read it, or
+which step will. Since step topology-planning (2026-12-09), the
+Grassmann handbook, Edelman, Arias and Smith, the Grassmann-flows paper
+and the universal weight subspace are read at source (their rows say
+how); three papers on shared representations were read at step
+platos-transfer.
 
 ### Grassmann geometry, for Saga 4
 
+Read at source 2026-12-09 (step topology-planning), each by an agent
+given the questions Saga 4 needs answered and told to report "not
+found" for anything not in the text; the formulas below are as the
+agents transcribed them, in ASCII, ' for the transpose. Nothing is
+built on a formula until the step using it checks it against the
+paper again.
+
 - **A Grassmann manifold handbook: basic geometry and computational
-  aspects.** Thomas Bendokat, Ralf Zimmermann, P.-A. Absil. Advances
-  in Computational Mathematics 50, article 6 (online 2024-01-05; a
-  correction, doi 10.1007/s10444-024-10115-w, March 2024); arXiv
-  2011.13699 (v1 November 2020, v3 November 2023).
-  <https://doi.org/10.1007/s10444-023-10090-8>,
-  <https://arxiv.org/abs/2011.13699>. **Abstract.** The Grassmannian
-  as orthogonal projectors and as a quotient of the orthogonal group;
-  the computations matrix algorithms need: exponential and logarithm
-  maps (a modified algorithm for the logarithm), geodesics, parallel
-  transport in the projector view, the exponential's derivative.
-  Here: the formulas of Saga 4's first demo (PCA as descent on the
-  Grassmann manifold, principal angles to the true subspace), to be
-  read at source at that saga's planning step, beside Absil and
-  Boumal (whose conventions it follows).
+  aspects.** Thomas Bendokat, Ralf Zimmermann, P.-A. Absil. arXiv
+  2011.13699 (v1 2020-11-27, v3 2023-11-02, read); the arXiv page
+  links doi 10.1007/s10444-023-10090-8 (Advances in Computational
+  Mathematics, not named on the arXiv page). <https://arxiv.org/abs/2011.13699>.
+  **Read at source** (the HTML of v3: sections 1 to 5 and the opening
+  of 6 word for word; sections 6 to 8 and the appendices not read).
+  Gr(n, p), the p-dimensional subspaces of R^n, as orthogonal
+  projectors P = U U' (equation 2.1) or as classes [U] = {U R : R in
+  O(p)} of Stiefel points U'U = I (2.10); dimension (n - p) p. The
+  horizontal space at U, where the Grassmann tangent vectors are
+  represented: {D : U'D = 0} (2.13), the projection onto it Z -> (I -
+  U U') Z (3.4). The metric (3.1, 3.2): (1/2) tr(Delta1 Delta2) on
+  projectors, tr(D1' D2) on horizontal lifts. The Riemannian gradient
+  (section 3.3, unnumbered): the horizontal projection (I - U U') G of
+  the Euclidean gradient G of fbar(U) = f(U U'). The exponential map,
+  with the compact SVD D = Q S V' (3.9, 3.10): Exp_U(t D) = U V cos(t
+  S) V' + Q sin(t S) V'; re-orthonormalizing after it is not
+  discussed. The logarithm, Algorithm 3 (section 5.2), for all pairs
+  of points: the SVD Y'U = Q~ S~ R~', the Procrustes-aligned Y* = Y Q~
+  R~', the compact SVD (I - U U') Y* = Q^ S^ R', Sigma = arcsin(S^)
+  elementwise, Log = Q^ Sigma R'; Theorem 4 (off the cut locus, rank
+  U'Y = p (5.1)) and Theorem 5 (on it, a family of minimizers).
+  Principal angles (section 5.1): theta_k = arccos of the singular
+  values of U'Y, 0 <= theta <= pi/2; the distance, the 2-norm of the
+  angles (5.3), at most sqrt(p) pi / 2; the injectivity radius pi/2;
+  roundoff can push a cosine above 1 (section 5.3, handled by the real
+  part). Not found: a retraction other than the exponential map, the
+  Rayleigh quotient or PCA as an example, any small-angle remark. The
+  abstract calls the work mostly expository. Here: the formulas of
+  Manifold's Grassmann words (topology-plan, "Where each function
+  goes") and grassmann-pca; the Stiefel point and the horizontal lift
+  are what the program stores, the projector is what the page draws
+  for p = 1, 2 in three dimensions.
 - **The Geometry of Algorithms with Orthogonality Constraints.** Alan
   Edelman, Tomas A. Arias, Steven T. Smith. SIAM Journal on Matrix
-  Analysis and Applications 20(2):303-353, 1998; doi
-  10.1137/S0895479895290954; arXiv physics/9806030.
-  <https://arxiv.org/abs/physics/9806030>. **Abstract.** Newton and
-  conjugate-gradient methods on the Stiefel and Grassmann manifolds,
-  for the symmetric eigenvalue problem among others. Here: the
-  algorithms behind "PCA as descent", read at source at Saga 4's
-  planning step.
+  Analysis and Applications 20(2):303-353, 1998 (the arXiv page says
+  "to appear"; the SIAM numbering not checked); arXiv physics/9806030
+  v1 (1998-06-19). <https://arxiv.org/abs/physics/9806030>. **Read at
+  source** (arXiv's HTML rendering of v1, sections 1 to 5 word for
+  word; the figures' captions but not their images; equation numbers
+  are the HTML's). The Grassmann geodesic (Theorem 3, equation 65):
+  Y(t) = Y V cos(S t) V' + U sin(S t) V' with H = U S V' the compact
+  SVD of the tangent; parallel transport (Theorem 4, 68); the
+  gradient grad F = F_Y - Y Y' F_Y (70); the Hessian (71) and the
+  Newton equation (72). For F(Y) = (1/2) tr(Y'AY), which they minimize
+  (the p smallest eigenvalues; the dominant subspace maximizes tr(Y'AY),
+  as their figure 5 does): grad F = AY - Y(Y'AY) (section 4.4);
+  Newton's solution Delta = -Y + Z (Y'Z)^-1 with A Z - Z (Y'AY) = Y
+  (section 4.8), Rayleigh quotient iteration's cubic convergence
+  (section 4.1). Conjugate gradient on the Grassmann manifold (section
+  3.3): an exact line search along the geodesic, the previous
+  direction and gradient transported (82, 83), Polak-Ribiere's gamma,
+  a reset every p(n - p) steps. No steepest-descent algorithm is
+  given. Their only eigenvalue example, G(5, 3) (section 3.5.1,
+  figure 5, variable precision): CG superlinear (the caption says
+  quadratic), Newton cubic, and flat CG with directions projected and
+  a QR re-orthonormalization (their CG-3, the method of Bradbury and
+  Fletcher) also superlinear. No timing comparison of geodesics
+  against projection; following a geodesic costs O(n p^2), as the
+  classical eigenvalue algorithms do (section 3.1). Here: the
+  algorithms grassmann-pca compares; their own finding that the
+  projected flat method with QR converges as the geodesic one does is
+  the null result H5 must be ready for.
 - **Attention Is Not What You Need: Grassmann Flows as an
   Attention-Free Alternative for Sequence Modeling.** Zhang Chong.
-  arXiv 2512.19428 (2025-12-22). <https://arxiv.org/abs/2512.19428>.
-  **Abstract.** A sequence model with no attention weights: the hidden
-  state moves as low-rank subspaces deformed across layers and local
-  windows; models of 13 to 18 million parameters reach Wikitext-2
-  perplexities within about 10 to 15 percent of size-matched
-  Transformers. A single-author preprint. Here: a candidate for Saga
-  4's later demos at toy scale (the one paper where a hidden state is
-  a moving subspace); not planned.
+  arXiv 2512.19428 v1 (2025-12-22). <https://arxiv.org/abs/2512.19428>.
+  **Read at source** (the HTML of v1, abstract to references; the PDF
+  not read). The layer (section 3.2, unnumbered): reduce each token
+  to z_t in R^r (r = 32); for offsets D in a fixed set, the Plucker
+  coordinates of the pair (z_t, z_{t+D}), p_ij = z_{t,i} z_{t+D,j} -
+  z_{t,j} z_{t+D,i} (C(r, 2) = 496 numbers), divided by their norm,
+  projected back to width d and averaged over offsets; a sigmoid gate
+  mixes the result with h_t; then LayerNorm and a feed-forward block.
+  The Plucker relations are not imposed; no orthonormalization, SVD,
+  geodesic or principal angle is used: the subspace is only the span
+  of two vectors, read through its 2 by 2 minors. The text pairs t
+  with later positions ("strictly to its right") in a next-token
+  model and does not discuss whether that leaks the target (the
+  agent's flag, not checked further). Wikitext-2 validation
+  perplexity, single runs: 6 layers, 13.00M parameters against the
+  Transformer's 12.59M, 275.7 to 282.3 against 248.4 to 253.6 (table
+  and text disagree); 12 layers, 261.1 against 235.2. An SNLI head
+  differs by 0.0005 and 0.0027. No ablation removes the Grassmann
+  structure; no code; the author calls it a proof of concept, slower
+  than the Transformer at these lengths. Here: **cataloged only** (the
+  user, 2026-12-09, at step topology-planning): the model uses none
+  of the geometry this saga teaches, and without a control that keeps
+  everything but the Plucker map, a toy could not attribute anything
+  to the subspace.
 - **On the Latent Information Geometry of the Grassmann Manifold.**
   Lorenzo Cazzella, Soren Hauberg, Georgios Arvanitidis, Matteo
   Matteucci. AISTATS 2026, PMLR 300:1306-1314.
@@ -998,16 +1065,37 @@ reads it.
   repeats k = 1.
 - **The Universal Weight Subspace Hypothesis.** Prakhar Kaushik,
   Shravan Chaudhari, Ankit Vaidya, Rama Chellappa, Alan Yuille. arXiv
-  2512.05117 (December 2025). <https://arxiv.org/abs/2512.05117>.
-  **Abstract.** Over about 1,100 models (about 500 Mistral-7B LoRA
-  adapters, 500 vision transformers, 50 LLaMA-8B), the weights share
-  a few principal directions; adapters projected into that subspace
-  keep their performance. Its follow-up, **EigenLoRAx** (Kaushik et
-  al., arXiv 2502.04700, **abstract**), adapts in the shared
-  subspace. Here: Plato's Key's question asked of weights; its object
-  is a point on the Grassmann manifold. For Saga 4's
-  geometric-weight-updates, whose boundary with X_eTaL-fine-tuning's
-  shared subspaces is settled with the user then.
+  2512.05117 (v3 read). <https://arxiv.org/abs/2512.05117>. **Read at
+  source** (2026-12-09, step topology-planning, by an agent: the HTML
+  of v3, sections 1 to 5 and appendices B.2 to B.6 in part word for
+  word; appendices A, B.1 and C, the limitations among them, not
+  returned, so not read; the PDF too large to fetch). The hypothesis
+  (section 1): an "architecture-specific, layer-wise similar, low-rank
+  joint subspace"; the ideal universal subspace is postulated and "not
+  formally verified" (section 2). The method (Algorithm 1): per layer,
+  the models' weights stacked, centered on their mean over models, a
+  truncated SVD of the unfolding (PCA when one mode), keeping the
+  fewest directions that explain a fraction tau of the variance; for
+  LoRA (B.5) the factors A and B separately, about 500 rank-16 adapters
+  of Mistral-7B-Instruct, not their product. Results: adapters and
+  weights projected onto the top directions (often 16) keep most of
+  their performance (ViT 94.4 to 94.1 in distribution, 91.3 to 87.8
+  out of it; ResNet-50 on five models 90.89 to 87.58 on average, Pets
+  93.48 to 83.81); "in distribution" includes the target model in the
+  basis (B.3). **No control** was found in the text read: no random
+  subspace of the same size, no subspace from untrained or unrelated
+  models; the paper says controlled experiments "remain future work".
+  B.5 concedes that analyzing A and B is not invariant under the
+  factorization's gauge (B A = (B R)(R^-1 A)) and that Delta W = B A
+  would be. No principal angles or Grassmann distances between groups
+  of models. Here: geometric-weight-updates part 2 asks its question
+  at toy scale with the two things found missing, the control (tasks
+  whose updates share nothing, and untrained updates) and the
+  gauge-invariant object (the update's column space, a point on the
+  Grassmann manifold, compared by principal angles). Real adapters
+  stay X_eTaL-fine-tuning's (plan, Saga 4). Its follow-up, **EigenLoRAx**
+  (Kaushik et al., arXiv 2502.04700, **abstract**), was not found in
+  the text read.
 - **Similarity of Neural Network Models: A Survey of Functional and
   Representational Measures.** Klabunde et al. ACM Computing Surveys
   (2025), doi 10.1145/3728458.

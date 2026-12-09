@@ -1,0 +1,9 @@
+number = 6
+slug = "topology-rings"
+status = "pending"
+description = "Step topology-rings (docs/topology-plan.md; H5 to H7 in docs/research-questio..."
+role = "production"
+context_files = []
+created_at = "2026-12-09T11:40:05"
+task_type = "demo"
+commits = []

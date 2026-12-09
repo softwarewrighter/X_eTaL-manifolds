@@ -394,6 +394,20 @@ source, the hypotheses written before any run, the asks,
 `docs/topology-plan.md`, the demos' steps added), then one step per
 demo part, then topology-review.
 
+Planned at step topology-planning (2026-12-09): `docs/topology-plan.md`
+(the demos, their parts, where each function goes, the boundary with
+X_eTaL-fine-tuning written out), H5 to H7 in
+`docs/research-questions.md` before any run, the four papers read at
+source (`docs/papers.md`), GL12 (principal angles) and GL13 (Forman
+curvature) asked. Settled with the user that day: the Grassmann-flows
+model cataloged only (it uses no manifold operation and has no control
+removing its Grassmann structure); Forman curvature only; a streaming
+part 2 for grassmann-pca. Steps: grassmann-library (Manifold's
+Grassmann and Stiefel words), grassmann-descent and
+grassmann-streaming (grassmann-pca, H5), topology-rings and
+topology-graphs (topology-and-dimension, H6), weight-subspaces and
+weight-shared (geometric-weight-updates, H7), topology-review.
+
 Order (the user, 2026-11-24): consider this saga before Sagas 2 and
 3. Decided at step lab-review (the user, 2026-12-01), from the first
 saga's results: this saga is run before Sagas 2 and 3 (and, since
@@ -633,6 +647,12 @@ runs them.
   against H4 as written, at toy scale: the map carries facts only when
   their answers were in the fit, and the geometry the networks share is
   about what the labels force. Saga 4 settled with the user (above).
+- Done at step platos-followup (2026-12-09, inserted at Saga 4's start
+  for the review's open items): part 1 prints the least-squares scale
+  beside the ratio of spreads (with noise 2.5535 against 2.5582, both
+  above the true 2.5) and runs the flat donor's map uncut (the same on
+  the held-out facts; it differs from the cut map only off the plane).
+  GM14 asked of X_eTaL-ML (the turning view's labels in a page's text).
 
 Deferred, and the reason a repository of its own may follow: real
 models' activations (paired subject-token activations exported with

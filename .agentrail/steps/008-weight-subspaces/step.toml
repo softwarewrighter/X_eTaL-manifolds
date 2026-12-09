@@ -1,0 +1,9 @@
+number = 8
+slug = "weight-subspaces"
+status = "pending"
+description = "Step weight-subspaces (docs/topology-plan.md; H5 to H7 in docs/research-quest..."
+role = "production"
+context_files = []
+created_at = "2026-12-09T11:40:05"
+task_type = "demo"
+commits = []

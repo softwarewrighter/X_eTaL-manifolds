@@ -1,0 +1,9 @@
+number = 7
+slug = "topology-graphs"
+status = "pending"
+description = "Step topology-graphs (docs/topology-plan.md; H5 to H7 in docs/research-questi..."
+role = "production"
+context_files = []
+created_at = "2026-12-09T11:40:05"
+task_type = "demo"
+commits = []
