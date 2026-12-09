@@ -1,0 +1,1 @@
+Saga 4 planned: docs/topology-plan.md; H5-H7 before any run; Grassmann handbook, Edelman-Arias-Smith, Grassmann flows (catalog only), universal weight subspace read at source; GL12, GL13 asked; user settled: flows catalog only, Forman only, PCA streaming part 2; steps grassmann-library..topology-review added.

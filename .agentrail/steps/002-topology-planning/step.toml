@@ -1,9 +1,10 @@
 number = 2
 slug = "topology-planning"
-status = "in-progress"
+status = "completed"
 description = "Step topology-planning (docs/plan.md, Saga 4 topology-and-subspaces; settled ..."
 role = "production"
 context_files = []
 created_at = "2026-12-08T19:29:19"
+completed_at = "2026-12-09T11:40:29"
 task_type = "planning"
-commits = []
+commits = ["64863f63f3e6d8b6fd3bf5e62c05b08a4597ecc6"]
