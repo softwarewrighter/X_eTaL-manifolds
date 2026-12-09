@@ -9,6 +9,8 @@ the cut keeps 2 of them
 html: class="numbers comparison"
 html: class="controls"
 Here it misses by less than Plato's Key
+smaller than the ratio of spreads, as the post reports
+The cut decides only what a key off the plane is sent to
 Part 2: memory carried between two trained networks
 # Part 2, the page opened at ?part=2, after every seed has run.
 @ ?part=2

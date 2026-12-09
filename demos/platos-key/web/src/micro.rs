@@ -10,7 +10,7 @@ pub fn core() -> &'static str {
     section(SOURCE, "\"mx:\" u_se< \"Matrix\"", "# -- end of the core")
 }
 
-pub const PRINTED: [(&str, usize); 26] = [
+pub const PRINTED: [(&str, usize); 28] = [
     ("mu", 2),
     ("zc", 8),
     ("squares", 1),
@@ -37,6 +37,8 @@ pub const PRINTED: [(&str, usize); 26] = [
     ("chainMapped", 36),
     ("pc", 18),
     ("flatScale", 1),
+    ("uncut", 4),
+    ("scales", 10),
 ];
 
 pub fn tail() -> String {
@@ -112,6 +114,10 @@ pub struct Alignment {
     pub cases: Vec<Case>,
     pub rank_sing: Vec<f64>,
     pub rank_cut: usize,
+    /// The flat donor's map uncut: the cut key's error, the uncut map's, its |R'R - I|, |W uncut - W cut|.
+    pub uncut: Vec<f64>,
+    /// Per recipient: (the ratio of spreads, the least-squares scale).
+    pub scales: Vec<(f64, f64)>,
     pub sweep: Vec<f64>,
     pub kept: Vec<f64>,
     /// |composed - in turn|, the chain's error, A to C's error, how far the two land apart.
@@ -170,6 +176,8 @@ pub fn run() -> Result<Alignment, String> {
         cases,
         rank_sing: v("rankSing").to_vec(),
         rank_cut: v("rankCut")[0] as usize,
+        uncut: v("uncut").to_vec(),
+        scales: (0..5).map(|c| (v("scales")[c * 2], v("scales")[c * 2 + 1])).collect(),
         sweep: v("sweep").to_vec(),
         kept: v("kept").to_vec(),
         chain: v("chain").to_vec(),

@@ -13,6 +13,10 @@ introduction) or a change to one, `lib` a library or a change to one,
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `pin` a move of the X_eTaL-ML or X_eTaL-libraries pin.
 
+## 2026-12-09
+
+- 11:24 `demo` platos-key part 1, the review's open items (step platos-followup, inserted before topology-planning): the least-squares scale printed beside the ratio of spreads (with noise 2.5535 against 2.5582, smaller as the post reports, both above the true 2.5, so the smaller is the nearer); the flat donor's map run uncut beside the cut one (the same on the held-out facts, which lie in the plane; their W 2.5 apart, differing only off the plane), so the summary says the cut decides only what a key off the plane is sent to; the k sweep's sentence at the table's precision (0.6940), as are the README and `docs/experiments.md`, whose wording ("did not hold", "ratio of norms") now matches the page's. GM14 asked of X_eTaL-ML: the turning view's labels run together in a page's text. Baselines reblessed after review: cli-platos-key gains the two sections (additions only); browser-platos-key finds the two new sentences
+
 ## 2026-12-08
 
 - 19:29 `chore` saga platos-key archived; saga topology-and-subspaces created from docs/plan.md, its planning step first (the user's choices of 2026-12-08 in its prompt)

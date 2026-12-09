@@ -1,0 +1,9 @@
+number = 1
+slug = "platos-followup"
+status = "in-progress"
+description = "Step platos-followup (Saga 5's review, docs/review.md, items left open; the u..."
+role = "production"
+context_files = []
+created_at = "2026-12-09T11:10:37"
+task_type = "demo"
+commits = []

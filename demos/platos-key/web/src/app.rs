@@ -215,9 +215,15 @@ fn analysis(a: &Alignment) -> Html {
     let sentences = vec![
         format!("A rotation and a scale: Plato's Key misses by {}, the least-squares scale by {}, ridge by {}, no alignment by {}. Ridge's small miss is its penalty, lambda = 1, shrinking the map; no alignment fits nothing.", show(e(0, 0)), show(e(0, 1)), show(e(0, 2)), show(e(0, 3))),
         format!("With noise of spread 0.3: Plato's Key misses by {}, the least-squares scale by {}, ridge by {}. Written before the run, from the post: the least-squares scale carries less over. {}", show(e(1, 0)), show(e(1, 1)), show(e(1, 2)), if e(1, 1) < e(1, 0) { "Here it misses by less than Plato's Key, so that prediction is not observed on this constructed case; the gap is small, on one draw of the noise and six facts." } else { "Here it misses by more than Plato's Key, as predicted." }),
+        {
+            let (ratio, least) = a.scales[1];
+            let way = if least < ratio { "smaller than the ratio of spreads, as the post reports for real models" } else { "not smaller than the ratio of spreads, against what the post reports for real models" };
+            format!("The scales themselves, with noise (the recipient was made with a scale of 2.5): the ratio of spreads is {}, the least-squares scale {}, {}.{}", show(ratio), show(least), way, if least > 2.5 && ratio > 2.5 { " Both lie above 2.5 here, the noise adding spread to the recipient, so the smaller one is the nearer: an underestimate only against the ratio of spreads, not against the true scale." } else { "" })
+        },
         format!("A reflection: Plato's Key misses by {}; the SVD's U V' is a mirror here.", show(e(2, 0))),
         format!("A general linear map: Plato's Key misses by {}, ridge by {}. No turn and one scale can follow a stretch of 2.5, 1 and 0.3; ridge, with nine numbers to fit in place of four, can.", show(e(3, 0)), show(e(3, 2))),
         format!("A rank-deficient donor: the cross product's singular values are {}; the cut keeps {} of them, and the cut key misses by {}, its rotation {} from orthogonal: one direction dropped, the map orthogonal on the plane the donor spans (its factor of two columns semi-orthogonal).", a.rank_sing.iter().map(|s| show(*s)).collect::<Vec<_>>().join(", "), a.rank_cut, show(e(4, 0)), show(a.cases[4].defect)),
+        format!("The same donor's map uncut, the third pair of singular vectors kept though its value is numerically zero (so that pair is arbitrary): it misses by {}, the cut key by {}, its rotation {} from orthogonal. The held-out facts lie in the plane, where the two maps agree; their W lie {} apart, the scale times the one direction the donor never spans. The cut decides only what a key off the plane is sent to: nothing, for the cut map; an arbitrary direction, for the uncut one.", show(a.uncut[1]), show(a.uncut[0]), show(a.uncut[2]), show(a.uncut[3])),
     ];
     html! { <>
         { comparison(&MAPS, &rows, &sentences) }
@@ -255,7 +261,7 @@ fn sweep(a: &Alignment) -> Html {
                         <tr><th>{ "k" }</th><th>{ "error" }</th><th>{ "share of variance kept" }</th></tr>
                         { for (0..6).map(|k| html! { <tr><td>{ k + 1 }</td><td>{ show(a.sweep[k]) }</td><td>{ show(a.kept[k]) }</td></tr> }) }
                     </table>
-                    { p(&format!("{}, as the share of variance kept rose from {} to {} (the error is not expected to equal the share lost).", lesson::narrate::moved("From k = 1 to k = 6 the error", a.sweep[0], a.sweep[5]), show(a.kept[0]), show(a.kept[5]))) }
+                    { p(&format!("From k = 1 to k = 6 the error {} from {} to {}, as the share of variance kept rose from {} to {} (the error is not expected to equal the share lost).", if a.sweep[5] < a.sweep[0] { "fell" } else { "rose" }, show(a.sweep[0]), show(a.sweep[5]), show(a.kept[0]), show(a.kept[5]))) }
                 </figure>
             </div>
         </section>

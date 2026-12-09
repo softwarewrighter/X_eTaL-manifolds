@@ -421,10 +421,19 @@ two-dimensional closed form cannot (probe error 1.409); on the general
 linear map ridge recovers it and the rotation cannot, the constructed
 form of the case against H4's mechanism; on the flat donor the SVD cut
 to rank 2 maps the held-out facts exactly, its rotation semi-orthogonal
-(|R'R - I| = 1.0). One prediction did not hold: from the post, the
+(|R'R - I| = 1.0). The same map uncut (step platos-followup, after
+the review) misses by the same (3.0e-16 against 3.6e-16): the
+held-out facts lie in the plane, and the two maps differ only off it,
+their W 2.5 apart, the scale times the direction the donor never
+spans. One prediction was not observed: from the post, the
 least-squares scale was to carry less over with noise; here it misses
-by 0.0704 against the ratio of norms' 0.0715. In the top k of six principal directions the
-error falls from 0.694 to 0.0194; a chain A to B to C lands 0.001 from
+by 0.0704 against the ratio of spreads' 0.0715, a small gap on one
+draw of the noise and six facts. The scales themselves (step
+platos-followup): the least-squares scale is 2.5535 against the ratio
+of spreads' 2.5582, smaller, as the post reports, but both above the
+true 2.5 (noise adds spread to the recipient), so the smaller is the
+nearer. In the top k of six principal directions the
+error falls from 0.6940 to 0.0194; a chain A to B to C lands 0.001 from
 A to C fitted directly. Part 2 reads trained networks against these
 cases.
 

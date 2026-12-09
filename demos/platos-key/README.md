@@ -235,11 +235,17 @@ land within 0.07 of each other; on the general linear map ridge's error
 is 0.035 and the rotation's 0.52, the case the rotation cannot follow;
 on the flat donor (singular values 390.95, 143.68, 4.9e-15) the cut
 map is semi-orthogonal (|R'R - I| = 1.0) and exact on the held-out
-facts, which lie in its plane. One prediction did not hold: from the
-post, the least-squares scale was to carry less over with noise; here
-it misses by 0.0704 against the ratio of norms' 0.0715. In the plane the closed form matches the SVD on the
+facts, which lie in its plane; uncut, the map misses by as little
+(3.0e-16) and differs from the cut one only off the plane (their W 2.5
+apart, the scale times the direction the donor never spans). One
+prediction was not observed: from the post, the least-squares scale
+was to carry less over with noise; here it misses by 0.0704 against
+the ratio of spreads' 0.0715, a small gap on one draw of the noise.
+The scales themselves: the least-squares scale is 2.5535, the ratio of
+spreads 2.5582, smaller as the post reports, but both above the true
+2.5, so the smaller is the nearer. In the plane the closed form matches the SVD on the
 turned recipient and cannot follow the mirrored one (probe error
-1.409). In k of six directions the error falls from 0.694 (k = 1) to
+1.409). In k of six directions the error falls from 0.6940 (k = 1) to
 0.0194 (k = 6) as the kept share of spread rises from 0.68 to 1.0.
 Composed and applied in turn agree to 3.3e-15; the chain's error
 0.1118 against A to C's 0.1122, the two landing 0.001 apart.
@@ -339,8 +345,9 @@ just serve platos-key         # the page on port 3285
 
 On constructed keys the rotation from the SVD with the ratio of spreads
 recovers an exact turn and scale, finds a mirror image the closed-form
-rotation cannot, and still maps a donor that spans only a plane once
-the SVD is cut to its rank. On a stretch that is not a turn, ridge
+rotation cannot, and maps a donor that spans only a plane, the SVD
+cut to its rank or not: the cut decides only what a key off the plane
+is sent to. On a stretch that is not a turn, ridge
 recovers what the rotation misses. In fewer principal directions the
 map loses what those directions held; chained maps land with the map
 fitted directly. On two trained networks (part 2), the rotation

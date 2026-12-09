@@ -68,7 +68,7 @@ pub const EXTENSION: [&str; 3] = [
 ];
 
 pub const SUMMARY: [&str; 2] = [
-    "On constructed keys, the rotation from the SVD with the ratio of spreads recovers an exact turn and scale, finds a mirror image the closed-form rotation cannot, and, with the SVD cut to its numerical rank, maps a donor that spans only a plane. On a stretch that is not a turn, ridge, with many more numbers, recovers what the rotation misses. In fewer principal directions the map loses what those directions held, and maps chained through an intermediate model land with the map fitted directly.",
+    "On constructed keys, the rotation from the SVD with the ratio of spreads recovers an exact turn and scale, finds a mirror image the closed-form rotation cannot, and maps a donor that spans only a plane, with the SVD cut to its numerical rank or not: the cut decides only what a key off the plane is sent to. On a stretch that is not a turn, ridge, with many more numbers, recovers what the rotation misses. In fewer principal directions the map loses what those directions held, and maps chained through an intermediate model land with the map fitted directly.",
     "These are the cases part 2's trained networks are read against; there, with whole answers held out of the fit, no map carries a fact over.",
 ];
 

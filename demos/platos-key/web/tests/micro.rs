@@ -35,6 +35,10 @@ fn the_numbers_are_the_constructions() {
     assert!((0..5).all(|c| e(c, 3) > 0.5), "no alignment is far off");
     assert_eq!(a.rank_cut, 2);
     assert!((a.cases[4].defect - 1.0).abs() < 1e-9, "the cut map drops one direction");
+    // Uncut: the same on the held-out facts, orthogonal, the scale apart off the plane.
+    assert!(a.uncut[0] < 1e-9 && a.uncut[1] < 1e-9 && a.uncut[2] < 1e-9 && (a.uncut[3] - 2.5).abs() < 1e-9);
+    // The scales: both 2.5 exactly; with noise, the least-squares one the smaller.
+    assert!((a.scales[0].0 - 2.5).abs() < 1e-9 && (a.scales[0].1 - 2.5).abs() < 1e-9 && a.scales[1].1 < a.scales[1].0);
     assert!(a.chain[0] < 1e-9 && a.sweep[5] < a.sweep[0]);
     assert_eq!((a.cases[0].recipient.len(), a.cases[0].mapped.len(), a.cases[0].mapped[0].len()), (24, 4, 6));
 }

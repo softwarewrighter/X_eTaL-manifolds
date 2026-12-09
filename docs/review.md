@@ -234,14 +234,18 @@ above; every finding is fixed unless it says otherwise.
    any mark in bold on either page.
 2. fix: "that prediction did not hold" from a gap of 0.0704 against
    0.0715 on one draw of noise and six facts. Fixed: "not observed on
-   this constructed case", with the gap's limits said. Open: the
-   least-squares scale itself is not printed beside the ratio of
-   spreads (the post's claim is that it underestimates the scale).
+   this constructed case", with the gap's limits said. The
+   least-squares scale itself, left open here, is printed since step
+   platos-followup beside the ratio of spreads: 2.5535 against 2.5582
+   with noise, smaller as the post reports, both above the true 2.5.
 3. fix: ridge's small miss on exact cases unexplained. Fixed: its
    penalty, lambda = 1, shrinks the map; no alignment fits nothing.
 4. fix: the flat donor "works once the SVD is cut", though the uncut
    map was not run. Fixed: "with the SVD cut to its rank, maps a donor
-   that spans only a plane". Not measured: the uncut map.
+   that spans only a plane". The uncut map, left unmeasured
+   here, is run since step platos-followup: it misses the held-out
+   facts by as little, and differs from the cut one only off the plane
+   (their W 2.5 apart); the page and summary say so.
 5. fix: "semi-orthogonal" used of a square 3 by 3 matrix of rank 2,
    against its own glossary row. Fixed: orthogonal on the plane the
    donor spans, its factor of two columns semi-orthogonal; the
@@ -266,16 +270,17 @@ above; every finding is fixed unless it says otherwise.
 12. fix: "each missing by about the noise" not shown. Fixed: dropped.
 13. fix: one row of the chain table absolute among relative ones.
     Fixed: marked "(absolute)".
-14. to 25. minor: the precision of 0.694 against 0.6940 (left: the
-    sentence and the table come from the same number at two
-    precisions); "C half of B turned" (left); part 2 spoken of as to
+14. to 25. minor: the precision of 0.694 against 0.6940 (fixed in
+    step platos-followup: the sentence now uses the table's precision,
+    as do the README and `docs/experiments.md`); "C half of B turned" (left); part 2 spoken of as to
     come, fixed; "a self-swap" against "the recipient's own key",
     fixed; different widths not covered here, now said; an error above
     1 explained; PCA expanded at first use; Kit's role said (its
     seeded draws); GL and GM explained; the e-notation explained in
     the hint; the orthogonal group's row is the shared one (left); the
     3D figures' labels run their numbers together in extracted text
-    (left: the shared turning view's labels).
+    (left: the shared turning view's labels; asked of X_eTaL-ML as
+    GM14).
 
 ## Part 2: memory carried between two trained networks
 
