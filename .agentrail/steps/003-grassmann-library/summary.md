@@ -1,0 +1,1 @@
+Manifold's Grassmann/Stiefel words (project, off, tangent, step, retract, angles, distance, arrow, transport, descend; stiefel tangent/retract) with 34 tests incl. gradient vs central differences and Log/Exp inverse; Kit s_ubspace; glossary rows; gate --full ok.

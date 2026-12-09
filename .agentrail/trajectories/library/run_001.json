@@ -1,0 +1,11 @@
+{
+  "task_type": "library",
+  "state": {
+    "number": 3,
+    "step": "grassmann-library"
+  },
+  "action": "library words from the handbook and Edelman et al.; doc examples; reg baselines via test-libs bless; fixed cut-locus SVD factor completion",
+  "result": "success",
+  "reward": 1,
+  "timestamp": "2026-12-09T12:07:14"
+}
