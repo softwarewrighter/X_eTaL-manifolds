@@ -1,9 +1,10 @@
 number = 6
 slug = "topology-rings"
-status = "in-progress"
+status = "completed"
 description = "Step topology-rings (docs/topology-plan.md; H5 to H7 in docs/research-questio..."
 role = "production"
 context_files = []
 created_at = "2026-12-09T11:40:05"
+completed_at = "2026-12-10T14:31:28"
 task_type = "demo"
-commits = []
+commits = ["279607f959604224b2439aacbe54196dde435e79"]
