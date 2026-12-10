@@ -1,0 +1,21 @@
+[package]
+name = "topology-and-dimension-web"
+description = "Topology and dimension: can a flow unlink two rings? Two linked rings in three dimensions classified by a plane after a flow in three dimensions, the same flow in four, or a ReLU network, at one budget; accuracy on the whole rings and each map's smallest Jacobian determinant"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+site = { path = "../../../shared/site" }
+lesson = { path = "../../../work/xetal-ml/shared/lesson" }
+microscope = { path = "../../../work/xetal-ml/shared/microscope" }
+yew = { version = "0.21", features = ["csr"] }
+gloo-timers = "0.3"
+console_error_panic_hook = "0.1"
+
+# The X_eTaL interpreter optimized even in tests: the program measures
+# 40 trained models on 1000 points each.
+[profile.dev.package."*"]
+opt-level = 3
+
+[workspace]

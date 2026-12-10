@@ -1,0 +1,13 @@
+# The offline runs of topology-and-dimension, part 1: train/train.sh, from topology-and-dimension.xtl.
+xetal_ml = 39f9ebe667686cbdb63e54f3d31808c77c6aa41b
+xetal_libraries = 3465af308b0794fd54768912b43efe53935292fe
+model = a61cbcf3d7b4e82c0b55409691882a7651a7b83c  # topology-and-dimension.xtl up to the end of the model
+# seconds per job on the machine that made them (not a result: all eight ran at once)
+# l0-m1 2
+# l0-m2 97
+# l0-m3 100
+# l0-m4 10
+# l1-m1 2
+# l1-m2 97
+# l1-m3 100
+# l1-m4 10

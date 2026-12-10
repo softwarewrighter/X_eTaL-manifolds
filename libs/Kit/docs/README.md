@@ -53,6 +53,7 @@ A prefix of a longer draw is the shorter draw of the same seed.
 | -------- | ---- | ---- |
 | `kt:f_lat (seed, k, n, d, spread)` | `(Int, Int, Int, Int, a) -> (Float, Int)` | k Gaussian clusters of n points each in d dimensions: centers are standard normal numbers of the seed scaled by 4, each point its center plus spread times a standard normal vector; (X, y) with y the cluster, 1 to k, in order |
 | `kt:d_irections (seed, k, n, cone)` | `(Int, Int, Int, a) -> (Float, Int)` | k classes of n points in three dimensions that differ by direction, not length: a class direction on the unit sphere, each point that direction plus cone times a normal vector put back onto the sphere, scaled by a length drawn between 0.5 and 2; (X, y) |
+| `kt:r_ings (seed, n, linked, noise)` | `(Int, Int, Int, a) -> (Float, Int)` | two classes of n points in three dimensions, each a ring of radius 1: ring 1 round the origin in the plane z = 0, ring 2 in the plane y = 0 round (1, 0, 0) when linked is 1 (linked like two links of a chain) or round (3, 0, 0) when 0 (apart); points evenly spaced from a seeded turn, each moved by noise times a normal vector (none drawn at noise 0); (X, y) |
 | `kt:t_ree (depth, branching)` | `(Int, Int) -> Int` | the edges of a rooted tree, every inner node with `branching` children, every leaf `depth` from the root; node 1 the root, nodes numbered level by level; two rows, parent over child, as Graphs takes them |
 | `kt:t_reeDistances (depth, branching)` | `(Int, Int) -> Float` | the distance along the tree between every two nodes (edges on the one path), by Graphs' shortest paths; n by n, 2 depth at most |
 | `kt:t_reeClasses (depth, branching)` | `(Int, Int) -> Int` | each node's branch, the child of the root it descends from, 1 to branching; the root is given 1 |
@@ -84,7 +85,9 @@ normal numbers have the mean and spread they should; each set has the
 shape and labels it says and reproduces from its seed; within a flat
 cluster points are nearer than any two points of different clusters;
 the directional set's lengths vary and its angles do not within a
-class; the tree has 31 nodes and 30 edges at depth 4, every node but
+class; the rings without noise lie on their two circles, linked or
+apart, with noise each point near its ring and the same for the same
+seed; the tree has 31 nodes and 30 edges at depth 4, every node but
 the root one parent that comes before it, distances symmetric with
 the farthest pair 2 depth apart, classes by branch; the layout puts
 each node on the circle of its depth and each branch in its half of

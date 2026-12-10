@@ -1,0 +1,42 @@
+page: loaded
+frame: question
+frame: background
+frame: rationale
+frame: purpose
+frame: intuition
+frame: mathematics
+frame: experiment
+frame: run
+frame: analysis
+frame: extension
+frame: summary
+frame: next
+errors: none
+found: Both sets of rings measured: the 40 runs read from their records.
+found: The rings, map by map
+found: read wrongly by the plane at the end, in red
+found: The rings linked: over the five seeds
+found: The rings apart: over the five seeds
+found: Numbers trained (counted by the program): the plane alone 4, the flow in three dimensions 42, the flow in four 45, the ReLU network 41.
+found: by the flow in three dimensions
+found: html: class="numbers comparison"
+found: html: class="controls"
+symbol: v(z) = W2 tanh(W1 z + b1) + b2, explained as "a small network used as a"
+symbol: z -> z + 0.1 v(z), explained as "each point is carried along the arrows"
+symbol: s |W1| |W2|, explained as "The page measures an upper limit of that stretch"
+symbol: I + s W2 diag(1 - a^2) W1, explained as "are the hidden values at the point"
+symbol: a'z + c, explained as "Each is a map followed by the plane"
+symbol: sqrt(det(J'J)), explained as "its volume factor"
+cross-reference links: 45, dead: none
+controls: 5 groups of buttons, 14 glossary words
+control: the rings: the rings linked / the rings apart
+control: the model: the plane alone / the flow in three dimensions / the flow in four dimensions / the ReLU network
+control: the seed: seed 1 / seed 2 / seed 3 / seed 4 / seed 5
+control: the stage: the input / after step 1 / after step 2 / after step 3 / after step 4 / after step 5 / after step 6 / after step 7 / after step 8 / after step 9 / after step 10
+control: train again: Train again: the flow in three dimensions, seed 1
+keyboard: Tab reached 38 of 38 buttons and turning views
+keyboard: Enter on "the rings apart": pressed, the page changed
+keyboard: Enter on the first glossary word: opened
+keyboard: an arrow key on the turning view turned it
+touch: a tap on the second glossary word: opened
+walk: ok

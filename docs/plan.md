@@ -444,6 +444,20 @@ weight-shared (geometric-weight-updates, H7), topology-review.
   multiplies) and a grid of four rates for the repaired step and the
   QR retraction (the QR retraction still fewer steps, 24 to 33 against
   41 to 56). H5's verdict is topology-review's.
+- Done at step topology-rings (2026-12-10): topology-and-dimension part
+  1, live: two linked rings (Kit's new `r_ings`) read by a plane after
+  no map, a flow in three dimensions, the same flow in four, and a
+  ReLU network (41 to 45 numbers trained), Adam for 1000 epochs (first
+  300, raised before recording, said on the page), five seeds, the
+  rings apart as the easy case; 40 runs offline (`train/train.sh`),
+  measured by the program on held-out points and on the whole rings
+  (1000 points), with every map's Jacobian determinant at every point
+  (many at once, `u:d_ets`, ask GL14) and the flows' bound s |W1|
+  |W2|. The three-dimensional flow read 97.0 to 99.7 percent of the
+  whole linked rings (against H6's "near chance" as written), all of
+  them on no seed; the other two all of them on one seed each. The
+  rings after each map turn in three dimensions, the fourth
+  coordinate as the shade. H6's verdict is topology-review's.
 
 Order (the user, 2026-11-24): consider this saga before Sagas 2 and
 3. Decided at step lab-review (the user, 2026-12-01), from the first

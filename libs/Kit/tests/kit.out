@@ -43,3 +43,9 @@ ok: and the worst pair by four fifths
 ok: a random subspace has orthonormal columns
 ok: the same seed gives the same subspace
 ok: another seed another subspace
+ok: rings: 60 rows of 3, labels 1 then 2
+ok: rings: ring 1 in the plane z = 0 on the unit circle
+ok: rings linked: ring 2 passes within a step of ring 1's center
+ok: rings apart: the plane x = 2 separates them
+ok: rings with noise: each point near its clean place
+ok: rings: the same seed, the same points

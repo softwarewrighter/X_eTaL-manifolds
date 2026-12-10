@@ -213,3 +213,35 @@ l:t_reeLayout := { (depth, branching) ->
   angle := 6.283185307179586 * pos / on
   o_\ (2 c_at n) r_eshape (0.0 + level * c_os angle) c_at 0.0 + level * s_in angle
 }
+
+### Rings
+
+## `r_ings (seed, n, linked, noise)`: two classes of n points in three
+## dimensions, each a ring of radius 1: ring 1 round the origin in the
+## plane z = 0, ring 2 in the plane y = 0 round (1, 0, 0) when linked
+## is 1 (it passes through ring 1's center, and the two are linked like
+## two links of a chain: neither can be pulled off the other without
+## cutting one) or round (3, 0, 0) when linked is 0 (apart: a plane
+## x = 2 separates them). The points of each ring are evenly spaced
+## round it from a seeded turn, and each is moved by `noise` times a
+## standard normal vector of the seed (none drawn when noise is 0);
+## (X, y), ring 1's n rows first.
+## The structure is topological: linked rings cannot be separated by a
+## plane, nor by any smooth invertible map of space followed by one.
+## >> "kt:" u_se< "Kit"
+## >> (X, y) := kt:r_ings (3, 4, 1, 0.0)
+## >> y
+## 1 1 1 1 2 2 2 2
+## >> 0.000000000001 > 'm_ax r_/ a_bs 1.0 - s_qrt '+ r_/_2 (4 t_ake X) * 4 t_ake X
+## 1
+l:r_ings := { (seed, n, linked, noise) ->
+  turn := 6.283185307179586 * (f_loat r_ange n) - 1.0 - 2 s_elect l:u_niform (seed, 2)
+  a := turn / f_loat n
+  b := a + 3.141592653589793 / f_loat n
+  cx := 3.0 - 2.0 * f_loat linked
+  one := o_\ (3 c_at n) r_eshape (c_os a) c_at (s_in a) c_at n r_eshape 0.0
+  two := o_\ (3 c_at n) r_eshape (cx + c_os b) c_at (n r_eshape 0.0) c_at s_in b
+  noise = 0 ? (one c_at two, n h:e_ach 1 2)                     # no noise: no normals to draw
+  N := l:n_ormals (seed + 1, 2 * n, 3)
+  ((one c_at two) + (f_loat noise) * N, n h:e_ach 1 2)
+}

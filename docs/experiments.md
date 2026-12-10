@@ -23,6 +23,7 @@ to three seeds): nothing here says what happens in a large model.
 | H3: geometry learned with the model | Not tested in this saga. What the explorers suggest for it is in its section. | | |
 | H4: independently trained models' keys are related by a rotation and a scale | Against, as written, at toy scale (five seeds). A condition against, written before the run, is met: with three whole answers held out of the fit no map gives back a fact (0 of 25), so the map carries answers, not representations. With six facts held out (their answers in the fit) the rotation gives back 21 of 26 against the controls' 2.2 at most. The two networks' geometry agrees beyond random controls, but no more than the answers alone explain: each fact's nearest fact is its answer's partner in both, and each network's span lies nearer the span of the answers (0.26 to 0.75 for the donor) than the two networks lie to each other (0.80 to 1.23). Ridge gives back as much (22 of 26): no sign that the rotation is the right map rather than one that works. One-hot subjects with two facts per answer may be why; that is not tested. | ridge against the rotation (one fact apart over five seeds); every map with whole answers held out | `just run platos-key` (part 1) and `just run platos-key platos-transfer.xtl` (part 2; records `data/`, remade by `just train platos-key`) |
 | H5: a subspace is learned best as a point of the Grassmann manifold | No verdict yet: both parts run, the verdict is the saga review's. Part 1 (exact): at one rate the steps held to the manifold took fewer steps than the repaired flat step on every gap, and still did with each at its own rate on a grid of four (24 to 33 against 41 to 56 on the middle gap); the exponential map and the QR retraction within one step of each other; the unrepaired flat step lost its plane on every start; conjugate gradient fewest in steps, most in multiplies. Part 2 (noisy samples): Oja's rule settled as close as the Riemannian steps, within the spread over seeds (a condition against, as written); on the same samples the repaired flat step settled nearest on all 30 pairs, beyond the spread only at rate 0.05 on the wide gap. | part 2: the Riemannian steps against Oja's rule and the repaired flat step | `just run grassmann-pca`; `just run grassmann-pca grassmann-stream.xtl` (records `data/`, remade by `just train grassmann-pca`) |
+| H6: what a layer may do to a shape (bend, separate, add a dimension) decides what it can learn | No verdict yet: part 1 run, part 2 (the neighborhood graphs and their curvature) to come; the verdict is the saga review's. Part 1 (two linked rings, five seeds, one budget): the flow in three dimensions read 97.0 to 99.7 percent of the whole rings, far from the plane alone's two thirds (a condition for H6, "stays near chance", not met), but all of them on no seed (3 to 30 points of 1000 wrong), as an invertible map must; the four-dimensional flow and the ReLU network read all of them on one seed each, 95 to 99.7 percent on the others (the condition "on every seed" not met); one three-dimensional flow folded (a determinant below 0 at 3 percent of the points), and the flows' bound guarantees no step one-to-one everywhere. The rings apart: every model reads them all. | part 1: the added dimension and the ReLU network against the three-dimensional flow, on accuracy | `just run topology-and-dimension` (records `data/`, remade by `just train topology-and-dimension`) |
 
 Every command reproduces its numbers exactly: the programs are
 deterministic (fixed seeds, presets as data), the reg-rs baselines
@@ -658,3 +659,65 @@ Against what was written before the run (H5, part 2):
 - Oja's columns drift from orthonormal by up to 0.056 at rate 0.01
   and 0.46 at 0.05, with no effect on its plane's distance beyond the
   QR retraction's at this budget.
+
+## H6: what a layer may do to a shape (bend, separate, add a dimension) decides what it can learn
+
+### Part 1: linked rings
+
+`demos/topology-and-dimension` (step topology-rings; baseline
+`demos/topology-and-dimension/reg/cli-topology-and-dimension.out`).
+Two rings of radius 1 in three dimensions (Kit's `r_ings`): ring 1
+round the origin in the plane z = 0, ring 2 in the plane y = 0 round
+(1, 0, 0), linked; and the same with ring 2 round (3, 0, 0), apart.
+100 points per ring with noise 0.1, a quarter held out by a seeded
+order; the whole rings, 500 evenly spaced points per ring with no
+noise. Four models, each a map followed by a plane (a logistic
+classifier) trained together on the cross-entropy: the plane alone
+(4 numbers, the control); a flow in three dimensions, 10 Euler steps
+of size 0.1 of v(z) = W2 tanh(W1 z + b1) + b2 with 5 hidden units
+(42); the same flow in four dimensions, the points lifted with a
+fourth coordinate 0, 4 hidden units (45); a ReLU network of two
+layers of four units (41). Adam at the rate 0.05 for 1000 epochs, full
+batch, seeds 1 to 5; the 40 runs offline (`train/train.sh`), read back
+and measured by the program. The budget was first 300 epochs; at 300
+the four-dimensional flow's and the ReLU network's losses had not
+settled (up to 0.13), and it was raised to 1000 for every model before
+the runs recorded here: chosen after a look at the runs.
+
+The linked rings, over the five seeds:
+
+| model | held-out accuracy, mean (range) | whole rings' accuracy, mean (range) | whole rings' points wrong, of 1000 | seeds with none wrong | smallest Jacobian determinant | largest bound s \|W1\| \|W2\| |
+| ----- | ------------------------------- | ----------------------------------- | ---------------------------------- | --------------------- | ----------------------------- | ------------------------------ |
+| the plane alone | 0.644 (0.56 to 0.72) | 0.667 (0.666 to 0.667) | 333 to 334 | 0 | (no map) | (no flow) |
+| flow, three dimensions | 0.944 (0.88 to 0.98) | 0.986 (0.970 to 0.997) | 3 to 30 | 0 | -0.056 (at or below 0 at 3 percent of the points, seed 1) | 6.83 |
+| flow, four dimensions | 0.972 (0.90 to 1.0) | 0.983 (0.965 to 1.0) | 0 to 35 | 1 | 0.142 | 6.98 |
+| ReLU network | 0.956 (0.90 to 1.0) | 0.968 (0.950 to 1.0) | 0 to 50 | 1 | 0 (at 93 to 100 percent of the points) | (no flow) |
+
+The rings apart: every model reads every held-out point and every
+point of the whole rings on every seed; the flows' bounds there are
+about 1.7, their determinants above 0.92.
+
+Against what was written before the run (H6, part 1):
+
+- Against, as written: the three-dimensional flow does not stay near
+  chance or near the plane alone; it reads 97.0 to 99.7 percent of the
+  whole linked rings and 88 to 98 percent of the held-out points. On
+  four seeds its determinants are above 0 at every point of the whole
+  rings and every step, so it is invertible at the points measured
+  (not shown to be one-to-one everywhere: its bound, 5 to 7, is above
+  1).
+- For the topological argument, read narrowly: the three-dimensional
+  flow reads the whole rings without error on none of the five seeds;
+  on seed 1 its errors fall where the rings pass through each other
+  (seen in the picture, not counted). The argument forbids reading all of the
+  whole rings, not reading nearly all.
+- Against, as written: the four-dimensional flow and the ReLU network
+  do not separate the linked rings on every seed: each reads all of
+  the whole rings on one seed of five, and on the others errs on up to
+  35 and 50 points of 1000, more than the three-dimensional flow's
+  most. Their training losses are not all small (the ReLU network's up
+  to 0.12): at this budget, training rather than topology limits them.
+- Leaves it open: one three-dimensional flow (seed 1) folded, a step's
+  determinant below 0 at 3 percent of the points, and still erred on
+  13 points.
+

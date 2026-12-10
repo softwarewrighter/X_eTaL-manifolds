@@ -1,0 +1,10 @@
+# Text the page shows only after X_eTaL has run (scripts/browser-check.sh).
+Both sets of rings measured: the 40 runs read from their records.
+The rings, map by map
+read wrongly by the plane at the end, in red
+The rings linked: over the five seeds
+The rings apart: over the five seeds
+Numbers trained (counted by the program): the plane alone 4, the flow in three dimensions 42, the flow in four 45, the ReLU network 41.
+by the flow in three dimensions
+html: class="numbers comparison"
+html: class="controls"

@@ -1,0 +1,8 @@
+# Each symbol the page shows, and the words on the page that explain it
+# (scripts/browser-check.py checks both are there).
+v(z) = W2 tanh(W1 z + b1) + b2 :: a small network used as a
+z -> z + 0.1 v(z) :: each point is carried along the arrows
+s |W1| |W2| :: The page measures an upper limit of that stretch
+I + s W2 diag(1 - a^2) W1 :: are the hidden values at the point
+a'z + c :: Each is a map followed by the plane
+sqrt(det(J'J)) :: its volume factor

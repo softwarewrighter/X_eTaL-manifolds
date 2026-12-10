@@ -84,3 +84,16 @@ dist := T mf:d_istortion u:c_hords L
 "a random subspace has orthonormal columns" ch:t_est 0.0 ch:n_ear mf:g_rassmannOff kt:s_ubspace (7, 5, 2)
 "the same seed gives the same subspace" ch:t_est 0.0 ch:n_ear (kt:s_ubspace (7, 5, 2)) mf:g_rassmannDistance kt:s_ubspace (7, 5, 2)
 "another seed another subspace" ch:t_est 1 ch:i_s 0.1 < (kt:s_ubspace (7, 5, 2)) mf:g_rassmannDistance kt:s_ubspace (8, 5, 2)
+
+# Two rings, linked and apart: on their circles without noise, near
+# them with it, the same for the same seed.
+(Rl, yl) := kt:r_ings (4, 30, 1, 0.0)
+(Ra, ya) := kt:r_ings (4, 30, 0, 0.0)
+(Rn, yn) := kt:r_ings (4, 30, 1, 0.05)
+"rings: 60 rows of 3, labels 1 then 2" ch:t_est 60 3 30 30 ch:i_s (s_hape Rl) c_at ('+ r_/ yl = 1) c_at '+ r_/ yl = 2
+"rings: ring 1 in the plane z = 0 on the unit circle" ch:t_est 1 ch:i_s 0.000000000001 > 'm_ax r_/ (a_bs 3 s_elect_2 30 t_ake Rl) c_at a_bs 1.0 - s_qrt '+ r_/_2 (30 t_ake Rl) * 30 t_ake Rl
+"rings linked: ring 2 passes within a step of ring 1's center" ch:t_est 1 ch:i_s 0.11 > 'm_in r_/ s_qrt '+ r_/_2 (30 d_rop Rl) * 30 d_rop Rl
+"rings apart: the plane x = 2 separates them" ch:t_est 1 1 ch:i_s (('m_ax r_/ 1 s_elect_2 30 t_ake Ra) < 2.0) c_at ('m_in r_/ 1 s_elect_2 30 d_rop Ra) > 2.0
+"rings with noise: each point near its clean place" ch:t_est 1 ch:i_s 0.3 > 'm_ax r_/ a_bs r_avel Rn - Rl
+(Rn2, _) := kt:r_ings (4, 30, 1, 0.05)
+"rings: the same seed, the same points" ch:t_est 0.0 ch:n_ear 'm_ax r_/ a_bs r_avel Rn2 - Rn

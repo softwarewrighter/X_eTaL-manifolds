@@ -1,0 +1,331 @@
+#!/usr/bin/env xetal
+## Topology and dimension, part 1: can a flow unlink two rings? Two
+## classes, each a ring of points in three dimensions, the rings
+## linked like two links of a chain (and, as the easy case, apart).
+## Four classifiers, each a map of the points followed by the same
+## read-out, a plane (logistic regression on where the map put them):
+## the plane alone (the control: what a plane can do on the input); a
+## flow in three dimensions (ten small Euler steps along a learned
+## field, a neural ODE unrolled); the same flow in four dimensions (the
+## points lifted with a fourth coordinate 0 first, Augmented Neural
+## ODEs); a plain network of two ReLU layers of four units. The same
+## data, split, epochs and optimizer for each, and 41 to 45 numbers
+## trained for the three maps; five seeds.
+"kt:" u_se< "Kit"
+"mx:" u_se< "Matrix"
+"op:" u_se< "Optim"
+"ch:" u_se< "Check"
+
+# -- the settings
+## Points per ring (a quarter held out), the rings' noise, the whole
+## rings' points (evenly spaced, no noise: what the theorem is about);
+## the flows' steps and step size (time 1 in all) and hidden units (5
+## in three dimensions, 4 in four, so the budgets match); the starting
+## weights' scale; Adam's rate and the epochs; the seeds.
+per := 100
+noise := 0.1
+whole := 500
+K := 10
+s := 0.1
+h3 := 5
+h4 := 4
+scale := 0.5
+rate := 0.05
+epochs := 1000
+seeds := 1 2 3 4 5
+
+# -- the data
+## kt:r_ings (Kit): two rings of radius 1, ring 1 round the origin in
+## the plane z = 0, ring 2 in the plane y = 0 round (1, 0, 0) when
+## linked (it passes through ring 1's center) or round (3, 0, 0) when
+## apart; labels 1 and 2. Labels as targets: ring 1 is 0, ring 2 is 1.
+## A quarter held out by a seeded order (X_eTaL-ML's split, GM5,
+## written out).
+u:s_plit := { (seed, n) -> order := g_rade kt:u_niform (seed, n); q := n d_iv 4; (q d_rop order, q t_ake order) }
+u:d_ata := { (linked, seed) ->
+  (X, y) := kt:r_ings (seed, per, linked, noise)
+  (tr, ho) := u:s_plit (seed + 100, 2 * per)
+  (W, yw) := kt:r_ings (seed, whole, linked, 0.0)
+  (tr s_elect X, f_loat (tr s_elect y) - 1, ho s_elect X, f_loat (ho s_elect y) - 1, W, f_loat yw - 1)
+}
+
+# -- the read-out, a plane
+## logit = E a + c for the rows of E; the loss the mean binary
+## cross-entropy, log(1 + e^z) - t z (written so a large z does not
+## overflow); its gradient at the logits (p - t) / m with p the
+## sigmoid; the class read as the side of the plane, z > 0.
+u:s_oftplus := { z -> (0.0 m_ax z) + l_og 1.0 + e_xp 0.0 - a_bs z }
+u:s_igmoid := { z -> 1.0 / 1.0 + e_xp 0.0 - z }
+u:l_ogits := { (v, E) -> d := f_irst 1 d_rop s_hape E; (r_avel E mx:m_ul (d c_at 1) r_eshape d t_ake v) + f_irst (0 - 1) t_ake v }
+u:l_oss := { (z, t) -> ('+ r_/ (u:s_oftplus z) - t * z) / f_loat t_ally z }
+u:a_ccuracy := { (z, t) -> ('+ r_/ f_loat (z > 0.0) = t > 0.5) / f_loat t_ally z }
+## Back through the read-out: given the end E and the gradient at the
+## logits gz, the gradient at (a, c) and at E.
+u:r_eadoutBack := { (v, E, gz) -> d := f_irst 1 d_rop s_hape E; (((r_avel (1 c_at t_ally gz) r_eshape gz) mx:m_ul E) c_at ('+ r_/ gz), gz '* t_able d t_ake v) }
+
+# -- the flows, in three dimensions and in four
+## The field v(z) = W2 tanh(W1 z + b1) + b2 in d dimensions with hd
+## hidden units: W1 hd by d, b1 hd, W2 d by hd, b2 d, then the
+## read-out's d + 1; one vector w (a network as a field and its
+## gradient through the steps are X_eTaL-ML's by GM6, written out as
+## dynamics-explorer's are). The points are lifted to d dimensions
+## first (a fourth coordinate 0 for d = 4), then carried K Euler steps
+## z -> z + s v(z), then read by the plane.
+u:s_ize := { (d, hd) -> (2 * hd * d) + hd + d + d + 1 }
+u:u_npack := { (d, hd) w ->
+  W1 := (hd c_at d) r_eshape (hd * d) t_ake w
+  b1 := hd t_ake (hd * d) d_rop w
+  W2 := (d c_at hd) r_eshape (hd * d) t_ake (hd + hd * d) d_rop w
+  b2 := d t_ake (hd + 2 * hd * d) d_rop w
+  (W1, b1, W2, b2, (0 - d + 1) t_ake w)
+}
+u:r_owsOf := { (n, b) -> (n r_eshape 1.0) '* t_able b }
+u:l_ift := { d X -> m := f_irst s_hape X; d = 3 ? X; o_\ (4 c_at m) r_eshape (r_avel o_\ X) c_at m r_eshape 0.0 }
+u:f_ield := { (d, hd) (w, Z) -> (W1, b1, W2, b2, _) := (d, hd) u:u_npack w; m := f_irst s_hape Z; A := t_anh (Z mx:m_ul o_\ W1) + u:r_owsOf (m, b1); ((A mx:m_ul o_\ W2) + u:r_owsOf (m, b2), A) }
+## The states one after another ((K + 1) blocks of rows, the lifted
+## points first), the hidden values at each step, and the logits.
+u:f_low := { (d, hd) (w, X) ->
+  Z0 := d u:l_ift X
+  (_, S, As) := K '{ (Z, S, As) -> (V, A) := (d, hd) u:f_ield (w, Z); Y := Z + s * V; (Y, S c_at Y, As c_at A) } p_ower (Z0, Z0, (0 c_at hd) r_eshape 0.0)
+  (_, _, _, _, v) := (d, hd) u:u_npack w
+  (S, As, u:l_ogits (v, (0 - f_irst s_hape X) t_ake S))
+}
+## The gradient through the steps, last step first: at the read-out,
+## then back through each step z + s v(z) (the field's gradient at its
+## weights and at its point, dynamics-explorer's, in d dimensions).
+u:f_ieldBack := { (d, hd) (w, Z, A, GV) -> (W1, b1, W2, b2, _) := (d, hd) u:u_npack w; GZ := (GV mx:m_ul W2) * 1.0 - A * A; ((r_avel (o_\ GZ) mx:m_ul Z) c_at ('+ r_/ GZ) c_at (r_avel (o_\ GV) mx:m_ul A) c_at '+ r_/ GV, GZ mx:m_ul W1) }
+u:f_lowBack := { (d, hd) (w, X, t) ->
+  (S, As, z) := (d, hd) u:f_low (w, X)
+  m := f_irst s_hape X
+  (_, _, _, _, v) := (d, hd) u:u_npack w
+  gz := ((u:s_igmoid z) - t) / f_loat m
+  (gv, G0) := u:r_eadoutBack (v, (0 - m) t_ake S, gz)
+  (_, _, dw) := K '{ (j, G, dw) ->
+    Zj := m t_ake ((j - 1) * m) d_rop S
+    Aj := m t_ake ((j - 1) * m) d_rop As
+    (gw, gZ) := (d, hd) u:f_ieldBack (w, Zj, Aj, s * G)
+    (j - 1, G + gZ, dw + gw)
+  } p_ower (K, G0, ((u:s_ize (d, hd)) - d + 1) r_eshape 0.0)
+  (u:l_oss (z, t), dw c_at gv)
+}
+
+# -- the plain network, two ReLU layers of four units
+## H1 = relu(X W1' + b1), W1 4 by 3; H2 = relu(H1 W2' + b2), W2 4 by
+## 4; then the plane on H2: 16 + 20 + 5 = 41 numbers. A layer may fold:
+## every point where a unit is off (its sum below 0) is sent onto a
+## face, so the map loses a direction there and cannot be undone.
+u:r_eluSize := 41
+u:r_eluUnpack := { w -> (4 3 r_eshape 12 t_ake w, 4 t_ake 12 d_rop w, 4 4 r_eshape 16 t_ake 16 d_rop w, 4 t_ake 32 d_rop w, (0 - 5) t_ake w) }
+u:r_elu := { w X -> (W1, b1, W2, b2, v) := u:r_eluUnpack w; m := f_irst s_hape X; Z1 := (X mx:m_ul o_\ W1) + u:r_owsOf (m, b1); H1 := 0.0 m_ax Z1; Z2 := (H1 mx:m_ul o_\ W2) + u:r_owsOf (m, b2); H2 := 0.0 m_ax Z2; (Z1, H1, Z2, H2, u:l_ogits (v, H2)) }
+u:r_eluBack := { w (X, t) ->
+  (W1, b1, W2, b2, v) := u:r_eluUnpack w
+  (Z1, H1, Z2, H2, z) := w u:r_elu X
+  gz := ((u:s_igmoid z) - t) / f_loat t_ally z
+  (gv, G2) := u:r_eadoutBack (v, H2, gz)
+  D2 := G2 * f_loat Z2 > 0.0
+  D1 := (D2 mx:m_ul W2) * f_loat Z1 > 0.0
+  (u:l_oss (z, t), (r_avel (o_\ D1) mx:m_ul X) c_at ('+ r_/ D1) c_at (r_avel (o_\ D2) mx:m_ul H1) c_at ('+ r_/ D2) c_at gv)
+}
+
+# -- the plane alone, the control
+u:p_lane := { w X -> u:l_ogits (w, X) }
+u:p_laneBack := { w (X, t) -> z := w u:p_lane X; (gv, _) := u:r_eadoutBack (w, X, ((u:s_igmoid z) - t) / f_loat t_ally z); (u:l_oss (z, t), gv) }
+
+# -- one model, by number
+## 1 the plane, 2 the flow in three dimensions, 3 the flow in four, 4
+## the ReLU network: its size, its logits and its loss and gradient.
+u:s_izeOf := { k -> k = 1 ? 4; k = 2 ? u:s_ize (3, h3); k = 3 ? u:s_ize (4, h4); u:r_eluSize }
+u:z_flow := { (d, hd) (w, X) -> (_, _, z) := (d, hd) u:f_low (w, X); z }
+u:z_relu := { w X -> (_, _, _, _, z) := w u:r_elu X; z }
+u:l_ogitsOf := { k (w, X) -> k = 1 ? w u:p_lane X; k = 2 ? (3, h3) u:z_flow (w, X); k = 3 ? (4, h4) u:z_flow (w, X); w u:z_relu X }
+u:b_ackOf := { k (w, X, t) -> k = 1 ? w u:p_laneBack (X, t); k = 2 ? (3, h3) u:f_lowBack (w, X, t); k = 3 ? (4, h4) u:f_lowBack (w, X, t); w u:r_eluBack (X, t) }
+
+# -- training
+## Adam (Optim's a_dam) at the rate for the epochs, full batch, from
+## the seed's start: scale times seeded normals (the same seed gives
+## the same start whatever the data). The loss before each epoch and
+## after the last, and the weights at the end.
+u:s_tart := { (k, seed) -> scale * kt:n_ormal (seed + 1000 * k, u:s_izeOf k) }
+u:t_rain := { (k, seed, ep) (X, t) ->
+  w0 := u:s_tart (k, seed)
+  z0 := w0 * 0.0
+  (w, _, _, L, _) := ep '{ (w, m, v, L, i) -> (l, g) := k u:b_ackOf (w, X, t); (w2, m2, v2) := (rate, i) op:a_dam (w, m, v, g); (w2, m2, v2, L c_at l, i + 1) } p_ower (w0, z0, z0, 0 r_eshape 0.0, 1)
+  (l, _) := k u:b_ackOf (w, X, t)
+  (w, L c_at l)
+}
+
+## `u:r_ecord (linked, k)`: model k's five runs on the linked (1) or
+## apart (0) rings, seed by seed, each its weights at the end, then
+## its loss before each epoch and after the last: one row per seed.
+## The forty runs take about four minutes on the command line, too long
+## for a page; train/train.sh runs them offline and the page reads
+## them back below.
+u:r_ecord := { (linked, k) ->
+  (_, R) := (t_ally seeds) '{ (i, R) -> seed := i s_elect seeds; (Xtr, ttr, _, _, _, _) := u:d_ata (linked, seed); (w, L) := (k, seed, epochs) u:t_rain (Xtr, ttr); (i + 1, R c_at w c_at L) } p_ower (1, 0 r_eshape 0.0)
+  ((t_ally seeds) c_at (t_ally R) d_iv t_ally seeds) r_eshape R
+}
+# -- end of the model
+
+# -- how far each map is from losing a direction
+## The determinant of many small matrices at once, one per row of E
+## (its n by n entries in order), by expanding along the first row (a
+## general word, asked of X_eTaL-libraries' Matrix as GL14 and written
+## out here; Matrix's d_et takes one matrix, and two thousand calls of
+## it take seconds).
+u:m_inor := { (n, j) -> r := 1 d_rop r_ange n; c := (w_here (r_ange n) != j) s_elect r_ange n; r_avel ((r - 1) * n) '+ t_able c }
+u:d_ets := { (n, E) ->
+  n = 1 ? r_avel E
+  (_, acc) := n '{ (j, acc) -> (j + 1, acc + ((0.0 - 1.0) ^ f_loat j - 1) * (j s_elect_2 E) * u:d_ets (n - 1, (u:m_inor (n, j)) s_elect_2 E)) } p_ower (1, (f_irst s_hape E) r_eshape 0.0)
+  acc
+}
+## The rows k of P and Q multiplied out, P_ki Q_kj, one row per k:
+## the pieces a Jacobian is a weighted sum of.
+u:o_uters := { (P, Q) -> (_, M) := (f_irst s_hape P) '{ (k, M) -> (k + 1, M c_at r_avel (k s_elect P) '* t_able k s_elect Q) } p_ower (1, 0 r_eshape 0.0); ((f_irst s_hape P) c_at (t_ally M) d_iv f_irst s_hape P) r_eshape M }
+## A flow's step z -> z + s v(z) has the Jacobian I + s W2 diag(1 -
+## a^2) W1 at each point (a its hidden values): its determinant at
+## every point and step, as K rows of m. Above 0 everywhere, no step
+## folds space at the points; the bound s |W1| |W2| (sizes as root sums
+## of squares, which are at least the largest stretch) below 1 makes
+## every step one-to-one everywhere, not only at the points.
+u:f_lowDets := { (d, hd) (w, X) ->
+  (W1, _, W2, _, _) := (d, hd) u:u_npack w
+  (_, As, _) := (d, hd) u:f_low (w, X)
+  m := f_irst s_hape X
+  M := u:o_uters (o_\ W2, W1)
+  I := u:r_owsOf (m, r_avel f_loat (d c_at d) r_eshape 1 c_at d r_eshape 0)
+  (_, acc) := K '{ (j, acc) -> Aj := m t_ake ((j - 1) * m) d_rop As; (j + 1, acc c_at u:d_ets (d, I + s * (1.0 - Aj * Aj) mx:m_ul M)) } p_ower (1, 0 r_eshape 0.0)
+  (K c_at m) r_eshape acc
+}
+u:f_lowBound := { (d, hd) w -> (W1, _, W2, _, _) := (d, hd) u:u_npack w; s * (s_qrt '+ r_/ r_avel W1 * W1) * s_qrt '+ r_/ r_avel W2 * W2 }
+## A ReLU layer's Jacobian is diag(on) W at each point (on 1 where the
+## unit's sum is above 0): the four by four layer's determinant is
+## det W times the product of on, 0 wherever a unit is off; the first
+## layer, three to four, has no determinant, and its volume factor
+## sqrt det (W1' diag(on) W1) (how it scales a small volume of the
+## input; the absolute determinant for a square map) stands in, 0
+## where two units are off.
+u:r_eluDets := { w X ->
+  (W1, _, W2, _, _) := u:r_eluUnpack w
+  (Z1, _, Z2, _, _) := w u:r_elu X
+  v1 := s_qrt 0.0 m_ax u:d_ets (3, (f_loat Z1 > 0.0) mx:m_ul u:o_uters (W1, W1))
+  v2 := (f_irst u:d_ets (4, (1 c_at 16) r_eshape r_avel W2)) * '* r_/_2 f_loat Z2 > 0.0
+  (2 c_at t_ally v1) r_eshape v1 c_at v2
+}
+
+
+# -- the records read back
+## data/rings-lL-mK.txt, as train/train.sh wrote them: `u:r_ead (l, k)`
+## model k's five runs on the rings linked (l = 1) or apart (0), one
+## row per seed; `u:w_eights (l, k, i)` the weights of seed i (of
+## seeds), `u:l_osses (l, k, i)` its losses.
+u:n_ame := { i -> i = 0 ? "0"; i = 1 ? "1"; i = 2 ? "2"; i = 3 ? "3"; "4" }
+u:r_ead := { (l, k) -> R := n_umbers []N_GET "data/rings-l" c_at (u:n_ame l) c_at "-m" c_at (u:n_ame k) c_at ".txt"; ((t_ally seeds) c_at (t_ally R) d_iv t_ally seeds) r_eshape R }
+u:w_eights := { (l, k, i) -> (u:s_izeOf k) t_ake i s_elect u:r_ead (l, k) }
+u:l_osses := { (l, k, i) -> (u:s_izeOf k) d_rop i s_elect u:r_ead (l, k) }
+
+# -- what each trained map does
+## `u:m_easure (l, k, i)`, eight numbers: the loss at the end; the
+## accuracy on the training points, the held-out points and the whole
+## rings (500 points of each, evenly spaced, no noise); the whole
+## rings' points read wrongly (of 1000); the smallest Jacobian
+## determinant of any of the model's maps at any point of the whole
+## rings (for the ReLU network, the volume factor; the plane alone has
+## no map, its 1 the identity's); the share of those points where some
+## map's determinant is 0 or below; and for a flow the bound s |W1|
+## |W2|, below 1 when every step is one-to-one everywhere (-1 when
+## there is no flow).
+u:d_etsOf := { k (w, W) -> k = 1 ? (1 c_at f_irst s_hape W) r_eshape 1.0; k = 2 ? (3, h3) u:f_lowDets (w, W); k = 3 ? (4, h4) u:f_lowDets (w, W); w u:r_eluDets W }
+u:b_oundOf := { k w -> k = 2 ? (3, h3) u:f_lowBound w; k = 3 ? (4, h4) u:f_lowBound w; 0.0 - 1.0 }
+u:m_easure := { (l, k, i) (Xtr, ttr, Xho, tho, W, tw) ->
+  w := u:w_eights (l, k, i)
+  zW := k u:l_ogitsOf (w, W)
+  D := 'm_in r_/ k u:d_etsOf (w, W)
+  (f_irst (0 - 1) t_ake u:l_osses (l, k, i)) c_at (u:a_ccuracy (k u:l_ogitsOf (w, Xtr), ttr)) c_at (u:a_ccuracy (k u:l_ogitsOf (w, Xho), tho)) c_at (u:a_ccuracy (zW, tw)) c_at (f_loat '+ r_/ (zW > 0.0) != tw > 0.5) c_at ('m_in r_/ D) c_at (('+ r_/ f_loat D <= 0.0) / f_loat t_ally D) c_at k u:b_oundOf w
+}
+## `u:m_easures (l, i)`: the four models' eight numbers on the rings l
+## and seed i (of seeds), the data made once: 4 rows of 8.
+u:m_easures := { (l, i) -> data := u:d_ata (l, i s_elect seeds); 4 8 r_eshape ((l, 1, i) u:m_easure data) c_at ((l, 2, i) u:m_easure data) c_at ((l, 3, i) u:m_easure data) c_at (l, 4, i) u:m_easure data }
+## `u:b_lock l`: every run on the rings l, measured, as 20 rows of 8
+## (seed by seed, the four models in order within each seed), and the
+## four models summed up over the five seeds, 13 numbers each: the
+## held-out accuracy's mean, smallest and largest; the whole rings'
+## accuracy's mean, smallest and largest; the fewest and the most whole
+## rings' points read wrongly; the smallest determinant; the largest
+## share of points with a determinant at or below 0; the largest bound;
+## the mean loss at the end; the seeds (of 5) with no whole rings'
+## point read wrongly.
+u:s_pan := { v -> (('+ r_/ v) / f_loat t_ally v) c_at ('m_in r_/ v) c_at 'm_ax r_/ v }
+u:s_ummary := { R -> (u:s_pan 3 s_elect_2 R) c_at (u:s_pan 4 s_elect_2 R) c_at ('m_in r_/ 5 s_elect_2 R) c_at ('m_ax r_/ 5 s_elect_2 R) c_at ('m_in r_/ 6 s_elect_2 R) c_at ('m_ax r_/ 7 s_elect_2 R) c_at ('m_ax r_/ 8 s_elect_2 R) c_at (f_irst u:s_pan 1 s_elect_2 R) c_at f_loat '+ r_/ 0.0 = 5 s_elect_2 R }
+u:b_lock := { l ->
+  (_, M) := (t_ally seeds) '{ (i, M) -> (i + 1, M c_at r_avel u:m_easures (l, i)) } p_ower (1, 0 r_eshape 0.0)
+  R := ((4 * t_ally seeds) c_at 8) r_eshape M
+  (_, S) := 4 '{ (k, S) -> (k + 1, S c_at u:s_ummary (k + 4 * (r_ange t_ally seeds) - 1) s_elect R) } p_ower (1, 0 r_eshape 0.0)
+  (R, 4 13 r_eshape S)
+}
+
+# -- the rings, map by map, for the pictures
+## `u:s_tates (l, k, i)`: every fifth point of the whole rings (100 of
+## each ring, 200 rows) after each of model k's maps, four coordinates
+## each (a fourth coordinate 0 where the model has none): the plane
+## alone 1 block (the input), a flow K + 1 (the input and each step),
+## the ReLU network 3 (the input and each layer); then for each point 1
+## if the plane reads it wrongly. A turned picture draws the first
+## three coordinates, and colors the fourth.
+u:l_iftFlow := { (d, hd) (w, X) -> (S, _, _) := (d, hd) u:f_low (w, X); 4 u:l_ift S }
+u:l_iftRelu := { w X -> (_, H1, _, H2, _) := w u:r_elu X; (4 u:l_ift X) c_at H1 c_at H2 }
+u:s_tack := { k (w, X) -> k = 1 ? 4 u:l_ift X; k = 2 ? (3, h3) u:l_iftFlow (w, X); k = 3 ? (4, h4) u:l_iftFlow (w, X); w u:l_iftRelu X }
+u:s_tates := { (l, k, i) ->
+  w := u:w_eights (l, k, i)
+  (W, yw) := kt:r_ings (i s_elect seeds, whole, l, 0.0)
+  pick := 1 + 5 * (r_ange (2 * whole) d_iv 5) - 1
+  P := pick s_elect W
+  z := k u:l_ogitsOf (w, P)
+  (k u:s_tack (w, P), f_loat (z > 0.0) != (pick s_elect yw) = 2)
+}
+
+# -- the page's first epochs
+## The page trains a run again for its first few epochs, from the same
+## start, and sets the losses beside the record's first ones.
+u:a_gain := { (l, k, i, ep) -> (Xtr, ttr, _, _, _, _) := u:d_ata (l, i s_elect seeds); (_, L) := (k, i s_elect seeds, ep) u:t_rain (Xtr, ttr); L }
+# -- end of the core
+
+### The settings: points per ring, noise, whole rings' points, steps, step size, hidden units (3D, 4D), scale, rate, epochs
+(f_loat per) c_at noise c_at (f_loat whole) c_at (f_loat K) c_at s c_at (f_loat h3) c_at (f_loat h4) c_at scale c_at rate c_at f_loat epochs
+### Numbers trained: the plane alone, the flow in 3D, the flow in 4D, the ReLU network
+'{ k -> u:s_izeOf k } e_ach 1 2 3 4
+
+### Kit's rings
+(Xn, yn) := kt:r_ings (2, 50, 1, 0.0)
+"with no noise, ring 1's points are on the unit circle round the origin" ch:t_est 1 ch:i_s 0.000000000001 > 'm_ax r_/ a_bs 1.0 - s_qrt '+ r_/_2 (50 t_ake Xn) * 50 t_ake Xn
+"and ring 2's on the unit circle round (1, 0, 0) in the plane y = 0" ch:t_est 1 ch:i_s 0.000000000001 > 'm_ax r_/ (a_bs 2 s_elect_2 50 d_rop Xn) c_at a_bs 1.0 - s_qrt '+ r_/_2 ((50 d_rop Xn) - u:r_owsOf (50, 1.0 0.0 0.0)) * (50 d_rop Xn) - u:r_owsOf (50, 1.0 0.0 0.0)
+
+### The gradients against central differences (the first six training points, each model's start of seed 3)
+(Xg, tg, _, _, _, _) := u:d_ata (1, 1)
+Xt := 6 t_ake Xg
+tt := 6 t_ake tg
+hh := 0.000001
+u:g_ap := { k -> w := u:s_tart (k, 3); (_, g) := k u:b_ackOf (w, Xt, tt); n := u:s_izeOf k; num := '{ j -> e := hh * f_loat (r_ange n) = j; ((u:l_oss (k u:l_ogitsOf (w + e, Xt), tt)) - u:l_oss (k u:l_ogitsOf (w - e, Xt), tt)) / 2.0 * hh } e_ach r_ange n; 'm_ax r_/ a_bs num - g }
+gradientGaps := '{ k -> u:g_ap k } e_ach 1 2 3 4
+"each model's gradient agrees with central differences" ch:t_est 1 1 1 1 ch:i_s gradientGaps < 0.00000001
+
+### The determinants at once against Matrix's, one matrix at a time
+E3 := kt:n_ormals (5, 6, 9)
+E4 := kt:n_ormals (6, 6, 16)
+"three by three" ch:t_est 1 ch:i_s 0.000000000001 > 'm_ax r_/ a_bs (u:d_ets (3, E3)) - '{ j -> mx:d_et 3 3 r_eshape j s_elect E3 } e_ach r_ange 6
+"four by four" ch:t_est 1 ch:i_s 0.000000000001 > 'm_ax r_/ a_bs (u:d_ets (4, E4)) - '{ j -> mx:d_et 4 4 r_eshape j s_elect E4 } e_ach r_ange 6
+
+### The linked rings: per seed, the four models (loss, accuracy on training, held-out, whole rings, whole rings' points wrong, smallest determinant, share at or below 0, bound)
+(R1, S1) := u:b_lock 1
+R1
+### Per model over the seeds (held-out mean, least, most; whole mean, least, most; fewest and most wrong; smallest determinant; largest share; largest bound; mean loss; seeds with none wrong)
+S1
+### The rings apart
+(R0, S0) := u:b_lock 0
+R0
+S0
+
+### The records again
+(Xr, tr2, _, _, _, _) := u:d_ata (1, 2)
+(wr, Lr) := (4, 2, epochs) u:t_rain (Xr, tr2)
+"linked, the ReLU network, seed 2: trained again here in full, weights and losses equal the record" ch:t_est 1 ch:i_s 0.0 = 'm_ax r_/ a_bs ((u:w_eights (1, 4, 2)) c_at u:l_osses (1, 4, 2)) - wr c_at Lr
+"linked, the flow in 3D, seed 3: the first 20 epochs again equal the record's" ch:t_est 1 ch:i_s 0.0 = 'm_ax r_/ a_bs (u:a_gain (1, 2, 3, 20)) - 21 t_ake u:l_osses (1, 2, 3)

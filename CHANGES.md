@@ -13,6 +13,10 @@ introduction) or a change to one, `lib` a library or a change to one,
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `pin` a move of the X_eTaL-ML or X_eTaL-libraries pin.
 
+## 2026-12-10
+
+- 13:53 `demo` topology-and-dimension part 1, live (step topology-rings): two linked rings (Kit's new `r_ings`, tested) read by a plane after no map, a flow in three dimensions, the same flow in four and a ReLU network (41 to 45 numbers trained), Adam for 1000 epochs, five seeds, the rings apart as the easy case; 40 runs offline (`train/train.sh`, `just train topology-and-dimension`, records in `data/`), measured by the program on held-out points and the whole rings, with every map's Jacobian determinant (many at once, `u:d_ets`, ask GL14) and the flows' bound; each model's gradient checked against central differences, two runs against their records. The three-dimensional flow reads 97.0 to 99.7 percent of the whole linked rings, all on no seed; the other two all on one seed each. The page draws the rings after each map turning, trains any run again for 20 epochs. H6 part 1 in `docs/experiments.md`; glossary rows linked rings, Jacobian determinant, invertible map, augmented flow, ReLU network. Baselines created after review: cli- and browser-topology-and-dimension; Kit's kit.out and types.out reblessed (additions only)
+
 ## 2026-12-09
 
 - 15:17 `chore` saga step grassmann-streaming closed
