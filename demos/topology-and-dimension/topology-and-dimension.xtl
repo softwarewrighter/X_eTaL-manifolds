@@ -208,7 +208,7 @@ u:r_eluDets := { w X ->
   (W1, _, W2, _, _) := u:r_eluUnpack w
   (Z1, _, Z2, _, _) := w u:r_elu X
   v1 := s_qrt 0.0 m_ax u:d_ets (3, (f_loat Z1 > 0.0) mx:m_ul u:o_uters (W1, W1))
-  v2 := (f_irst u:d_ets (4, (1 c_at 16) r_eshape r_avel W2)) * '* r_/_2 f_loat Z2 > 0.0
+  v2 := (f_irst u:d_ets (4, 1 16 r_eshape r_avel W2)) * '* r_/_2 f_loat Z2 > 0.0
   (2 c_at t_ally v1) r_eshape v1 c_at v2
 }
 

@@ -1,0 +1,28 @@
+# The offline runs of topology-and-dimension, part 2: train/graphs.sh, from topology-graphs.xtl.
+xetal_ml = 39f9ebe667686cbdb63e54f3d31808c77c6aa41b
+xetal_libraries = 3465af308b0794fd54768912b43efe53935292fe
+model = 28f3dd1ec1e8c0be2925cde48771b914621506e8  # topology-graphs.xtl up to the end of the model
+measures = 877279ea06b5991bee43f1e363fbd46997f0f97a  # topology-graphs.xtl up to the end of the measures
+# seconds per job on the machine that made them (not a result: the jobs ran at once)
+# graphs-d1-c1-k1 32
+# graphs-d1-c1-k2 28
+# graphs-d1-c1-k3 25
+# graphs-d1-c2-k1 32
+# graphs-d1-c2-k2 30
+# graphs-d1-c2-k3 27
+# graphs-d1-c3-k1 32
+# graphs-d1-c3-k2 29
+# graphs-d1-c3-k3 25
+# graphs-d2-c1-k1 33
+# graphs-d2-c1-k2 29
+# graphs-d2-c1-k3 26
+# graphs-d2-c2-k1 33
+# graphs-d2-c2-k2 30
+# graphs-d2-c2-k3 27
+# graphs-d2-c3-k1 31
+# graphs-d2-c3-k2 28
+# graphs-d2-c3-k3 25
+# nets-d1-c1 105
+# nets-d1-c3 105
+# nets-d2-c1 105
+# nets-d2-c3 105

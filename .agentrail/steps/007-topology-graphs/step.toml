@@ -1,6 +1,6 @@
 number = 7
 slug = "topology-graphs"
-status = "pending"
+status = "in-progress"
 description = "Step topology-graphs (docs/topology-plan.md; H5 to H7 in docs/research-questi..."
 role = "production"
 context_files = []

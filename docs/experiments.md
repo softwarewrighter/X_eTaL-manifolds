@@ -23,7 +23,7 @@ to three seeds): nothing here says what happens in a large model.
 | H3: geometry learned with the model | Not tested in this saga. What the explorers suggest for it is in its section. | | |
 | H4: independently trained models' keys are related by a rotation and a scale | Against, as written, at toy scale (five seeds). A condition against, written before the run, is met: with three whole answers held out of the fit no map gives back a fact (0 of 25), so the map carries answers, not representations. With six facts held out (their answers in the fit) the rotation gives back 21 of 26 against the controls' 2.2 at most. The two networks' geometry agrees beyond random controls, but no more than the answers alone explain: each fact's nearest fact is its answer's partner in both, and each network's span lies nearer the span of the answers (0.26 to 0.75 for the donor) than the two networks lie to each other (0.80 to 1.23). Ridge gives back as much (22 of 26): no sign that the rotation is the right map rather than one that works. One-hot subjects with two facts per answer may be why; that is not tested. | ridge against the rotation (one fact apart over five seeds); every map with whole answers held out | `just run platos-key` (part 1) and `just run platos-key platos-transfer.xtl` (part 2; records `data/`, remade by `just train platos-key`) |
 | H5: a subspace is learned best as a point of the Grassmann manifold | No verdict yet: both parts run, the verdict is the saga review's. Part 1 (exact): at one rate the steps held to the manifold took fewer steps than the repaired flat step on every gap, and still did with each at its own rate on a grid of four (24 to 33 against 41 to 56 on the middle gap); the exponential map and the QR retraction within one step of each other; the unrepaired flat step lost its plane on every start; conjugate gradient fewest in steps, most in multiplies. Part 2 (noisy samples): Oja's rule settled as close as the Riemannian steps, within the spread over seeds (a condition against, as written); on the same samples the repaired flat step settled nearest on all 30 pairs, beyond the spread only at rate 0.05 on the wide gap. | part 2: the Riemannian steps against Oja's rule and the repaired flat step | `just run grassmann-pca`; `just run grassmann-pca grassmann-stream.xtl` (records `data/`, remade by `just train grassmann-pca`) |
-| H6: what a layer may do to a shape (bend, separate, add a dimension) decides what it can learn | No verdict yet: part 1 run, part 2 (the neighborhood graphs and their curvature) to come; the verdict is the saga review's. Part 1 (two linked rings, five seeds, one budget): the flow in three dimensions read 97.0 to 99.7 percent of the whole rings, far from the plane alone's two thirds (a condition for H6, "stays near chance", not met), but all of them on no seed (3 to 30 points of 1000 wrong), as an invertible map must; the four-dimensional flow and the ReLU network read all of them on one seed each, 95 to 99.7 percent on the others (the condition "on every seed" not met); one three-dimensional flow folded (a determinant below 0 at 3 percent of the points), and the flows' bound guarantees no step one-to-one everywhere. The rings apart: every model reads them all. | part 1: the added dimension and the ReLU network against the three-dimensional flow, on accuracy | `just run topology-and-dimension` (records `data/`, remade by `just train topology-and-dimension`) |
+| H6: what a layer may do to a shape (bend, separate, add a dimension) decides what it can learn | No verdict yet: both parts run, the verdict is the review's. Part 1 (two linked rings, five seeds, one budget): the flow in three dimensions read 97.0 to 99.7 percent of the whole rings, far from the plane alone's two thirds (a condition for H6, "stays near chance", not met), but all of them on no seed (3 to 30 points of 1000 wrong), as an invertible map must; the four-dimensional flow and the ReLU network read all of them on one seed each, 95 to 99.7 percent on the others (the condition "on every seed" not met); one three-dimensional flow folded (a determinant below 0 at 3 percent of the points), and the flows' bound guarantees no step one-to-one everywhere. The rings apart: every model reads them all. Part 2 (a Swiss roll and the rings through a ReLU network of six layers of eight units, trained, untrained and on shuffled labels, five seeds, k = 5, 10, 20): the local Ricci-flow coefficient is negative after training (-0.30 to -0.51 on average) and as negative untrained (-0.24 to -0.50; the trained below it on 2 to 4 seeds of 5), less so after shuffled labels, and moves more with k than with training: against the condition "clearly below both controls", a null result for it as a measure of learning at this scale; trained networks end with each class in about one piece and almost no edge between the classes, the controls do not. | part 1: the added dimension and the ReLU network against the three-dimensional flow, on accuracy; part 2: the trained network against the untrained and shuffled-label ones, on the coefficient and the graph's pieces | `just run topology-and-dimension` and `just run topology-and-dimension topology-graphs.xtl` (records `data/`, remade by `just train topology-and-dimension` and `... graphs`) |
 
 Every command reproduces its numbers exactly: the programs are
 deterministic (fixed seeds, presets as data), the reg-rs baselines
@@ -720,4 +720,71 @@ Against what was written before the run (H6, part 1):
 - Leaves it open: one three-dimensional flow (seed 1) folded, a step's
   determinant below 0 at 3 percent of the points, and still erred on
   13 points.
+
+### Part 2: neighborhood graphs through a ReLU network
+
+`demos/topology-and-dimension` at `?part=2`, `topology-graphs.xtl`;
+the offline records in `data/nets-*` and `data/graphs-*`, remade by
+`just train topology-and-dimension graphs`. A Swiss roll (inner half
+against outer) and the linked rings, 200 points each, half trained
+on; a ReLU network of six layers of eight units (401 numbers
+trained), Adam at 0.01 for 1500 epochs; trained, untrained (the same
+seeded start) and trained on shuffled labels; five seeds; each
+network's seven graphs (the input and six layers) at k = 5, 10 and
+20. The curvature is the augmented Forman curvature, 4 - deg u -
+deg v + 3 t, a vertex's the mean of its edges' (Hehl, von Renesse and
+Weber, Sec. 2.2 and 3.2, and their code); the coefficient their local
+one, over layers 0 to 5, points with a neighbor out of reach left out
+as in their code (82 to 100 of 100 kept on average).
+
+The coefficient, mean over the five seeds (smallest to largest), and
+the seeds on which the trained network's is below the untrained one's
+and below the shuffled one's (measured):
+
+| data, k | trained | untrained | shuffled labels | below untrained, below shuffled |
+| ------- | ------- | --------- | --------------- | ------------------------------- |
+| roll, 5 | -0.374 (-0.451 to -0.254) | -0.363 (-0.442 to -0.259) | -0.259 (-0.354 to -0.143) | 2, 5 |
+| roll, 10 | -0.424 (-0.576 to -0.327) | -0.421 (-0.556 to -0.289) | -0.255 (-0.323 to -0.180) | 2, 5 |
+| roll, 20 | -0.501 (-0.582 to -0.444) | -0.499 (-0.660 to -0.321) | -0.229 (-0.370 to -0.107) | 3, 5 |
+| rings, 5 | -0.303 (-0.422 to -0.153) | -0.236 (-0.308 to -0.142) | -0.138 (-0.403 to 0.588) | 4, 2 |
+| rings, 10 | -0.350 (-0.460 to -0.253) | -0.304 (-0.362 to -0.259) | -0.106 (-0.397 to 0.671) | 2, 4 |
+| rings, 20 | -0.514 (-0.640 to -0.245) | -0.447 (-0.658 to -0.274) | -0.077 (-0.408 to 0.652) | 3, 5 |
+
+The share of points below 0: trained 0.74 to 0.92, untrained 0.70 to
+0.88, shuffled 0.59 to 0.72. The shape at the last layer (k = 5, mean
+of five seeds; the pieces of the two classes added, then the share of
+edges between the classes): roll trained 2.2 and 0.002, untrained 11.2
+and 0.392, shuffled 11.2 and 0.402; rings trained 2.4 and 0.001,
+untrained 7.2 and 0.223, shuffled 8.0 and 0.347. Every trained
+network reads all its training points, 0.88 to 1.0 of the held-out
+ones; the shuffled ones learn 0.60 to 1.0 of their shuffled labels.
+
+Against what was written before the run (H6, part 2):
+
+- Against, as written: the coefficient is negative after training on
+  most points (74 to 92 percent), but as negative for the same
+  networks untrained: the trained one is below the untrained one on 2
+  to 4 seeds of 5 and the ranges overlap at every k. At this scale it
+  does not tell a network that has learned the data from one that has
+  not. A null result for the coefficient as a measure of learning,
+  here; the paper's networks were up to six times wider and more than
+  twice as deep, and it reports the local coefficient near 0 at initialization.
+- It is less negative after shuffled labels than after true ones (on
+  15 of the 15 seeds and k on the roll and 11 of 15 on the rings):
+  learning by heart moves it the other way.
+- Leaves it open as well: it moves more with k (by 0.13 to 0.21 from
+  k = 5 to 20, trained) than from untrained to trained (by at most
+  0.07).
+- What does separate the conditions is the topology: trained networks
+  end with each class in about one piece and almost no edge between
+  the classes; the untrained and shuffled ones end with more edges
+  between the classes than the input has (the roll 0.15 at the input,
+  0.39 and 0.40 at the end; the rings 0 at the input, where the 5
+  nearest never join the two rings, 0.22 and 0.35), and at k = 5 break
+  them into many pieces: their layers mix the classes.
+- The first suspect for a negative coefficient without learning is
+  degree, which Hehl et al. name for a global coefficient: it enters
+  both the curvature and how far a busy vertex's many neighbors can
+  move. Not tested here. Forman against Ollivier-Ricci is not
+  measured.
 

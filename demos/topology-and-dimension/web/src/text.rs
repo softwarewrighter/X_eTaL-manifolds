@@ -69,8 +69,8 @@ pub const SUMMARY: [&str; 2] = [
 ];
 
 pub const NEXT: [&str; 2] = [
-    "Part 2 (step topology-graphs): each layer's neighborhood graph and its Forman curvature, with untrained and shuffled-label controls.",
-    "The saga review reads both parts against H6 and gives the verdict.",
+    "Part 2, the page after this one: a Swiss roll and these rings through a small ReLU network, each layer's neighborhood graph, its curvature, and whether it changes the way Ricci flow would, beside untrained and shuffled-label networks.",
+    "Both parts are then read together against H6 in docs/experiments.md.",
 ];
 
 pub const CODE: [&str; 2] = [

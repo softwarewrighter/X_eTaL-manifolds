@@ -1,0 +1,350 @@
+#!/usr/bin/env xetal
+## Topology and dimension, part 2: what a network does to the shape of
+## its data, layer by layer. A Swiss roll cut into its inner and outer
+## half, and the two linked rings of part 1, each through a small ReLU
+## network of six layers of eight units; after each layer, the points'
+## k-nearest-neighbor graph: its components by class, its Forman
+## curvature, and the local Ricci-flow coefficient of Hehl, von Renesse
+## and Weber (2025): whether, vertex by vertex, the neighborhoods that
+## were more positively curved contract more at the next layer. Trained
+## against the same networks untrained and trained on shuffled labels;
+## k swept; five seeds. docs/research-questions.md, H6, part 2.
+"kt:" u_se< "Kit"
+"mf:" u_se< "Manifold"
+"mx:" u_se< "Matrix"
+"gr:" u_se< "Graphs"
+"op:" u_se< "Optim"
+"ln:" u_se< "Learn"
+"ch:" u_se< "Check"
+
+# -- the settings
+## Points per data set (half trained on, and its graphs; half held
+## out); the network's layers and width; the starting weights' scale
+## (He's, sqrt(2 / inputs)); Adam's rate and the epochs; the seeds; the
+## graph's k, swept (5 is the paper's 5 percent of the points).
+n := 200
+layers := 6
+width := 8
+rate := 0.01
+epochs := 1500
+seeds := 1 2 3 4 5
+ks := 5 10 20
+
+# -- the data
+## The Swiss roll (Manifold's r_ollPoints): t from 1.5 pi to 4.5 pi
+## along the spiral, h from 0 to 21 up its axis, scaled by 1/7 and
+## noise 0.05 added; class 1 the inner half (t below 3 pi), class 2 the
+## outer. The rings: Kit's linked rings, noise 0.1. Labels as targets
+## 0 and 1. Half held out by a seeded order (X_eTaL-ML's split, GM5,
+## written out). `u:d_ata (d, seed)`: data set d (1 the roll, 2 the
+## rings) as (X, t, Xho, tho), each X 100 rows of 3.
+u:r_oll := { seed ->
+  u := kt:u_niform (seed, 2 * n)
+  t := 4.71238898038469 + 9.42477796076938 * n t_ake u
+  h := 21.0 * n d_rop u
+  X := (mf:r_ollPoints (n c_at 2) r_eshape r_avel o_\ (2 c_at n) r_eshape t c_at h) / 7.0
+  (X + 0.05 * kt:n_ormals (seed + 1, n, 3), (t >= 9.42477796076938) + 1)
+}
+u:r_aw := { (d, seed) -> d = 1 ? u:r_oll seed; kt:r_ings (seed, n d_iv 2, 1, 0.1) }
+u:d_ata := { (d, seed) ->
+  (X, y) := u:r_aw (d, seed)
+  order := g_rade kt:u_niform (seed + 100, n)
+  tr := (n d_iv 2) t_ake order
+  ho := (n d_iv 2) d_rop order
+  (tr s_elect X, f_loat (tr s_elect y) - 1, ho s_elect X, f_loat (ho s_elect y) - 1)
+}
+## The shuffled labels, the control: the training targets in a seeded
+## order, so each class keeps its count and loses its points.
+u:s_huffle := { (seed, t) -> (g_rade kt:u_niform (seed + 200, t_ally t)) s_elect t }
+
+# -- the network
+## Six layers of eight ReLU units, then a plane: H_0 = X, H_i =
+## max(0, H_(i-1) W_i + b_i), the logit H_6 a + c. The points' three
+## coordinates are padded with five zeros so every layer's W is 8 by
+## 8 (the first layer's last five rows meet only zeros: their gradient
+## is 0 and they never move, so 3 x 8 + 8 + 5 x 72 + 9 = 401 numbers
+## are trained). One vector w: the six W (row by row), the six b, a, c.
+size := (layers * width * width + 1) + width + 1
+trained := (3 * width) + width + ((layers - 1) * width * width + 1) + width + 1
+u:u_npack := { w ->
+  Ws := (layers c_at width c_at width) r_eshape (layers * width * width) t_ake w
+  bs := (layers c_at width) r_eshape (layers * width) t_ake (layers * width * width) d_rop w
+  a := width t_ake (layers * width * width + 1) d_rop w
+  (Ws, bs, a, f_irst (0 - 1) t_ake w)
+}
+u:p_ad := { X -> (f_loat X) c_at_2 ((t_ally X) c_at width - 3) r_eshape 0.0 }
+u:r_ows := { (m, b) -> (m c_at t_ally b) r_eshape b }
+## `w u:f_orward X`: every layer's points, H_0 (padded) to H_6, as
+## layers + 1 blocks of rows, and the logits.
+u:f_orward := { w X ->
+  (Ws, bs, a, c) := u:u_npack w
+  m := t_ally X
+  H0 := u:p_ad X
+  (_, S, _) := layers '{ (H, S, i) -> G := 0.0 m_ax (H mx:m_ul i s_elect Ws) + u:r_ows (m, i s_elect bs); (G, S c_at G, i + 1) } p_ower (H0, H0, 1)
+  T := ((layers + 1) c_at m c_at width) r_eshape S
+  (T, c + ((layers + 1) s_elect T) mx:m_ul a)
+}
+## The loss, the mean binary cross-entropy log(1 + e^z) - t z (written
+## so a large z does not overflow); the class read as z > 0.
+u:s_oftplus := { z -> (0.0 m_ax z) + l_og 1.0 + e_xp 0.0 - a_bs z }
+u:s_igmoid := { z -> 1.0 / 1.0 + e_xp 0.0 - z }
+u:l_oss := { (z, t) -> ('+ r_/ (u:s_oftplus z) - t * z) / f_loat t_ally z }
+u:a_ccuracy := { (z, t) -> ('+ r_/ f_loat (z > 0.0) = t > 0.5) / f_loat t_ally z }
+## `w u:b_ack (X, t)`: the loss and its gradient, by the chain rule
+## back through the layers, last first (the gradient of a ReLU is 1
+## where its output is above 0).
+u:b_ack := { w (X, t) ->
+  (Ws, bs, a, c) := u:u_npack w
+  (S, z) := w u:f_orward X
+  gz := ((u:s_igmoid z) - t) / f_loat t_ally z
+  top := (layers + 1) s_elect S
+  ga := gz mx:m_ul top
+  G := gz '* t_able a
+  (_, _, gW, gb) := layers '{ (G, i, gW, gb) ->
+    D := G * f_loat 0.0 < (i + 1) s_elect S
+    (D mx:m_ul o_\ i s_elect Ws, i - 1, (r_avel (o_\ i s_elect S) mx:m_ul D) c_at gW, ('+ r_/ D) c_at gb) } p_ower (G, layers, 0 r_eshape 0.0, 0 r_eshape 0.0)
+  (u:l_oss (z, t), gW c_at gb c_at ga c_at '+ r_/ gz)
+}
+## He's start: each W normal with standard deviation sqrt(2 / its
+## inputs) (3 for the first layer, 8 after), b, a, c zero.
+u:s_tart := { seed ->
+  sd := (s_qrt 2.0 / 3.0) c_at (layers - 1) r_eshape s_qrt 2.0 / f_loat width
+  W := (r_avel sd '* t_able (width * width) r_eshape 1.0) * kt:n_ormal (seed + 1000, layers * width * width)
+  W c_at ((width * layers) + width + 1) r_eshape 0.0
+}
+## `(seed, ep) u:t_rain (X, t)`: Adam from the seed's start for ep
+## epochs on all the training points at once: the weights and the
+## loss before each epoch and after the last.
+u:t_rain := { (seed, ep) (X, t) ->
+  w0 := u:s_tart seed
+  z0 := w0 * 0.0
+  (w, _, _, L, _) := ep '{ (w, m, v, L, i) -> (l, g) := w u:b_ack (X, t); (w2, m2, v2) := (rate, i) op:a_dam (w, m, v, g); (w2, m2, v2, L c_at l, i + 1) } p_ower (w0, z0, z0, 0 r_eshape 0.0, 1)
+  (l, _) := w u:b_ack (X, t)
+  (w, L c_at l)
+}
+## The targets of condition c: the labels, or for c = 3 the shuffled.
+u:t_argets := { (c, seed, t) -> c = 3 ? u:s_huffle (seed, t); t }
+## `u:r_ecord (d, c)`: the five runs of condition c (1 trained, 3
+## shuffled labels) on data set d, seed by seed: the weights at the end
+## (441), then the loss every 50 epochs from the start (31). What
+## train/train.sh writes to data/nets-dD-cC.txt (twenty runs, about 25
+## seconds each: too long for a page).
+u:r_ecord := { (d, c) ->
+  (_, R) := (t_ally seeds) '{ (i, R) ->
+    seed := i s_elect seeds
+    (X, t, _, _) := u:d_ata (d, seed)
+    (w, L) := (seed, epochs) u:t_rain (X, u:t_argets (c, seed, t))
+    (i + 1, R c_at w c_at (1 + 50 * (r_ange 1 + epochs d_iv 50) - 1) s_elect L) } p_ower (1, 0 r_eshape 0.0)
+  ((t_ally seeds) c_at (t_ally R) d_iv t_ally seeds) r_eshape R
+}
+# -- end of the model
+
+# -- the records read back
+## data/nets-dD-cC.txt as train/train.sh wrote them: `u:r_ead (d, c)`
+## the five rows; `u:w_eights (d, c, i)` the weights of seed i (from
+## 1) of condition c on data set d: 1 trained, 2 untrained (the start),
+## 3 shuffled labels; `u:l_osses (d, c, i)` its loss every 50 epochs.
+u:n_ame := { i -> i = 1 ? "1"; i = 2 ? "2"; "3" }
+u:r_ead := { (d, c) -> (5 c_at size + 31) r_eshape n_umbers []N_GET "data/nets-d" c_at (u:n_ame d) c_at "-c" c_at (u:n_ame c) c_at ".txt" }
+u:w_eights := { (d, c, i) -> c = 2 ? u:s_tart i s_elect seeds; size t_ake i s_elect u:r_ead (d, c) }
+u:l_osses := { (d, c, i) -> size d_rop i s_elect u:r_ead (d, c) }
+
+# -- each layer's neighborhood graph
+## `u:k_nn (k, P)`: the k-nearest-neighbor graph of the rows of P, as
+## the paper builds it (Sec. 2.1): each point joined to its k nearest
+## (by straight-line distance, ties to the earlier point), the edges
+## taken both ways (two points joined when either is among the other's
+## k nearest), a 0/1 adjacency matrix (a general word, asked of
+## X_eTaL-libraries' Graphs as GL15, written out here).
+u:k_nn := { (k, P) ->
+  m := t_ally P
+  sq := '+ r_/_2 P * P
+  eye := (r_ange m) '= t_able r_ange m
+  D := ((sq '+ t_able sq) - 2.0 * P mx:m_ul o_\ P) + 1e300 * f_loat eye
+  (_, R) := m '{ (i, R) -> (i + 1, R c_at '| r_/ (k t_ake g_rade i s_elect D) '= t_able r_ange m) } p_ower (1, 0 r_eshape 0 = 1)
+  A := (m c_at m) r_eshape R
+  A | o_\ A
+}
+## The augmented Forman curvature of each edge (u, v), 4 - deg u -
+## deg v + 3 t(u, v), t the triangles on the edge (the common neighbors
+## of its two ends), 0 off the edges; and each vertex's curvature, the
+## mean of its edges' (Hehl, von Renesse and Weber, Sec. 2.2 and 3.2;
+## a general word asked of X_eTaL-libraries' Graphs as GL13, written
+## out here).
+u:f_orman := { A ->
+  F := f_loat A
+  deg := '+ r_/_2 F
+  E := F * (4.0 - deg '+ t_able deg) + 3.0 * (F mx:m_ul F) * F
+  (E, ('+ r_/_2 E) / deg)
+}
+## `u:p_arts (A, y)`: the connected components of each class's points
+## in the graph (the graph cut down to one class; Graphs' c_omponents),
+## class 1 then class 2: 1 1 when each class is one piece.
+u:c_lass := { (A, y, c) -> i := w_here y = c; 'm_ax r_/ gr:c_omponents i s_elect_2 i s_elect A }
+u:p_arts := { (A, y) -> (u:c_lass (A, y, 0.0)) c_at u:c_lass (A, y, 1.0) }
+## The share of the graph's edges that join the two classes.
+u:c_ut := { (A, y) -> F := f_loat A; ('+ r_/ r_avel F * f_loat y '!= t_able y) / '+ r_/ r_avel F }
+
+## `u:g_raphs (k, w, X, y)`: the network w's points at each layer
+## (H_0, the input, to H_6) and, at each, the graph of its k nearest:
+## per layer the components of class 1 and of class 2, the share of
+## edges between the classes, the mean vertex curvature (7 rows of 4);
+## per pair of layers the mean expansion eta of the vertices reached
+## (6); then the local Ricci-flow coefficient (Manifold's
+## r_icciCoefficient over layers 0 to 5, each layer's curvature against
+## its neighbors' expansion at the next): its mean over the vertices
+## whose neighbors were all reached at every layer, the share of those
+## below 0, and how many they are. 37 numbers.
+u:l_ayer := { (A, y) -> (_, kv) := u:f_orman A; ((f_loat u:p_arts (A, y)) c_at (u:c_ut (A, y)) c_at ('+ r_/ kv) / f_loat t_ally A, kv) }
+u:g_raphs := { (k, w, X, y) ->
+  (S, _) := w u:f_orward X
+  m := t_ally X
+  (_, As) := (layers + 1) '{ (l, As) -> (l + 1, As c_at r_avel u:k_nn (k, l s_elect S)) } p_ower (1, 0 r_eshape 0 = 1)
+  G := ((layers + 1) c_at m c_at m) r_eshape As
+  (_, M, KV) := (layers + 1) '{ (l, M, KV) -> (row, kv) := u:l_ayer (l s_elect G, y); (l + 1, M c_at row, KV c_at kv) } p_ower (1, 0 r_eshape 0.0, 0 r_eshape 0.0)
+  (_, Es, Oks) := layers '{ (l, Es, Oks) -> (eta, ok) := (l s_elect G) mf:r_icciExpansion gr:s_hortest (l + 1) s_elect G; (l + 1, Es c_at eta, Oks c_at f_loat ok) } p_ower (1, 0 r_eshape 0.0, 0 r_eshape 0.0)
+  K := (layers c_at m) r_eshape (layers * m) t_ake KV
+  E := (layers c_at m) r_eshape Es
+  O := (layers c_at m) r_eshape Oks
+  keep := f_loat 0.5 < 'm_in r_/ O
+  rho := K mf:r_icciCoefficient E
+  cnt := '+ r_/ keep
+  M c_at (('+ r_/_2 E * O) / 1.0 m_ax '+ r_/_2 O) c_at (('+ r_/ rho * keep) / 1.0 m_ax cnt) c_at (('+ r_/ keep * f_loat rho < 0.0) / 1.0 m_ax cnt) c_at cnt
+}
+## `u:m_easure (d, c, k)`: u:g_raphs for the five networks of
+## condition c on data set d with the k-th of ks, seed by seed, the
+## classes the true ones for every condition (the shuffled labels are
+## what those networks learned, not what the points are): 5 rows of 37.
+## What train/graphs.sh writes to data/graphs-dD-cC-kK.txt (90 graphs
+## of seven layers, about 5 seconds each).
+u:m_easure := { (d, c, k) ->
+  (_, R) := (t_ally seeds) '{ (i, R) -> (X, t, _, _) := u:d_ata (d, i s_elect seeds); (i + 1, R c_at u:g_raphs (k s_elect ks, u:w_eights (d, c, i), X, t)) } p_ower (1, 0 r_eshape 0.0)
+  ((t_ally seeds) c_at 37) r_eshape R
+}
+# -- end of the measures
+
+# -- the measures read back
+## data/graphs-dD-cC-kK.txt, as train/graphs.sh wrote them: `u:g_ead
+## (d, c, k)` the five rows of 37.
+u:g_ead := { (d, c, k) -> (5 c_at 37) r_eshape n_umbers []N_GET "data/graphs-d" c_at (u:n_ame d) c_at "-c" c_at (u:n_ame c) c_at "-k" c_at (u:n_ame k) c_at ".txt" }
+## `u:b_lock d`: data set d's 45 records (condition, then k, then seed:
+## 45 rows of 37) and, per network (condition, seed), its accuracy on
+## the training points against the true labels, on the held-out
+## points, on the targets it was trained on, and its loss on those
+## targets at the end (15 rows of 4).
+u:a_ccuracies := { (d, c, i) ->
+  (X, t, Xh, th) := u:d_ata (d, i s_elect seeds)
+  w := u:w_eights (d, c, i)
+  (_, z) := w u:f_orward X
+  (_, zh) := w u:f_orward Xh
+  own := u:t_argets (c, i s_elect seeds, t)
+  (u:a_ccuracy (z, t)) c_at (u:a_ccuracy (zh, th)) c_at (u:a_ccuracy (z, own)) c_at u:l_oss (z, own)
+}
+u:b_lock := { d ->
+  (_, R) := 9 '{ (j, R) -> (j + 1, R c_at r_avel u:g_ead (d, 1 + (j - 1) d_iv 3, 1 + (j - 1) m_od 3)) } p_ower (1, 0 r_eshape 0.0)
+  (_, A) := 15 '{ (j, A) -> (j + 1, A c_at u:a_ccuracies (d, 1 + (j - 1) d_iv 5, 1 + (j - 1) m_od 5)) } p_ower (1, 0 r_eshape 0.0)
+  ((45 c_at 37) r_eshape R, (15 c_at 4) r_eshape A)
+}
+## `u:s_ummary (G, k)`: for the k-th of ks, from a block's records G,
+## condition by condition (trained, untrained, shuffled), over the five
+## seeds: the coefficient's mean, smallest and largest; the mean share
+## of vertices below 0; the mean number of pieces of the two classes
+## (added) at the last layer and at the input; the mean share of edges
+## between the classes at the last layer; the mean number of vertices
+## kept (8 each, 24); then the seeds (of 5) on which the trained
+## network's coefficient is below the untrained one's and below the
+## shuffled one's from the same seed (2). 26 numbers.
+u:r_ecords := { (G, k, c) -> ((15 * c - 1) + (5 * k - 1) + r_ange 5) s_elect G }
+u:c_oef := { (G, k, c) -> 35 s_elect_2 u:r_ecords (G, k, c) }
+u:m_ean := { v -> ('+ r_/ v) / f_loat t_ally v }
+u:c_ondition := { (G, k, c) ->
+  M := u:r_ecords (G, k, c)
+  co := 35 s_elect_2 M
+  (u:m_ean co) c_at ('m_in r_/ co) c_at ('m_ax r_/ co) c_at (u:m_ean 36 s_elect_2 M) c_at (u:m_ean (25 s_elect_2 M) + 26 s_elect_2 M) c_at (u:m_ean (1 s_elect_2 M) + 2 s_elect_2 M) c_at (u:m_ean 27 s_elect_2 M) c_at u:m_ean 37 s_elect_2 M
+}
+u:s_ummary := { (G, k) ->
+  T := u:c_oef (G, k, 1)
+  (u:c_ondition (G, k, 1)) c_at (u:c_ondition (G, k, 2)) c_at (u:c_ondition (G, k, 3)) c_at ('+ r_/ f_loat T < u:c_oef (G, k, 2)) c_at '+ r_/ f_loat T < u:c_oef (G, k, 3)
+}
+## `u:s_ummaries d`: data set d's block summed up, k by k: 3 rows of 26.
+u:s_ummaries := { G -> (3 c_at 26) r_eshape (u:s_ummary (G, 1)) c_at (u:s_ummary (G, 2)) c_at u:s_ummary (G, 3) }
+
+# -- one network's layer, for the picture
+## `u:p_icture (d, c, i, k, l)`: network i of condition c on data set
+## d, its points at layer l (1 the input, 7 the last): the points in
+## their top three principal directions (Learn's p_ca, for drawing
+## only: the graph is built in all eight coordinates), each vertex's
+## curvature, the graph of the k-th of ks (100 by 100, 0 or 1); then
+## one curvature worked in full, on the edge from point 1 to its first
+## neighbor v: v, deg 1, deg v, the triangles on the edge, 4 - deg 1 -
+## deg v + 3 t, and u:f_orman's value; then each point's class (0 or
+## 1). 300 + 100 + 10000 + 6 + 100 numbers.
+u:p_icture := { (d, c, i, k, l) ->
+  (X, t, _, _) := u:d_ata (d, i s_elect seeds)
+  (S, _) := (u:w_eights (d, c, i)) u:f_orward X
+  P := l s_elect S
+  A := u:k_nn (k s_elect ks, P)
+  (E, kv) := u:f_orman A
+  Q := (3 ln:p_ca P) ln:p_roject P
+  v := f_irst w_here 1 s_elect A
+  du := '+ r_/ f_loat 1 s_elect A
+  dv := '+ r_/ f_loat v s_elect A
+  tr := '+ r_/ f_loat (1 s_elect A) & v s_elect A
+  (r_avel Q) c_at kv c_at (f_loat r_avel A) c_at (f_loat v) c_at du c_at dv c_at tr c_at (((4.0 - du) - dv) + 3.0 * tr) c_at (v s_elect 1 s_elect E) c_at t
+}
+## `u:a_gain (d, c, i, k)`: one network's graphs measured again here
+## (u:g_raphs, 37 numbers) and the largest difference from its record.
+u:a_gain := { (d, c, i, k) ->
+  (X, t, _, _) := u:d_ata (d, i s_elect seeds)
+  g := u:g_raphs (k s_elect ks, u:w_eights (d, c, i), X, t)
+  g c_at 'm_ax r_/ a_bs g - i s_elect u:g_ead (d, c, k)
+}
+## The settings, in one line: points, layers, width, rate, epochs, the
+## three k, the numbers in w and the numbers trained.
+settings := (f_loat n) c_at (f_loat layers) c_at (f_loat width) c_at rate c_at (f_loat epochs) c_at (f_loat ks) c_at (f_loat size) c_at f_loat trained
+# -- end of the core
+
+### The settings: points, layers, width, rate, epochs, the three k, numbers in w, numbers trained
+settings
+
+### The Swiss roll and the rings
+(Xr, yr) := u:r_oll 1
+"the roll's halves have 200 points between them, both classes present" ch:t_est 200.0 1.0 1.0 ch:i_s (f_loat t_ally Xr) c_at (f_loat 0.0 < '+ r_/ f_loat yr = 1) c_at f_loat 0.0 < '+ r_/ f_loat yr = 2
+(Xd, td, Xdh, tdh) := u:d_ata (2, 1)
+"each data set is split into 100 points trained on and 100 held out" ch:t_est 100 3 100 ch:i_s (t_ally Xd) c_at (1 s_elect 1 d_rop s_hape Xd) c_at t_ally Xdh
+
+### The gradient against central differences (seed 7's random weights, the rings)
+wg := 0.3 * kt:n_ormal (7, size)
+(_, gg) := wg u:b_ack (Xd, td)
+u:l_ossAt := { v -> (l, _) := v u:b_ack (Xd, td); l }
+u:c_entral := { j -> e := 0.000001 * f_loat (r_ange size) = j; ((u:l_ossAt wg + e) - u:l_ossAt wg - e) / 0.000002 }
+probe := 1 20 70 100 300 380 433 436 440 441
+"the network's gradient agrees with central differences" ch:t_est 1 ch:i_s 0.00000001 > 'm_ax r_/ a_bs (probe s_elect gg) - 'u:c_entral e_ach probe
+"the first layer's rows for the padding get no gradient" ch:t_est 0.0 ch:i_s 'm_ax r_/ a_bs r_avel 3 d_rop (8 c_at 8) r_eshape 64 t_ake gg
+
+### The graph, its curvature and the coefficient on small cases
+C4 := 4 4 r_eshape 0 1 0 1 1 0 1 0 0 1 0 1 1 0 1 0
+T3 := 3 3 r_eshape 0 1 1 1 0 1 1 1 0
+(E4, _) := u:f_orman C4
+(E3, _) := u:f_orman T3
+"a 4-cycle's edges have curvature 0, a triangle's 3" ch:t_est 0.0 3.0 ch:i_s ('m_ax r_/ a_bs r_avel E4) c_at 'm_in r_/ r_avel E3 + 9.0 * f_loat 0 = T3
+Ak := u:k_nn (5, Xd)
+"the 5-nearest graph is symmetric, without loops, every vertex of degree 5 or more" ch:t_est 1.0 1.0 1.0 ch:i_s (f_loat Ak m_atch o_\ Ak) c_at (f_loat 0 = '+ r_/ r_avel ((r_ange 100) '= t_able r_ange 100) & Ak) c_at f_loat 5.0 <= 'm_in r_/ '+ r_/_2 f_loat Ak
+(eta0, ok0) := Ak mf:r_icciExpansion gr:s_hortest Ak
+"a graph against itself: every neighbor one hop away, no expansion" ch:t_est 0.0 1.0 ch:i_s ('m_ax r_/ a_bs eta0) c_at f_loat '& r_/ ok0
+
+### The trained networks: per data set, the records (condition, k, seed: 45 rows of 37) and accuracies (condition, seed: train, held out, own targets, loss)
+(G1, A1) := u:b_lock 1
+A1
+### The Swiss roll summed up, k by k: per condition the coefficient's mean, least, most, share below 0, pieces last and first, cut last, vertices kept; seeds trained below untrained, below shuffled
+u:s_ummaries G1
+(G2, A2) := u:b_lock 2
+A2
+### The rings summed up
+u:s_ummaries G2
+
+### The records again
+(Xa, ta, _, _) := u:d_ata (2, 3)
+(_, La) := (3, 50) u:t_rain (Xa, ta)
+"the rings, trained, seed 3: its first 50 epochs again give the record's loss at 0 and 50" ch:t_est 1 ch:i_s 0.0 = 'm_ax r_/ a_bs ((1 s_elect La) c_at 51 s_elect La) - 2 t_ake u:l_osses (2, 1, 3)
+"the roll, trained, seed 2, k = 10: its graphs measured again equal the record" ch:t_est 0.0 ch:i_s f_irst (0 - 1) t_ake u:a_gain (1, 1, 2, 2)

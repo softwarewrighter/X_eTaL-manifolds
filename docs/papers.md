@@ -208,7 +208,13 @@ what this repository plans to build from it.
   Sep 2025); ICML 2026 (poster); code
   <https://github.com/Weber-GeoML/Ricci-Flow_Feature-Geometry>.
   <https://arxiv.org/abs/2509.22362>. Read at source (the main text
-  and part of the appendix).
+  and part of the appendix), and its code's `ricci_curvatures.py` and
+  `ricci_coefficients.py` (2026-12-10, for the exact forms: the
+  augmented Forman curvature 4 - deg u - deg v + 3 t on the union of
+  the k-nearest-neighbor relations, unweighted; a vertex's curvature
+  the mean of its edges'; eta the mean change of hop distance to the
+  layer's neighbors; Pearson over the layers; k = 5 percent of the
+  points, App. A.5.1).
 - The research: feature geometry through the layers resembles discrete
   Ricci flow; graph-geometry changes relate to class separability.
   **Holds.** The test is a per-vertex correlation between the change
@@ -230,9 +236,12 @@ what this repository plans to build from it.
   reversal is motivated, not benchmarked. Theorems: a random Gaussian
   layer preserves the k-NN graph with high probability; ReLU can
   rewire it. Limitations: small data, feedforward only.
-- Here: Saga 4 (topology-and-dimension): the neighborhood graph of a
-  small network's hidden representations tracked as it learns. Not in
-  Saga 1.
+- Here: Saga 4 (topology-and-dimension part 2): the local coefficient
+  with augmented Forman curvature on a ReLU network of six layers of
+  eight units, beside the same network untrained and on shuffled
+  labels; at that scale it is as negative untrained as trained
+  (`docs/experiments.md`, H6 part 2), unlike the paper's near-0 at
+  initialization. Not in Saga 1.
 
 ### Geometric Neural Ordinary Differential Equations: From Manifolds to Lie Groups
 

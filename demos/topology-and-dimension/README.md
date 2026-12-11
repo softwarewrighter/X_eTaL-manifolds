@@ -5,8 +5,12 @@ chain, one class each. No flat sheet can have one ring on each side.
 Part 1 asks whether a learned map can move the points so that one can:
 a flow in three dimensions, the same flow given a fourth dimension,
 or a ReLU network that may fold space, each followed by the same
-plane, at one budget. Live at
-[softwarewrighter.github.io/X_eTaL-manifolds/topology-and-dimension](https://softwarewrighter.github.io/X_eTaL-manifolds/topology-and-dimension/).
+plane, at one budget. Part 2 follows a Swiss roll and the same rings
+through a small ReLU network layer by layer, as neighborhood graphs,
+and asks whether their change looks like Ricci flow and is the
+learning's. Live at
+[softwarewrighter.github.io/X_eTaL-manifolds/topology-and-dimension](https://softwarewrighter.github.io/X_eTaL-manifolds/topology-and-dimension/)
+(part 2 at `?part=2`).
 
 ## The question
 
@@ -16,6 +20,10 @@ by a plane. If the map is a flow in the data's own three dimensions,
 it is invertible, and topology says it cannot unlink the rings. Give
 the flow a fourth dimension, or use a network whose layers may fold,
 and that argument no longer applies.
+
+Part 2: as a trained network carries its data through its layers,
+does the shape of the data change in a way we can name, and is that
+change the learning's or would any network make it?
 
 ## Background
 
@@ -29,6 +37,17 @@ measured by its Jacobian determinant there: above 0 it can, at 0 a
 direction is lost, below 0 space is folded over. The plane at the
 end is a logistic classifier trained with the map on the
 cross-entropy of the labels.
+
+Part 2: after each layer the 100 training points are joined to their
+k nearest (a k-nearest-neighbor graph, built in all eight of the
+layer's coordinates). Each graph gives the pieces each class makes,
+the share of edges between the classes, and each edge's Forman
+curvature 4 - deg u - deg v + 3 t (t the triangles on the edge), a
+point's curvature the mean of its edges'. Hehl, von Renesse and Weber
+(Neural Feature Geometry Evolves as Discrete Ricci Flow, 2025, read
+at source with their code) correlate, point by point over the layers,
+that curvature with how many hops its neighbors move away at the next
+layer: negative is what Ricci flow would give.
 
 ## The idea
 
@@ -46,11 +65,19 @@ carry almost anywhere: accuracy is measured on the whole rings too
 augmented flow) gives room to lift one ring off the other; a ReLU
 layer can flatten whole regions and is not bound by the argument.
 
+Part 2's idea is a measure beside its controls: any network that
+separates two classes pulls each together, so a contraction could
+follow the labels alone. The same networks untrained, and trained to
+the same budget on shuffled labels, say what the coefficient is
+without learning the data's shape.
+
 ## What this is, and is not
 
 It tests part 1 of H6 (`docs/research-questions.md`), as written
 before the run. It is not a study of how to train any of these: one
-budget, one optimizer, one rate, nothing tuned per model.
+budget, one optimizer, one rate, nothing tuned per model. Part 2
+tests part 2 of H6 as written before the run; it is a toy, 100 points
+and eight units per layer, and a result about this scale.
 
 ## The intuition
 
@@ -60,6 +87,11 @@ fourth direction, at right angles to all three, lets one ring be
 lifted clear of the other, as lifting a coin off a drawing of a chain
 frees the drawn links: the augmented flow. A ReLU layer may squash
 part of space flat, which no rubber can do.
+
+Part 2: each point holds hands with its nearest neighbors; a crowd
+whose neighbors also hold hands with each other is tightly knit
+(positive curvature), a chain or a bridge between crowds loosely knit
+(negative). Ricci flow pulls the tightly knit crowds in closer.
 
 ## The mathematics
 
@@ -82,6 +114,15 @@ part of space flat, which no rubber can do.
   limit of that, a guarantee only below 1.
 - Worked in full (analytical): v(z) = (z2, -z1, 0), s = 0.1: the
   determinant of I + 0.1 A is 1 x (1 x 1 - 0.1 x (-0.1)) = 1.01.
+- Part 2's network: H_i = max(0, H_(i-1) W_i + b_i) for six layers
+  of 8 units (the input padded to 8 with zeros), the plane on H_6;
+  401 numbers trained; its gradient checked against central
+  differences.
+- The expansion eta_l(x): the mean over x's neighbors y at layer l of
+  d_(l+1)(x, y) - 1, d the hops in the next layer's graph. The
+  coefficient of x: the correlation of K_l(x) and eta_l(x) over l = 0
+  to 5. A point with a neighbor out of reach at the next layer is left
+  out, as in the paper's code.
 
 ## What is compared
 
@@ -102,6 +143,17 @@ linked rings on every seed, and all three separate the rings apart;
 against it if the three-dimensional flow separates the linked rings
 while its maps stay invertible.
 
+Part 2: a Swiss roll of 200 points (scaled by 1/7, noise 0.05) cut
+into its inner and outer half, and the linked rings (noise 0.1), half
+trained on; trained (Adam, rate 0.01, 1500 epochs), untrained (the
+same seeded start), and trained on shuffled labels; five seeds; each
+network's seven graphs at k = 5 (the paper's five percent), 10 and
+20. Written before the run: it counts for H6 if the coefficient is
+negative after training on most points and clearly below both
+controls; against it if it is as negative for the untrained or
+shuffled networks; a coefficient that depends on k more than on
+training leaves it open.
+
 ## The run
 
 The 40 trainings take about four minutes of one processor, so
@@ -114,6 +166,18 @@ command line read the records back and measure every run from its
 weights; the command line trains one run again in full and another
 for its first 20 epochs and checks both equal their records, and the
 page trains any run again for its first 20 epochs.
+
+Part 2's 20 trainings take about two minutes with four jobs at once,
+and the 90 networks' graphs half a minute with eighteen:
+`train/graphs.sh` (`just train topology-and-dimension graphs`) runs
+the program cut after its model, then after its measures, into
+`data/nets-dD-cC.txt` (weights and the loss every 50 epochs) and
+`data/graphs-dD-cC-kK.txt` (37 numbers per network and k);
+`data/graphs-runs.txt` names the commits and the two parts of the
+program, and a test checks both still hash to it. The command line
+trains one network again for 50 epochs and measures one network's
+graphs again, both equal to their records; the page draws any layer
+from the recorded weights and measures any network's graphs again.
 
 ## The program
 
@@ -129,6 +193,15 @@ the model. Then the determinants (`u:d_ets`, `u:f_lowDets`,
 (`u:s_tates`) and a run's first epochs again (`u:a_gain`); then the
 printed sections and seven checks.
 
+[`topology-graphs.xtl`](topology-graphs.xtl), part 2: the settings;
+the data (`u:r_oll`, `u:d_ata`, `u:s_huffle`); the network
+(`u:f_orward`, `u:b_ack`, `u:s_tart`, `u:t_rain`) and its record, to
+the end of the model; the graph (`u:k_nn`), its curvature
+(`u:f_orman`), the pieces and the cut, `u:g_raphs` and `u:m_easure`,
+to the end of the measures; then the records read back
+(`u:b_lock`, `u:s_ummaries`), a layer for the picture (`u:p_icture`)
+and one network measured again (`u:a_gain`); nine checks.
+
 ## How it works
 
 The program composes this repository's Kit (`r_ings`, new at this
@@ -136,6 +209,9 @@ step, `u_niform`, `n_ormal`) with X_eTaL-ML's Optim (`a_dam`) and
 X_eTaL-libraries' Matrix (`m_ul`, `d_et`) and Check; every accuracy,
 determinant, point and loss the page shows is printed by it. The page
 runs the same core in the browser and lays out what it prints.
+Part 2 adds Manifold's `r_icciExpansion` and `r_icciCoefficient` (new
+at this step), Graphs' `s_hortest` and `c_omponents`, Learn's `p_ca`
+(for drawing only) and Manifold's `r_ollPoints`.
 
 ## Results
 
@@ -163,8 +239,38 @@ point of the whole rings on every seed.
   to 7 on the linked rings (and about 1.7 on the rings apart), above
   1, so the bound guarantees no step one-to-one everywhere.
 - What the counts mean for H6 (the flow separating the samples while
-  invertible at them, not the whole rings) is the saga review's to
-  read; the measurements are in `docs/experiments.md`.
+  invertible at them, not the whole rings) is read with part 2's in
+  `docs/experiments.md`.
+
+Part 2, over five seeds (measured; the coefficient's mean over the
+points kept, then its mean over the seeds, smallest to largest):
+
+| data, k | trained | untrained | shuffled labels | trained below untrained, below shuffled (seeds of 5) |
+| ------- | ------- | --------- | --------------- | ---------------------------------------------------- |
+| roll, 5 | -0.374 (-0.451 to -0.254) | -0.363 (-0.442 to -0.259) | -0.259 (-0.354 to -0.143) | 2, 5 |
+| roll, 10 | -0.424 (-0.576 to -0.327) | -0.421 (-0.556 to -0.289) | -0.255 (-0.323 to -0.180) | 2, 5 |
+| roll, 20 | -0.501 (-0.582 to -0.444) | -0.499 (-0.660 to -0.321) | -0.229 (-0.370 to -0.107) | 3, 5 |
+| rings, 5 | -0.303 (-0.422 to -0.153) | -0.236 (-0.308 to -0.142) | -0.138 (-0.403 to 0.588) | 4, 2 |
+| rings, 10 | -0.350 (-0.460 to -0.253) | -0.304 (-0.362 to -0.259) | -0.106 (-0.397 to 0.671) | 2, 4 |
+| rings, 20 | -0.514 (-0.640 to -0.245) | -0.447 (-0.658 to -0.274) | -0.077 (-0.408 to 0.652) | 3, 5 |
+
+At the last layer (k = 5, mean of five seeds), the pieces of the two
+classes added and the share of edges between them: roll trained 2.2
+and 0.002, untrained 11.2 and 0.392, shuffled 11.2 and 0.402; rings
+trained 2.4 and 0.001, untrained 7.2 and 0.223, shuffled 8.0 and
+0.347. Every trained network reads all its training points; held out
+0.88 to 1.0.
+
+- Against H6 as written: the untrained networks' coefficient is
+  about as negative as the trained ones' (the trained below it on 2
+  to 4 seeds of 5, the ranges overlapping), so at this scale it does
+  not tell learning from none. It is less negative after shuffled
+  labels.
+- Open as well: it moves more from k = 5 to 20 (by 0.13 to 0.21)
+  than from untrained to trained (by at most 0.07).
+- The topology does separate the conditions: trained networks end
+  with each class in about one piece and almost no edge between the
+  classes; the controls do not.
 
 ## Beyond this page
 
@@ -173,15 +279,18 @@ point of the whole rings on every seed.
 - A field held during training to a stretch below 1/s would make
   every step provably one-to-one everywhere; here the bound is only
   measured.
-- Part 2 (step topology-graphs): each layer's neighborhood graph and
-  its Forman curvature, trained against untrained and shuffled
-  labels.
+- Wider and deeper networks, toward the paper's, would say whether
+  the untrained coefficient comes near 0 there, as the paper reports.
+- A coefficient with the vertex's degree taken out would test the
+  first suspect for a negative coefficient without learning.
+- Ollivier-Ricci curvature, the paper's main one, is not measured.
 
 ## Run it
 
 ```bash
 just run topology-and-dimension       # its sections and checks, from the records
 just train topology-and-dimension     # the 40 offline runs, into data/
+just train topology-and-dimension graphs  # part 2's offline runs
 just show topology-and-dimension      # as a notebook
 just test-demo topology-and-dimension # CLI baseline, web tests, wasm build, browser check
 just serve topology-and-dimension     # the page on port 3285
@@ -193,13 +302,17 @@ Two linked rings were read by a plane after four kinds of map at one
 budget on five seeds. The plane alone read two thirds of them; the
 three maps read 95 to 100 percent of the whole rings, the
 three-dimensional flow every point on no seed and the other two every
-point on one seed each; one three-dimensional flow folded space. What
-this means for H6 is the review's.
+point on one seed each; one three-dimensional flow folded space. A
+Swiss roll and the rings were then followed through a ReLU network
+layer by layer: trained networks join each class into one piece and
+pull the classes apart, untrained and shuffled-label ones do not, and
+the Ricci-flow coefficient is as negative untrained as trained: a
+null result for it as a measure of learning at this scale.
 
 ## Next
 
-Part 2 (step topology-graphs): the rings and a Swiss roll followed
-layer by layer as neighborhood graphs, with their curvature.
+Both parts read together against H6 in `docs/experiments.md`; then
+low-rank weight updates as subspaces (H7).
 
 ## Workarounds
 
@@ -209,4 +322,9 @@ layer by layer as neighborhood graphs, with their curvature.
   GL14: `u:d_ets`, written out (Matrix's `d_et` one matrix at a time
   takes seconds for the page's thousands).
 - The split is X_eTaL-ML's by GM5: written out (`u:s_plit`).
-
+- A graph's Forman curvature is X_eTaL-libraries' Graphs' by GL13:
+  written out (`u:f_orman`).
+- The training record is X_eTaL-ML's by GM5: written out
+  (`u:r_ecord` in both programs).
+- The k-nearest-neighbor graph is X_eTaL-libraries' Graphs' by GL15:
+  written out (`u:k_nn`).

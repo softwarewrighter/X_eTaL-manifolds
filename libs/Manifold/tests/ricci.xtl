@@ -1,0 +1,35 @@
+#!/usr/bin/env xetal
+# Manifold: the local Ricci-flow coefficient's two words. The expansion
+# is checked on a path and a cycle whose next-layer distances are known
+# by hand, and on a graph against itself (no expansion); a neighbor
+# that cannot be reached marks its vertex; the coefficient is checked
+# against the correlation computed term by term, its sign and range,
+# and its 0 where a vertex does not vary.
+# Run with "just run-lib Manifold ricci".
+"mf:" u_se< "Manifold"
+"gr:" u_se< "Graphs"
+"ch:" u_se< "Check"
+
+# The expansion: a path 1-2-3-4 whose next layer is the cycle 1-3-2-4-1.
+P := 4 4 r_eshape 0 1 0 0 1 0 1 0 0 1 0 1 0 0 1 0
+C := 4 4 r_eshape 0 0 1 1 0 0 1 1 1 1 0 0 1 1 0 0
+(eta, ok) := P mf:r_icciExpansion gr:s_hortest C
+# In the cycle 1 and 2 are 2 hops apart, 2 and 3 are 1, 3 and 4 are 2.
+"each vertex's mean extra hops to its old neighbors" ch:t_est 1.0 0.5 0.5 1.0 ch:n_ear eta
+"every neighbor reached" ch:t_est 1 1 1 1 ch:i_s ok
+(eta0, ok0) := C mf:r_icciExpansion gr:s_hortest C
+"a graph against itself: no expansion" ch:t_est 0.0 0.0 0.0 0.0 ch:n_ear eta0
+# The next layer in two pieces, {1, 2} and {3, 4}: vertex 2 and 3 lose a neighbor.
+Q := 4 4 r_eshape 0 1 0 0 1 0 0 0 0 0 0 1 0 0 1 0
+(_, okq) := P mf:r_icciExpansion gr:s_hortest Q
+"a vertex with a neighbor out of reach is marked" ch:t_est 1 0 0 1 ch:i_s okq
+
+# The coefficient: three vertices over five layers.
+K := 5 3 r_eshape 1.0 0.0 2.0 2.0 1.0 2.0 3.0 0.0 2.0 4.0 2.0 2.0 5.0 1.0 2.0
+E := 5 3 r_eshape 0.5 1.0 0.3 0.4 3.0 0.1 0.3 2.0 0.4 0.2 5.0 0.2 0.1 1.0 0.0
+rho := K mf:r_icciCoefficient E
+u:p_earson := { (x, y) -> a := x - ('+ r_/ x) / 5.0; b := y - ('+ r_/ y) / 5.0; ('+ r_/ a * b) / s_qrt ('+ r_/ a * a) * '+ r_/ b * b }
+"vertex 1: curvature rising as expansion falls, -1" ch:t_est -1.0 ch:n_ear 1 s_elect rho
+"vertex 2: the correlation term by term" ch:t_est (u:p_earson (2 s_elect o_\ K, 2 s_elect o_\ E)) ch:n_ear 2 s_elect rho
+"vertex 3: its curvature does not vary, 0" ch:t_est 0.0 ch:i_s 3 s_elect rho
+"every coefficient between -1 and 1" ch:t_est 1 ch:i_s '& r_/ (rho >= -1.0) & rho <= 1.0

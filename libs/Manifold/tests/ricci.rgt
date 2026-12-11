@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run ricci.xtl"
+exit_code = 0

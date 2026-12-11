@@ -10,7 +10,8 @@ coordinates of its map, for drawing it; the distortion of an
 embedding's distances against those it should keep; and the Grassmann
 manifold of subspaces, with the Stiefel manifold of their bases: the
 step, the retraction, the arrow, the distance, the principal angles
-and parallel transport.
+and parallel transport; and the local Ricci-flow coefficient of a
+network's neighborhood graphs, layer by layer.
 
 ```
 "mf:" u_se< "Manifold"

@@ -306,8 +306,17 @@ fn analysis(s: &Settings, blocks: &[Option<Block>]) -> Html {
     </> }
 }
 
+/// The page: part 2 when opened at ?part=2, part 1 otherwise.
 #[function_component(App)]
 pub fn app() -> Html {
+    match lesson::link::param("part").as_deref() {
+        Some("2") => html! { <crate::part2::Part2 /> },
+        _ => html! { <Part1 /> },
+    }
+}
+
+#[function_component(Part1)]
+fn part1() -> Html {
     // The settings at once; the linked rings' 20 runs measured after the
     // page is drawn, then the rings apart.
     let set = use_state(|| None::<Result<Rc<Settings>, String>>);
@@ -362,6 +371,7 @@ pub fn app() -> Html {
                 <p class="hint">{ prose(text::HINT) }</p>
                 <p class="prose"><b>{ text::QUESTION[0] }</b></p>
                 { for text::QUESTION[1..].iter().map(|t| p(t)) }
+                <p class="links"><a href="?part=2">{ "Part 2: does a network's data flow like Ricci flow?" }</a></p>
             </> }) }
             { frame(Frame::Background, "What you need to know first", html! { <>{ for text::BACKGROUND.iter().map(|t| p(t)) }</> }) }
             { frame(Frame::Rationale, "The idea: what an invertible map cannot do", html! { <>{ for text::RATIONALE.iter().map(|t| p(t)) }</> }) }

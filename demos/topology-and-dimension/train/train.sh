@@ -11,7 +11,9 @@
 # differ).
 # Adapted from demos/grassmann-pca/train/train.sh (its jobs and records).
 #   demos/topology-and-dimension/train/train.sh [L-K ...]   (default: every L of 0 1 and model K of 1 2 3 4)
+#   demos/topology-and-dimension/train/train.sh graphs [nets|graphs]   (part 2: train/graphs.sh)
 set -euo pipefail
+[ "${1:-}" = graphs ] && { shift; exec "$(dirname "${BASH_SOURCE[0]}")/graphs.sh" "$@"; }
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 root="$(cd "$here/../.." && pwd)"
 xetal="$("$root/scripts/xetal-ml.sh")"

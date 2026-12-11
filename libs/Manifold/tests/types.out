@@ -50,3 +50,5 @@ l:g_rassmannTransport : (Num a, Num b) => (Float, a, b) -> Float -> Float
 l:g_rassmannDescend : Num a => a -> (Float, Float) -> Float
 l:s_tiefelTangent : Float -> Float -> Float
 l:s_tiefelRetract : (Num a, Num b) => a -> b -> Float
+l:r_icciExpansion : (Num a, Num b, Truthy c) => a -> b -> (Float, c)
+l:r_icciCoefficient : Float -> Float -> Float

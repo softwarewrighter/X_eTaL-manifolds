@@ -458,6 +458,23 @@ weight-shared (geometric-weight-updates, H7), topology-review.
   them on no seed; the other two all of them on one seed each. The
   rings after each map turn in three dimensions, the fourth
   coordinate as the shade. H6's verdict is topology-review's.
+- Done at step topology-graphs (2026-12-10): topology-and-dimension
+  part 2, live at `?part=2` (a second program, `topology-graphs.xtl`):
+  a Swiss roll (inner half against outer) and the linked rings through
+  a ReLU network of six layers of eight units (401 numbers trained),
+  trained, untrained and on shuffled labels, five seeds; 20 trainings
+  and 90 networks' graphs offline (`train/graphs.sh`); each layer's
+  k-nearest-neighbor graph at k = 5, 10, 20: pieces by class (Graphs'
+  `c_omponents`), the share of edges between the classes, the
+  augmented Forman curvature (written out, GL13, its form checked
+  against the paper and its code first), and the local Ricci-flow
+  coefficient (Manifold's new `r_icciExpansion`, `r_icciCoefficient`,
+  tested). The coefficient is as negative untrained as trained, less
+  so after shuffled labels, and moves more with k: against H6 part 2
+  as written, a null result for it at this scale; the trained networks
+  join each class and pull the classes apart, the controls mix them.
+  Each layer's graph drawn turning, any network measured again in the
+  browser. H6's verdict is topology-review's.
 
 Order (the user, 2026-11-24): consider this saga before Sagas 2 and
 3. Decided at step lab-review (the user, 2026-12-01), from the first

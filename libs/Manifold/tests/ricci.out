@@ -1,0 +1,8 @@
+ok: each vertex's mean extra hops to its old neighbors
+ok: every neighbor reached
+ok: a graph against itself: no expansion
+ok: a vertex with a neighbor out of reach is marked
+ok: vertex 1: curvature rising as expansion falls, -1
+ok: vertex 2: the correlation term by term
+ok: vertex 3: its curvature does not vary, 0
+ok: every coefficient between -1 and 1

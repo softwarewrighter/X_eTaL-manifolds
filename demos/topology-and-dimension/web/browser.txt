@@ -8,3 +8,12 @@ Numbers trained (counted by the program): the plane alone 4, the flow in three d
 by the flow in three dimensions
 html: class="numbers comparison"
 html: class="controls"
+@ ?part=2
+Both data sets read: the 30 networks and their 90 sets of graphs, from their records.
+The graph, layer by layer
+One curvature in full
+the Swiss roll: the coefficient over the five seeds
+the linked rings: the shape, mean of the five seeds
+Seed by seed, the trained network's coefficient is below the untrained one's
+html: class="numbers comparison"
+html: class="controls"

@@ -28,6 +28,30 @@ symbol: I + s W2 diag(1 - a^2) W1, explained as "are the hidden values at the po
 symbol: a'z + c, explained as "Each is a map followed by the plane"
 symbol: sqrt(det(J'J)), explained as "its volume factor"
 cross-reference links: 45, dead: none
+at ?part=2:
+page: loaded
+frame: question
+frame: background
+frame: rationale
+frame: purpose
+frame: intuition
+frame: mathematics
+frame: experiment
+frame: run
+frame: analysis
+frame: extension
+frame: summary
+frame: next
+errors: none
+found: Both data sets read: the 30 networks and their 90 sets of graphs, from their records.
+found: The graph, layer by layer
+found: One curvature in full
+found: the Swiss roll: the coefficient over the five seeds
+found: the linked rings: the shape, mean of the five seeds
+found: Seed by seed, the trained network's coefficient is below the untrained one's
+found: html: class="numbers comparison"
+found: html: class="controls"
+cross-reference links: 54, dead: none
 controls: 5 groups of buttons, 14 glossary words
 control: the rings: the rings linked / the rings apart
 control: the model: the plane alone / the flow in three dimensions / the flow in four dimensions / the ReLU network

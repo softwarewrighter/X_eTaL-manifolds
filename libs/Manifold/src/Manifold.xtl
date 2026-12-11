@@ -7,7 +7,9 @@
 ## space at given coordinates of its map, for drawing it; and the
 ## distortion of an embedding's distances against those it should keep;
 ## and the Grassmann manifold of subspaces (with the Stiefel manifold of
-## their orthonormal bases): the g_rassmann and s_tiefel words below.
+## their orthonormal bases): the g_rassmann and s_tiefel words below;
+## and the local Ricci-flow coefficient of a network's neighborhood
+## graphs, layer by layer (the r_icci words).
 ## Import it with an alias of your choice: "mf:" u_se< "Manifold".
 ## Put libs/Manifold/src on XETAL_PATH ("just path"); the reference is libs/Manifold/docs.
 ## Names with l: are exported; those under h: are private to this file.
@@ -1016,3 +1018,44 @@ l:s_tiefelTangent := { Y G ->
 ## 0.7071067811865475
 ## 0.7071067811865475
 l:s_tiefelRetract := { Y D -> Y l:g_rassmannRetract D }
+
+### Ricci flow on a network's neighborhood graphs
+
+## `A r_icciExpansion H`: how far each vertex's neighbors move apart at
+## the next layer, for the local Ricci-flow coefficient of Hehl, von
+## Renesse and Weber (2025, Sec. 3.2): A is one layer's neighborhood
+## graph (a 0/1 adjacency matrix, symmetric), H the next layer's
+## shortest-path distances in hops (-1 where there is no path, as
+## Graphs' s_hortest gives them). For each vertex x, eta(x) is the mean
+## over its neighbors y in A of d_next(x, y) - d(x, y), and d(x, y) is
+## 1 for a neighbor; with it, 1 where every neighbor was reached and 0
+## where one was not (the paper leaves such a vertex out). (eta, ok).
+## >> "mf:" u_se< "Manifold"
+## >> (eta, ok) := (3 3 r_eshape 0 1 0 1 0 1 0 1 0) mf:r_icciExpansion 3 3 r_eshape 0.0 2.0 1.0 2.0 0.0 1.0 1.0 1.0 0.0
+## >> eta
+## 1.0 0.5 0.0
+## >> ok
+## 1 1 1
+l:r_icciExpansion := { A H ->
+  F := f_loat A
+  ok := n_ot '| r_/_2 (0 < A) & 0.0 > f_loat H
+  ((('+ r_/_2 F * (f_loat H) - 1.0) / '+ r_/_2 F), ok)
+}
+
+## `K r_icciCoefficient E`: the local Ricci-flow coefficient of each
+## vertex (Hehl, von Renesse and Weber 2025, Sec. 3.2): the Pearson
+## correlation, over the layers, of a vertex's curvature K (one row
+## per layer, one column per vertex) and its neighbors' expansion E at
+## the next layer (r_icciExpansion, the same shape). Negative where
+## the more positively curved neighborhoods contract more, as under
+## Ricci flow; 0 where either does not vary over the layers.
+## >> "mf:" u_se< "Manifold"
+## >> (3 2 r_eshape 1.0 1.0 2.0 2.0 3.0 3.0) mf:r_icciCoefficient 3 2 r_eshape 3.0 1.0 2.0 2.0 1.0 3.0
+## -1.0 1.0
+l:r_icciCoefficient := { K E ->
+  m := f_irst s_hape K
+  Kc := K - (s_hape K) r_eshape ('+ r_/ K) / f_loat m
+  Ec := E - (s_hape E) r_eshape ('+ r_/ E) / f_loat m
+  den := s_qrt ('+ r_/ Kc * Kc) * '+ r_/ Ec * Ec
+  (('+ r_/ Kc * Ec) * f_loat den > 0.0) / den + f_loat den = 0.0
+}

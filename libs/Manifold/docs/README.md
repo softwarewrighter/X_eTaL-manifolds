@@ -238,6 +238,22 @@ Matrix's SVD gives a zero row for a singular value of 0; the logarithm
 completes that factor to an orthonormal basis (Gram-Schmidt on the
 identity's rows), which the alignment at the cut locus needs.
 
+## Ricci flow on a network's neighborhood graphs
+
+The local Ricci-flow coefficient of Hehl, von Renesse and Weber
+(Neural Feature Geometry Evolves as Discrete Ricci Flow, 2025, Sec.
+3.2; read at source, `docs/papers.md`): for each data point, the
+correlation over a network's layers of its neighborhood's curvature
+and how far its neighbors move apart at the next layer. The graphs,
+their hop distances (Graphs' `s_hortest`) and the curvature (Forman's,
+asked of Graphs as GL13) come from elsewhere; these two words are the
+coefficient's own.
+
+| Call | Type | What it gives |
+| ---- | ---- | ------------- |
+| `A mf:r_icciExpansion H` | `(Num a, Num b, Truthy c) => a -> b -> (Float, c)` | for a layer's graph A (0/1, symmetric) and the next layer's hop distances H (-1 where there is no path): each vertex's mean, over its neighbors in A, of the next layer's hops to them less 1, the paper's eta; and 1 where every neighbor was reached, 0 where one was not (the paper leaves such a vertex out) |
+| `K mf:r_icciCoefficient E` | `Float -> Float -> Float` | the Pearson correlation of each column of K (a vertex's curvature, one row per layer) with the same column of E (its expansion at the next layer): negative where more positive curvature goes with more contraction, as under Ricci flow; 0 where either column does not vary |
+
 ## Examples
 
 From `../demos/sphere.xtl` (`P` is the three axes, one per row;
@@ -316,6 +332,14 @@ and carries the geodesic's velocity to its velocity (by central
 differences); the gradient of tr(Y'AY) agrees with central
 differences; descent reaches the span of the two leading eigenvectors
 on the manifold; a Stiefel tangent vector has Y'D skew.
+
+`../tests/ricci.xtl`: the expansion on a path whose next layer is a
+cycle (the extra hops counted by hand), on a graph against itself (no
+expansion), and with the next layer in two pieces (the vertices that
+lose a neighbor marked); the coefficient against the correlation
+computed term by term, -1 for a curvature that rises as the expansion
+falls, 0 for a vertex whose curvature does not vary, and every value
+between -1 and 1.
 
 ## Demos
 
