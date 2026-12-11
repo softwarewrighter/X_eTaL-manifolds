@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demos/dynamics-explorer/dynamics-flows.xtl - X_eTaL doc</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+</head>
+<body>
+<nav class="side">
+<a class="home" href="index.html">X_eTaL doc</a>
+<input id="search" type="search" autocomplete="off" placeholder="Search: a name, or a type" title="A name (mean finds m_ean), or a type: Num a =&gt; a -&gt; a -&gt; a finds +, m_ax ...">
+<h2>Files</h2>
+<h3>demos/baseline-knn/</h3>
+<ul>
+<li><a href="demos-baseline-knn-baseline-knn.xtl.html">baseline-knn.xtl</a></li>
+</ul>
+<h3>demos/dynamics-explorer/</h3>
+<ul>
+<li><a href="demos-dynamics-explorer-dynamics-explorer.xtl.html">dynamics-explorer.xtl</a></li>
+<li><a href="demos-dynamics-explorer-dynamics-flows.xtl.html">dynamics-flows.xtl</a></li>
+</ul>
+<h3>demos/grassmann-pca/</h3>
+<ul>
+<li><a href="demos-grassmann-pca-grassmann-pca.xtl.html">grassmann-pca.xtl</a></li>
+<li><a href="demos-grassmann-pca-grassmann-stream.xtl.html">grassmann-stream.xtl</a></li>
+</ul>
+<h3>demos/manifold-tour/</h3>
+<ul>
+<li><a href="demos-manifold-tour-manifold-tour.xtl.html">manifold-tour.xtl</a></li>
+</ul>
+<h3>demos/mhc-explorer/</h3>
+<ul>
+<li><a href="demos-mhc-explorer-mhc-depth.xtl.html">mhc-depth.xtl</a></li>
+<li><a href="demos-mhc-explorer-mhc-explorer.xtl.html">mhc-explorer.xtl</a></li>
+</ul>
+<h3>demos/optimization-explorer/</h3>
+<ul>
+<li><a href="demos-optimization-explorer-optimization-explorer.xtl.html">optimization-explorer.xtl</a></li>
+<li><a href="demos-optimization-explorer-optimization-training.xtl.html">optimization-training.xtl</a></li>
+</ul>
+<h3>demos/platos-key/</h3>
+<ul>
+<li><a href="demos-platos-key-platos-key.xtl.html">platos-key.xtl</a></li>
+<li><a href="demos-platos-key-platos-transfer.xtl.html">platos-transfer.xtl</a></li>
+</ul>
+<h3>demos/representation-explorer/</h3>
+<ul>
+<li><a href="demos-representation-explorer-representation-explorer.xtl.html">representation-explorer.xtl</a></li>
+<li><a href="demos-representation-explorer-representation-hyperbolic.xtl.html">representation-hyperbolic.xtl</a></li>
+</ul>
+<h3>demos/sphere-hello/</h3>
+<ul>
+<li><a href="demos-sphere-hello-sphere-hello.xtl.html">sphere-hello.xtl</a></li>
+</ul>
+<h3>demos/topology-and-dimension/</h3>
+<ul>
+<li><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html">topology-and-dimension.xtl</a></li>
+<li><a href="demos-topology-and-dimension-topology-graphs.xtl.html">topology-graphs.xtl</a></li>
+</ul>
+<h3>libs/Kit/demos/</h3>
+<ul>
+<li><a href="libs-Kit-demos-example.xtl.html">example.xtl</a></li>
+</ul>
+<h3>libs/Kit/src/</h3>
+<ul>
+<li><a href="libs-Kit-src-Kit.xtl.html">Kit.xtl</a></li>
+</ul>
+<h3>libs/Manifold/demos/</h3>
+<ul>
+<li><a href="libs-Manifold-demos-sphere.xtl.html">sphere.xtl</a></li>
+<li><a href="libs-Manifold-demos-tour.xtl.html">tour.xtl</a></li>
+</ul>
+<h3>libs/Manifold/src/</h3>
+<ul>
+<li><a href="libs-Manifold-src-Manifold.xtl.html">Manifold.xtl</a></li>
+</ul>
+<h3>libs/Mixing/demos/</h3>
+<ul>
+<li><a href="libs-Mixing-demos-sinkhorn.xtl.html">sinkhorn.xtl</a></li>
+</ul>
+<h3>libs/Mixing/src/</h3>
+<ul>
+<li><a href="libs-Mixing-src-Mixing.xtl.html">Mixing.xtl</a></li>
+</ul>
+<h3>std/</h3>
+<ul>
+<li><a href="std-System.xtlm.html">System.xtlm</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Check/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Check-src-Check.xtl.html">Check.xtl</a></li>
+<li><a href="work-xetal-libraries-libs-Check-src-Check.xtlm.html">Check.xtlm</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Graphs/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Graphs-src-Graphs.xtl.html">Graphs.xtl</a></li>
+<li><a href="work-xetal-libraries-libs-Graphs-src-Graphs.xtlm.html">Graphs.xtlm</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Matrix/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html">Matrix.xtl</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Trig/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Trig-src-Trig.xtl.html">Trig.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Activations/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Activations-src-Activations.xtl.html">Activations.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Learn/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Learn-src-Learn.xtl.html">Learn.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Net/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Net-src-Net.xtlm.html">Net.xtlm</a></li>
+</ul>
+<h3>work/xetal-ml/libs/NN/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-NN-src-NN.xtl.html">NN.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Optim/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Optim-src-Optim.xtl.html">Optim.xtl</a></li>
+</ul>
+<ul>
+<li><a href="builtins.html">built-ins</a></li>
+</ul>
+<h2>On this page</h2>
+<ul>
+<li class="item"><a href="#text">text</a></li>
+<li class="item"><a href="#preset">preset</a></li>
+<li class="item"><a href="#dataSeed">dataSeed</a></li>
+<li class="item"><a href="#k">k</a></li>
+<li class="item"><a href="#per">per</a></li>
+<li class="item"><a href="#cone">cone</a></li>
+<li class="item"><a href="#splitSeed">splitSeed</a></li>
+<li class="item"><a href="#hid">hid</a></li>
+<li class="item"><a href="#K">K</a></li>
+<li class="item"><a href="#s">s</a></li>
+<li class="item"><a href="#weightSeed">weightSeed</a></li>
+<li class="item"><a href="#scale">scale</a></li>
+<li class="item"><a href="#rate">rate</a></li>
+<li class="item"><a href="#epochs">epochs</a></li>
+<li class="item"><a href="#cn">cn</a></li>
+<li class="item"><a href="#cK">cK</a></li>
+<li class="item"><a href="#cs">cs</a></li>
+<li class="item"><a href="#cEpochs">cEpochs</a></li>
+<li class="item"><a href="#cRate">cRate</a></li>
+<li class="item"><a href="#lats">lats</a></li>
+<li class="item"><a href="#longs">longs</a></li>
+<li class="item"><a href="#tol">tol</a></li>
+<li class="item"><a href="#pageEpochs">pageEpochs</a></li>
+<li class="item"><a href="#raw">raw</a></li>
+<li class="item"><a href="#y">y</a></li>
+<li class="item"><a href="#D">D</a></li>
+<li class="item"><a href="#m">m</a></li>
+<li class="item"><a href="#u.s_plit"><span class="c-userfunc">ᵘs̲plit</span></a></li>
+<li class="item"><a href="#train">train</a></li>
+<li class="item"><a href="#held">held</a></li>
+<li class="item"><a href="#I3">I3</a></li>
+<li class="item"><a href="#u.t_argets"><span class="c-userfunc">ᵘt̲argets</span></a></li>
+<li class="item"><a href="#nw">nw</a></li>
+<li class="item"><a href="#u.u_npack"><span class="c-userfunc">ᵘu̲npack</span></a></li>
+<li class="item"><a href="#u.r_owsOf"><span class="c-userfunc">ᵘr̲owsOf</span></a></li>
+<li class="item"><a href="#u.f_ield"><span class="c-userfunc">ᵘf̲ield</span></a></li>
+<li class="item"><a href="#u.f_ieldBack"><span class="c-userfunc">ᵘf̲ieldBack</span></a></li>
+<li class="item"><a href="#u.m_ask"><span class="c-userfunc">ᵘm̲ask</span></a></li>
+<li class="item"><a href="#u.s_tep"><span class="c-userfunc">ᵘs̲tep</span></a></li>
+<li class="item"><a href="#u.e_nd"><span class="c-userfunc">ᵘe̲nd</span></a></li>
+<li class="item"><a href="#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a></li>
+<li class="item"><a href="#u.l_oss"><span class="c-userfunc">ᵘl̲oss</span></a></li>
+<li class="item"><a href="#u.e_ndBack"><span class="c-userfunc">ᵘe̲ndBack</span></a></li>
+<li class="item"><a href="#u.s_tepBack"><span class="c-userfunc">ᵘs̲tepBack</span></a></li>
+<li class="item"><a href="#u.b_ack"><span class="c-userfunc">ᵘb̲ack</span></a></li>
+<li class="item"><a href="#w0">w0</a></li>
+<li class="item"><a href="#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a></li>
+<li class="item"><a href="#Xt">Xt</a></li>
+<li class="item"><a href="#Tt">Tt</a></li>
+<li class="item"><a href="#all">all</a></li>
+<li class="item"><a href="#hh">hh</a></li>
+<li class="item"><a href="#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a></li>
+<li class="item"><a href="#gradientGaps">gradientGaps</a></li>
+<li class="item"><a href="#ang">ang</a></li>
+<li class="item"><a href="#C0">C0</a></li>
+<li class="item"><a href="#cy">cy</a></li>
+<li class="item"><a href="#Tc2">Tc2</a></li>
+<li class="item"><a href="#Tc">Tc</a></li>
+<li class="item"><a href="#plane">plane</a></li>
+<li class="item"><a href="#Xtr">Xtr</a></li>
+<li class="item"><a href="#Ttr">Ttr</a></li>
+<li class="item"><a href="#Xho">Xho</a></li>
+<li class="item"><a href="#Tho">Tho</a></li>
+<li class="item"><a href="#u.t_rainRun"><span class="c-userfunc">ᵘt̲rainRun</span></a></li>
+<li class="item"><a href="#runEpochs">runEpochs</a></li>
+<li class="item"><a href="#u.r_ecord"><span class="c-userfunc">ᵘr̲ecord</span></a></li>
+<li class="item"><a href="#u.n_ame"><span class="c-userfunc">ᵘn̲ame</span></a></li>
+<li class="item"><a href="#u.r_ead"><span class="c-userfunc">ᵘr̲ead</span></a></li>
+<li class="item"><a href="#u.w_eights"><span class="c-userfunc">ᵘw̲eights</span></a></li>
+<li class="item"><a href="#u.l_osses"><span class="c-userfunc">ᵘl̲osses</span></a></li>
+<li class="item"><a href="#wFlat">wFlat</a></li>
+<li class="item"><a href="#wRep">wRep</a></li>
+<li class="item"><a href="#wSph">wSph</a></li>
+<li class="item"><a href="#wCircle">wCircle</a></li>
+<li class="item"><a href="#wLift">wLift</a></li>
+<li class="item"><a href="#lossFlat">lossFlat</a></li>
+<li class="item"><a href="#lossRep">lossRep</a></li>
+<li class="item"><a href="#lossSph">lossSph</a></li>
+<li class="item"><a href="#lossCircle">lossCircle</a></li>
+<li class="item"><a href="#lossLift">lossLift</a></li>
+<li class="item"><a href="#pageGap">pageGap</a></li>
+<li class="item"><a href="#u.o_ff"><span class="c-userfunc">ᵘo̲ff</span></a></li>
+<li class="item"><a href="#u.r_eport"><span class="c-userfunc">ᵘr̲eport</span></a></li>
+<li class="item"><a href="#statesFlat">statesFlat</a></li>
+<li class="item"><a href="#offFlat">offFlat</a></li>
+<li class="item"><a href="#rowFlat">rowFlat</a></li>
+<li class="item"><a href="#statesRep">statesRep</a></li>
+<li class="item"><a href="#offRep">offRep</a></li>
+<li class="item"><a href="#rowRep">rowRep</a></li>
+<li class="item"><a href="#statesSph">statesSph</a></li>
+<li class="item"><a href="#offSph">offSph</a></li>
+<li class="item"><a href="#rowSph">rowSph</a></li>
+<li class="item"><a href="#endRep">endRep</a></li>
+<li class="item"><a href="#field">field</a></li>
+<li class="item"><a href="#cost">cost</a></li>
+<li class="item"><a href="#lon">lon</a></li>
+<li class="item"><a href="#lat">lat</a></li>
+<li class="item"><a href="#LL">LL</a></li>
+<li class="item"><a href="#mapPoints">mapPoints</a></li>
+<li class="item"><a href="#u.a_rrows"><span class="c-userfunc">ᵘa̲rrows</span></a></li>
+<li class="item"><a href="#arrowsFlat">arrowsFlat</a></li>
+<li class="item"><a href="#normalFlat">normalFlat</a></li>
+<li class="item"><a href="#arrowsRep">arrowsRep</a></li>
+<li class="item"><a href="#normalRep">normalRep</a></li>
+<li class="item"><a href="#arrowsSph">arrowsSph</a></li>
+<li class="item"><a href="#normalSph">normalSph</a></li>
+<li class="item"><a href="#nm">nm</a></li>
+<li class="item"><a href="#lo">lo</a></li>
+<li class="item"><a href="#la">la</a></li>
+<li class="item"><a href="#east">east</a></li>
+<li class="item"><a href="#north">north</a></li>
+<li class="item"><a href="#u.o_nMap"><span class="c-userfunc">ᵘo̲nMap</span></a></li>
+<li class="item"><a href="#mapFlat">mapFlat</a></li>
+<li class="item"><a href="#mapRep">mapRep</a></li>
+<li class="item"><a href="#mapSph">mapSph</a></li>
+<li class="item"><a href="#u.l_onLat"><span class="c-userfunc">ᵘl̲onLat</span></a></li>
+<li class="item"><a href="#lonLatFlat">lonLatFlat</a></li>
+<li class="item"><a href="#lonLatRep">lonLatRep</a></li>
+<li class="item"><a href="#lonLatSph">lonLatSph</a></li>
+<li class="item"><a href="#parallels">parallels</a></li>
+<li class="item"><a href="#meridians">meridians</a></li>
+<li class="item"><a href="#statesCircle">statesCircle</a></li>
+<li class="item"><a href="#Ecircle">Ecircle</a></li>
+<li class="item"><a href="#statesLift">statesLift</a></li>
+<li class="item"><a href="#Elift">Elift</a></li>
+<li class="item"><a href="#u.a_cc"><span class="c-userfunc">ᵘa̲cc</span></a></li>
+<li class="item"><a href="#u.o_rder"><span class="c-userfunc">ᵘo̲rder</span></a></li>
+<li class="item"><a href="#orderKept">orderKept</a></li>
+<li class="item"><a href="#u.l_ift"><span class="c-userfunc">ᵘl̲ift</span></a></li>
+<li class="item"><a href="#statesWritten">statesWritten</a></li>
+<li class="item"><a href="#endWritten">endWritten</a></li>
+<li class="item"><a href="#writtenSeparates">writtenSeparates</a></li>
+<li class="item"><a href="#circleField">circleField</a></li>
+<li class="item"><a href="#circleRow">circleRow</a></li>
+<li><a href="#section-1">The records</a></li>
+<li class="item"><a href="#fullGap">fullGap</a></li>
+</ul>
+</nav>
+<main>
+<button class="theme" title="Light or dark">theme</button>
+<section id="results"></section>
+<h1><span class="kind">program</span>demos/dynamics-explorer/dynamics-flows.xtl</h1>
+<div class="doc">
+<p>Dynamics explorer, part 2: a field learned from data, in the room
+and held to the sphere. A small network is a vector field v(x) (45
+weights); inference is integration: a point is carried along the
+field for a fixed number of steps, and its class is read from where
+it ends. Trained, through the unrolled steps, so that the
+directional data (the kit's, put on the unit sphere) are carried to
+their class's target, three ways with the same data, split, start,
+network, steps and step size: (a) flat, the field followed in the
+room and the point free to leave the sphere; (b) flat, put back on
+the sphere at the end; (c) on the sphere, only the field's part
+along the sphere followed, each step a retraction back onto it
+(Manifold's s_phereFlow). Then what a flow cannot do: two classes
+interleaved round a circle, carried by a flow held to the circle
+and by one held to the sphere, which has one more direction.</p>
+</div>
+<p class="meta"><a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html">source</a> &middot; imports <code><span class="c-error">mf:</span></code> <a href="libs-Manifold-src-Manifold.xtl.html">libs/Manifold/src/Manifold.xtl</a>; <code><span class="c-error">kt:</span></code> <a href="libs-Kit-src-Kit.xtl.html">libs/Kit/src/Kit.xtl</a>; <code><span class="c-error">mx:</span></code> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html">work/xetal-libraries/libs/Matrix/src/Matrix.xtl</a>; <code><span class="c-error">nn:</span></code> <a href="work-xetal-ml-libs-NN-src-NN.xtl.html">work/xetal-ml/libs/NN/src/NN.xtl</a>; <code><span class="c-error">tr:</span></code> <a href="work-xetal-libraries-libs-Trig-src-Trig.xtl.html">work/xetal-libraries/libs/Trig/src/Trig.xtl</a>; <code><span class="c-string">ch</span><span class="c-string">:</span></code> <a href="work-xetal-libraries-libs-Check-src-Check.xtl.html">work/xetal-libraries/libs/Check/src/Check.xtl</a> <a href="work-xetal-libraries-libs-Check-src-Check.xtlm.html">work/xetal-libraries/libs/Check/src/Check.xtlm</a></p>
+<div class="item" id="text">
+<h3><a href="#text">text</a> <span class="type">: Char</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L31">line 31</a></div>
+<div class="doc">
+<p>Numbers in order, words dropped (the preset reader is GL9's,
+written out): the data's seed, classes, points per class, cone and
+split seed; the network's hidden units; the flow's steps and step
+size; the weights' seed and scale; the rate and epochs; the circle's
+points, flow steps, step size, epochs and rate; the map's latitudes and
+longitudes; the tolerance on how far the held flow may leave the
+sphere; the epochs the page trains again.</p>
+</div>
+<pre class="code">text ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;presets/flows.txt&quot;</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></div>
+</div>
+<div class="item" id="preset">
+<h3><a href="#preset">preset</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L32">line 32</a></div>
+<pre class="code">preset ← <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <span class="c-depth0">(</span><a href="builtins.html#w_here" class="c-builtin">w̲here</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#text">text</a> <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <span class="c-string">&quot;0123456789.- \n&quot;</span><span class="c-depth0">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#text">text</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#dataSeed">dataSeed</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#k">k</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#per">per</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cone">cone</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#splitSeed">splitSeed</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#hid">hid</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#K">K</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#s">s</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#weightSeed">weightSeed</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#scale">scale</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#rate">rate</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#epochs">epochs</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cn">cn</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cK">cK</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cs">cs</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cEpochs">cEpochs</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cRate">cRate</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lats">lats</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#longs">longs</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#tol">tol</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#pageEpochs">pageEpochs</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L296">demos/dynamics-explorer/dynamics-flows.xtl:296</a></div>
+</div>
+<div class="item" id="dataSeed">
+<h3><a href="#dataSeed">dataSeed</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L33">line 33</a></div>
+<pre class="code">dataSeed ← <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <span class="c-number">1</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#raw">raw</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#ang">ang</a></div>
+</div>
+<div class="item" id="k">
+<h3><a href="#k">k</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L34">line 34</a></div>
+<pre class="code">k ← <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <span class="c-number">2</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#raw">raw</a></div>
+</div>
+<div class="item" id="per">
+<h3><a href="#per">per</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L35">line 35</a></div>
+<pre class="code">per ← <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <span class="c-number">3</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#raw">raw</a></div>
+</div>
+<div class="item" id="cone">
+<h3><a href="#cone">cone</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L36">line 36</a></div>
+<pre class="code">cone ← <span class="c-number">4</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#raw">raw</a></div>
+</div>
+<div class="item" id="splitSeed">
+<h3><a href="#splitSeed">splitSeed</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L37">line 37</a></div>
+<pre class="code">splitSeed ← <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <span class="c-number">5</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#train">train</a></div>
+</div>
+<div class="item" id="hid">
+<h3><a href="#hid">hid</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L38">line 38</a></div>
+<pre class="code">hid ← <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <span class="c-number">6</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#nw">nw</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.u_npack"><span class="c-userfunc">ᵘu̲npack</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#field">field</a></div>
+</div>
+<div class="item" id="K">
+<h3><a href="#K">K</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L39">line 39</a></div>
+<pre class="code">K ← <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <span class="c-number">7</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun"><span class="c-userfunc">ᵘt̲rainRun</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport"><span class="c-userfunc">ᵘr̲eport</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#endRep">endRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cost">cost</a></div>
+</div>
+<div class="item" id="s">
+<h3><a href="#s">s</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L40">line 40</a></div>
+<pre class="code">s ← <span class="c-number">8</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun"><span class="c-userfunc">ᵘt̲rainRun</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport"><span class="c-userfunc">ᵘr̲eport</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#endRep">endRep</a></div>
+</div>
+<div class="item" id="weightSeed">
+<h3><a href="#weightSeed">weightSeed</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L41">line 41</a></div>
+<pre class="code">weightSeed ← <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <span class="c-number">9</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#w0">w0</a></div>
+</div>
+<div class="item" id="scale">
+<h3><a href="#scale">scale</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L42">line 42</a></div>
+<pre class="code">scale ← <span class="c-number">10</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#w0">w0</a></div>
+</div>
+<div class="item" id="rate">
+<h3><a href="#rate">rate</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L43">line 43</a></div>
+<pre class="code">rate ← <span class="c-number">11</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun"><span class="c-userfunc">ᵘt̲rainRun</span></a></div>
+</div>
+<div class="item" id="epochs">
+<h3><a href="#epochs">epochs</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L44">line 44</a></div>
+<pre class="code">epochs ← <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <span class="c-number">12</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#runEpochs">runEpochs</a></div>
+</div>
+<div class="item" id="cn">
+<h3><a href="#cn">cn</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L45">line 45</a></div>
+<pre class="code">cn ← <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <span class="c-number">13</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#ang">ang</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#C0">C0</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cy">cy</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.a_cc"><span class="c-userfunc">ᵘa̲cc</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#orderKept">orderKept</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#endWritten">endWritten</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#writtenSeparates">writtenSeparates</a></div>
+</div>
+<div class="item" id="cK">
+<h3><a href="#cK">cK</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L46">line 46</a></div>
+<pre class="code">cK ← <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <span class="c-number">14</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun"><span class="c-userfunc">ᵘt̲rainRun</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesCircle">statesCircle</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesLift">statesLift</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#orderKept">orderKept</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesWritten">statesWritten</a></div>
+</div>
+<div class="item" id="cs">
+<h3><a href="#cs">cs</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L47">line 47</a></div>
+<pre class="code">cs ← <span class="c-number">15</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun"><span class="c-userfunc">ᵘt̲rainRun</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesCircle">statesCircle</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesLift">statesLift</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesWritten">statesWritten</a></div>
+</div>
+<div class="item" id="cEpochs">
+<h3><a href="#cEpochs">cEpochs</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L48">line 48</a></div>
+<pre class="code">cEpochs ← <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <span class="c-number">16</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#runEpochs">runEpochs</a></div>
+</div>
+<div class="item" id="cRate">
+<h3><a href="#cRate">cRate</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L49">line 49</a></div>
+<pre class="code">cRate ← <span class="c-number">17</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun"><span class="c-userfunc">ᵘt̲rainRun</span></a></div>
+</div>
+<div class="item" id="lats">
+<h3><a href="#lats">lats</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L50">line 50</a></div>
+<pre class="code">lats ← <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <span class="c-number">18</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lat">lat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#LL">LL</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#nm">nm</a></div>
+</div>
+<div class="item" id="longs">
+<h3><a href="#longs">longs</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L51">line 51</a></div>
+<pre class="code">longs ← <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <span class="c-number">19</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lon">lon</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#LL">LL</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#nm">nm</a></div>
+</div>
+<div class="item" id="tol">
+<h3><a href="#tol">tol</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L52">line 52</a></div>
+<pre class="code">tol ← <span class="c-number">20</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L320">demos/dynamics-explorer/dynamics-flows.xtl:320</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L323">demos/dynamics-explorer/dynamics-flows.xtl:323</a></div>
+</div>
+<div class="item" id="pageEpochs">
+<h3><a href="#pageEpochs">pageEpochs</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L53">line 53</a></div>
+<pre class="code">pageEpochs ← <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <span class="c-number">21</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#preset">preset</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#pageGap">pageGap</a></div>
+</div>
+<div class="item" id="raw">
+<h3><a href="#raw">raw</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L61">line 61</a></div>
+<div class="doc">
+<p>The kit's directional data: k classes, each a cone of points about a
+seeded direction, put on the unit sphere (their lengths carry
+nothing about the class). A quarter held out, by a seeded order
+(the split is X_eTaL-ML's by GM5, written out). Each class's target
+is an axis: class 1 the x axis, 2 the y axis, 3 the z axis.</p>
+</div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#raw">raw</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#y">y</a><span class="c-depth0">)</span> ← <a href="libs-Kit-src-Kit.xtl.html#l.d_irections" class="c-libfunc">ᵏᵗd̲irections</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#dataSeed">dataSeed</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#k">k</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#per">per</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cone">cone</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#raw">raw</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#D">D</a></div>
+</div>
+<div class="item" id="y">
+<h3><a href="#y">y</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L61">line 61</a></div>
+<div class="doc">
+<p>The kit's directional data: k classes, each a cone of points about a
+seeded direction, put on the unit sphere (their lengths carry
+nothing about the class). A quarter held out, by a seeded order
+(the split is X_eTaL-ML's by GM5, written out). Each class's target
+is an axis: class 1 the x axis, 2 the y axis, 3 the z axis.</p>
+</div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#raw">raw</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#y">y</a><span class="c-depth0">)</span> ← <a href="libs-Kit-src-Kit.xtl.html#l.d_irections" class="c-libfunc">ᵏᵗd̲irections</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#dataSeed">dataSeed</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#k">k</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#per">per</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cone">cone</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#raw">raw</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tt">Tt</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Ttr">Ttr</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tho">Tho</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport"><span class="c-userfunc">ᵘr̲eport</span></a></div>
+</div>
+<div class="item" id="D">
+<h3><a href="#D">D</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L62">line 62</a></div>
+<pre class="code">D ← <a href="libs-Manifold-src-Manifold.xtl.html#l.s_phereProject" class="c-libfunc">ᵐᶠs̲phereProject</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#raw">raw</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#m">m</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Xt">Xt</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Xtr">Xtr</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Xho">Xho</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport"><span class="c-userfunc">ᵘr̲eport</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#endRep">endRep</a></div>
+</div>
+<div class="item" id="m">
+<h3><a href="#m">m</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L63">line 63</a></div>
+<pre class="code">m ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#D">D</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#train">train</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport"><span class="c-userfunc">ᵘr̲eport</span></a></div>
+</div>
+<div class="item" id="u.s_plit">
+<h3><a href="#u.s_plit"><span class="c-userfunc">ᵘs̲plit</span></a> <span class="type">: (Int, Int) -&gt; (Int, Int)</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L64">line 64</a></div>
+<pre class="code"><span class="c-userfunc">ᵘs̲plit</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>seed, n<span class="c-depth1">)</span> → order ← <a href="builtins.html#g_rade" class="c-builtin">g̲rade</a> <a href="libs-Kit-src-Kit.xtl.html#l.u_niform" class="c-libfunc">ᵏᵗu̲niform</a> <span class="c-depth1">(</span>seed, n<span class="c-depth1">)</span>◆ q ← n <a href="builtins.html#d_iv" class="c-builtin">d̲iv</a> <span class="c-number">4</span>◆ <span class="c-depth1">(</span>q <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> order, q <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> order<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#train">train</a></div>
+</div>
+<div class="item" id="train">
+<h3><a href="#train">train</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L65">line 65</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#train">train</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#held">held</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.s_plit" class="c-userfunc">ᵘs̲plit</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#splitSeed">splitSeed</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#m">m</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#train">train</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Xt">Xt</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tt">Tt</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Xtr">Xtr</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Ttr">Ttr</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport"><span class="c-userfunc">ᵘr̲eport</span></a></div>
+</div>
+<div class="item" id="held">
+<h3><a href="#held">held</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L65">line 65</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#train">train</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#held">held</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.s_plit" class="c-userfunc">ᵘs̲plit</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#splitSeed">splitSeed</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#m">m</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#train">train</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Xho">Xho</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tho">Tho</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport"><span class="c-userfunc">ᵘr̲eport</span></a></div>
+</div>
+<div class="item" id="I3">
+<h3><a href="#I3">I3</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L66">line 66</a></div>
+<pre class="code">I3 ← <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-number">3</span> <span class="c-number">3</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">1</span> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-number">1</span> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-number">1</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_argets"><span class="c-userfunc">ᵘt̲argets</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tt">Tt</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Ttr">Ttr</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tho">Tho</a></div>
+</div>
+<div class="item" id="u.t_argets">
+<h3><a href="#u.t_argets"><span class="c-userfunc">ᵘt̲argets</span></a> <span class="type">: Int -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L67">line 67</a></div>
+<pre class="code"><span class="c-userfunc">ᵘt̲argets</span> ← <span class="c-depth0">{</span> c → c <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#I3">I3</a> <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="nw">
+<h3><a href="#nw">nw</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L76">line 76</a></div>
+<div class="doc">
+<p>v(x) = W2 tanh(W1 x + b1) + b2: W1 hid by 3, b1 hid, W2 3 by hid,
+b2 3; 7 hid + 3 weights in all (45 for 6 hidden units), one vector w (a network as a field
+and its gradient through the steps are X_eTaL-ML's by GM6, written
+out). For the rows of X (one point per row): Z = X W1' + b1, A =
+tanh Z, V = A W2' + b2; the field's arrows V and the hidden A,
+which the gradient needs.</p>
+</div>
+<pre class="code">nw ← <span class="c-depth0">(</span><span class="c-number">7</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#hid">hid</a><span class="c-depth0">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">3</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.b_ack"><span class="c-userfunc">ᵘb̲ack</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#w0">w0</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.w_eights"><span class="c-userfunc">ᵘw̲eights</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_osses"><span class="c-userfunc">ᵘl̲osses</span></a></div>
+</div>
+<div class="item" id="u.u_npack">
+<h3><a href="#u.u_npack"><span class="c-userfunc">ᵘu̲npack</span></a> <span class="type">: a -&gt; (a, a, a, a)</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L77">line 77</a></div>
+<pre class="code"><span class="c-userfunc">ᵘu̲npack</span> ← <span class="c-depth0">{</span> w → W1 ← <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#hid">hid</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">3</span><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth1">(</span><span class="c-number">3</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#hid">hid</a><span class="c-depth1">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> w◆ b1 ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#hid">hid</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth1">(</span><span class="c-number">3</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#hid">hid</a><span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w◆ W2 ← <span class="c-depth1">(</span><span class="c-number">3</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#hid">hid</a><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth1">(</span><span class="c-number">3</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#hid">hid</a><span class="c-depth1">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth1">(</span><span class="c-number">4</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#hid">hid</a><span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w◆ b2 ← <span class="c-depth1">(</span><span class="c-number">0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">3</span><span class="c-depth1">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> w◆ <span class="c-depth1">(</span>W1, b1, W2, b2<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.f_ield"><span class="c-userfunc">ᵘf̲ield</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.f_ieldBack"><span class="c-userfunc">ᵘf̲ieldBack</span></a></div>
+</div>
+<div class="item" id="u.r_owsOf">
+<h3><a href="#u.r_owsOf"><span class="c-userfunc">ᵘr̲owsOf</span></a> <span class="type">: (Int, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L78">line 78</a></div>
+<pre class="code"><span class="c-userfunc">ᵘr̲owsOf</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>n, b<span class="c-depth1">)</span> → <span class="c-depth1">(</span>n <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">1.0</span><span class="c-depth1">)</span> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> b <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.f_ield"><span class="c-userfunc">ᵘf̲ield</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.m_ask"><span class="c-userfunc">ᵘm̲ask</span></a></div>
+</div>
+<div class="item" id="u.f_ield">
+<h3><a href="#u.f_ield"><span class="c-userfunc">ᵘf̲ield</span></a> <span class="type">: (Float, Float) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L79">line 79</a></div>
+<pre class="code"><span class="c-userfunc">ᵘf̲ield</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span> → <span class="c-depth1">(</span>W1, b1, W2, b2<span class="c-depth1">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.u_npack" class="c-userfunc">ᵘu̲npack</a> w◆ n ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> X◆ A ← <a href="builtins.html#t_anh" class="c-builtin">t̲anh</a> <span class="c-depth1">(</span>X <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> W1<span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_owsOf" class="c-userfunc">ᵘr̲owsOf</a> <span class="c-depth1">(</span>n, b1<span class="c-depth1">)</span>◆ <span class="c-depth1">(</span><span class="c-depth2">(</span>A <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> W2<span class="c-depth2">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_owsOf" class="c-userfunc">ᵘr̲owsOf</a> <span class="c-depth2">(</span>n, b2<span class="c-depth2">)</span>, A<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.s_tep"><span class="c-userfunc">ᵘs̲tep</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.a_rrows"><span class="c-userfunc">ᵘa̲rrows</span></a></div>
+</div>
+<div class="item" id="u.f_ieldBack">
+<h3><a href="#u.f_ieldBack"><span class="c-userfunc">ᵘf̲ieldBack</span></a> <span class="type">: (Float, Float, Float, Float) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L82">line 82</a></div>
+<div class="doc">
+<p>Back through the field: given GV, the loss's gradient at the arrows,
+the gradient at the weights (packed as w is) and at the points.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘf̲ieldBack</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>w, X, A, GV<span class="c-depth1">)</span> → <span class="c-depth1">(</span>W1, b1, W2, b2<span class="c-depth1">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.u_npack" class="c-userfunc">ᵘu̲npack</a> w◆ GZ ← <span class="c-depth1">(</span>GV <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> W2<span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">1.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> A <a href="builtins.html#-2a" class="c-symbol">×</a> A◆ <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth3">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> GZ<span class="c-depth3">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> X<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> GZ<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth3">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> GV<span class="c-depth3">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> A<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> GV, GZ <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> W1<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.b_ack"><span class="c-userfunc">ᵘb̲ack</span></a></div>
+</div>
+<div class="item" id="u.m_ask">
+<h3><a href="#u.m_ask"><span class="c-userfunc">ᵘm̲ask</span></a> <span class="type">: (Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L89">line 89</a></div>
+<div class="doc">
+<p>A step of size st from the rows of X, kind 1 or 2 flat (X + st V),
+kind 3 held to the sphere (Manifold's s_phereFlow: V's part along the
+sphere, then the retraction); M a mask on the field's coordinates
+(1 1 1; or 1 1 0, which keeps a point of the circle z = 0 on it).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘm̲ask</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>M, V<span class="c-depth1">)</span> → V <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_owsOf" class="c-userfunc">ᵘr̲owsOf</a> <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> V, M<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.s_tep"><span class="c-userfunc">ᵘs̲tep</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.b_ack"><span class="c-userfunc">ᵘb̲ack</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#circleField">circleField</a></div>
+</div>
+<div class="item" id="u.s_tep">
+<h3><a href="#u.s_tep"><span class="c-userfunc">ᵘs̲tep</span></a> <span class="type">: Num a =&gt; (a, Float, Float) -&gt; (Float, Float) -&gt; (Float, Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L90">line 90</a></div>
+<pre class="code"><span class="c-userfunc">ᵘs̲tep</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>kind, st, M<span class="c-depth1">)</span> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span> → <span class="c-depth1">(</span>V0, A<span class="c-depth1">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.f_ield" class="c-userfunc">ᵘf̲ield</a> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span>◆ V ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.m_ask" class="c-userfunc">ᵘm̲ask</a> <span class="c-depth1">(</span>M, V0<span class="c-depth1">)</span>◆ kind <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <span class="c-number">3</span> ? <span class="c-depth1">(</span>X <a href="builtins.html#-2b" class="c-symbol">+</a> st <a href="builtins.html#-2a" class="c-symbol">×</a> V, V, A<span class="c-depth1">)</span>◆ <span class="c-depth1">(</span>st <a href="libs-Manifold-src-Manifold.xtl.html#l.s_phereFlow" class="c-libfunc">ᵐᶠs̲phereFlow</a> <span class="c-depth2">(</span>X, V<span class="c-depth2">)</span>, V, A<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a></div>
+</div>
+<div class="item" id="u.e_nd">
+<h3><a href="#u.e_nd"><span class="c-userfunc">ᵘe̲nd</span></a> <span class="type">: Num a =&gt; (a, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L95">line 95</a></div>
+<div class="doc">
+<p><code><span class="c-depth0">(</span>kind, st, n, M<span class="c-depth0">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_un" class="c-userfunc">ᵘr̲un</a> <span class="c-depth0">(</span>w, X0<span class="c-depth0">)</span></code>: n steps from the rows of X0; the
+states one after another ((n + 1) blocks of rows, X0 first), the
+arrows and the hidden values at each step (n blocks), and the end:
+the last state, put back on the sphere for kind 2.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘe̲nd</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>kind, L<span class="c-depth1">)</span> → kind <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">2</span> ? <a href="libs-Manifold-src-Manifold.xtl.html#l.s_phereProject" class="c-libfunc">ᵐᶠs̲phereProject</a> L◆ L <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a></div>
+</div>
+<div class="item" id="u.r_un">
+<h3><a href="#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a> <span class="type">: Num a =&gt; (a, Float, Int, Float) -&gt; (Float, Float) -&gt; (Float, Float, Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L96">line 96</a></div>
+<pre class="code"><span class="c-userfunc">ᵘr̲un</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>kind, st, n, M<span class="c-depth1">)</span> <span class="c-depth1">(</span>w, X0<span class="c-depth1">)</span> → <span class="c-depth1">(</span>_, S, Vs, As<span class="c-depth1">)</span> ← n <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>X, S, Vs, As<span class="c-depth2">)</span> → <span class="c-depth2">(</span>Y, V, A<span class="c-depth2">)</span> ← <span class="c-depth2">(</span>kind, st, M<span class="c-depth2">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.s_tep" class="c-userfunc">ᵘs̲tep</a> <span class="c-depth2">(</span>w, X<span class="c-depth2">)</span>◆ <span class="c-depth2">(</span>Y, S <a href="builtins.html#c_at" class="c-builtin">c̲at</a> Y, Vs <a href="builtins.html#c_at" class="c-builtin">c̲at</a> V, As <a href="builtins.html#c_at" class="c-builtin">c̲at</a> A<span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span>X0, X0, <span class="c-number">0</span> <span class="c-number">3</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span>, <span class="c-depth2">(</span><span class="c-number">0</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#hid">hid</a><span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span>◆ last ← <span class="c-depth1">(</span><span class="c-number">0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> X0<span class="c-depth1">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> S◆ <span class="c-depth1">(</span>S, Vs, As, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.e_nd" class="c-userfunc">ᵘe̲nd</a> <span class="c-depth2">(</span>kind, last<span class="c-depth2">)</span><span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.b_ack"><span class="c-userfunc">ᵘb̲ack</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport"><span class="c-userfunc">ᵘr̲eport</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#endRep">endRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesCircle">statesCircle</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesLift">statesLift</a></div>
+</div>
+<div class="item" id="u.l_oss">
+<h3><a href="#u.l_oss"><span class="c-userfunc">ᵘl̲oss</span></a> <span class="type">: (Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L103">line 103</a></div>
+<div class="doc">
+<p>The loss: the mean over the points of the squared distance from the
+end to the class's target. And its gradient through the steps,
+last step first: through putting back on the sphere (kind 2,
+Manifold's s_phereProjectBack); then through each step, a flat step
+adding st times the field's gradient, a held step through
+s_phereFlowBack.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘl̲oss</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>E, T<span class="c-depth1">)</span> → <span class="c-depth1">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth2">(</span>E <a href="builtins.html#-2d" class="c-symbol">−</a> T<span class="c-depth2">)</span> <a href="builtins.html#-5e" class="c-symbol">^</a> <span class="c-number">2.0</span><span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> E <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.b_ack"><span class="c-userfunc">ᵘb̲ack</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport"><span class="c-userfunc">ᵘr̲eport</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#circleRow">circleRow</a></div>
+</div>
+<div class="item" id="u.e_ndBack">
+<h3><a href="#u.e_ndBack"><span class="c-userfunc">ᵘe̲ndBack</span></a> <span class="type">: (Num a, Num b) =&gt; (a, b, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L104">line 104</a></div>
+<pre class="code"><span class="c-userfunc">ᵘe̲ndBack</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>kind, L, G<span class="c-depth1">)</span> → kind <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">2</span> ? L <a href="libs-Manifold-src-Manifold.xtl.html#l.s_phereProjectBack" class="c-libfunc">ᵐᶠs̲phereProjectBack</a> G◆ G <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.b_ack"><span class="c-userfunc">ᵘb̲ack</span></a></div>
+</div>
+<div class="item" id="u.s_tepBack">
+<h3><a href="#u.s_tepBack"><span class="c-userfunc">ᵘs̲tepBack</span></a> <span class="type">: (Num a, Num b, Num c) =&gt; (a, Float) -&gt; (b, c, Float) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L105">line 105</a></div>
+<pre class="code"><span class="c-userfunc">ᵘs̲tepBack</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>kind, st<span class="c-depth1">)</span> <span class="c-depth1">(</span>X, V, G<span class="c-depth1">)</span> → kind <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <span class="c-number">3</span> ? <span class="c-depth1">(</span>G, st <a href="builtins.html#-2a" class="c-symbol">×</a> G<span class="c-depth1">)</span>◆ st <a href="libs-Manifold-src-Manifold.xtl.html#l.s_phereFlowBack" class="c-libfunc">ᵐᶠs̲phereFlowBack</a> <span class="c-depth1">(</span>X, V, G<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.b_ack"><span class="c-userfunc">ᵘb̲ack</span></a></div>
+</div>
+<div class="item" id="u.b_ack">
+<h3><a href="#u.b_ack"><span class="c-userfunc">ᵘb̲ack</span></a> <span class="type">: Num a =&gt; (a, Float, Int, Float) -&gt; (Float, Float, Float) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L106">line 106</a></div>
+<pre class="code"><span class="c-userfunc">ᵘb̲ack</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>kind, st, n, M<span class="c-depth1">)</span> <span class="c-depth1">(</span>w, X0, T<span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>S, Vs, As, E<span class="c-depth1">)</span> ← <span class="c-depth1">(</span>kind, st, n, M<span class="c-depth1">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_un" class="c-userfunc">ᵘr̲un</a> <span class="c-depth1">(</span>w, X0<span class="c-depth1">)</span>
+  q ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> X0
+  last ← <span class="c-depth1">(</span><span class="c-number">0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> q<span class="c-depth1">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> S
+  G0 ← <span class="c-depth1">(</span><span class="c-number">2.0</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> q<span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> E <a href="builtins.html#-2d" class="c-symbol">−</a> T
+  G1 ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.e_ndBack" class="c-userfunc">ᵘe̲ndBack</a> <span class="c-depth1">(</span>kind, last, G0<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>_, G, dw<span class="c-depth1">)</span> ← n <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>j, G, dw<span class="c-depth2">)</span> →
+    Xj ← q <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth2">(</span><span class="c-depth3">(</span>j <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth3">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> q<span class="c-depth2">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> S
+    Vj ← q <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth2">(</span><span class="c-depth3">(</span>j <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth3">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> q<span class="c-depth2">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> Vs
+    Aj ← q <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth2">(</span><span class="c-depth3">(</span>j <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth3">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> q<span class="c-depth2">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> As
+    <span class="c-depth2">(</span>gx, gv<span class="c-depth2">)</span> ← <span class="c-depth2">(</span>kind, st<span class="c-depth2">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.s_tepBack" class="c-userfunc">ᵘs̲tepBack</a> <span class="c-depth2">(</span>Xj, Vj, G<span class="c-depth2">)</span>
+    <span class="c-depth2">(</span>gw, gX<span class="c-depth2">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.f_ieldBack" class="c-userfunc">ᵘf̲ieldBack</a> <span class="c-depth2">(</span>w, Xj, Aj, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.m_ask" class="c-userfunc">ᵘm̲ask</a> <span class="c-depth3">(</span>M, gv<span class="c-depth3">)</span><span class="c-depth2">)</span>
+    <span class="c-depth2">(</span>j <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span>, gx <a href="builtins.html#-2b" class="c-symbol">+</a> gX, dw <a href="builtins.html#-2b" class="c-symbol">+</a> gw<span class="c-depth2">)</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span>n, G1, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#nw">nw</a> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth2">(</span>E, T<span class="c-depth2">)</span>, dw<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a></div>
+</div>
+<div class="item" id="w0">
+<h3><a href="#w0">w0</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L125">line 125</a></div>
+<div class="doc">
+<p>Plain gradient descent from the seeded start, the same for every
+kind: the loss before each epoch and after the last, and the
+weights at the end.</p>
+</div>
+<pre class="code">w0 ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#scale">scale</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="libs-Kit-src-Kit.xtl.html#l.n_ormal" class="c-libfunc">ᵏᵗn̲ormal</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#weightSeed">weightSeed</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#nw">nw</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a></div>
+</div>
+<div class="item" id="u.t_rain">
+<h3><a href="#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a> <span class="type">: Num a =&gt; (a, Float, Int, Float, Int, Float) -&gt; (Float, Float) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L126">line 126</a></div>
+<pre class="code"><span class="c-userfunc">ᵘt̲rain</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>kind, st, n, M, ep, r<span class="c-depth1">)</span> <span class="c-depth1">(</span>X0, T<span class="c-depth1">)</span> → <span class="c-depth1">(</span>w, L<span class="c-depth1">)</span> ← ep <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>w, L<span class="c-depth2">)</span> → <span class="c-depth2">(</span>l, g<span class="c-depth2">)</span> ← <span class="c-depth2">(</span>kind, st, n, M<span class="c-depth2">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.b_ack" class="c-userfunc">ᵘb̲ack</a> <span class="c-depth2">(</span>w, X0, T<span class="c-depth2">)</span>◆ <span class="c-depth2">(</span>w <a href="builtins.html#-2d" class="c-symbol">−</a> r <a href="builtins.html#-2a" class="c-symbol">×</a> g, L <a href="builtins.html#c_at" class="c-builtin">c̲at</a> l<span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#w0">w0</a>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span>◆ <span class="c-depth1">(</span>l, _<span class="c-depth1">)</span> ← <span class="c-depth1">(</span>kind, st, n, M<span class="c-depth1">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.b_ack" class="c-userfunc">ᵘb̲ack</a> <span class="c-depth1">(</span>w, X0, T<span class="c-depth1">)</span>◆ <span class="c-depth1">(</span>w, L <a href="builtins.html#c_at" class="c-builtin">c̲at</a> l<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun"><span class="c-userfunc">ᵘt̲rainRun</span></a></div>
+</div>
+<div class="item" id="Xt">
+<h3><a href="#Xt">Xt</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L132">line 132</a></div>
+<div class="doc">
+<p>On a tiny case (the first four training points, two steps), the
+gradient through the steps against central differences at every
+weight, h = 1e-6, for each kind: the largest gap.</p>
+</div>
+<pre class="code">Xt ← <span class="c-depth0">(</span><span class="c-number">4</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#train">train</a><span class="c-depth0">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#D">D</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a></div>
+</div>
+<div class="item" id="Tt">
+<h3><a href="#Tt">Tt</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L133">line 133</a></div>
+<pre class="code">Tt ← <span class="c-depth0">(</span><span class="c-number">4</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#train">train</a> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#y">y</a><span class="c-depth1">)</span><span class="c-depth0">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#I3">I3</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a></div>
+</div>
+<div class="item" id="all">
+<h3><a href="#all">all</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L134">line 134</a></div>
+<pre class="code">all ← <span class="c-number">1.0</span> <span class="c-number">1.0</span> <span class="c-number">1.0</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun"><span class="c-userfunc">ᵘt̲rainRun</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport"><span class="c-userfunc">ᵘr̲eport</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#endRep">endRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesLift">statesLift</a></div>
+</div>
+<div class="item" id="hh">
+<h3><a href="#hh">hh</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L135">line 135</a></div>
+<pre class="code">hh ← <span class="c-number">0.000001</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a></div>
+</div>
+<div class="item" id="u.g_ap">
+<h3><a href="#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a> <span class="type">: Num a =&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L136">line 136</a></div>
+<pre class="code"><span class="c-userfunc">ᵘg̲ap</span> ← <span class="c-depth0">{</span> kind → <span class="c-depth1">(</span>_, g<span class="c-depth1">)</span> ← <span class="c-depth1">(</span>kind, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#s">s</a>, <span class="c-number">2</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#all">all</a><span class="c-depth1">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.b_ack" class="c-userfunc">ᵘb̲ack</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#w0">w0</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Xt">Xt</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tt">Tt</a><span class="c-depth1">)</span>◆ num ← <span class="c-quote">'</span><span class="c-depth1">{</span> i → e ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#hh">hh</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-depth2">(</span><a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#nw">nw</a><span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> i◆ <span class="c-depth2">(</span>_, _, _, Ep<span class="c-depth2">)</span> ← <span class="c-depth2">(</span>kind, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#s">s</a>, <span class="c-number">2</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#all">all</a><span class="c-depth2">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_un" class="c-userfunc">ᵘr̲un</a> <span class="c-depth2">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#w0">w0</a> <a href="builtins.html#-2b" class="c-symbol">+</a> e, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Xt">Xt</a><span class="c-depth2">)</span>◆ <span class="c-depth2">(</span>_, _, _, Em<span class="c-depth2">)</span> ← <span class="c-depth2">(</span>kind, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#s">s</a>, <span class="c-number">2</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#all">all</a><span class="c-depth2">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_un" class="c-userfunc">ᵘr̲un</a> <span class="c-depth2">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#w0">w0</a> <a href="builtins.html#-2d" class="c-symbol">−</a> e, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Xt">Xt</a><span class="c-depth2">)</span>◆ <span class="c-depth2">(</span><span class="c-depth3">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth0">(</span>Ep, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tt">Tt</a><span class="c-depth0">)</span><span class="c-depth3">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth3">(</span>Em, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tt">Tt</a><span class="c-depth3">)</span><span class="c-depth2">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">2.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#hh">hh</a> <span class="c-depth1">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#nw">nw</a>◆ <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#a_bs" class="c-builtin">a̲bs</a> num <a href="builtins.html#-2d" class="c-symbol">−</a> g <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#gradientGaps">gradientGaps</a></div>
+</div>
+<div class="item" id="gradientGaps">
+<h3><a href="#gradientGaps">gradientGaps</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L137">line 137</a></div>
+<pre class="code">gradientGaps ← <span class="c-quote">'</span><span class="c-depth0">{</span> kind → <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.g_ap" class="c-userfunc">ᵘg̲ap</a> kind <span class="c-depth0">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> <span class="c-number">1</span> <span class="c-number">2</span> <span class="c-number">3</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L299">demos/dynamics-explorer/dynamics-flows.xtl:299</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L300">demos/dynamics-explorer/dynamics-flows.xtl:300</a></div>
+</div>
+<div class="item" id="ang">
+<h3><a href="#ang">ang</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L146">line 146</a></div>
+<div class="doc">
+<p>cn points round the circle z = 0, evenly spaced and each turned a
+little by a seeded amount (so no two runs of the field meet a
+symmetric start), the classes alternating 1 2 1 2 ... from the x
+axis; class 1's target (1, 0, 0), class 2's (-1, 0, 0). The mask
+<code><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#plane">plane</a></code> cuts a field's z part, so a step held to the sphere from a
+point of the circle stays on the circle.</p>
+</div>
+<pre class="code">ang ← <span class="c-depth0">(</span><span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-number">2.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#p_i" class="c-builtin">p̲i</a> @<span class="c-depth2">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cn">cn</a><span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-depth1">(</span><a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cn">cn</a><span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">0.3</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth0">(</span><a href="libs-Kit-src-Kit.xtl.html#l.u_niform" class="c-libfunc">ᵏᵗu̲niform</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#dataSeed">dataSeed</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">7</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cn">cn</a><span class="c-depth1">)</span><span class="c-depth0">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">0.5</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#C0">C0</a></div>
+</div>
+<div class="item" id="C0">
+<h3><a href="#C0">C0</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L147">line 147</a></div>
+<pre class="code">C0 ← <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-depth0">(</span><span class="c-number">3</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cn">cn</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth0">(</span><a href="builtins.html#c_os" class="c-builtin">c̲os</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#ang">ang</a><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><a href="builtins.html#s_in" class="c-builtin">s̲in</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#ang">ang</a><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cn">cn</a> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun"><span class="c-userfunc">ᵘt̲rainRun</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesCircle">statesCircle</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesLift">statesLift</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesWritten">statesWritten</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#circleField">circleField</a></div>
+</div>
+<div class="item" id="cy">
+<h3><a href="#cy">cy</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L148">line 148</a></div>
+<pre class="code">cy ← <span class="c-number">2</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-depth0">(</span><a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cn">cn</a><span class="c-depth0">)</span> <a href="builtins.html#m_od" class="c-builtin">m̲od</a> <span class="c-number">2</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tc">Tc</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.a_cc"><span class="c-userfunc">ᵘa̲cc</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#writtenSeparates">writtenSeparates</a></div>
+</div>
+<div class="item" id="Tc2">
+<h3><a href="#Tc2">Tc2</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L149">line 149</a></div>
+<pre class="code">Tc2 ← <span class="c-number">2</span> <span class="c-number">3</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">1.0</span> <span class="c-number">0.0</span> <span class="c-number">0.0</span> <span class="c-number">-1.0</span> <span class="c-number">0.0</span> <span class="c-number">0.0</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tc">Tc</a></div>
+</div>
+<div class="item" id="Tc">
+<h3><a href="#Tc">Tc</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L150">line 150</a></div>
+<pre class="code">Tc ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cy">cy</a> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tc2">Tc2</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun"><span class="c-userfunc">ᵘt̲rainRun</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#circleRow">circleRow</a></div>
+</div>
+<div class="item" id="plane">
+<h3><a href="#plane">plane</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L151">line 151</a></div>
+<pre class="code">plane ← <span class="c-number">1.0</span> <span class="c-number">1.0</span> <span class="c-number">0.0</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun"><span class="c-userfunc">ᵘt̲rainRun</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesCircle">statesCircle</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#circleField">circleField</a></div>
+</div>
+<div class="item" id="Xtr">
+<h3><a href="#Xtr">Xtr</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L162">line 162</a></div>
+<div class="doc">
+<p>The same start w0 for all five. Runs 1 to 3, the comparison: the
+same data, split, network, steps (K) and step size (s), plain
+gradient descent at the preset's rate for its epochs on the
+training points, flat (1), flat put back at the end (2), held to the
+sphere (3). Runs 4 and 5, the circle: held to the circle (4) and to
+the sphere (5), the circle's steps, step size, epochs and rate.
+They are run offline by train/train.sh (about ten seconds in all on
+the command line, too long for a page) and read back below.</p>
+</div>
+<pre class="code">Xtr ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#train">train</a> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#D">D</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun"><span class="c-userfunc">ᵘt̲rainRun</span></a></div>
+</div>
+<div class="item" id="Ttr">
+<h3><a href="#Ttr">Ttr</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L163">line 163</a></div>
+<pre class="code">Ttr ← <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#train">train</a> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#y">y</a><span class="c-depth0">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#I3">I3</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun"><span class="c-userfunc">ᵘt̲rainRun</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport"><span class="c-userfunc">ᵘr̲eport</span></a></div>
+</div>
+<div class="item" id="Xho">
+<h3><a href="#Xho">Xho</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L164">line 164</a></div>
+<pre class="code">Xho ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#held">held</a> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#D">D</a></pre>
+</div>
+<div class="item" id="Tho">
+<h3><a href="#Tho">Tho</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L165">line 165</a></div>
+<pre class="code">Tho ← <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#held">held</a> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#y">y</a><span class="c-depth0">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#I3">I3</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport"><span class="c-userfunc">ᵘr̲eport</span></a></div>
+</div>
+<div class="item" id="u.t_rainRun">
+<h3><a href="#u.t_rainRun"><span class="c-userfunc">ᵘt̲rainRun</span></a> <span class="type">: Num a =&gt; (a, Int) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L166">line 166</a></div>
+<pre class="code"><span class="c-userfunc">ᵘt̲rainRun</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>r, ep<span class="c-depth1">)</span> → r <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span> ? <span class="c-depth1">(</span><span class="c-number">1</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#s">s</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#K">K</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#all">all</a>, ep, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#rate">rate</a><span class="c-depth1">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rain" class="c-userfunc">ᵘt̲rain</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Xtr">Xtr</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Ttr">Ttr</a><span class="c-depth1">)</span>◆ r <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">2</span> ? <span class="c-depth1">(</span><span class="c-number">2</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#s">s</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#K">K</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#all">all</a>, ep, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#rate">rate</a><span class="c-depth1">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rain" class="c-userfunc">ᵘt̲rain</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Xtr">Xtr</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Ttr">Ttr</a><span class="c-depth1">)</span>◆ r <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">3</span> ? <span class="c-depth1">(</span><span class="c-number">3</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#s">s</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#K">K</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#all">all</a>, ep, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#rate">rate</a><span class="c-depth1">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rain" class="c-userfunc">ᵘt̲rain</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Xtr">Xtr</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Ttr">Ttr</a><span class="c-depth1">)</span>◆ r <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">4</span> ? <span class="c-depth1">(</span><span class="c-number">3</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cs">cs</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cK">cK</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#plane">plane</a>, ep, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cRate">cRate</a><span class="c-depth1">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rain" class="c-userfunc">ᵘt̲rain</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#C0">C0</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tc">Tc</a><span class="c-depth1">)</span>◆ <span class="c-depth1">(</span><span class="c-number">3</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cs">cs</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cK">cK</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#all">all</a>, ep, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cRate">cRate</a><span class="c-depth1">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rain" class="c-userfunc">ᵘt̲rain</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#C0">C0</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tc">Tc</a><span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_ecord"><span class="c-userfunc">ᵘr̲ecord</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#pageGap">pageGap</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#fullGap">fullGap</a></div>
+</div>
+<div class="item" id="runEpochs">
+<h3><a href="#runEpochs">runEpochs</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L167">line 167</a></div>
+<pre class="code">runEpochs ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#epochs">epochs</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#epochs">epochs</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#epochs">epochs</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cEpochs">cEpochs</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cEpochs">cEpochs</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_ecord"><span class="c-userfunc">ᵘr̲ecord</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#fullGap">fullGap</a></div>
+</div>
+<div class="item" id="u.r_ecord">
+<h3><a href="#u.r_ecord"><span class="c-userfunc">ᵘr̲ecord</span></a> <span class="type">: Int -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L170">line 170</a></div>
+<div class="doc">
+<p>A run's record: its weights at the end, then its loss before each
+epoch and after the last.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘr̲ecord</span> ← <span class="c-depth0">{</span> r → <span class="c-depth1">(</span>w, L<span class="c-depth1">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun" class="c-userfunc">ᵘt̲rainRun</a> <span class="c-depth1">(</span>r, r <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#runEpochs">runEpochs</a><span class="c-depth1">)</span>◆ w <a href="builtins.html#c_at" class="c-builtin">c̲at</a> L <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="u.n_ame">
+<h3><a href="#u.n_ame"><span class="c-userfunc">ᵘn̲ame</span></a> <span class="type">: Num a =&gt; a -&gt; Char</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L175">line 175</a></div>
+<div class="doc">
+<p>data/flows-NAME.txt, one per run, as train/train.sh wrote them.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘn̲ame</span> ← <span class="c-depth0">{</span> r → r <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span> ? <span class="c-string">&quot;flat&quot;</span>◆ r <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">2</span> ? <span class="c-string">&quot;repaired&quot;</span>◆ r <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">3</span> ? <span class="c-string">&quot;sphere&quot;</span>◆ r <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">4</span> ? <span class="c-string">&quot;circle&quot;</span>◆ <span class="c-string">&quot;lift&quot;</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_ead"><span class="c-userfunc">ᵘr̲ead</span></a></div>
+</div>
+<div class="item" id="u.r_ead">
+<h3><a href="#u.r_ead"><span class="c-userfunc">ᵘr̲ead</span></a> <span class="type">: Num a =&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L176">line 176</a></div>
+<pre class="code"><span class="c-userfunc">ᵘr̲ead</span> ← <span class="c-depth0">{</span> r → <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;data/flows-&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.n_ame" class="c-userfunc">ᵘn̲ame</a> r<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;.txt&quot;</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.w_eights"><span class="c-userfunc">ᵘw̲eights</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_osses"><span class="c-userfunc">ᵘl̲osses</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#fullGap">fullGap</a></div>
+</div>
+<div class="item" id="u.w_eights">
+<h3><a href="#u.w_eights"><span class="c-userfunc">ᵘw̲eights</span></a> <span class="type">: Num a =&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L177">line 177</a></div>
+<pre class="code"><span class="c-userfunc">ᵘw̲eights</span> ← <span class="c-depth0">{</span> r → <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#nw">nw</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_ead" class="c-userfunc">ᵘr̲ead</a> r <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wFlat">wFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wRep">wRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wSph">wSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wCircle">wCircle</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wLift">wLift</a></div>
+</div>
+<div class="item" id="u.l_osses">
+<h3><a href="#u.l_osses"><span class="c-userfunc">ᵘl̲osses</span></a> <span class="type">: Num a =&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L178">line 178</a></div>
+<pre class="code"><span class="c-userfunc">ᵘl̲osses</span> ← <span class="c-depth0">{</span> r → <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#nw">nw</a> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_ead" class="c-userfunc">ᵘr̲ead</a> r <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lossFlat">lossFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lossRep">lossRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lossSph">lossSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lossCircle">lossCircle</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lossLift">lossLift</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#pageGap">pageGap</a></div>
+</div>
+<div class="item" id="wFlat">
+<h3><a href="#wFlat">wFlat</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L179">line 179</a></div>
+<pre class="code">wFlat ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.w_eights" class="c-userfunc">ᵘw̲eights</a> <span class="c-number">1</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesFlat">statesFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsFlat">arrowsFlat</a></div>
+</div>
+<div class="item" id="wRep">
+<h3><a href="#wRep">wRep</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L180">line 180</a></div>
+<pre class="code">wRep ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.w_eights" class="c-userfunc">ᵘw̲eights</a> <span class="c-number">2</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesRep">statesRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#endRep">endRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsRep">arrowsRep</a></div>
+</div>
+<div class="item" id="wSph">
+<h3><a href="#wSph">wSph</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L181">line 181</a></div>
+<pre class="code">wSph ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.w_eights" class="c-userfunc">ᵘw̲eights</a> <span class="c-number">3</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesSph">statesSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsSph">arrowsSph</a></div>
+</div>
+<div class="item" id="wCircle">
+<h3><a href="#wCircle">wCircle</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L182">line 182</a></div>
+<pre class="code">wCircle ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.w_eights" class="c-userfunc">ᵘw̲eights</a> <span class="c-number">4</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesCircle">statesCircle</a></div>
+</div>
+<div class="item" id="wLift">
+<h3><a href="#wLift">wLift</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L183">line 183</a></div>
+<pre class="code">wLift ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.w_eights" class="c-userfunc">ᵘw̲eights</a> <span class="c-number">5</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesLift">statesLift</a></div>
+</div>
+<div class="item" id="lossFlat">
+<h3><a href="#lossFlat">lossFlat</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L184">line 184</a></div>
+<pre class="code">lossFlat ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_osses" class="c-userfunc">ᵘl̲osses</a> <span class="c-number">1</span></pre>
+</div>
+<div class="item" id="lossRep">
+<h3><a href="#lossRep">lossRep</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L185">line 185</a></div>
+<pre class="code">lossRep ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_osses" class="c-userfunc">ᵘl̲osses</a> <span class="c-number">2</span></pre>
+</div>
+<div class="item" id="lossSph">
+<h3><a href="#lossSph">lossSph</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L186">line 186</a></div>
+<pre class="code">lossSph ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_osses" class="c-userfunc">ᵘl̲osses</a> <span class="c-number">3</span></pre>
+</div>
+<div class="item" id="lossCircle">
+<h3><a href="#lossCircle">lossCircle</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L187">line 187</a></div>
+<pre class="code">lossCircle ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_osses" class="c-userfunc">ᵘl̲osses</a> <span class="c-number">4</span></pre>
+</div>
+<div class="item" id="lossLift">
+<h3><a href="#lossLift">lossLift</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L188">line 188</a></div>
+<pre class="code">lossLift ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_osses" class="c-userfunc">ᵘl̲osses</a> <span class="c-number">5</span></pre>
+</div>
+<div class="item" id="pageGap">
+<h3><a href="#pageGap">pageGap</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L191">line 191</a></div>
+<div class="doc">
+<p>The page trains each run again for its first pageEpochs epochs, from
+the same start: the losses must equal the records' first ones.</p>
+</div>
+<pre class="code">pageGap ← <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-quote">'</span><span class="c-depth0">{</span> r → <span class="c-depth1">(</span>_, L<span class="c-depth1">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun" class="c-userfunc">ᵘt̲rainRun</a> <span class="c-depth1">(</span>r, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#pageEpochs">pageEpochs</a><span class="c-depth1">)</span>◆ <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#a_bs" class="c-builtin">a̲bs</a> L <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#pageEpochs">pageEpochs</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_osses" class="c-userfunc">ᵘl̲osses</a> r <span class="c-depth0">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <span class="c-number">5</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L303">demos/dynamics-explorer/dynamics-flows.xtl:303</a></div>
+</div>
+<div class="item" id="u.o_ff">
+<h3><a href="#u.o_ff"><span class="c-userfunc">ᵘo̲ff</span></a> <span class="type">: Num a =&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L199">line 199</a></div>
+<div class="doc">
+<p>What each trained flow does, on every point (training and held
+out, in the data's order): the states step by step ((K + 1) blocks
+of m rows); how far each state is from the sphere, | |x| - 1 |, its
+largest and its mean over the points at each step; the loss and the
+accuracy (the class read as the target nearest the end, the largest
+coordinate) on the training and the held-out points.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘo̲ff</span> ← <span class="c-depth0">{</span> Sx → <a href="builtins.html#a_bs" class="c-builtin">a̲bs</a> <span class="c-depth1">(</span><a href="builtins.html#s_qrt" class="c-builtin">s̲qrt</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> Sx <a href="builtins.html#-2a" class="c-symbol">×</a> Sx<span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1.0</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport"><span class="c-userfunc">ᵘr̲eport</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L323">demos/dynamics-explorer/dynamics-flows.xtl:323</a></div>
+</div>
+<div class="item" id="u.r_eport">
+<h3><a href="#u.r_eport"><span class="c-userfunc">ᵘr̲eport</span></a> <span class="type">: Num a =&gt; (a, Float) -&gt; (Float, Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L200">line 200</a></div>
+<pre class="code"><span class="c-userfunc">ᵘr̲eport</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>kind, w<span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>Sx, _, _, E<span class="c-depth1">)</span> ← <span class="c-depth1">(</span>kind, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#s">s</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#K">K</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#all">all</a><span class="c-depth1">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_un" class="c-userfunc">ᵘr̲un</a> <span class="c-depth1">(</span>w, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#D">D</a><span class="c-depth1">)</span>
+  O ← <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#K">K</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#m">m</a><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.o_ff" class="c-userfunc">ᵘo̲ff</a> Sx
+  Etr ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#train">train</a> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> E
+  Eho ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#held">held</a> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> E
+  row ← <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth2">(</span>Etr, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Ttr">Ttr</a><span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#train">train</a> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#y">y</a><span class="c-depth2">)</span> <a href="work-xetal-ml-libs-NN-src-NN.xtl.html#l.a_ccuracy" class="c-libfunc">ⁿⁿa̲ccuracy</a> Etr<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth2">(</span>Eho, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tho">Tho</a><span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#held">held</a> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#y">y</a><span class="c-depth1">)</span> <a href="work-xetal-ml-libs-NN-src-NN.xtl.html#l.a_ccuracy" class="c-libfunc">ⁿⁿa̲ccuracy</a> Eho
+  <span class="c-depth1">(</span>Sx, <span class="c-depth2">(</span><span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> O<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> O<span class="c-depth2">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#m">m</a>, row<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesFlat">statesFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesRep">statesRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesSph">statesSph</a></div>
+</div>
+<div class="item" id="statesFlat">
+<h3><a href="#statesFlat">statesFlat</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L208">line 208</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesFlat">statesFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#offFlat">offFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#rowFlat">rowFlat</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport" class="c-userfunc">ᵘr̲eport</a> <span class="c-depth0">(</span><span class="c-number">1</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wFlat">wFlat</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesFlat">statesFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lonLatFlat">lonLatFlat</a></div>
+</div>
+<div class="item" id="offFlat">
+<h3><a href="#offFlat">offFlat</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L208">line 208</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesFlat">statesFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#offFlat">offFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#rowFlat">rowFlat</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport" class="c-userfunc">ᵘr̲eport</a> <span class="c-depth0">(</span><span class="c-number">1</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wFlat">wFlat</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesFlat">statesFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L317">demos/dynamics-explorer/dynamics-flows.xtl:317</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L321">demos/dynamics-explorer/dynamics-flows.xtl:321</a></div>
+</div>
+<div class="item" id="rowFlat">
+<h3><a href="#rowFlat">rowFlat</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L208">line 208</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesFlat">statesFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#offFlat">offFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#rowFlat">rowFlat</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport" class="c-userfunc">ᵘr̲eport</a> <span class="c-depth0">(</span><span class="c-number">1</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wFlat">wFlat</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesFlat">statesFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L312">demos/dynamics-explorer/dynamics-flows.xtl:312</a></div>
+</div>
+<div class="item" id="statesRep">
+<h3><a href="#statesRep">statesRep</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L209">line 209</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesRep">statesRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#offRep">offRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#rowRep">rowRep</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport" class="c-userfunc">ᵘr̲eport</a> <span class="c-depth0">(</span><span class="c-number">2</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wRep">wRep</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesRep">statesRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lonLatRep">lonLatRep</a></div>
+</div>
+<div class="item" id="offRep">
+<h3><a href="#offRep">offRep</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L209">line 209</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesRep">statesRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#offRep">offRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#rowRep">rowRep</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport" class="c-userfunc">ᵘr̲eport</a> <span class="c-depth0">(</span><span class="c-number">2</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wRep">wRep</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesRep">statesRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L318">demos/dynamics-explorer/dynamics-flows.xtl:318</a></div>
+</div>
+<div class="item" id="rowRep">
+<h3><a href="#rowRep">rowRep</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L209">line 209</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesRep">statesRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#offRep">offRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#rowRep">rowRep</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport" class="c-userfunc">ᵘr̲eport</a> <span class="c-depth0">(</span><span class="c-number">2</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wRep">wRep</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesRep">statesRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L313">demos/dynamics-explorer/dynamics-flows.xtl:313</a></div>
+</div>
+<div class="item" id="statesSph">
+<h3><a href="#statesSph">statesSph</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L210">line 210</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesSph">statesSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#offSph">offSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#rowSph">rowSph</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport" class="c-userfunc">ᵘr̲eport</a> <span class="c-depth0">(</span><span class="c-number">3</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wSph">wSph</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesSph">statesSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lonLatSph">lonLatSph</a></div>
+</div>
+<div class="item" id="offSph">
+<h3><a href="#offSph">offSph</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L210">line 210</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesSph">statesSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#offSph">offSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#rowSph">rowSph</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport" class="c-userfunc">ᵘr̲eport</a> <span class="c-depth0">(</span><span class="c-number">3</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wSph">wSph</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesSph">statesSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L319">demos/dynamics-explorer/dynamics-flows.xtl:319</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L320">demos/dynamics-explorer/dynamics-flows.xtl:320</a></div>
+</div>
+<div class="item" id="rowSph">
+<h3><a href="#rowSph">rowSph</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L210">line 210</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesSph">statesSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#offSph">offSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#rowSph">rowSph</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_eport" class="c-userfunc">ᵘr̲eport</a> <span class="c-depth0">(</span><span class="c-number">3</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wSph">wSph</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesSph">statesSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L314">demos/dynamics-explorer/dynamics-flows.xtl:314</a></div>
+</div>
+<div class="item" id="endRep">
+<h3><a href="#endRep">endRep</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L212">line 212</a></div>
+<div class="doc">
+<p>The repaired flow's end, put back on the sphere.</p>
+</div>
+<pre class="code"><span class="c-depth0">(</span>_, _, _, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#endRep">endRep</a><span class="c-depth0">)</span> ← <span class="c-depth0">(</span><span class="c-number">2</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#s">s</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#K">K</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#all">all</a><span class="c-depth0">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_un" class="c-userfunc">ᵘr̲un</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wRep">wRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#D">D</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#endRep">endRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L323">demos/dynamics-explorer/dynamics-flows.xtl:323</a></div>
+</div>
+<div class="item" id="field">
+<h3><a href="#field">field</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L219">line 219</a></div>
+<div class="doc">
+<p>The cost counted, multiplies per point for one run of the flow
+(tanh's are not counted, the same for every kind): the field is 3
+hid + 3 hid; a flat step adds 3 (s times the arrow); a held step
+adds 15 (the dot with the point, scaling the point by it, s times
+the tangent part, the squared length, the scaling back); putting the
+end back on the sphere adds 6 once.</p>
+</div>
+<pre class="code">field ← <span class="c-number">6</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#hid">hid</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cost">cost</a></div>
+</div>
+<div class="item" id="cost">
+<h3><a href="#cost">cost</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L220">line 220</a></div>
+<pre class="code">cost ← <span class="c-depth0">(</span><a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#K">K</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#field">field</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">3</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><span class="c-number">6.0</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#K">K</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#field">field</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">3</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#K">K</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#field">field</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">15</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L324">demos/dynamics-explorer/dynamics-flows.xtl:324</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L325">demos/dynamics-explorer/dynamics-flows.xtl:325</a></div>
+</div>
+<div class="item" id="lon">
+<h3><a href="#lon">lon</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L228">line 228</a></div>
+<div class="doc">
+<p>A grid of the sphere's map, longs longitudes by lats latitudes (from
+-60 to 60 degrees), and at each point the trained field's arrow: its
+part along the sphere (what the held flow follows), and for the flat
+kinds the size of its part along the point too (what takes a flat
+step off the sphere).</p>
+</div>
+<pre class="code">lon ← <span class="c-depth0">(</span><span class="c-depth1">(</span><span class="c-number">2.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#p_i" class="c-builtin">p̲i</a> @<span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#longs">longs</a><span class="c-depth0">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-depth0">(</span><a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#longs">longs</a><span class="c-depth0">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#LL">LL</a></div>
+</div>
+<div class="item" id="lat">
+<h3><a href="#lat">lat</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L229">line 229</a></div>
+<pre class="code">lat ← <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="builtins.html#p_i" class="c-builtin">p̲i</a> @<span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">3.0</span><span class="c-depth0">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth0">(</span><span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-number">2.0</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lats">lats</a> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth2">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-depth2">(</span><a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lats">lats</a><span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1.0</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#LL">LL</a></div>
+</div>
+<div class="item" id="LL">
+<h3><a href="#LL">LL</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L230">line 230</a></div>
+<pre class="code">LL ← <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-depth0">(</span><span class="c-number">2</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#longs">longs</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lats">lats</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth0">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lats">lats</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#longs">longs</a><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lon">lon</a><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#longs">longs</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lats">lats</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lat">lat</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#mapPoints">mapPoints</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lo">lo</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#la">la</a></div>
+</div>
+<div class="item" id="mapPoints">
+<h3><a href="#mapPoints">mapPoints</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L231">line 231</a></div>
+<pre class="code">mapPoints ← <a href="libs-Manifold-src-Manifold.xtl.html#l.s_pherePoints" class="c-libfunc">ᵐᶠs̲pherePoints</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#LL">LL</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.a_rrows"><span class="c-userfunc">ᵘa̲rrows</span></a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L322">demos/dynamics-explorer/dynamics-flows.xtl:322</a></div>
+</div>
+<div class="item" id="u.a_rrows">
+<h3><a href="#u.a_rrows"><span class="c-userfunc">ᵘa̲rrows</span></a> <span class="type">: Float -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L232">line 232</a></div>
+<pre class="code"><span class="c-userfunc">ᵘa̲rrows</span> ← <span class="c-depth0">{</span> w → <span class="c-depth1">(</span>V, _<span class="c-depth1">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.f_ield" class="c-userfunc">ᵘf̲ield</a> <span class="c-depth1">(</span>w, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#mapPoints">mapPoints</a><span class="c-depth1">)</span>◆ <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#mapPoints">mapPoints</a> <a href="libs-Manifold-src-Manifold.xtl.html#l.s_phereTangent" class="c-libfunc">ᵐᶠs̲phereTangent</a> V, <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#mapPoints">mapPoints</a> <a href="builtins.html#-2a" class="c-symbol">×</a> V<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsFlat">arrowsFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsRep">arrowsRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsSph">arrowsSph</a></div>
+</div>
+<div class="item" id="arrowsFlat">
+<h3><a href="#arrowsFlat">arrowsFlat</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L233">line 233</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsFlat">arrowsFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#normalFlat">normalFlat</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.a_rrows" class="c-userfunc">ᵘa̲rrows</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wFlat">wFlat</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsFlat">arrowsFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#mapFlat">mapFlat</a></div>
+</div>
+<div class="item" id="normalFlat">
+<h3><a href="#normalFlat">normalFlat</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L233">line 233</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsFlat">arrowsFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#normalFlat">normalFlat</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.a_rrows" class="c-userfunc">ᵘa̲rrows</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wFlat">wFlat</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsFlat">arrowsFlat</a></div>
+</div>
+<div class="item" id="arrowsRep">
+<h3><a href="#arrowsRep">arrowsRep</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L234">line 234</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsRep">arrowsRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#normalRep">normalRep</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.a_rrows" class="c-userfunc">ᵘa̲rrows</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wRep">wRep</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsRep">arrowsRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#mapRep">mapRep</a></div>
+</div>
+<div class="item" id="normalRep">
+<h3><a href="#normalRep">normalRep</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L234">line 234</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsRep">arrowsRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#normalRep">normalRep</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.a_rrows" class="c-userfunc">ᵘa̲rrows</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wRep">wRep</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsRep">arrowsRep</a></div>
+</div>
+<div class="item" id="arrowsSph">
+<h3><a href="#arrowsSph">arrowsSph</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L235">line 235</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsSph">arrowsSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#normalSph">normalSph</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.a_rrows" class="c-userfunc">ᵘa̲rrows</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wSph">wSph</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsSph">arrowsSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#mapSph">mapSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L322">demos/dynamics-explorer/dynamics-flows.xtl:322</a></div>
+</div>
+<div class="item" id="normalSph">
+<h3><a href="#normalSph">normalSph</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L235">line 235</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsSph">arrowsSph</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#normalSph">normalSph</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.a_rrows" class="c-userfunc">ᵘa̲rrows</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wSph">wSph</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsSph">arrowsSph</a></div>
+</div>
+<div class="item" id="nm">
+<h3><a href="#nm">nm</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L241">line 241</a></div>
+<div class="doc">
+<p>For the flat map: each arrow's part toward the east (along the
+parallel, (-sin lon, cos lon, 0)) and toward the north (along the
+meridian, (-sin lat cos lon, -sin lat sin lon, cos lat)), so the map
+draws it without turning anything; and every state's longitude and
+latitude (for a flat state off the sphere, of its direction).</p>
+</div>
+<pre class="code">nm ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#longs">longs</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lats">lats</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#east">east</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#north">north</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.o_nMap"><span class="c-userfunc">ᵘo̲nMap</span></a></div>
+</div>
+<div class="item" id="lo">
+<h3><a href="#lo">lo</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L242">line 242</a></div>
+<pre class="code">lo ← <span class="c-number">1</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#LL">LL</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#east">east</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#north">north</a></div>
+</div>
+<div class="item" id="la">
+<h3><a href="#la">la</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L243">line 243</a></div>
+<pre class="code">la ← <span class="c-number">2</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#LL">LL</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#north">north</a></div>
+</div>
+<div class="item" id="east">
+<h3><a href="#east">east</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L244">line 244</a></div>
+<pre class="code">east ← <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-depth0">(</span><span class="c-number">3</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#nm">nm</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth0">(</span><span class="c-number">0.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="builtins.html#s_in" class="c-builtin">s̲in</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lo">lo</a><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><a href="builtins.html#c_os" class="c-builtin">c̲os</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lo">lo</a><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#nm">nm</a> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.o_nMap"><span class="c-userfunc">ᵘo̲nMap</span></a></div>
+</div>
+<div class="item" id="north">
+<h3><a href="#north">north</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L245">line 245</a></div>
+<pre class="code">north ← <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-depth0">(</span><span class="c-number">3</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#nm">nm</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth0">(</span><span class="c-number">0.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-depth1">(</span><a href="builtins.html#s_in" class="c-builtin">s̲in</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#la">la</a><span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#c_os" class="c-builtin">c̲os</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lo">lo</a><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><span class="c-number">0.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-depth1">(</span><a href="builtins.html#s_in" class="c-builtin">s̲in</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#la">la</a><span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#s_in" class="c-builtin">s̲in</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lo">lo</a><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#c_os" class="c-builtin">c̲os</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#la">la</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.o_nMap"><span class="c-userfunc">ᵘo̲nMap</span></a></div>
+</div>
+<div class="item" id="u.o_nMap">
+<h3><a href="#u.o_nMap"><span class="c-userfunc">ᵘo̲nMap</span></a> <span class="type">: Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L246">line 246</a></div>
+<pre class="code"><span class="c-userfunc">ᵘo̲nMap</span> ← <span class="c-depth0">{</span> V → <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#nm">nm</a><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth1">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> V <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#east">east</a><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> V <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#north">north</a> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#mapFlat">mapFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#mapRep">mapRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#mapSph">mapSph</a></div>
+</div>
+<div class="item" id="mapFlat">
+<h3><a href="#mapFlat">mapFlat</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L247">line 247</a></div>
+<pre class="code">mapFlat ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.o_nMap" class="c-userfunc">ᵘo̲nMap</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsFlat">arrowsFlat</a></pre>
+</div>
+<div class="item" id="mapRep">
+<h3><a href="#mapRep">mapRep</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L248">line 248</a></div>
+<pre class="code">mapRep ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.o_nMap" class="c-userfunc">ᵘo̲nMap</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsRep">arrowsRep</a></pre>
+</div>
+<div class="item" id="mapSph">
+<h3><a href="#mapSph">mapSph</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L249">line 249</a></div>
+<pre class="code">mapSph ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.o_nMap" class="c-userfunc">ᵘo̲nMap</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#arrowsSph">arrowsSph</a></pre>
+</div>
+<div class="item" id="u.l_onLat">
+<h3><a href="#u.l_onLat"><span class="c-userfunc">ᵘl̲onLat</span></a> <span class="type">: Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L250">line 250</a></div>
+<pre class="code"><span class="c-userfunc">ᵘl̲onLat</span> ← <span class="c-depth0">{</span> Sx → r ← <a href="builtins.html#s_qrt" class="c-builtin">s̲qrt</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> Sx <a href="builtins.html#-2a" class="c-symbol">×</a> Sx◆ <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> Sx<span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-number">2</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> Sx<span class="c-depth2">)</span> <a href="work-xetal-libraries-libs-Trig-src-Trig.xtl.html#l.a_tan2" class="c-libfunc">ᵗʳa̲tan2</a> <span class="c-number">1</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> Sx<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="work-xetal-libraries-libs-Trig-src-Trig.xtl.html#l.a_sin" class="c-libfunc">ᵗʳa̲sin</a> <span class="c-depth1">(</span><span class="c-number">3</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> Sx<span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> r <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lonLatFlat">lonLatFlat</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lonLatRep">lonLatRep</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#lonLatSph">lonLatSph</a></div>
+</div>
+<div class="item" id="lonLatFlat">
+<h3><a href="#lonLatFlat">lonLatFlat</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L251">line 251</a></div>
+<pre class="code">lonLatFlat ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_onLat" class="c-userfunc">ᵘl̲onLat</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesFlat">statesFlat</a></pre>
+</div>
+<div class="item" id="lonLatRep">
+<h3><a href="#lonLatRep">lonLatRep</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L252">line 252</a></div>
+<pre class="code">lonLatRep ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_onLat" class="c-userfunc">ᵘl̲onLat</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesRep">statesRep</a></pre>
+</div>
+<div class="item" id="lonLatSph">
+<h3><a href="#lonLatSph">lonLatSph</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L253">line 253</a></div>
+<pre class="code">lonLatSph ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_onLat" class="c-userfunc">ᵘl̲onLat</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesSph">statesSph</a></pre>
+</div>
+<div class="item" id="parallels">
+<h3><a href="#parallels">parallels</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L255">line 255</a></div>
+<div class="doc">
+<p>The sphere's wire lines, for the picture.</p>
+</div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#parallels">parallels</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#meridians">meridians</a><span class="c-depth0">)</span> ← <a href="libs-Manifold-src-Manifold.xtl.html#l.s_phereWires" class="c-libfunc">ᵐᶠs̲phereWires</a> <span class="c-depth0">(</span><span class="c-number">5</span>, <span class="c-number">12</span>, <span class="c-number">24</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#parallels">parallels</a></div>
+</div>
+<div class="item" id="meridians">
+<h3><a href="#meridians">meridians</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L255">line 255</a></div>
+<div class="doc">
+<p>The sphere's wire lines, for the picture.</p>
+</div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#parallels">parallels</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#meridians">meridians</a><span class="c-depth0">)</span> ← <a href="libs-Manifold-src-Manifold.xtl.html#l.s_phereWires" class="c-libfunc">ᵐᶠs̲phereWires</a> <span class="c-depth0">(</span><span class="c-number">5</span>, <span class="c-number">12</span>, <span class="c-number">24</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#parallels">parallels</a></div>
+</div>
+<div class="item" id="statesCircle">
+<h3><a href="#statesCircle">statesCircle</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L268">line 268</a></div>
+<div class="doc">
+<p>The two learned runs on the circle's points, from their records:
+(4) held to the circle and (5) held to the sphere, which has one
+more direction to move in. A flow along the circle cannot carry a
+point past its neighbors (the paths of a flow cannot cross), so the
+classes keep alternating round it and cannot all reach their
+targets; on the sphere a point can go round its neighbor through
+the extra direction, which makes a separation possible, not found
+by training. Measured: the loss and the accuracy at the end, whether
+the circle's points keep their order round it at every step, and
+how far the sphere's points leave the circle (the largest |z|).</p>
+</div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesCircle">statesCircle</a>, _, _, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Ecircle">Ecircle</a><span class="c-depth0">)</span> ← <span class="c-depth0">(</span><span class="c-number">3</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cs">cs</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cK">cK</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#plane">plane</a><span class="c-depth0">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_un" class="c-userfunc">ᵘr̲un</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wCircle">wCircle</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#C0">C0</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesCircle">statesCircle</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#orderKept">orderKept</a></div>
+</div>
+<div class="item" id="Ecircle">
+<h3><a href="#Ecircle">Ecircle</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L268">line 268</a></div>
+<div class="doc">
+<p>The two learned runs on the circle's points, from their records:
+(4) held to the circle and (5) held to the sphere, which has one
+more direction to move in. A flow along the circle cannot carry a
+point past its neighbors (the paths of a flow cannot cross), so the
+classes keep alternating round it and cannot all reach their
+targets; on the sphere a point can go round its neighbor through
+the extra direction, which makes a separation possible, not found
+by training. Measured: the loss and the accuracy at the end, whether
+the circle's points keep their order round it at every step, and
+how far the sphere's points leave the circle (the largest |z|).</p>
+</div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesCircle">statesCircle</a>, _, _, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Ecircle">Ecircle</a><span class="c-depth0">)</span> ← <span class="c-depth0">(</span><span class="c-number">3</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cs">cs</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cK">cK</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#plane">plane</a><span class="c-depth0">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_un" class="c-userfunc">ᵘr̲un</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wCircle">wCircle</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#C0">C0</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesCircle">statesCircle</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#circleRow">circleRow</a></div>
+</div>
+<div class="item" id="statesLift">
+<h3><a href="#statesLift">statesLift</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L269">line 269</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesLift">statesLift</a>, _, _, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Elift">Elift</a><span class="c-depth0">)</span> ← <span class="c-depth0">(</span><span class="c-number">3</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cs">cs</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cK">cK</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#all">all</a><span class="c-depth0">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_un" class="c-userfunc">ᵘr̲un</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wLift">wLift</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#C0">C0</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesLift">statesLift</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#circleRow">circleRow</a></div>
+</div>
+<div class="item" id="Elift">
+<h3><a href="#Elift">Elift</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L269">line 269</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesLift">statesLift</a>, _, _, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Elift">Elift</a><span class="c-depth0">)</span> ← <span class="c-depth0">(</span><span class="c-number">3</span>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cs">cs</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cK">cK</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#all">all</a><span class="c-depth0">)</span> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_un" class="c-userfunc">ᵘr̲un</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#wLift">wLift</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#C0">C0</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesLift">statesLift</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#circleRow">circleRow</a></div>
+</div>
+<div class="item" id="u.a_cc">
+<h3><a href="#u.a_cc"><span class="c-userfunc">ᵘa̲cc</span></a> <span class="type">: Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L270">line 270</a></div>
+<pre class="code"><span class="c-userfunc">ᵘa̲cc</span> ← <span class="c-depth0">{</span> E → <span class="c-depth1">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cy">cy</a> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">0.0</span> <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">1</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> E<span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cn">cn</a> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#circleRow">circleRow</a></div>
+</div>
+<div class="item" id="u.o_rder">
+<h3><a href="#u.o_rder"><span class="c-userfunc">ᵘo̲rder</span></a> <span class="type">: (Num a, Truthy b) =&gt; a -&gt; b</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L273">line 273</a></div>
+<div class="doc">
+<p>The order round the circle at every step: each state's angles,
+measured from the first point, increasing (1) or not (0).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘo̲rder</span> ← <span class="c-depth0">{</span> Sx → a ← <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> Sx<span class="c-depth1">)</span> <a href="work-xetal-libraries-libs-Trig-src-Trig.xtl.html#l.a_tan2" class="c-libfunc">ᵗʳa̲tan2</a> <span class="c-number">1</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> Sx◆ r ← a <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> a◆ t ← r <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-depth1">(</span><span class="c-number">2.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#p_i" class="c-builtin">p̲i</a> @<span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> r <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">2.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#p_i" class="c-builtin">p̲i</a> @◆ <span class="c-symbol">'</span><a href="builtins.html#-26" class="c-symbol">∧</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> t<span class="c-depth1">)</span> <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-depth1">(</span><span class="c-number">0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> t <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#orderKept">orderKept</a></div>
+</div>
+<div class="item" id="orderKept">
+<h3><a href="#orderKept">orderKept</a> <span class="type">: Bool</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L274">line 274</a></div>
+<pre class="code">orderKept ← <span class="c-quote">'</span><span class="c-depth0">{</span> j → <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.o_rder" class="c-userfunc">ᵘo̲rder</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cn">cn</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth1">(</span><span class="c-depth2">(</span>j <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth2">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cn">cn</a><span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesCircle">statesCircle</a> <span class="c-depth0">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cK">cK</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#circleRow">circleRow</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L329">demos/dynamics-explorer/dynamics-flows.xtl:329</a></div>
+</div>
+<div class="item" id="u.l_ift">
+<h3><a href="#u.l_ift"><span class="c-userfunc">ᵘl̲ift</span></a> <span class="type">: Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L283">line 283</a></div>
+<div class="doc">
+<p>A field written down, not learned (an illustration): the part along
+the sphere of (0, 0, c(x, y)) with c = (x^2 - y^2)^2 - 4 x^2 y^2,
+which on the circle is cos 4 theta: positive at the class 1 points
+(theta near 0, 90, 180, 270 degrees), negative at the class 2
+points. Followed held to the sphere for the same steps, it lifts
+class 1 north and class 2 south, so the plane z = 0 separates them.
+Held to the circle the same field has nothing left: its z part is
+cut and the rest is zero.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘl̲ift</span> ← <span class="c-depth0">{</span> X0 → x ← <span class="c-number">1</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> X0◆ yy ← <span class="c-number">2</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> X0◆ c ← <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-depth3">(</span>x <a href="builtins.html#-2a" class="c-symbol">×</a> x<span class="c-depth3">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> yy <a href="builtins.html#-2a" class="c-symbol">×</a> yy<span class="c-depth2">)</span> <a href="builtins.html#-5e" class="c-symbol">^</a> <span class="c-number">2.0</span><span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">4.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth1">(</span>x <a href="builtins.html#-2a" class="c-symbol">×</a> x<span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> yy <a href="builtins.html#-2a" class="c-symbol">×</a> yy◆ <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-depth1">(</span><span class="c-number">3</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> X0<span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> X0<span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> X0<span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> c <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesWritten">statesWritten</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#circleField">circleField</a></div>
+</div>
+<div class="item" id="statesWritten">
+<h3><a href="#statesWritten">statesWritten</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L284">line 284</a></div>
+<pre class="code"><span class="c-depth0">(</span>_, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesWritten">statesWritten</a><span class="c-depth0">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cK">cK</a> <span class="c-quote">'</span><span class="c-depth0">{</span> <span class="c-depth1">(</span>X1, Sw<span class="c-depth1">)</span> → Y ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cs">cs</a> <a href="libs-Manifold-src-Manifold.xtl.html#l.s_phereFlow" class="c-libfunc">ᵐᶠs̲phereFlow</a> <span class="c-depth1">(</span>X1, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_ift" class="c-userfunc">ᵘl̲ift</a> X1<span class="c-depth1">)</span>◆ <span class="c-depth1">(</span>Y, Sw <a href="builtins.html#c_at" class="c-builtin">c̲at</a> Y<span class="c-depth1">)</span> <span class="c-depth0">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#C0">C0</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#C0">C0</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesWritten">statesWritten</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#endWritten">endWritten</a></div>
+</div>
+<div class="item" id="endWritten">
+<h3><a href="#endWritten">endWritten</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L285">line 285</a></div>
+<pre class="code">endWritten ← <span class="c-depth0">(</span><span class="c-number">0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cn">cn</a><span class="c-depth0">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesWritten">statesWritten</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#writtenSeparates">writtenSeparates</a></div>
+</div>
+<div class="item" id="writtenSeparates">
+<h3><a href="#writtenSeparates">writtenSeparates</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L286">line 286</a></div>
+<pre class="code">writtenSeparates ← <span class="c-depth0">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cy">cy</a> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">0.0</span> <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">3</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#endWritten">endWritten</a><span class="c-depth0">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#cn">cn</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L330">demos/dynamics-explorer/dynamics-flows.xtl:330</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L332">demos/dynamics-explorer/dynamics-flows.xtl:332</a></div>
+</div>
+<div class="item" id="circleField">
+<h3><a href="#circleField">circleField</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L287">line 287</a></div>
+<pre class="code">circleField ← <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#a_bs" class="c-builtin">a̲bs</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.m_ask" class="c-userfunc">ᵘm̲ask</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#plane">plane</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#C0">C0</a> <a href="libs-Manifold-src-Manifold.xtl.html#l.s_phereTangent" class="c-libfunc">ᵐᶠs̲phereTangent</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.m_ask" class="c-userfunc">ᵘm̲ask</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#plane">plane</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_ift" class="c-userfunc">ᵘl̲ift</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#C0">C0</a><span class="c-depth1">)</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L331">demos/dynamics-explorer/dynamics-flows.xtl:331</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L333">demos/dynamics-explorer/dynamics-flows.xtl:333</a></div>
+</div>
+<div class="item" id="circleRow">
+<h3><a href="#circleRow">circleRow</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L292">line 292</a></div>
+<div class="doc">
+<p>Per run: the loss and the accuracy at the end (the class read from
+the sign of x for the learned runs), the circle's order kept at
+every step (1) or not, and how far the sphere's learned points left
+the circle (the largest |z|).</p>
+</div>
+<pre class="code">circleRow ← <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Ecircle">Ecircle</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tc">Tc</a><span class="c-depth1">)</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.a_cc" class="c-userfunc">ᵘa̲cc</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Ecircle">Ecircle</a><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-symbol">'</span><a href="builtins.html#-26" class="c-symbol">∧</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#orderKept">orderKept</a><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth1">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Elift">Elift</a>, <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Tc">Tc</a><span class="c-depth1">)</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.a_cc" class="c-userfunc">ᵘa̲cc</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#Elift">Elift</a><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#a_bs" class="c-builtin">a̲bs</a> <span class="c-number">3</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#statesLift">statesLift</a></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L328">demos/dynamics-explorer/dynamics-flows.xtl:328</a></div>
+</div>
+<h2 class="section" id="section-1">The records</h2>
+<div class="item" id="fullGap">
+<h3><a href="#fullGap">fullGap</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L306">line 306</a></div>
+<div class="doc">
+<p>The whole of each training again, here on the command line (about
+ten seconds): every record is this program's own run.</p>
+</div>
+<pre class="code">fullGap ← <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-quote">'</span><span class="c-depth0">{</span> r → <span class="c-depth1">(</span>w, L<span class="c-depth1">)</span> ← <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.t_rainRun" class="c-userfunc">ᵘt̲rainRun</a> <span class="c-depth1">(</span>r, r <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#runEpochs">runEpochs</a><span class="c-depth1">)</span>◆ <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#a_bs" class="c-builtin">a̲bs</a> <span class="c-depth1">(</span>w <a href="builtins.html#c_at" class="c-builtin">c̲at</a> L<span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-dynamics-explorer-dynamics-flows.xtl.html#u.r_ead" class="c-userfunc">ᵘr̲ead</a> r <span class="c-depth0">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <span class="c-number">5</span></pre>
+<div class="uses">Used in: <a href="demos-dynamics-explorer-dynamics-flows.xtl.src.html#L307">demos/dynamics-explorer/dynamics-flows.xtl:307</a></div>
+</div>
+</main>
+</body>
+</html>

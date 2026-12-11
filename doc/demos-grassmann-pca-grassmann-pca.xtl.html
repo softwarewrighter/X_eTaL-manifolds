@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demos/grassmann-pca/grassmann-pca.xtl - X_eTaL doc</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+</head>
+<body>
+<nav class="side">
+<a class="home" href="index.html">X_eTaL doc</a>
+<input id="search" type="search" autocomplete="off" placeholder="Search: a name, or a type" title="A name (mean finds m_ean), or a type: Num a =&gt; a -&gt; a -&gt; a finds +, m_ax ...">
+<h2>Files</h2>
+<h3>demos/baseline-knn/</h3>
+<ul>
+<li><a href="demos-baseline-knn-baseline-knn.xtl.html">baseline-knn.xtl</a></li>
+</ul>
+<h3>demos/dynamics-explorer/</h3>
+<ul>
+<li><a href="demos-dynamics-explorer-dynamics-explorer.xtl.html">dynamics-explorer.xtl</a></li>
+<li><a href="demos-dynamics-explorer-dynamics-flows.xtl.html">dynamics-flows.xtl</a></li>
+</ul>
+<h3>demos/grassmann-pca/</h3>
+<ul>
+<li><a href="demos-grassmann-pca-grassmann-pca.xtl.html">grassmann-pca.xtl</a></li>
+<li><a href="demos-grassmann-pca-grassmann-stream.xtl.html">grassmann-stream.xtl</a></li>
+</ul>
+<h3>demos/manifold-tour/</h3>
+<ul>
+<li><a href="demos-manifold-tour-manifold-tour.xtl.html">manifold-tour.xtl</a></li>
+</ul>
+<h3>demos/mhc-explorer/</h3>
+<ul>
+<li><a href="demos-mhc-explorer-mhc-depth.xtl.html">mhc-depth.xtl</a></li>
+<li><a href="demos-mhc-explorer-mhc-explorer.xtl.html">mhc-explorer.xtl</a></li>
+</ul>
+<h3>demos/optimization-explorer/</h3>
+<ul>
+<li><a href="demos-optimization-explorer-optimization-explorer.xtl.html">optimization-explorer.xtl</a></li>
+<li><a href="demos-optimization-explorer-optimization-training.xtl.html">optimization-training.xtl</a></li>
+</ul>
+<h3>demos/platos-key/</h3>
+<ul>
+<li><a href="demos-platos-key-platos-key.xtl.html">platos-key.xtl</a></li>
+<li><a href="demos-platos-key-platos-transfer.xtl.html">platos-transfer.xtl</a></li>
+</ul>
+<h3>demos/representation-explorer/</h3>
+<ul>
+<li><a href="demos-representation-explorer-representation-explorer.xtl.html">representation-explorer.xtl</a></li>
+<li><a href="demos-representation-explorer-representation-hyperbolic.xtl.html">representation-hyperbolic.xtl</a></li>
+</ul>
+<h3>demos/sphere-hello/</h3>
+<ul>
+<li><a href="demos-sphere-hello-sphere-hello.xtl.html">sphere-hello.xtl</a></li>
+</ul>
+<h3>demos/topology-and-dimension/</h3>
+<ul>
+<li><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html">topology-and-dimension.xtl</a></li>
+<li><a href="demos-topology-and-dimension-topology-graphs.xtl.html">topology-graphs.xtl</a></li>
+</ul>
+<h3>libs/Kit/demos/</h3>
+<ul>
+<li><a href="libs-Kit-demos-example.xtl.html">example.xtl</a></li>
+</ul>
+<h3>libs/Kit/src/</h3>
+<ul>
+<li><a href="libs-Kit-src-Kit.xtl.html">Kit.xtl</a></li>
+</ul>
+<h3>libs/Manifold/demos/</h3>
+<ul>
+<li><a href="libs-Manifold-demos-sphere.xtl.html">sphere.xtl</a></li>
+<li><a href="libs-Manifold-demos-tour.xtl.html">tour.xtl</a></li>
+</ul>
+<h3>libs/Manifold/src/</h3>
+<ul>
+<li><a href="libs-Manifold-src-Manifold.xtl.html">Manifold.xtl</a></li>
+</ul>
+<h3>libs/Mixing/demos/</h3>
+<ul>
+<li><a href="libs-Mixing-demos-sinkhorn.xtl.html">sinkhorn.xtl</a></li>
+</ul>
+<h3>libs/Mixing/src/</h3>
+<ul>
+<li><a href="libs-Mixing-src-Mixing.xtl.html">Mixing.xtl</a></li>
+</ul>
+<h3>std/</h3>
+<ul>
+<li><a href="std-System.xtlm.html">System.xtlm</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Check/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Check-src-Check.xtl.html">Check.xtl</a></li>
+<li><a href="work-xetal-libraries-libs-Check-src-Check.xtlm.html">Check.xtlm</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Graphs/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Graphs-src-Graphs.xtl.html">Graphs.xtl</a></li>
+<li><a href="work-xetal-libraries-libs-Graphs-src-Graphs.xtlm.html">Graphs.xtlm</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Matrix/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html">Matrix.xtl</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Trig/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Trig-src-Trig.xtl.html">Trig.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Activations/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Activations-src-Activations.xtl.html">Activations.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Learn/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Learn-src-Learn.xtl.html">Learn.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Net/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Net-src-Net.xtlm.html">Net.xtlm</a></li>
+</ul>
+<h3>work/xetal-ml/libs/NN/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-NN-src-NN.xtl.html">NN.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Optim/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Optim-src-Optim.xtl.html">Optim.xtl</a></li>
+</ul>
+<ul>
+<li><a href="builtins.html">built-ins</a></li>
+</ul>
+<h2>On this page</h2>
+<ul>
+<li class="item"><a href="#n">n</a></li>
+<li class="item"><a href="#p">p</a></li>
+<li class="item"><a href="#lr">lr</a></li>
+<li class="item"><a href="#budget">budget</a></li>
+<li class="item"><a href="#tol">tol</a></li>
+<li class="item"><a href="#seeds">seeds</a></li>
+<li class="item"><a href="#qu">qu</a></li>
+<li class="item"><a href="#Q">Q</a></li>
+<li class="item"><a href="#truth">truth</a></li>
+<li class="item"><a href="#gaps">gaps</a></li>
+<li class="item"><a href="#u.e_igen"><span class="c-userfunc">ᵘe̲igen</span></a></li>
+<li class="item"><a href="#u.c_ovariance"><span class="c-userfunc">ᵘc̲ovariance</span></a></li>
+<li class="item"><a href="#u.o_bjective"><span class="c-userfunc">ᵘo̲bjective</span></a></li>
+<li class="item"><a href="#u.g_radient"><span class="c-userfunc">ᵘg̲radient</span></a></li>
+<li class="item"><a href="#u.s_pread"><span class="c-userfunc">ᵘs̲pread</span></a></li>
+<li class="item"><a href="#u.m_iss"><span class="c-userfunc">ᵘm̲iss</span></a></li>
+<li class="item"><a href="#u.s_tep"><span class="c-userfunc">ᵘs̲tep</span></a></li>
+<li class="item"><a href="#u.a_long"><span class="c-userfunc">ᵘa̲long</span></a></li>
+<li class="item"><a href="#u.l_ine"><span class="c-userfunc">ᵘl̲ine</span></a></li>
+<li class="item"><a href="#u.c_g"><span class="c-userfunc">ᵘc̲g</span></a></li>
+<li class="item"><a href="#u.r_unAt"><span class="c-userfunc">ᵘr̲unAt</span></a></li>
+<li class="item"><a href="#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a></li>
+<li class="item"><a href="#u.r_unCg"><span class="c-userfunc">ᵘr̲unCg</span></a></li>
+<li class="item"><a href="#u.g_apRuns"><span class="c-userfunc">ᵘg̲apRuns</span></a></li>
+<li class="item"><a href="#u.r_eached"><span class="c-userfunc">ᵘr̲eached</span></a></li>
+<li class="item"><a href="#u.l_ostAt"><span class="c-userfunc">ᵘl̲ostAt</span></a></li>
+<li class="item"><a href="#u.s_ummary"><span class="c-userfunc">ᵘs̲ummary</span></a></li>
+<li class="item"><a href="#rates">rates</a></li>
+<li class="item"><a href="#u.r_ateRuns"><span class="c-userfunc">ᵘr̲ateRuns</span></a></li>
+<li class="item"><a href="#u.g_s"><span class="c-userfunc">ᵘg̲s</span></a></li>
+<li class="item"><a href="#u.s_vdCost"><span class="c-userfunc">ᵘs̲vdCost</span></a></li>
+<li class="item"><a href="#u.c_ost"><span class="c-userfunc">ᵘc̲ost</span></a></li>
+<li class="item"><a href="#costs">costs</a></li>
+<li class="item"><a href="#u.w_ork"><span class="c-userfunc">ᵘw̲ork</span></a></li>
+<li class="item"><a href="#u.r_ateSummary"><span class="c-userfunc">ᵘr̲ateSummary</span></a></li>
+<li class="item"><a href="#u.c_hance"><span class="c-userfunc">ᵘc̲hance</span></a></li>
+<li class="item"><a href="#spectra">spectra</a></li>
+<li class="item"><a href="#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a></li>
+<li class="item"><a href="#q3u">q3u</a></li>
+<li class="item"><a href="#Q3">Q3</a></li>
+<li class="item"><a href="#A3">A3</a></li>
+<li class="item"><a href="#climbed">climbed</a></li>
+<li class="item"><a href="#planes">planes</a></li>
+<li class="item"><a href="#planeTruth">planeTruth</a></li>
+<li class="item"><a href="#u.c_orners"><span class="c-userfunc">ᵘc̲orners</span></a></li>
+<li class="item"><a href="#cornered">cornered</a></li>
+<li class="item"><a href="#planeCorners">planeCorners</a></li>
+<li class="item"><a href="#truthCorners">truthCorners</a></li>
+<li class="item"><a href="#planeMiss">planeMiss</a></li>
+<li class="item"><a href="#runs">runs</a></li>
+<li class="item"><a href="#dists">dists</a></li>
+<li class="item"><a href="#offs">offs</a></li>
+<li class="item"><a href="#spreads">spreads</a></li>
+<li class="item"><a href="#reached">reached</a></li>
+<li class="item"><a href="#lost">lost</a></li>
+<li><a href="#section-1">One step worked in full</a></li>
+<li class="item"><a href="#worked">worked</a></li>
+</ul>
+</nav>
+<main>
+<button class="theme" title="Light or dark">theme</button>
+<section id="results"></section>
+<h1><span class="kind">program</span>demos/grassmann-pca/grassmann-pca.xtl</h1>
+<div class="doc">
+<p>PCA as descent on the Grassmann manifold, part 1: the top two
+principal directions of a known 6 by 6 covariance, found as the
+largest tr(Y'AY) over 6 by 2 matrices Y with orthonormal columns
+(equivalently over the 2-dimensional subspaces they span), by five
+steps from the same starts at the same rate: a flat gradient step
+with nothing to hold Y orthonormal; the flat step repaired by
+orthonormalizing; the Riemannian step (the gradient's part that moves
+the subspace) by the QR retraction; the same by the exponential
+map; conjugate gradient on the manifold (Edelman, Arias and Smith
+1998, section 3.3). Three gaps between the second and third
+eigenvalues; five seeded starts; the answer from the eigenvectors
+the covariance was built from; a random subspace as the chance
+level. Manifold's g_rassmann words, after Bendokat, Zimmermann and
+Absil's handbook; docs/research-questions.md, H5.</p>
+</div>
+<p class="meta"><a href="demos-grassmann-pca-grassmann-pca.xtl.src.html">source</a> &middot; imports <code><span class="c-error">mf:</span></code> <a href="libs-Manifold-src-Manifold.xtl.html">libs/Manifold/src/Manifold.xtl</a>; <code><span class="c-error">mx:</span></code> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html">work/xetal-libraries/libs/Matrix/src/Matrix.xtl</a>; <code><span class="c-error">kt:</span></code> <a href="libs-Kit-src-Kit.xtl.html">libs/Kit/src/Kit.xtl</a>; <code><span class="c-string">ch</span><span class="c-string">:</span></code> <a href="work-xetal-libraries-libs-Check-src-Check.xtl.html">work/xetal-libraries/libs/Check/src/Check.xtl</a> <a href="work-xetal-libraries-libs-Check-src-Check.xtlm.html">work/xetal-libraries/libs/Check/src/Check.xtlm</a></p>
+<div class="item" id="n">
+<h3><a href="#n">n</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L24">line 24</a></div>
+<div class="doc">
+<p>The settings: 6 dimensions, a subspace of 2, the rate (chosen on the
+middle gap and kept), the steps allowed, the distance that counts as
+found, the starts' seeds.</p>
+</div>
+<pre class="code">n ← <span class="c-number">6</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#qu">qu</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unAt"><span class="c-userfunc">ᵘr̲unAt</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.g_s"><span class="c-userfunc">ᵘg̲s</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.s_vdCost"><span class="c-userfunc">ᵘs̲vdCost</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_ost"><span class="c-userfunc">ᵘc̲ost</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#costs">costs</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_hance"><span class="c-userfunc">ᵘc̲hance</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a></div>
+</div>
+<div class="item" id="p">
+<h3><a href="#p">p</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L25">line 25</a></div>
+<pre class="code">p ← <span class="c-number">2</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unAt"><span class="c-userfunc">ᵘr̲unAt</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.g_s"><span class="c-userfunc">ᵘg̲s</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.s_vdCost"><span class="c-userfunc">ᵘs̲vdCost</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_ost"><span class="c-userfunc">ᵘc̲ost</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#costs">costs</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_hance"><span class="c-userfunc">ᵘc̲hance</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a></div>
+</div>
+<div class="item" id="lr">
+<h3><a href="#lr">lr</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L26">line 26</a></div>
+<pre class="code">lr ← <span class="c-number">0.1</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#climbed">climbed</a></div>
+</div>
+<div class="item" id="budget">
+<h3><a href="#budget">budget</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L27">line 27</a></div>
+<pre class="code">budget ← <span class="c-number">200</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unAt"><span class="c-userfunc">ᵘr̲unAt</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unCg"><span class="c-userfunc">ᵘr̲unCg</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.w_ork"><span class="c-userfunc">ᵘw̲ork</span></a></div>
+</div>
+<div class="item" id="tol">
+<h3><a href="#tol">tol</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L28">line 28</a></div>
+<pre class="code">tol ← <span class="c-number">0.000001</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_eached"><span class="c-userfunc">ᵘr̲eached</span></a></div>
+</div>
+<div class="item" id="seeds">
+<h3><a href="#seeds">seeds</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L29">line 29</a></div>
+<pre class="code">seeds ← <span class="c-number">1</span> <span class="c-number">2</span> <span class="c-number">3</span> <span class="c-number">4</span> <span class="c-number">5</span></pre>
+</div>
+<div class="item" id="qu">
+<h3><a href="#qu">qu</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L37">line 37</a></div>
+<div class="doc">
+<p>The covariance A = Q diag(lam) Q': Q a seeded rotation (the right
+singular vectors of a table of normal numbers, seed 41), its first
+two columns the answer. The eigenvalues 4 and 3, then c times 1, 0.6,
+0.4, 0.2: the gap between the second and third is set by c, 2.7, 2
+or 1 (the third over the second 0.9, 0.67, 0.33: narrow, middle,
+wide).</p>
+</div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#qu">qu</a>, _, _<span class="c-depth0">)</span> ← <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.s_vd" class="c-libfunc">ᵐˣs̲vd</a> <a href="libs-Kit-src-Kit.xtl.html#l.n_ormals" class="c-libfunc">ᵏᵗn̲ormals</a> <span class="c-depth0">(</span><span class="c-number">41</span>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#qu">qu</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#Q">Q</a></div>
+</div>
+<div class="item" id="Q">
+<h3><a href="#Q">Q</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L38">line 38</a></div>
+<pre class="code">Q ← <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#qu">qu</a></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#truth">truth</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_ovariance"><span class="c-userfunc">ᵘc̲ovariance</span></a></div>
+</div>
+<div class="item" id="truth">
+<h3><a href="#truth">truth</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L39">line 39</a></div>
+<pre class="code">truth ← <span class="c-number">1</span> <span class="c-number">2</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#Q">Q</a></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.m_iss"><span class="c-userfunc">ᵘm̲iss</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_hance"><span class="c-userfunc">ᵘc̲hance</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L272">demos/grassmann-pca/grassmann-pca.xtl:272</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L273">demos/grassmann-pca/grassmann-pca.xtl:273</a></div>
+</div>
+<div class="item" id="gaps">
+<h3><a href="#gaps">gaps</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L40">line 40</a></div>
+<pre class="code">gaps ← <span class="c-number">2.7</span> <span class="c-number">2.0</span> <span class="c-number">1.0</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.g_apRuns"><span class="c-userfunc">ᵘg̲apRuns</span></a></div>
+</div>
+<div class="item" id="u.e_igen">
+<h3><a href="#u.e_igen"><span class="c-userfunc">ᵘe̲igen</span></a> <span class="type">: Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L41">line 41</a></div>
+<pre class="code"><span class="c-userfunc">ᵘe̲igen</span> ← <span class="c-depth0">{</span> c → <span class="c-number">4.0</span> <span class="c-number">3.0</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> c <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">1.0</span> <span class="c-number">0.6</span> <span class="c-number">0.4</span> <span class="c-number">0.2</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_ovariance"><span class="c-userfunc">ᵘc̲ovariance</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#spectra">spectra</a></div>
+</div>
+<div class="item" id="u.c_ovariance">
+<h3><a href="#u.c_ovariance"><span class="c-userfunc">ᵘc̲ovariance</span></a> <span class="type">: Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L42">line 42</a></div>
+<pre class="code"><span class="c-userfunc">ᵘc̲ovariance</span> ← <span class="c-depth0">{</span> c → <span class="c-depth1">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#Q">Q</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth2">(</span><a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#Q">Q</a><span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.e_igen" class="c-userfunc">ᵘe̲igen</a> c<span class="c-depth1">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#Q">Q</a> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unAt"><span class="c-userfunc">ᵘr̲unAt</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L273">demos/grassmann-pca/grassmann-pca.xtl:273</a></div>
+</div>
+<div class="item" id="u.o_bjective">
+<h3><a href="#u.o_bjective"><span class="c-userfunc">ᵘo̲bjective</span></a> <span class="type">: Num a =&gt; a -&gt; a -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L52">line 52</a></div>
+<div class="doc">
+<p>The objective, its plain gradient, and the distance to the answer
+(of the span of Y's columns, whatever its basis: the flat step's
+columns are not orthonormal, so they are orthonormalized for the
+measurement only). When Y's columns have become so nearly parallel
+that the smaller of its two singular values is under 1e-9 of the
+larger, the second direction is lost to rounding and no span can be
+read: the distance is then recorded as -1. <code><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.s_pread" class="c-userfunc">ᵘs̲pread</a> Y</code> is that
+ratio, 1 for orthonormal columns.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘo̲bjective</span> ← <span class="c-depth0">{</span> A Y → <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.d_iag" class="c-libfunc">ᵐˣd̲iag</a> <span class="c-depth1">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> Y<span class="c-depth1">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> A <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> Y <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L273">demos/grassmann-pca/grassmann-pca.xtl:273</a></div>
+</div>
+<div class="item" id="u.g_radient">
+<h3><a href="#u.g_radient"><span class="c-userfunc">ᵘg̲radient</span></a> <span class="type">: Float -&gt; Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L53">line 53</a></div>
+<pre class="code"><span class="c-userfunc">ᵘg̲radient</span> ← <span class="c-depth0">{</span> A Y → <span class="c-number">2.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> A <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> Y <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.s_tep"><span class="c-userfunc">ᵘs̲tep</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_g"><span class="c-userfunc">ᵘc̲g</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unCg"><span class="c-userfunc">ᵘr̲unCg</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#climbed">climbed</a></div>
+</div>
+<div class="item" id="u.s_pread">
+<h3><a href="#u.s_pread"><span class="c-userfunc">ᵘs̲pread</span></a> <span class="type">: Num a =&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L54">line 54</a></div>
+<pre class="code"><span class="c-userfunc">ᵘs̲pread</span> ← <span class="c-depth0">{</span> Y → <span class="c-depth1">(</span>_, s, _<span class="c-depth1">)</span> ← <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.s_vd" class="c-libfunc">ᵐˣs̲vd</a> Y◆ <span class="c-depth1">(</span><span class="c-number">-1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> s<span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> s <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.m_iss"><span class="c-userfunc">ᵘm̲iss</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unAt"><span class="c-userfunc">ᵘr̲unAt</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unCg"><span class="c-userfunc">ᵘr̲unCg</span></a></div>
+</div>
+<div class="item" id="u.m_iss">
+<h3><a href="#u.m_iss"><span class="c-userfunc">ᵘm̲iss</span></a> <span class="type">: Num a =&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L55">line 55</a></div>
+<pre class="code"><span class="c-userfunc">ᵘm̲iss</span> ← <span class="c-depth0">{</span> Y → <span class="c-number">0.000000001</span> <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.s_pread" class="c-userfunc">ᵘs̲pread</a> Y ? <span class="c-number">-1.0</span>◆ <a href="demos-grassmann-pca-grassmann-pca.xtl.html#truth">truth</a> <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannDistance" class="c-libfunc">ᵐᶠg̲rassmannDistance</a> <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannProject" class="c-libfunc">ᵐᶠg̲rassmannProject</a> Y <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unAt"><span class="c-userfunc">ᵘr̲unAt</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unCg"><span class="c-userfunc">ᵘr̲unCg</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a></div>
+</div>
+<div class="item" id="u.s_tep">
+<h3><a href="#u.s_tep"><span class="c-userfunc">ᵘs̲tep</span></a> <span class="type">: Num a =&gt; (a, Float, Float) -&gt; Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L59">line 59</a></div>
+<div class="doc">
+<p><code><span class="c-depth0">(</span>m, A, r<span class="c-depth0">)</span> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.s_tep" class="c-userfunc">ᵘs̲tep</a> Y</code>: one step of method m (1 to 4) up the
+objective at the rate r.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘs̲tep</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>m, A, r<span class="c-depth1">)</span> Y →
+  g ← A <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.g_radient" class="c-userfunc">ᵘg̲radient</a> Y
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span> ? Y <a href="builtins.html#-2b" class="c-symbol">+</a> r <a href="builtins.html#-2a" class="c-symbol">×</a> g
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">2</span> ? <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannProject" class="c-libfunc">ᵐᶠg̲rassmannProject</a> Y <a href="builtins.html#-2b" class="c-symbol">+</a> r <a href="builtins.html#-2a" class="c-symbol">×</a> g
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">3</span> ? Y <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannRetract" class="c-libfunc">ᵐᶠg̲rassmannRetract</a> r <a href="builtins.html#-2a" class="c-symbol">×</a> Y <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannTangent" class="c-libfunc">ᵐᶠg̲rassmannTangent</a> g
+  Y <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannStep" class="c-libfunc">ᵐᶠg̲rassmannStep</a> r <a href="builtins.html#-2a" class="c-symbol">×</a> Y <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannTangent" class="c-libfunc">ᵐᶠg̲rassmannTangent</a> g
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unAt"><span class="c-userfunc">ᵘr̲unAt</span></a></div>
+</div>
+<div class="item" id="u.a_long">
+<h3><a href="#u.a_long"><span class="c-userfunc">ᵘa̲long</span></a> <span class="type">: (Float, Float, Float, Float) -&gt; Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L79">line 79</a></div>
+<div class="doc">
+<p>Conjugate gradient on the manifold (Edelman et al. section 3.3, for
+a maximum): the line search along the geodesic from Y in the
+direction H; the gradient there; H and the old gradient carried
+along (their equations 82 and 83, Manifold's g_rassmannTransport);
+the new direction G1 + gamma tH with Polak-Ribiere's gamma, restarted
+every p(n - p) = 8 steps. The line search: along the geodesic Y(t) =
+W cos(S t) + U sin(S t), W = Y V, for H = U S V', the objective is
+the sum over i of a_i cos^2(s_i t) + b_i sin^2(s_i t) + c_i sin(2 s_i
+t), a_i, b_i, c_i the diagonals of W'AW, U'AU and W'AU (this
+program's derivation from the geodesic's formula, as the columns of
+Y(t) stay orthonormal), maximized by golden-section search over 0 to
+pi / (2 s_1), the distance to the cut locus.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘa̲long</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>a, b, c, s<span class="c-depth1">)</span> t → <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-depth1">(</span>a <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth2">(</span><a href="builtins.html#c_os" class="c-builtin">c̲os</a> s <a href="builtins.html#-2a" class="c-symbol">×</a> t<span class="c-depth2">)</span> <a href="builtins.html#-5e" class="c-symbol">^</a> <span class="c-number">2</span><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth1">(</span>b <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth2">(</span><a href="builtins.html#s_in" class="c-builtin">s̲in</a> s <a href="builtins.html#-2a" class="c-symbol">×</a> t<span class="c-depth2">)</span> <a href="builtins.html#-5e" class="c-symbol">^</a> <span class="c-number">2</span><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> c <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#s_in" class="c-builtin">s̲in</a> <span class="c-number">2.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> s <a href="builtins.html#-2a" class="c-symbol">×</a> t <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.l_ine"><span class="c-userfunc">ᵘl̲ine</span></a></div>
+</div>
+<div class="item" id="u.l_ine">
+<h3><a href="#u.l_ine"><span class="c-userfunc">ᵘl̲ine</span></a> <span class="type">: Num a =&gt; (Float, Float, a) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L80">line 80</a></div>
+<pre class="code"><span class="c-userfunc">ᵘl̲ine</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>A, Y, H<span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>hu, s, hv<span class="c-depth1">)</span> ← <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.s_vd" class="c-libfunc">ᵐˣs̲vd</a> H
+  W ← Y <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> hv
+  U ← <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> hu
+  a ← <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.d_iag" class="c-libfunc">ᵐˣd̲iag</a> <span class="c-depth1">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> W<span class="c-depth1">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> A <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> W
+  b ← <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.d_iag" class="c-libfunc">ᵐˣd̲iag</a> <span class="c-depth1">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> U<span class="c-depth1">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> A <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> U
+  c ← <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.d_iag" class="c-libfunc">ᵐˣd̲iag</a> <span class="c-depth1">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> W<span class="c-depth1">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> A <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> U
+  k ← <span class="c-depth1">(</span>a, b, c, s<span class="c-depth1">)</span>
+  r ← <span class="c-number">0.6180339887498949</span>
+  top ← <span class="c-number">1.5707963267948966</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">0.000000000001</span> <a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> s
+  <span class="c-depth1">(</span>lo, hi<span class="c-depth1">)</span> ← <span class="c-number">60</span> <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>l, h<span class="c-depth2">)</span> → x1 ← h <a href="builtins.html#-2d" class="c-symbol">−</a> r <a href="builtins.html#-2a" class="c-symbol">×</a> h <a href="builtins.html#-2d" class="c-symbol">−</a> l◆ x2 ← l <a href="builtins.html#-2b" class="c-symbol">+</a> r <a href="builtins.html#-2a" class="c-symbol">×</a> h <a href="builtins.html#-2d" class="c-symbol">−</a> l◆ <span class="c-depth2">(</span>k <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.a_long" class="c-userfunc">ᵘa̲long</a> x1<span class="c-depth2">)</span> <a href="builtins.html#-3c" class="c-symbol">&lt;</a> k <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.a_long" class="c-userfunc">ᵘa̲long</a> x2 ? <span class="c-depth2">(</span>x1, h<span class="c-depth2">)</span>◆ <span class="c-depth2">(</span>l, x2<span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span><span class="c-number">0.0</span>, top<span class="c-depth1">)</span>
+  <span class="c-number">0.5</span> <a href="builtins.html#-2a" class="c-symbol">×</a> lo <a href="builtins.html#-2b" class="c-symbol">+</a> hi
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_g"><span class="c-userfunc">ᵘc̲g</span></a></div>
+</div>
+<div class="item" id="u.c_g">
+<h3><a href="#u.c_g"><span class="c-userfunc">ᵘc̲g</span></a> <span class="type">: (Float, Int) -&gt; (Float, Float, Float) -&gt; (Float, Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L93">line 93</a></div>
+<pre class="code"><span class="c-userfunc">ᵘc̲g</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>A, k<span class="c-depth1">)</span> <span class="c-depth1">(</span>Y, G, H<span class="c-depth1">)</span> →
+  <span class="c-number">0.0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> G <a href="builtins.html#-2a" class="c-symbol">×</a> G ? <span class="c-depth1">(</span>Y, G, H<span class="c-depth1">)</span>
+  t ← <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.l_ine" class="c-userfunc">ᵘl̲ine</a> <span class="c-depth1">(</span>A, Y, H<span class="c-depth1">)</span>
+  Y1 ← Y <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannStep" class="c-libfunc">ᵐᶠg̲rassmannStep</a> t <a href="builtins.html#-2a" class="c-symbol">×</a> H
+  G1 ← Y1 <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannTangent" class="c-libfunc">ᵐᶠg̲rassmannTangent</a> A <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.g_radient" class="c-userfunc">ᵘg̲radient</a> Y1
+  tH ← <span class="c-depth1">(</span>Y, H, t<span class="c-depth1">)</span> <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannTransport" class="c-libfunc">ᵐᶠg̲rassmannTransport</a> H
+  tG ← <span class="c-depth1">(</span>Y, H, t<span class="c-depth1">)</span> <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannTransport" class="c-libfunc">ᵐᶠg̲rassmannTransport</a> G
+  gamma ← <span class="c-depth1">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth2">(</span>G1 <a href="builtins.html#-2d" class="c-symbol">−</a> tG<span class="c-depth2">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> G1<span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> G <a href="builtins.html#-2a" class="c-symbol">×</a> G
+  <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> k <a href="builtins.html#m_od" class="c-builtin">m̲od</a> <span class="c-number">8</span> ? <span class="c-depth1">(</span>Y1, G1, G1<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>Y1, G1, G1 <a href="builtins.html#-2b" class="c-symbol">+</a> gamma <a href="builtins.html#-2a" class="c-symbol">×</a> tH<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unCg"><span class="c-userfunc">ᵘr̲unCg</span></a></div>
+</div>
+<div class="item" id="u.r_unAt">
+<h3><a href="#u.r_unAt"><span class="c-userfunc">ᵘr̲unAt</span></a> <span class="type">: Num a =&gt; (a, Float, Int, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L110">line 110</a></div>
+<div class="doc">
+<p><code><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_un" class="c-userfunc">ᵘr̲un</a> <span class="c-depth0">(</span>m, c, seed<span class="c-depth0">)</span></code>: method m (1 to 5) on the gap c from the start
+of the seed at the rate lr: the distance to the answer at each of
+the 201 points (the start and every step), then how far the last Y
+is from orthonormal, |Y'Y - I|, and its spread (u:s_pread).
+<code><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unAt" class="c-userfunc">ᵘr̲unAt</a> <span class="c-depth0">(</span>m, c, seed, r<span class="c-depth0">)</span></code> is the same at the rate r (methods 1 to 4).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘr̲unAt</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>m, c, seed, r<span class="c-depth1">)</span> →
+  A ← <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_ovariance" class="c-userfunc">ᵘc̲ovariance</a> c
+  Y0 ← <a href="libs-Kit-src-Kit.xtl.html#l.s_ubspace" class="c-libfunc">ᵏᵗs̲ubspace</a> <span class="c-depth1">(</span>seed, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>Y, d<span class="c-depth1">)</span> ← <a href="demos-grassmann-pca-grassmann-pca.xtl.html#budget">budget</a> <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>Y, d<span class="c-depth2">)</span> → Z ← <span class="c-depth2">(</span>m, A, r<span class="c-depth2">)</span> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.s_tep" class="c-userfunc">ᵘs̲tep</a> Y◆ <span class="c-depth2">(</span>Z, d <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.m_iss" class="c-userfunc">ᵘm̲iss</a> Z<span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span>Y0, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.m_iss" class="c-userfunc">ᵘm̲iss</a> Y0<span class="c-depth1">)</span>
+  d <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannOff" class="c-libfunc">ᵐᶠg̲rassmannOff</a> Y<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.s_pread" class="c-userfunc">ᵘs̲pread</a> Y
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_ateRuns"><span class="c-userfunc">ᵘr̲ateRuns</span></a></div>
+</div>
+<div class="item" id="u.r_un">
+<h3><a href="#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a> <span class="type">: Num a =&gt; (a, Float, Int) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L116">line 116</a></div>
+<pre class="code"><span class="c-userfunc">ᵘr̲un</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>m, c, seed<span class="c-depth1">)</span> →
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">5</span> ? <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unCg" class="c-userfunc">ᵘr̲unCg</a> <span class="c-depth1">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_ovariance" class="c-userfunc">ᵘc̲ovariance</a> c, <a href="libs-Kit-src-Kit.xtl.html#l.s_ubspace" class="c-libfunc">ᵏᵗs̲ubspace</a> <span class="c-depth2">(</span>seed, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth2">)</span><span class="c-depth1">)</span>
+  <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unAt" class="c-userfunc">ᵘr̲unAt</a> <span class="c-depth1">(</span>m, c, seed, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#lr">lr</a><span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.g_apRuns"><span class="c-userfunc">ᵘg̲apRuns</span></a></div>
+</div>
+<div class="item" id="u.r_unCg">
+<h3><a href="#u.r_unCg"><span class="c-userfunc">ᵘr̲unCg</span></a> <span class="type">: (Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L120">line 120</a></div>
+<pre class="code"><span class="c-userfunc">ᵘr̲unCg</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>A, Y0<span class="c-depth1">)</span> →
+  G0 ← Y0 <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannTangent" class="c-libfunc">ᵐᶠg̲rassmannTangent</a> A <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.g_radient" class="c-userfunc">ᵘg̲radient</a> Y0
+  <span class="c-depth1">(</span>Y, _, _, _, d<span class="c-depth1">)</span> ← <a href="demos-grassmann-pca-grassmann-pca.xtl.html#budget">budget</a> <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>Y, G, H, k, d<span class="c-depth2">)</span> → <span class="c-depth2">(</span>Y1, G1, H1<span class="c-depth2">)</span> ← <span class="c-depth2">(</span>A, k <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth2">)</span> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_g" class="c-userfunc">ᵘc̲g</a> <span class="c-depth2">(</span>Y, G, H<span class="c-depth2">)</span>◆ <span class="c-depth2">(</span>Y1, G1, H1, k <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, d <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.m_iss" class="c-userfunc">ᵘm̲iss</a> Y1<span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span>Y0, G0, G0, <span class="c-number">0</span>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.m_iss" class="c-userfunc">ᵘm̲iss</a> Y0<span class="c-depth1">)</span>
+  d <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannOff" class="c-libfunc">ᵐᶠg̲rassmannOff</a> Y<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.s_pread" class="c-userfunc">ᵘs̲pread</a> Y
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a></div>
+</div>
+<div class="item" id="u.g_apRuns">
+<h3><a href="#u.g_apRuns"><span class="c-userfunc">ᵘg̲apRuns</span></a> <span class="type">: Int -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L129">line 129</a></div>
+<div class="doc">
+<p><code><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.g_apRuns" class="c-userfunc">ᵘg̲apRuns</a> g</code>: the gap g's 25 runs (gap g of gaps, 1 to 3), method
+by method, seed by seed, one row each of 203 numbers (201 distances,
+|Y'Y - I|, the spread). The page runs one gap at a time.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘg̲apRuns</span> ← <span class="c-depth0">{</span> g →
+  <span class="c-depth1">(</span>_, all<span class="c-depth1">)</span> ← <span class="c-number">25</span> <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>i, acc<span class="c-depth2">)</span> → <span class="c-depth2">(</span>i <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, acc <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_un" class="c-userfunc">ᵘr̲un</a> <span class="c-depth3">(</span><span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> i <a href="builtins.html#d_iv" class="c-builtin">d̲iv</a> <span class="c-number">5</span>, g <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#gaps">gaps</a>, <span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> i <a href="builtins.html#m_od" class="c-builtin">m̲od</a> <span class="c-number">5</span><span class="c-depth3">)</span><span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span><span class="c-number">0</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span>
+  <span class="c-number">25</span> <span class="c-number">203</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> all
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#runs">runs</a></div>
+</div>
+<div class="item" id="u.r_eached">
+<h3><a href="#u.r_eached"><span class="c-userfunc">ᵘr̲eached</span></a> <span class="type">: Float -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L136">line 136</a></div>
+<div class="doc">
+<p><code><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_eached" class="c-userfunc">ᵘr̲eached</a> d</code>: for rows of distances, the steps each took to come
+within tol of the answer (the first step at that distance; budget +
+1 if it never did, or if its span was lost, -1, before).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘr̲eached</span> ← <span class="c-depth0">{</span> d → <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> <span class="c-symbol">'</span><a href="builtins.html#-26" class="c-symbol">∧</a> <a href="builtins.html#s_-5c" class="c-builtin">s̲\₂</a> <span class="c-depth1">(</span>d <a href="builtins.html#-3e-3d" class="c-symbol">≥</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#tol">tol</a><span class="c-depth1">)</span> <a href="builtins.html#-7c" class="c-symbol">∨</a> d <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <span class="c-number">0.0</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.s_ummary"><span class="c-userfunc">ᵘs̲ummary</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.w_ork"><span class="c-userfunc">ᵘw̲ork</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_ateSummary"><span class="c-userfunc">ᵘr̲ateSummary</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#reached">reached</a></div>
+</div>
+<div class="item" id="u.l_ostAt">
+<h3><a href="#u.l_ostAt"><span class="c-userfunc">ᵘl̲ostAt</span></a> <span class="type">: Float -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L139">line 139</a></div>
+<div class="doc">
+<p><code><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.l_ostAt" class="c-userfunc">ᵘl̲ostAt</a> d</code>: for rows of distances, the step at which the span was
+lost (the first -1), 201 if it never was.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘl̲ostAt</span> ← <span class="c-depth0">{</span> d → <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> <span class="c-symbol">'</span><a href="builtins.html#-26" class="c-symbol">∧</a> <a href="builtins.html#s_-5c" class="c-builtin">s̲\₂</a> d <a href="builtins.html#-3e-3d" class="c-symbol">≥</a> <span class="c-number">0.0</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.s_ummary"><span class="c-userfunc">ᵘs̲ummary</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#lost">lost</a></div>
+</div>
+<div class="item" id="u.s_ummary">
+<h3><a href="#u.s_ummary"><span class="c-userfunc">ᵘs̲ummary</span></a> <span class="type">: Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L146">line 146</a></div>
+<div class="doc">
+<p><code><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.s_ummary" class="c-userfunc">ᵘs̲ummary</a> rows</code>: a gap's 25 runs summed up, 21 numbers: for each
+method (1 to 5) the fewest and the most steps to 1e-6 over the five
+seeds (201: not within the budget), the largest |Y'Y - I| at the
+end, the number of seeds whose span was lost; then the largest
+difference, seed by seed, between the steps of the QR retraction and
+of the exponential map.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘs̲ummary</span> ← <span class="c-depth0">{</span> rows →
+  R ← <span class="c-number">5</span> <span class="c-number">5</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_eached" class="c-userfunc">ᵘr̲eached</a> <span class="c-number">201</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake₂</a> rows
+  lost ← <span class="c-number">5</span> <span class="c-number">5</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-number">201</span> <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.l_ostAt" class="c-userfunc">ᵘl̲ostAt</a> <span class="c-number">201</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake₂</a> rows
+  <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> R<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> R<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> <span class="c-number">5</span> <span class="c-number">5</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">202</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> rows<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> lost<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#a_bs" class="c-builtin">a̲bs</a> <span class="c-depth1">(</span><span class="c-number">3</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> R<span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">4</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> R
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L281">demos/grassmann-pca/grassmann-pca.xtl:281</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L282">demos/grassmann-pca/grassmann-pca.xtl:282</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L283">demos/grassmann-pca/grassmann-pca.xtl:283</a></div>
+</div>
+<div class="item" id="rates">
+<h3><a href="#rates">rates</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L156">line 156</a></div>
+<div class="doc">
+<p>The rate tried per method: the repaired flat step (2) and the
+QR retraction (3) on the middle gap at three more rates, 0.05, 0.2
+and 0.4 (0.1 is the gaps' runs), five seeds each. <code><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_ateRuns" class="c-userfunc">ᵘr̲ateRuns</a> k</code>:
+rate k of those three, 10 rows of 203 (method 2's five seeds, then
+method 3's). The page runs one rate at a time.</p>
+</div>
+<pre class="code">rates ← <span class="c-number">0.05</span> <span class="c-number">0.2</span> <span class="c-number">0.4</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_ateRuns"><span class="c-userfunc">ᵘr̲ateRuns</span></a></div>
+</div>
+<div class="item" id="u.r_ateRuns">
+<h3><a href="#u.r_ateRuns"><span class="c-userfunc">ᵘr̲ateRuns</span></a> <span class="type">: Int -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L157">line 157</a></div>
+<pre class="code"><span class="c-userfunc">ᵘr̲ateRuns</span> ← <span class="c-depth0">{</span> k →
+  <span class="c-depth1">(</span>_, all<span class="c-depth1">)</span> ← <span class="c-number">10</span> <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>i, acc<span class="c-depth2">)</span> → <span class="c-depth2">(</span>i <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, acc <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_unAt" class="c-userfunc">ᵘr̲unAt</a> <span class="c-depth3">(</span><span class="c-number">2</span> <a href="builtins.html#-2b" class="c-symbol">+</a> i <a href="builtins.html#d_iv" class="c-builtin">d̲iv</a> <span class="c-number">5</span>, <span class="c-number">2.0</span>, <span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> i <a href="builtins.html#m_od" class="c-builtin">m̲od</a> <span class="c-number">5</span>, k <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#rates">rates</a><span class="c-depth3">)</span><span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span><span class="c-number">0</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span>
+  <span class="c-number">10</span> <span class="c-number">203</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> all
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L292">demos/grassmann-pca/grassmann-pca.xtl:292</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L293">demos/grassmann-pca/grassmann-pca.xtl:293</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L294">demos/grassmann-pca/grassmann-pca.xtl:294</a></div>
+</div>
+<div class="item" id="u.g_s">
+<h3><a href="#u.g_s"><span class="c-userfunc">ᵘg̲s</span></a> <span class="type">: Num a =&gt; (a, a) -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L181">line 181</a></div>
+<div class="doc">
+<p>The multiplies of one step of each method (analytical, counted as
+the program and the libraries do them; divisions counted with them,
+additions, square roots, cosines and sines not; the measurement of
+the distance not counted). For n by p matrices: a product of a by b
+and b by c costs abc; Matrix's Gram-Schmidt (o_rthonormal, used by
+g_rassmannProject and so by every repair, retraction and exponential
+step) 2np(p - 1) + 3np (each column's projections twice, its length
+twice and its division); Matrix's SVD of an n by p matrix by
+one-sided Jacobi, per sweep p(p - 1)/2 rotations of 7n + 4p and a
+check of p^2 n, then 3np + p^2, its sweeps counted as 3 (Jacobi stops
+when the columns are orthogonal; 3 is this count's assumption, not
+measured). The gradient 2AY: n^2 p + np; its horizontal part:
+2np^2. The exponential step: the SVD, Y V and the product with V' (2
+np^2), the two column scalings (2np). Conjugate gradient as written
+in u:c_g: the line search (the SVD of H, Y V, three products W'AW,
+U'AU, W'AU of n^2 p + np^2 each, 60 golden-section rounds of two
+evaluations of 9p and two of their own), the exponential step at
+t H, the new gradient and its horizontal part, two transports (each
+an SVD, 3np^2 + 2np + p) and Polak-Ribiere's gamma (3np).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘg̲s</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span> → <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">3</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_ost"><span class="c-userfunc">ᵘc̲ost</span></a></div>
+</div>
+<div class="item" id="u.s_vdCost">
+<h3><a href="#u.s_vdCost"><span class="c-userfunc">ᵘs̲vdCost</span></a> <span class="type">: (Int, Int) -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L182">line 182</a></div>
+<pre class="code"><span class="c-userfunc">ᵘs̲vdCost</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span> → rot ← <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth2">)</span> <a href="builtins.html#d_iv" class="c-builtin">d̲iv</a> <span class="c-number">2</span><span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth1">(</span><span class="c-number">7</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">4</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a>◆ <span class="c-depth1">(</span><span class="c-number">3</span> <a href="builtins.html#-2a" class="c-symbol">×</a> rot <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth1">(</span><span class="c-number">3</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_ost"><span class="c-userfunc">ᵘc̲ost</span></a></div>
+</div>
+<div class="item" id="u.c_ost">
+<h3><a href="#u.c_ost"><span class="c-userfunc">ᵘc̲ost</span></a> <span class="type">: (Int, Int) -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L183">line 183</a></div>
+<pre class="code"><span class="c-userfunc">ᵘc̲ost</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span> →
+  grad ← <span class="c-depth1">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a>
+  tan ← <span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a>
+  gs ← <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.g_s" class="c-userfunc">ᵘg̲s</a> <span class="c-depth1">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span>
+  svd ← <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.s_vdCost" class="c-userfunc">ᵘs̲vdCost</a> <span class="c-depth1">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span>
+  ex ← svd <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> gs
+  flat ← grad <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a>
+  line ← svd <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth1">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth1">(</span><span class="c-number">3</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth2">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth2">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">60</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">2</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">18</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a>
+  transport ← svd <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth1">(</span><span class="c-number">3</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a>
+  cg ← line <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth1">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> ex <a href="builtins.html#-2b" class="c-symbol">+</a> grad <a href="builtins.html#-2b" class="c-symbol">+</a> tan <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> transport<span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">3</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a>
+  flat <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span>flat <a href="builtins.html#-2b" class="c-symbol">+</a> gs<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span>grad <a href="builtins.html#-2b" class="c-symbol">+</a> tan <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth2">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth2">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> gs<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span>grad <a href="builtins.html#-2b" class="c-symbol">+</a> tan <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth2">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth2">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> ex<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> cg
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#costs">costs</a></div>
+</div>
+<div class="item" id="costs">
+<h3><a href="#costs">costs</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L196">line 196</a></div>
+<pre class="code">costs ← <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_ost" class="c-userfunc">ᵘc̲ost</a> <span class="c-depth0">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.w_ork"><span class="c-userfunc">ᵘw̲ork</span></a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L285">demos/grassmann-pca/grassmann-pca.xtl:285</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L286">demos/grassmann-pca/grassmann-pca.xtl:286</a></div>
+</div>
+<div class="item" id="u.w_ork">
+<h3><a href="#u.w_ork"><span class="c-userfunc">ᵘw̲ork</span></a> <span class="type">: Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L201">line 201</a></div>
+<div class="doc">
+<p><code><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.w_ork" class="c-userfunc">ᵘw̲ork</a> rows</code>: a gap's 25 runs, the multiplies each method spent to
+come within 1e-6: the fewest and the most over the five seeds, steps
+times the cost of a step (-1 where a seed did not arrive within the
+budget), 10 numbers.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘw̲ork</span> ← <span class="c-depth0">{</span> rows →
+  R ← <span class="c-number">5</span> <span class="c-number">5</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_eached" class="c-userfunc">ᵘr̲eached</a> <span class="c-number">201</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake₂</a> rows
+  total ← R <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-number">5</span> <span class="c-number">5</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#costs">costs</a>
+  never ← <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> R <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#budget">budget</a>
+  fewest ← <span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> total <a href="builtins.html#-2b" class="c-symbol">+</a> never <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">1.0e30</span>
+  most ← <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> total
+  none ← <span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> never
+  some ← <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> never
+  <span class="c-depth1">(</span><span class="c-depth2">(</span>fewest <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">1.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> none<span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> none<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span>most <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">1.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> some<span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> some
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L287">demos/grassmann-pca/grassmann-pca.xtl:287</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L288">demos/grassmann-pca/grassmann-pca.xtl:288</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L289">demos/grassmann-pca/grassmann-pca.xtl:289</a></div>
+</div>
+<div class="item" id="u.r_ateSummary">
+<h3><a href="#u.r_ateSummary"><span class="c-userfunc">ᵘr̲ateSummary</span></a> <span class="type">: Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L214">line 214</a></div>
+<div class="doc">
+<p><code><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_ateSummary" class="c-userfunc">ᵘr̲ateSummary</a> rows</code>: a rate's 10 runs, for the repaired flat step
+and then the QR retraction the fewest and the most steps to 1e-6
+(201: not within the budget), 4 numbers.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘr̲ateSummary</span> ← <span class="c-depth0">{</span> rows → R ← <span class="c-number">2</span> <span class="c-number">5</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_eached" class="c-userfunc">ᵘr̲eached</a> <span class="c-number">201</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake₂</a> rows◆ <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> R<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> R <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L292">demos/grassmann-pca/grassmann-pca.xtl:292</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L293">demos/grassmann-pca/grassmann-pca.xtl:293</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L294">demos/grassmann-pca/grassmann-pca.xtl:294</a></div>
+</div>
+<div class="item" id="u.c_hance">
+<h3><a href="#u.c_hance"><span class="c-userfunc">ᵘc̲hance</span></a> <span class="type">: Any a =&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L218">line 218</a></div>
+<div class="doc">
+<p>The chance level: the distance from the answer to 1000 random
+subspaces (seeds 101 to 1100): their mean and the smallest.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘc̲hance</span> ← <span class="c-depth0">{</span> u → c ← <span class="c-quote">'</span><span class="c-depth1">{</span> s → <a href="demos-grassmann-pca-grassmann-pca.xtl.html#truth">truth</a> <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannDistance" class="c-libfunc">ᵐᶠg̲rassmannDistance</a> <a href="libs-Kit-src-Kit.xtl.html#l.s_ubspace" class="c-libfunc">ᵏᵗs̲ubspace</a> <span class="c-depth2">(</span>s, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> <span class="c-number">100</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <span class="c-number">1000</span>◆ <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> c<span class="c-depth2">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">1000.0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> c <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L300">demos/grassmann-pca/grassmann-pca.xtl:300</a></div>
+</div>
+<div class="item" id="spectra">
+<h3><a href="#spectra">spectra</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L220">line 220</a></div>
+<div class="doc">
+<p>The eigenvalues, per gap.</p>
+</div>
+<pre class="code">spectra ← <span class="c-number">3</span> <span class="c-number">6</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth0">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.e_igen" class="c-userfunc">ᵘe̲igen</a> <span class="c-number">2.7</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.e_igen" class="c-userfunc">ᵘe̲igen</a> <span class="c-number">2.0</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.e_igen" class="c-userfunc">ᵘe̲igen</a> <span class="c-number">1.0</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L271">demos/grassmann-pca/grassmann-pca.xtl:271</a></div>
+</div>
+<div class="item" id="u.w_orked">
+<h3><a href="#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a> <span class="type">: Any a =&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L229">line 229</a></div>
+<div class="doc">
+<p>One step worked in full: the exponential-map step (method 4) from
+seed 1's start on the middle gap: the start Y, the plain gradient
+2AY, its tangent part, the step D = lr times it, D's singular values
+s and the cosines and sines of s, the new Y, and the distance to the
+answer before and after (56 numbers in all: Y, 2AY, its tangent
+part and Y1 12 each, row by row; s, cos s and sin s 2 each; the two
+distances).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘw̲orked</span> ← <span class="c-depth0">{</span> u →
+  A ← <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_ovariance" class="c-userfunc">ᵘc̲ovariance</a> <span class="c-number">2.0</span>
+  Y ← <a href="libs-Kit-src-Kit.xtl.html#l.s_ubspace" class="c-libfunc">ᵏᵗs̲ubspace</a> <span class="c-depth1">(</span><span class="c-number">1</span>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#n">n</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#p">p</a><span class="c-depth1">)</span>
+  G ← A <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.g_radient" class="c-userfunc">ᵘg̲radient</a> Y
+  T ← Y <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannTangent" class="c-libfunc">ᵐᶠg̲rassmannTangent</a> G
+  D ← <a href="demos-grassmann-pca-grassmann-pca.xtl.html#lr">lr</a> <a href="builtins.html#-2a" class="c-symbol">×</a> T
+  <span class="c-depth1">(</span>_, s, _<span class="c-depth1">)</span> ← <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.s_vd" class="c-libfunc">ᵐˣs̲vd</a> D
+  Y1 ← Y <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannStep" class="c-libfunc">ᵐᶠg̲rassmannStep</a> D
+  <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> Y<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> G<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> T<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> s <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#c_os" class="c-builtin">c̲os</a> s<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#s_in" class="c-builtin">s̲in</a> s<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> Y1<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.m_iss" class="c-userfunc">ᵘm̲iss</a> Y<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.m_iss" class="c-userfunc">ᵘm̲iss</a> Y1
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L303">demos/grassmann-pca/grassmann-pca.xtl:303</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#worked">worked</a></div>
+</div>
+<div class="item" id="q3u">
+<h3><a href="#q3u">q3u</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L246">line 246</a></div>
+<div class="doc">
+<p>The picture: the same climb in 3 dimensions, a plane (p = 2) turning
+toward the plane of a 3 by 3 covariance's two leading eigenvectors
+(eigenvalues 3, 2 and 1, its eigenvectors a seeded rotation, seed
+43), from a seeded start (seed 44): 16 planes, the start and 15
+exponential-map steps at the same rate, each as its two orthonormal
+columns (6 numbers), then the answer's two columns.</p>
+</div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#q3u">q3u</a>, _, _<span class="c-depth0">)</span> ← <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.s_vd" class="c-libfunc">ᵐˣs̲vd</a> <a href="libs-Kit-src-Kit.xtl.html#l.n_ormals" class="c-libfunc">ᵏᵗn̲ormals</a> <span class="c-depth0">(</span><span class="c-number">43</span>, <span class="c-number">3</span>, <span class="c-number">3</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#q3u">q3u</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#Q3">Q3</a></div>
+</div>
+<div class="item" id="Q3">
+<h3><a href="#Q3">Q3</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L247">line 247</a></div>
+<pre class="code">Q3 ← <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#q3u">q3u</a></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#A3">A3</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#planeTruth">planeTruth</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#planeMiss">planeMiss</a></div>
+</div>
+<div class="item" id="A3">
+<h3><a href="#A3">A3</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L248">line 248</a></div>
+<pre class="code">A3 ← <span class="c-depth0">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#Q3">Q3</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">3</span> <span class="c-number">3</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">3.0</span> <span class="c-number">2.0</span> <span class="c-number">1.0</span><span class="c-depth0">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#Q3">Q3</a></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#climbed">climbed</a></div>
+</div>
+<div class="item" id="climbed">
+<h3><a href="#climbed">climbed</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L249">line 249</a></div>
+<pre class="code"><span class="c-depth0">(</span>_, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#climbed">climbed</a><span class="c-depth0">)</span> ← <span class="c-number">15</span> <span class="c-quote">'</span><span class="c-depth0">{</span> <span class="c-depth1">(</span>Y, acc<span class="c-depth1">)</span> → Z ← Y <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannStep" class="c-libfunc">ᵐᶠg̲rassmannStep</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#lr">lr</a> <a href="builtins.html#-2a" class="c-symbol">×</a> Y <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannTangent" class="c-libfunc">ᵐᶠg̲rassmannTangent</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#A3">A3</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.g_radient" class="c-userfunc">ᵘg̲radient</a> Y◆ <span class="c-depth1">(</span>Z, acc <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> Z<span class="c-depth1">)</span> <span class="c-depth0">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth0">(</span><a href="libs-Kit-src-Kit.xtl.html#l.s_ubspace" class="c-libfunc">ᵏᵗs̲ubspace</a> <span class="c-depth1">(</span><span class="c-number">44</span>, <span class="c-number">3</span>, <span class="c-number">2</span><span class="c-depth1">)</span>, <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="libs-Kit-src-Kit.xtl.html#l.s_ubspace" class="c-libfunc">ᵏᵗs̲ubspace</a> <span class="c-depth1">(</span><span class="c-number">44</span>, <span class="c-number">3</span>, <span class="c-number">2</span><span class="c-depth1">)</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#climbed">climbed</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#planes">planes</a></div>
+</div>
+<div class="item" id="planes">
+<h3><a href="#planes">planes</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L250">line 250</a></div>
+<pre class="code">planes ← <span class="c-number">16</span> <span class="c-number">6</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#climbed">climbed</a></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#cornered">cornered</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#planeMiss">planeMiss</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L308">demos/grassmann-pca/grassmann-pca.xtl:308</a></div>
+</div>
+<div class="item" id="planeTruth">
+<h3><a href="#planeTruth">planeTruth</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L251">line 251</a></div>
+<pre class="code">planeTruth ← <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-number">1</span> <span class="c-number">2</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#Q3">Q3</a></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#truthCorners">truthCorners</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L309">demos/grassmann-pca/grassmann-pca.xtl:309</a></div>
+</div>
+<div class="item" id="u.c_orners">
+<h3><a href="#u.c_orners"><span class="c-userfunc">ᵘc̲orners</span></a> <span class="type">: Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L255">line 255</a></div>
+<div class="doc">
+<p>Each plane drawn as a square: the corners c1 + c2, c1 - c2, -c1 -
+c2 and -c1 + c2 of its two columns (12 numbers per plane, corner by
+corner), and the answer's.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘc̲orners</span> ← <span class="c-depth0">{</span> v → c1 ← <span class="c-number">1</span> <span class="c-number">3</span> <span class="c-number">5</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> v◆ c2 ← <span class="c-number">2</span> <span class="c-number">4</span> <span class="c-number">6</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> v◆ <span class="c-depth1">(</span>c1 <a href="builtins.html#-2b" class="c-symbol">+</a> c2<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span>c1 <a href="builtins.html#-2d" class="c-symbol">−</a> c2<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-number">0.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> c1 <a href="builtins.html#-2b" class="c-symbol">+</a> c2<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> c2 <a href="builtins.html#-2d" class="c-symbol">−</a> c1 <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#cornered">cornered</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#truthCorners">truthCorners</a></div>
+</div>
+<div class="item" id="cornered">
+<h3><a href="#cornered">cornered</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L256">line 256</a></div>
+<pre class="code"><span class="c-depth0">(</span>_, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#cornered">cornered</a><span class="c-depth0">)</span> ← <span class="c-number">16</span> <span class="c-quote">'</span><span class="c-depth0">{</span> <span class="c-depth1">(</span>k, acc<span class="c-depth1">)</span> → <span class="c-depth1">(</span>k <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, acc <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_orners" class="c-userfunc">ᵘc̲orners</a> k <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#planes">planes</a><span class="c-depth1">)</span> <span class="c-depth0">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth0">(</span><span class="c-number">1</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#cornered">cornered</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#planeCorners">planeCorners</a></div>
+</div>
+<div class="item" id="planeCorners">
+<h3><a href="#planeCorners">planeCorners</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L257">line 257</a></div>
+<pre class="code">planeCorners ← <span class="c-number">16</span> <span class="c-number">12</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#cornered">cornered</a></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L310">demos/grassmann-pca/grassmann-pca.xtl:310</a></div>
+</div>
+<div class="item" id="truthCorners">
+<h3><a href="#truthCorners">truthCorners</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L258">line 258</a></div>
+<pre class="code">truthCorners ← <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.c_orners" class="c-userfunc">ᵘc̲orners</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#planeTruth">planeTruth</a></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L311">demos/grassmann-pca/grassmann-pca.xtl:311</a></div>
+</div>
+<div class="item" id="planeMiss">
+<h3><a href="#planeMiss">planeMiss</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L259">line 259</a></div>
+<pre class="code">planeMiss ← <span class="c-quote">'</span><span class="c-depth0">{</span> k → <span class="c-depth1">(</span><span class="c-number">1</span> <span class="c-number">2</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#Q3">Q3</a><span class="c-depth1">)</span> <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannDistance" class="c-libfunc">ᵐᶠg̲rassmannDistance</a> <span class="c-number">3</span> <span class="c-number">2</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> k <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#planes">planes</a> <span class="c-depth0">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <span class="c-number">16</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L312">demos/grassmann-pca/grassmann-pca.xtl:312</a></div>
+</div>
+<div class="item" id="runs">
+<h3><a href="#runs">runs</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L263">line 263</a></div>
+<div class="doc">
+<p>Every run: the three gaps' rows, gap by gap (75 rows of 203).</p>
+</div>
+<pre class="code">runs ← <span class="c-number">75</span> <span class="c-number">203</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth0">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.g_apRuns" class="c-userfunc">ᵘg̲apRuns</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.g_apRuns" class="c-userfunc">ᵘg̲apRuns</a> <span class="c-number">2</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.g_apRuns" class="c-userfunc">ᵘg̲apRuns</a> <span class="c-number">3</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#dists">dists</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#offs">offs</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#spreads">spreads</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L281">demos/grassmann-pca/grassmann-pca.xtl:281</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L282">demos/grassmann-pca/grassmann-pca.xtl:282</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L283">demos/grassmann-pca/grassmann-pca.xtl:283</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L287">demos/grassmann-pca/grassmann-pca.xtl:287</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L288">demos/grassmann-pca/grassmann-pca.xtl:288</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L289">demos/grassmann-pca/grassmann-pca.xtl:289</a></div>
+</div>
+<div class="item" id="dists">
+<h3><a href="#dists">dists</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L264">line 264</a></div>
+<pre class="code">dists ← <span class="c-number">201</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake₂</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#runs">runs</a></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.html#reached">reached</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.html#lost">lost</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L276">demos/grassmann-pca/grassmann-pca.xtl:276</a></div>
+</div>
+<div class="item" id="offs">
+<h3><a href="#offs">offs</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L265">line 265</a></div>
+<pre class="code">offs ← <span class="c-number">202</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#runs">runs</a></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L277">demos/grassmann-pca/grassmann-pca.xtl:277</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L295">demos/grassmann-pca/grassmann-pca.xtl:295</a></div>
+</div>
+<div class="item" id="spreads">
+<h3><a href="#spreads">spreads</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L266">line 266</a></div>
+<pre class="code">spreads ← <span class="c-number">203</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#runs">runs</a></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L278">demos/grassmann-pca/grassmann-pca.xtl:278</a></div>
+</div>
+<div class="item" id="reached">
+<h3><a href="#reached">reached</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L267">line 267</a></div>
+<pre class="code">reached ← <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.r_eached" class="c-userfunc">ᵘr̲eached</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#dists">dists</a></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L279">demos/grassmann-pca/grassmann-pca.xtl:279</a>, <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L297">demos/grassmann-pca/grassmann-pca.xtl:297</a></div>
+</div>
+<div class="item" id="lost">
+<h3><a href="#lost">lost</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L268">line 268</a></div>
+<pre class="code">lost ← <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.l_ostAt" class="c-userfunc">ᵘl̲ostAt</a> <a href="demos-grassmann-pca-grassmann-pca.xtl.html#dists">dists</a></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L280">demos/grassmann-pca/grassmann-pca.xtl:280</a></div>
+</div>
+<h2 class="section" id="section-1">One step worked in full</h2>
+<div class="item" id="worked">
+<h3><a href="#worked">worked</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L304">line 304</a></div>
+<pre class="code">worked ← <a href="demos-grassmann-pca-grassmann-pca.xtl.html#u.w_orked" class="c-userfunc">ᵘw̲orked</a> <span class="c-number">0</span></pre>
+<div class="uses">Used in: <a href="demos-grassmann-pca-grassmann-pca.xtl.src.html#L305">demos/grassmann-pca/grassmann-pca.xtl:305</a></div>
+</div>
+</main>
+</body>
+</html>

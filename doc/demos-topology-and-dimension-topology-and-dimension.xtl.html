@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demos/topology-and-dimension/topology-and-dimension.xtl - X_eTaL doc</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+</head>
+<body>
+<nav class="side">
+<a class="home" href="index.html">X_eTaL doc</a>
+<input id="search" type="search" autocomplete="off" placeholder="Search: a name, or a type" title="A name (mean finds m_ean), or a type: Num a =&gt; a -&gt; a -&gt; a finds +, m_ax ...">
+<h2>Files</h2>
+<h3>demos/baseline-knn/</h3>
+<ul>
+<li><a href="demos-baseline-knn-baseline-knn.xtl.html">baseline-knn.xtl</a></li>
+</ul>
+<h3>demos/dynamics-explorer/</h3>
+<ul>
+<li><a href="demos-dynamics-explorer-dynamics-explorer.xtl.html">dynamics-explorer.xtl</a></li>
+<li><a href="demos-dynamics-explorer-dynamics-flows.xtl.html">dynamics-flows.xtl</a></li>
+</ul>
+<h3>demos/grassmann-pca/</h3>
+<ul>
+<li><a href="demos-grassmann-pca-grassmann-pca.xtl.html">grassmann-pca.xtl</a></li>
+<li><a href="demos-grassmann-pca-grassmann-stream.xtl.html">grassmann-stream.xtl</a></li>
+</ul>
+<h3>demos/manifold-tour/</h3>
+<ul>
+<li><a href="demos-manifold-tour-manifold-tour.xtl.html">manifold-tour.xtl</a></li>
+</ul>
+<h3>demos/mhc-explorer/</h3>
+<ul>
+<li><a href="demos-mhc-explorer-mhc-depth.xtl.html">mhc-depth.xtl</a></li>
+<li><a href="demos-mhc-explorer-mhc-explorer.xtl.html">mhc-explorer.xtl</a></li>
+</ul>
+<h3>demos/optimization-explorer/</h3>
+<ul>
+<li><a href="demos-optimization-explorer-optimization-explorer.xtl.html">optimization-explorer.xtl</a></li>
+<li><a href="demos-optimization-explorer-optimization-training.xtl.html">optimization-training.xtl</a></li>
+</ul>
+<h3>demos/platos-key/</h3>
+<ul>
+<li><a href="demos-platos-key-platos-key.xtl.html">platos-key.xtl</a></li>
+<li><a href="demos-platos-key-platos-transfer.xtl.html">platos-transfer.xtl</a></li>
+</ul>
+<h3>demos/representation-explorer/</h3>
+<ul>
+<li><a href="demos-representation-explorer-representation-explorer.xtl.html">representation-explorer.xtl</a></li>
+<li><a href="demos-representation-explorer-representation-hyperbolic.xtl.html">representation-hyperbolic.xtl</a></li>
+</ul>
+<h3>demos/sphere-hello/</h3>
+<ul>
+<li><a href="demos-sphere-hello-sphere-hello.xtl.html">sphere-hello.xtl</a></li>
+</ul>
+<h3>demos/topology-and-dimension/</h3>
+<ul>
+<li><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html">topology-and-dimension.xtl</a></li>
+<li><a href="demos-topology-and-dimension-topology-graphs.xtl.html">topology-graphs.xtl</a></li>
+</ul>
+<h3>libs/Kit/demos/</h3>
+<ul>
+<li><a href="libs-Kit-demos-example.xtl.html">example.xtl</a></li>
+</ul>
+<h3>libs/Kit/src/</h3>
+<ul>
+<li><a href="libs-Kit-src-Kit.xtl.html">Kit.xtl</a></li>
+</ul>
+<h3>libs/Manifold/demos/</h3>
+<ul>
+<li><a href="libs-Manifold-demos-sphere.xtl.html">sphere.xtl</a></li>
+<li><a href="libs-Manifold-demos-tour.xtl.html">tour.xtl</a></li>
+</ul>
+<h3>libs/Manifold/src/</h3>
+<ul>
+<li><a href="libs-Manifold-src-Manifold.xtl.html">Manifold.xtl</a></li>
+</ul>
+<h3>libs/Mixing/demos/</h3>
+<ul>
+<li><a href="libs-Mixing-demos-sinkhorn.xtl.html">sinkhorn.xtl</a></li>
+</ul>
+<h3>libs/Mixing/src/</h3>
+<ul>
+<li><a href="libs-Mixing-src-Mixing.xtl.html">Mixing.xtl</a></li>
+</ul>
+<h3>std/</h3>
+<ul>
+<li><a href="std-System.xtlm.html">System.xtlm</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Check/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Check-src-Check.xtl.html">Check.xtl</a></li>
+<li><a href="work-xetal-libraries-libs-Check-src-Check.xtlm.html">Check.xtlm</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Graphs/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Graphs-src-Graphs.xtl.html">Graphs.xtl</a></li>
+<li><a href="work-xetal-libraries-libs-Graphs-src-Graphs.xtlm.html">Graphs.xtlm</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Matrix/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html">Matrix.xtl</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Trig/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Trig-src-Trig.xtl.html">Trig.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Activations/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Activations-src-Activations.xtl.html">Activations.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Learn/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Learn-src-Learn.xtl.html">Learn.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Net/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Net-src-Net.xtlm.html">Net.xtlm</a></li>
+</ul>
+<h3>work/xetal-ml/libs/NN/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-NN-src-NN.xtl.html">NN.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Optim/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Optim-src-Optim.xtl.html">Optim.xtl</a></li>
+</ul>
+<ul>
+<li><a href="builtins.html">built-ins</a></li>
+</ul>
+<h2>On this page</h2>
+<ul>
+<li class="item"><a href="#per">per</a></li>
+<li class="item"><a href="#noise">noise</a></li>
+<li class="item"><a href="#whole">whole</a></li>
+<li class="item"><a href="#K">K</a></li>
+<li class="item"><a href="#s">s</a></li>
+<li class="item"><a href="#h3">h3</a></li>
+<li class="item"><a href="#h4">h4</a></li>
+<li class="item"><a href="#scale">scale</a></li>
+<li class="item"><a href="#rate">rate</a></li>
+<li class="item"><a href="#epochs">epochs</a></li>
+<li class="item"><a href="#seeds">seeds</a></li>
+<li class="item"><a href="#u.s_plit"><span class="c-userfunc">ᵘs̲plit</span></a></li>
+<li class="item"><a href="#u.d_ata"><span class="c-userfunc">ᵘd̲ata</span></a></li>
+<li class="item"><a href="#u.s_oftplus"><span class="c-userfunc">ᵘs̲oftplus</span></a></li>
+<li class="item"><a href="#u.s_igmoid"><span class="c-userfunc">ᵘs̲igmoid</span></a></li>
+<li class="item"><a href="#u.l_ogits"><span class="c-userfunc">ᵘl̲ogits</span></a></li>
+<li class="item"><a href="#u.l_oss"><span class="c-userfunc">ᵘl̲oss</span></a></li>
+<li class="item"><a href="#u.a_ccuracy"><span class="c-userfunc">ᵘa̲ccuracy</span></a></li>
+<li class="item"><a href="#u.r_eadoutBack"><span class="c-userfunc">ᵘr̲eadoutBack</span></a></li>
+<li class="item"><a href="#u.s_ize"><span class="c-userfunc">ᵘs̲ize</span></a></li>
+<li class="item"><a href="#u.u_npack"><span class="c-userfunc">ᵘu̲npack</span></a></li>
+<li class="item"><a href="#u.r_owsOf"><span class="c-userfunc">ᵘr̲owsOf</span></a></li>
+<li class="item"><a href="#u.l_ift"><span class="c-userfunc">ᵘl̲ift</span></a></li>
+<li class="item"><a href="#u.f_ield"><span class="c-userfunc">ᵘf̲ield</span></a></li>
+<li class="item"><a href="#u.f_low"><span class="c-userfunc">ᵘf̲low</span></a></li>
+<li class="item"><a href="#u.f_ieldBack"><span class="c-userfunc">ᵘf̲ieldBack</span></a></li>
+<li class="item"><a href="#u.f_lowBack"><span class="c-userfunc">ᵘf̲lowBack</span></a></li>
+<li class="item"><a href="#u.r_eluSize"><span class="c-userfunc">ᵘr̲eluSize</span></a></li>
+<li class="item"><a href="#u.r_eluUnpack"><span class="c-userfunc">ᵘr̲eluUnpack</span></a></li>
+<li class="item"><a href="#u.r_elu"><span class="c-userfunc">ᵘr̲elu</span></a></li>
+<li class="item"><a href="#u.r_eluBack"><span class="c-userfunc">ᵘr̲eluBack</span></a></li>
+<li class="item"><a href="#u.p_lane"><span class="c-userfunc">ᵘp̲lane</span></a></li>
+<li class="item"><a href="#u.p_laneBack"><span class="c-userfunc">ᵘp̲laneBack</span></a></li>
+<li class="item"><a href="#u.s_izeOf"><span class="c-userfunc">ᵘs̲izeOf</span></a></li>
+<li class="item"><a href="#u.z_flow"><span class="c-userfunc">ᵘz̲flow</span></a></li>
+<li class="item"><a href="#u.z_relu"><span class="c-userfunc">ᵘz̲relu</span></a></li>
+<li class="item"><a href="#u.l_ogitsOf"><span class="c-userfunc">ᵘl̲ogitsOf</span></a></li>
+<li class="item"><a href="#u.b_ackOf"><span class="c-userfunc">ᵘb̲ackOf</span></a></li>
+<li class="item"><a href="#u.s_tart"><span class="c-userfunc">ᵘs̲tart</span></a></li>
+<li class="item"><a href="#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a></li>
+<li class="item"><a href="#u.r_ecord"><span class="c-userfunc">ᵘr̲ecord</span></a></li>
+<li class="item"><a href="#u.m_inor"><span class="c-userfunc">ᵘm̲inor</span></a></li>
+<li class="item"><a href="#u.d_ets"><span class="c-userfunc">ᵘd̲ets</span></a></li>
+<li class="item"><a href="#u.o_uters"><span class="c-userfunc">ᵘo̲uters</span></a></li>
+<li class="item"><a href="#u.f_lowDets"><span class="c-userfunc">ᵘf̲lowDets</span></a></li>
+<li class="item"><a href="#u.f_lowBound"><span class="c-userfunc">ᵘf̲lowBound</span></a></li>
+<li class="item"><a href="#u.r_eluDets"><span class="c-userfunc">ᵘr̲eluDets</span></a></li>
+<li class="item"><a href="#u.n_ame"><span class="c-userfunc">ᵘn̲ame</span></a></li>
+<li class="item"><a href="#u.r_ead"><span class="c-userfunc">ᵘr̲ead</span></a></li>
+<li class="item"><a href="#u.w_eights"><span class="c-userfunc">ᵘw̲eights</span></a></li>
+<li class="item"><a href="#u.l_osses"><span class="c-userfunc">ᵘl̲osses</span></a></li>
+<li class="item"><a href="#u.d_etsOf"><span class="c-userfunc">ᵘd̲etsOf</span></a></li>
+<li class="item"><a href="#u.b_oundOf"><span class="c-userfunc">ᵘb̲oundOf</span></a></li>
+<li class="item"><a href="#u.m_easure"><span class="c-userfunc">ᵘm̲easure</span></a></li>
+<li class="item"><a href="#u.m_easures"><span class="c-userfunc">ᵘm̲easures</span></a></li>
+<li class="item"><a href="#u.s_pan"><span class="c-userfunc">ᵘs̲pan</span></a></li>
+<li class="item"><a href="#u.s_ummary"><span class="c-userfunc">ᵘs̲ummary</span></a></li>
+<li class="item"><a href="#u.b_lock"><span class="c-userfunc">ᵘb̲lock</span></a></li>
+<li class="item"><a href="#u.l_iftFlow"><span class="c-userfunc">ᵘl̲iftFlow</span></a></li>
+<li class="item"><a href="#u.l_iftRelu"><span class="c-userfunc">ᵘl̲iftRelu</span></a></li>
+<li class="item"><a href="#u.s_tack"><span class="c-userfunc">ᵘs̲tack</span></a></li>
+<li class="item"><a href="#u.s_tates"><span class="c-userfunc">ᵘs̲tates</span></a></li>
+<li class="item"><a href="#u.a_gain"><span class="c-userfunc">ᵘa̲gain</span></a></li>
+<li><a href="#section-1">Kit's rings</a></li>
+<li class="item"><a href="#Xn">Xn</a></li>
+<li class="item"><a href="#yn">yn</a></li>
+<li><a href="#section-2">The gradients against central differences (the first six training points, each model's start of seed 3)</a></li>
+<li class="item"><a href="#Xg">Xg</a></li>
+<li class="item"><a href="#tg">tg</a></li>
+<li class="item"><a href="#Xt">Xt</a></li>
+<li class="item"><a href="#tt">tt</a></li>
+<li class="item"><a href="#hh">hh</a></li>
+<li class="item"><a href="#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a></li>
+<li class="item"><a href="#gradientGaps">gradientGaps</a></li>
+<li><a href="#section-3">The determinants at once against Matrix's, one matrix at a time</a></li>
+<li class="item"><a href="#E3">E3</a></li>
+<li class="item"><a href="#E4">E4</a></li>
+<li><a href="#section-4">The linked rings: per seed, the four models (loss, accuracy on training, held-out, whole rings, whole rings' points wrong, smallest determinant, share at or below 0, bound)</a></li>
+<li class="item"><a href="#R1">R1</a></li>
+<li class="item"><a href="#S1">S1</a></li>
+<li><a href="#section-5">The rings apart</a></li>
+<li class="item"><a href="#R0">R0</a></li>
+<li class="item"><a href="#S0">S0</a></li>
+<li><a href="#section-6">The records again</a></li>
+<li class="item"><a href="#Xr">Xr</a></li>
+<li class="item"><a href="#tr2">tr2</a></li>
+<li class="item"><a href="#wr">wr</a></li>
+<li class="item"><a href="#Lr">Lr</a></li>
+</ul>
+</nav>
+<main>
+<button class="theme" title="Light or dark">theme</button>
+<section id="results"></section>
+<h1><span class="kind">program</span>demos/topology-and-dimension/topology-and-dimension.xtl</h1>
+<div class="doc">
+<p>Topology and dimension, part 1: can a flow unlink two rings? Two
+classes, each a ring of points in three dimensions, the rings
+linked like two links of a chain (and, as the easy case, apart).
+Four classifiers, each a map of the points followed by the same
+read-out, a plane (logistic regression on where the map put them):
+the plane alone (the control: what a plane can do on the input); a
+flow in three dimensions (ten small Euler steps along a learned
+field, a neural ODE unrolled); the same flow in four dimensions (the
+points lifted with a fourth coordinate 0 first, Augmented Neural
+ODEs); a plain network of two ReLU layers of four units. The same
+data, split, epochs and optimizer for each, and 41 to 45 numbers
+trained for the three maps; five seeds.</p>
+</div>
+<p class="meta"><a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html">source</a> &middot; imports <code><span class="c-error">kt:</span></code> <a href="libs-Kit-src-Kit.xtl.html">libs/Kit/src/Kit.xtl</a>; <code><span class="c-error">mx:</span></code> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html">work/xetal-libraries/libs/Matrix/src/Matrix.xtl</a>; <code><span class="c-error">op:</span></code> <a href="work-xetal-ml-libs-Optim-src-Optim.xtl.html">work/xetal-ml/libs/Optim/src/Optim.xtl</a>; <code><span class="c-string">ch</span><span class="c-string">:</span></code> <a href="work-xetal-libraries-libs-Check-src-Check.xtl.html">work/xetal-libraries/libs/Check/src/Check.xtl</a> <a href="work-xetal-libraries-libs-Check-src-Check.xtlm.html">work/xetal-libraries/libs/Check/src/Check.xtlm</a></p>
+<div class="item" id="per">
+<h3><a href="#per">per</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L25">line 25</a></div>
+<div class="doc">
+<p>Points per ring (a quarter held out), the rings' noise, the whole
+rings' points (evenly spaced, no noise: what the theorem is about);
+the flows' steps and step size (time 1 in all) and hidden units (5
+in three dimensions, 4 in four, so the budgets match); the starting
+weights' scale; Adam's rate and the epochs; the seeds.</p>
+</div>
+<pre class="code">per ← <span class="c-number">100</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ata"><span class="c-userfunc">ᵘd̲ata</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L293">demos/topology-and-dimension/topology-and-dimension.xtl:293</a></div>
+</div>
+<div class="item" id="noise">
+<h3><a href="#noise">noise</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L26">line 26</a></div>
+<pre class="code">noise ← <span class="c-number">0.1</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ata"><span class="c-userfunc">ᵘd̲ata</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L293">demos/topology-and-dimension/topology-and-dimension.xtl:293</a></div>
+</div>
+<div class="item" id="whole">
+<h3><a href="#whole">whole</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L27">line 27</a></div>
+<pre class="code">whole ← <span class="c-number">500</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ata"><span class="c-userfunc">ᵘd̲ata</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tates"><span class="c-userfunc">ᵘs̲tates</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L293">demos/topology-and-dimension/topology-and-dimension.xtl:293</a></div>
+</div>
+<div class="item" id="K">
+<h3><a href="#K">K</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L28">line 28</a></div>
+<pre class="code">K ← <span class="c-number">10</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_low"><span class="c-userfunc">ᵘf̲low</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowBack"><span class="c-userfunc">ᵘf̲lowBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowDets"><span class="c-userfunc">ᵘf̲lowDets</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L293">demos/topology-and-dimension/topology-and-dimension.xtl:293</a></div>
+</div>
+<div class="item" id="s">
+<h3><a href="#s">s</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L29">line 29</a></div>
+<pre class="code">s ← <span class="c-number">0.1</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_low"><span class="c-userfunc">ᵘf̲low</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowBack"><span class="c-userfunc">ᵘf̲lowBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowDets"><span class="c-userfunc">ᵘf̲lowDets</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowBound"><span class="c-userfunc">ᵘf̲lowBound</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L293">demos/topology-and-dimension/topology-and-dimension.xtl:293</a></div>
+</div>
+<div class="item" id="h3">
+<h3><a href="#h3">h3</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L30">line 30</a></div>
+<pre class="code">h3 ← <span class="c-number">5</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_izeOf"><span class="c-userfunc">ᵘs̲izeOf</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ogitsOf"><span class="c-userfunc">ᵘl̲ogitsOf</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_ackOf"><span class="c-userfunc">ᵘb̲ackOf</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_etsOf"><span class="c-userfunc">ᵘd̲etsOf</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_oundOf"><span class="c-userfunc">ᵘb̲oundOf</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tack"><span class="c-userfunc">ᵘs̲tack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L293">demos/topology-and-dimension/topology-and-dimension.xtl:293</a></div>
+</div>
+<div class="item" id="h4">
+<h3><a href="#h4">h4</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L31">line 31</a></div>
+<pre class="code">h4 ← <span class="c-number">4</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_izeOf"><span class="c-userfunc">ᵘs̲izeOf</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ogitsOf"><span class="c-userfunc">ᵘl̲ogitsOf</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_ackOf"><span class="c-userfunc">ᵘb̲ackOf</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_etsOf"><span class="c-userfunc">ᵘd̲etsOf</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_oundOf"><span class="c-userfunc">ᵘb̲oundOf</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tack"><span class="c-userfunc">ᵘs̲tack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L293">demos/topology-and-dimension/topology-and-dimension.xtl:293</a></div>
+</div>
+<div class="item" id="scale">
+<h3><a href="#scale">scale</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L32">line 32</a></div>
+<pre class="code">scale ← <span class="c-number">0.5</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tart"><span class="c-userfunc">ᵘs̲tart</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L293">demos/topology-and-dimension/topology-and-dimension.xtl:293</a></div>
+</div>
+<div class="item" id="rate">
+<h3><a href="#rate">rate</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L33">line 33</a></div>
+<pre class="code">rate ← <span class="c-number">0.05</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L293">demos/topology-and-dimension/topology-and-dimension.xtl:293</a></div>
+</div>
+<div class="item" id="epochs">
+<h3><a href="#epochs">epochs</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L34">line 34</a></div>
+<pre class="code">epochs ← <span class="c-number">1000</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_ecord"><span class="c-userfunc">ᵘr̲ecord</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L293">demos/topology-and-dimension/topology-and-dimension.xtl:293</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#wr">wr</a></div>
+</div>
+<div class="item" id="seeds">
+<h3><a href="#seeds">seeds</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L35">line 35</a></div>
+<pre class="code">seeds ← <span class="c-number">1</span> <span class="c-number">2</span> <span class="c-number">3</span> <span class="c-number">4</span> <span class="c-number">5</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_ecord"><span class="c-userfunc">ᵘr̲ecord</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_ead"><span class="c-userfunc">ᵘr̲ead</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easures"><span class="c-userfunc">ᵘm̲easures</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_lock"><span class="c-userfunc">ᵘb̲lock</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tates"><span class="c-userfunc">ᵘs̲tates</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.a_gain"><span class="c-userfunc">ᵘa̲gain</span></a></div>
+</div>
+<div class="item" id="u.s_plit">
+<h3><a href="#u.s_plit"><span class="c-userfunc">ᵘs̲plit</span></a> <span class="type">: (Int, Int) -&gt; (Int, Int)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L44">line 44</a></div>
+<div class="doc">
+<p>kt:r_ings (Kit): two rings of radius 1, ring 1 round the origin in
+the plane z = 0, ring 2 in the plane y = 0 round (1, 0, 0) when
+linked (it passes through ring 1's center) or round (3, 0, 0) when
+apart; labels 1 and 2. Labels as targets: ring 1 is 0, ring 2 is 1.
+A quarter held out by a seeded order (X_eTaL-ML's split, GM5,
+written out).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘs̲plit</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>seed, n<span class="c-depth1">)</span> → order ← <a href="builtins.html#g_rade" class="c-builtin">g̲rade</a> <a href="libs-Kit-src-Kit.xtl.html#l.u_niform" class="c-libfunc">ᵏᵗu̲niform</a> <span class="c-depth1">(</span>seed, n<span class="c-depth1">)</span>◆ q ← n <a href="builtins.html#d_iv" class="c-builtin">d̲iv</a> <span class="c-number">4</span>◆ <span class="c-depth1">(</span>q <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> order, q <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> order<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ata"><span class="c-userfunc">ᵘd̲ata</span></a></div>
+</div>
+<div class="item" id="u.d_ata">
+<h3><a href="#u.d_ata"><span class="c-userfunc">ᵘd̲ata</span></a> <span class="type">: Num a =&gt; (a, Int) -&gt; (Float, Float, Float, Float, Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L45">line 45</a></div>
+<pre class="code"><span class="c-userfunc">ᵘd̲ata</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>linked, seed<span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>X, y<span class="c-depth1">)</span> ← <a href="libs-Kit-src-Kit.xtl.html#l.r_ings" class="c-libfunc">ᵏᵗr̲ings</a> <span class="c-depth1">(</span>seed, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#per">per</a>, linked, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#noise">noise</a><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>tr, ho<span class="c-depth1">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_plit" class="c-userfunc">ᵘs̲plit</a> <span class="c-depth1">(</span>seed <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">100</span>, <span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#per">per</a><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>W, yw<span class="c-depth1">)</span> ← <a href="libs-Kit-src-Kit.xtl.html#l.r_ings" class="c-libfunc">ᵏᵗr̲ings</a> <span class="c-depth1">(</span>seed, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#whole">whole</a>, linked, <span class="c-number">0.0</span><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>tr <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> X, <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-depth2">(</span>tr <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> y<span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span>, ho <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> X, <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-depth2">(</span>ho <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> y<span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span>, W, <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> yw <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_ecord"><span class="c-userfunc">ᵘr̲ecord</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easures"><span class="c-userfunc">ᵘm̲easures</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.a_gain"><span class="c-userfunc">ᵘa̲gain</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xg">Xg</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xr">Xr</a></div>
+</div>
+<div class="item" id="u.s_oftplus">
+<h3><a href="#u.s_oftplus"><span class="c-userfunc">ᵘs̲oftplus</span></a> <span class="type">: Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L57">line 57</a></div>
+<div class="doc">
+<p>logit = E a + c for the rows of E; the loss the mean binary
+cross-entropy, log(1 + e^z) - t z (written so a large z does not
+overflow); its gradient at the logits (p - t) / m with p the
+sigmoid; the class read as the side of the plane, z &gt; 0.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘs̲oftplus</span> ← <span class="c-depth0">{</span> z → <span class="c-depth1">(</span><span class="c-number">0.0</span> <a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> z<span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#l_og" class="c-builtin">l̲og</a> <span class="c-number">1.0</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#e_xp" class="c-builtin">e̲xp</a> <span class="c-number">0.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="builtins.html#a_bs" class="c-builtin">a̲bs</a> z <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_oss"><span class="c-userfunc">ᵘl̲oss</span></a></div>
+</div>
+<div class="item" id="u.s_igmoid">
+<h3><a href="#u.s_igmoid"><span class="c-userfunc">ᵘs̲igmoid</span></a> <span class="type">: Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L58">line 58</a></div>
+<pre class="code"><span class="c-userfunc">ᵘs̲igmoid</span> ← <span class="c-depth0">{</span> z → <span class="c-number">1.0</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">1.0</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#e_xp" class="c-builtin">e̲xp</a> <span class="c-number">0.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> z <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowBack"><span class="c-userfunc">ᵘf̲lowBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eluBack"><span class="c-userfunc">ᵘr̲eluBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.p_laneBack"><span class="c-userfunc">ᵘp̲laneBack</span></a></div>
+</div>
+<div class="item" id="u.l_ogits">
+<h3><a href="#u.l_ogits"><span class="c-userfunc">ᵘl̲ogits</span></a> <span class="type">: Num a =&gt; (a, a) -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L59">line 59</a></div>
+<pre class="code"><span class="c-userfunc">ᵘl̲ogits</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>v, E<span class="c-depth1">)</span> → d ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> E◆ <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> E <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <span class="c-depth2">(</span>d <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">1</span><span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> d <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> v<span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-depth1">(</span><span class="c-number">0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> v <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_low"><span class="c-userfunc">ᵘf̲low</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_elu"><span class="c-userfunc">ᵘr̲elu</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.p_lane"><span class="c-userfunc">ᵘp̲lane</span></a></div>
+</div>
+<div class="item" id="u.l_oss">
+<h3><a href="#u.l_oss"><span class="c-userfunc">ᵘl̲oss</span></a> <span class="type">: (Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L60">line 60</a></div>
+<pre class="code"><span class="c-userfunc">ᵘl̲oss</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>z, t<span class="c-depth1">)</span> → <span class="c-depth1">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-depth2">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_oftplus" class="c-userfunc">ᵘs̲oftplus</a> z<span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> t <a href="builtins.html#-2a" class="c-symbol">×</a> z<span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> z <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowBack"><span class="c-userfunc">ᵘf̲lowBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eluBack"><span class="c-userfunc">ᵘr̲eluBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.p_laneBack"><span class="c-userfunc">ᵘp̲laneBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a></div>
+</div>
+<div class="item" id="u.a_ccuracy">
+<h3><a href="#u.a_ccuracy"><span class="c-userfunc">ᵘa̲ccuracy</span></a> <span class="type">: (Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L61">line 61</a></div>
+<pre class="code"><span class="c-userfunc">ᵘa̲ccuracy</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>z, t<span class="c-depth1">)</span> → <span class="c-depth1">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-depth2">(</span>z <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">0.0</span><span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> t <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">0.5</span><span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> z <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easure"><span class="c-userfunc">ᵘm̲easure</span></a></div>
+</div>
+<div class="item" id="u.r_eadoutBack">
+<h3><a href="#u.r_eadoutBack"><span class="c-userfunc">ᵘr̲eadoutBack</span></a> <span class="type">: Num a =&gt; (a, a, a) -&gt; (a, a)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L64">line 64</a></div>
+<div class="doc">
+<p>Back through the read-out: given the end E and the gradient at the
+logits gz, the gradient at (a, c) and at E.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘr̲eadoutBack</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>v, E, gz<span class="c-depth1">)</span> → d ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> E◆ <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-depth3">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth0">(</span><span class="c-number">1</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> gz<span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> gz<span class="c-depth3">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> E<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> gz<span class="c-depth2">)</span>, gz <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> d <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> v<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowBack"><span class="c-userfunc">ᵘf̲lowBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eluBack"><span class="c-userfunc">ᵘr̲eluBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.p_laneBack"><span class="c-userfunc">ᵘp̲laneBack</span></a></div>
+</div>
+<div class="item" id="u.s_ize">
+<h3><a href="#u.s_ize"><span class="c-userfunc">ᵘs̲ize</span></a> <span class="type">: Num a =&gt; (a, a) -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L74">line 74</a></div>
+<div class="doc">
+<p>The field v(z) = W2 tanh(W1 z + b1) + b2 in d dimensions with hd
+hidden units: W1 hd by d, b1 hd, W2 d by hd, b2 d, then the
+read-out's d + 1; one vector w (a network as a field and its
+gradient through the steps are X_eTaL-ML's by GM6, written out as
+dynamics-explorer's are). The points are lifted to d dimensions
+first (a fourth coordinate 0 for d = 4), then carried K Euler steps
+z -&gt; z + s v(z), then read by the plane.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘs̲ize</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> → <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> hd <a href="builtins.html#-2a" class="c-symbol">×</a> d<span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> hd <a href="builtins.html#-2b" class="c-symbol">+</a> d <a href="builtins.html#-2b" class="c-symbol">+</a> d <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowBack"><span class="c-userfunc">ᵘf̲lowBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_izeOf"><span class="c-userfunc">ᵘs̲izeOf</span></a></div>
+</div>
+<div class="item" id="u.u_npack">
+<h3><a href="#u.u_npack"><span class="c-userfunc">ᵘu̲npack</span></a> <span class="type">: (Int, Int) -&gt; a -&gt; (a, a, a, a, a)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L75">line 75</a></div>
+<pre class="code"><span class="c-userfunc">ᵘu̲npack</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> w →
+  W1 ← <span class="c-depth1">(</span>hd <a href="builtins.html#c_at" class="c-builtin">c̲at</a> d<span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth1">(</span>hd <a href="builtins.html#-2a" class="c-symbol">×</a> d<span class="c-depth1">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> w
+  b1 ← hd <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth1">(</span>hd <a href="builtins.html#-2a" class="c-symbol">×</a> d<span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w
+  W2 ← <span class="c-depth1">(</span>d <a href="builtins.html#c_at" class="c-builtin">c̲at</a> hd<span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth1">(</span>hd <a href="builtins.html#-2a" class="c-symbol">×</a> d<span class="c-depth1">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth1">(</span>hd <a href="builtins.html#-2b" class="c-symbol">+</a> hd <a href="builtins.html#-2a" class="c-symbol">×</a> d<span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w
+  b2 ← d <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth1">(</span>hd <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> hd <a href="builtins.html#-2a" class="c-symbol">×</a> d<span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w
+  <span class="c-depth1">(</span>W1, b1, W2, b2, <span class="c-depth2">(</span><span class="c-number">0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> d <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth2">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> w<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_ield"><span class="c-userfunc">ᵘf̲ield</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_low"><span class="c-userfunc">ᵘf̲low</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_ieldBack"><span class="c-userfunc">ᵘf̲ieldBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowBack"><span class="c-userfunc">ᵘf̲lowBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowDets"><span class="c-userfunc">ᵘf̲lowDets</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowBound"><span class="c-userfunc">ᵘf̲lowBound</span></a></div>
+</div>
+<div class="item" id="u.r_owsOf">
+<h3><a href="#u.r_owsOf"><span class="c-userfunc">ᵘr̲owsOf</span></a> <span class="type">: (Int, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L82">line 82</a></div>
+<pre class="code"><span class="c-userfunc">ᵘr̲owsOf</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>n, b<span class="c-depth1">)</span> → <span class="c-depth1">(</span>n <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">1.0</span><span class="c-depth1">)</span> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> b <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_ield"><span class="c-userfunc">ᵘf̲ield</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_elu"><span class="c-userfunc">ᵘr̲elu</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowDets"><span class="c-userfunc">ᵘf̲lowDets</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L300">demos/topology-and-dimension/topology-and-dimension.xtl:300</a></div>
+</div>
+<div class="item" id="u.l_ift">
+<h3><a href="#u.l_ift"><span class="c-userfunc">ᵘl̲ift</span></a> <span class="type">: Num a =&gt; a -&gt; Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L83">line 83</a></div>
+<pre class="code"><span class="c-userfunc">ᵘl̲ift</span> ← <span class="c-depth0">{</span> d X → m ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> X◆ d <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">3</span> ? X◆ <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-depth1">(</span><span class="c-number">4</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> m<span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> X<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> m <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_low"><span class="c-userfunc">ᵘf̲low</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_iftFlow"><span class="c-userfunc">ᵘl̲iftFlow</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_iftRelu"><span class="c-userfunc">ᵘl̲iftRelu</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tack"><span class="c-userfunc">ᵘs̲tack</span></a></div>
+</div>
+<div class="item" id="u.f_ield">
+<h3><a href="#u.f_ield"><span class="c-userfunc">ᵘf̲ield</span></a> <span class="type">: (Int, Int) -&gt; (Float, Float) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L84">line 84</a></div>
+<pre class="code"><span class="c-userfunc">ᵘf̲ield</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <span class="c-depth1">(</span>w, Z<span class="c-depth1">)</span> → <span class="c-depth1">(</span>W1, b1, W2, b2, _<span class="c-depth1">)</span> ← <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.u_npack" class="c-userfunc">ᵘu̲npack</a> w◆ m ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> Z◆ A ← <a href="builtins.html#t_anh" class="c-builtin">t̲anh</a> <span class="c-depth1">(</span>Z <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> W1<span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_owsOf" class="c-userfunc">ᵘr̲owsOf</a> <span class="c-depth1">(</span>m, b1<span class="c-depth1">)</span>◆ <span class="c-depth1">(</span><span class="c-depth2">(</span>A <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> W2<span class="c-depth2">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_owsOf" class="c-userfunc">ᵘr̲owsOf</a> <span class="c-depth2">(</span>m, b2<span class="c-depth2">)</span>, A<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_low"><span class="c-userfunc">ᵘf̲low</span></a></div>
+</div>
+<div class="item" id="u.f_low">
+<h3><a href="#u.f_low"><span class="c-userfunc">ᵘf̲low</span></a> <span class="type">: (Int, Int) -&gt; (Float, Float) -&gt; (Float, Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L87">line 87</a></div>
+<div class="doc">
+<p>The states one after another ((K + 1) blocks of rows, the lifted
+points first), the hidden values at each step, and the logits.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘf̲low</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span> →
+  Z0 ← d <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ift" class="c-userfunc">ᵘl̲ift</a> X
+  <span class="c-depth1">(</span>_, S, As<span class="c-depth1">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#K">K</a> <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>Z, S, As<span class="c-depth2">)</span> → <span class="c-depth2">(</span>V, A<span class="c-depth2">)</span> ← <span class="c-depth2">(</span>d, hd<span class="c-depth2">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_ield" class="c-userfunc">ᵘf̲ield</a> <span class="c-depth2">(</span>w, Z<span class="c-depth2">)</span>◆ Y ← Z <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#s">s</a> <a href="builtins.html#-2a" class="c-symbol">×</a> V◆ <span class="c-depth2">(</span>Y, S <a href="builtins.html#c_at" class="c-builtin">c̲at</a> Y, As <a href="builtins.html#c_at" class="c-builtin">c̲at</a> A<span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span>Z0, Z0, <span class="c-depth2">(</span><span class="c-number">0</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> hd<span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>_, _, _, _, v<span class="c-depth1">)</span> ← <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.u_npack" class="c-userfunc">ᵘu̲npack</a> w
+  <span class="c-depth1">(</span>S, As, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ogits" class="c-userfunc">ᵘl̲ogits</a> <span class="c-depth2">(</span>v, <span class="c-depth3">(</span><span class="c-number">0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> X<span class="c-depth3">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> S<span class="c-depth2">)</span><span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowBack"><span class="c-userfunc">ᵘf̲lowBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.z_flow"><span class="c-userfunc">ᵘz̲flow</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowDets"><span class="c-userfunc">ᵘf̲lowDets</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_iftFlow"><span class="c-userfunc">ᵘl̲iftFlow</span></a></div>
+</div>
+<div class="item" id="u.f_ieldBack">
+<h3><a href="#u.f_ieldBack"><span class="c-userfunc">ᵘf̲ieldBack</span></a> <span class="type">: (Int, Int) -&gt; (Float, Float, Float, Float) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L96">line 96</a></div>
+<div class="doc">
+<p>The gradient through the steps, last step first: at the read-out,
+then back through each step z + s v(z) (the field's gradient at its
+weights and at its point, dynamics-explorer's, in d dimensions).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘf̲ieldBack</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <span class="c-depth1">(</span>w, Z, A, GV<span class="c-depth1">)</span> → <span class="c-depth1">(</span>W1, b1, W2, b2, _<span class="c-depth1">)</span> ← <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.u_npack" class="c-userfunc">ᵘu̲npack</a> w◆ GZ ← <span class="c-depth1">(</span>GV <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> W2<span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">1.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> A <a href="builtins.html#-2a" class="c-symbol">×</a> A◆ <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth3">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> GZ<span class="c-depth3">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> Z<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> GZ<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth3">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> GV<span class="c-depth3">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> A<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> GV, GZ <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> W1<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowBack"><span class="c-userfunc">ᵘf̲lowBack</span></a></div>
+</div>
+<div class="item" id="u.f_lowBack">
+<h3><a href="#u.f_lowBack"><span class="c-userfunc">ᵘf̲lowBack</span></a> <span class="type">: (Int, Int) -&gt; (Float, Float, Float) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L97">line 97</a></div>
+<pre class="code"><span class="c-userfunc">ᵘf̲lowBack</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <span class="c-depth1">(</span>w, X, t<span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>S, As, z<span class="c-depth1">)</span> ← <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_low" class="c-userfunc">ᵘf̲low</a> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span>
+  m ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> X
+  <span class="c-depth1">(</span>_, _, _, _, v<span class="c-depth1">)</span> ← <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.u_npack" class="c-userfunc">ᵘu̲npack</a> w
+  gz ← <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_igmoid" class="c-userfunc">ᵘs̲igmoid</a> z<span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> t<span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> m
+  <span class="c-depth1">(</span>gv, G0<span class="c-depth1">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eadoutBack" class="c-userfunc">ᵘr̲eadoutBack</a> <span class="c-depth1">(</span>v, <span class="c-depth2">(</span><span class="c-number">0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> m<span class="c-depth2">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> S, gz<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>_, _, dw<span class="c-depth1">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#K">K</a> <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>j, G, dw<span class="c-depth2">)</span> →
+    Zj ← m <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth2">(</span><span class="c-depth3">(</span>j <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth3">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> m<span class="c-depth2">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> S
+    Aj ← m <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth2">(</span><span class="c-depth3">(</span>j <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth3">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> m<span class="c-depth2">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> As
+    <span class="c-depth2">(</span>gw, gZ<span class="c-depth2">)</span> ← <span class="c-depth2">(</span>d, hd<span class="c-depth2">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_ieldBack" class="c-userfunc">ᵘf̲ieldBack</a> <span class="c-depth2">(</span>w, Zj, Aj, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#s">s</a> <a href="builtins.html#-2a" class="c-symbol">×</a> G<span class="c-depth2">)</span>
+    <span class="c-depth2">(</span>j <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span>, G <a href="builtins.html#-2b" class="c-symbol">+</a> gZ, dw <a href="builtins.html#-2b" class="c-symbol">+</a> gw<span class="c-depth2">)</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#K">K</a>, G0, <span class="c-depth2">(</span><span class="c-depth3">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_ize" class="c-userfunc">ᵘs̲ize</a> <span class="c-depth0">(</span>d, hd<span class="c-depth0">)</span><span class="c-depth3">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> d <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth2">(</span>z, t<span class="c-depth2">)</span>, dw <a href="builtins.html#c_at" class="c-builtin">c̲at</a> gv<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_ackOf"><span class="c-userfunc">ᵘb̲ackOf</span></a></div>
+</div>
+<div class="item" id="u.r_eluSize">
+<h3><a href="#u.r_eluSize"><span class="c-userfunc">ᵘr̲eluSize</span></a> <span class="type">: Int</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L117">line 117</a></div>
+<div class="doc">
+<p>H1 = relu(X W1' + b1), W1 4 by 3; H2 = relu(H1 W2' + b2), W2 4 by
+4; then the plane on H2: 16 + 20 + 5 = 41 numbers. A layer may fold:
+every point where a unit is off (its sum below 0) is sent onto a
+face, so the map loses a direction there and cannot be undone.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘr̲eluSize</span> ← <span class="c-number">41</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_izeOf"><span class="c-userfunc">ᵘs̲izeOf</span></a></div>
+</div>
+<div class="item" id="u.r_eluUnpack">
+<h3><a href="#u.r_eluUnpack"><span class="c-userfunc">ᵘr̲eluUnpack</span></a> <span class="type">: a -&gt; (a, a, a, a, a)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L118">line 118</a></div>
+<pre class="code"><span class="c-userfunc">ᵘr̲eluUnpack</span> ← <span class="c-depth0">{</span> w → <span class="c-depth1">(</span><span class="c-number">4</span> <span class="c-number">3</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">12</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> w, <span class="c-number">4</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-number">12</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w, <span class="c-number">4</span> <span class="c-number">4</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">16</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-number">16</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w, <span class="c-number">4</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-number">32</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w, <span class="c-depth2">(</span><span class="c-number">0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">5</span><span class="c-depth2">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> w<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_elu"><span class="c-userfunc">ᵘr̲elu</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eluBack"><span class="c-userfunc">ᵘr̲eluBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eluDets"><span class="c-userfunc">ᵘr̲eluDets</span></a></div>
+</div>
+<div class="item" id="u.r_elu">
+<h3><a href="#u.r_elu"><span class="c-userfunc">ᵘr̲elu</span></a> <span class="type">: Float -&gt; Float -&gt; (Float, Float, Float, Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L119">line 119</a></div>
+<pre class="code"><span class="c-userfunc">ᵘr̲elu</span> ← <span class="c-depth0">{</span> w X → <span class="c-depth1">(</span>W1, b1, W2, b2, v<span class="c-depth1">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eluUnpack" class="c-userfunc">ᵘr̲eluUnpack</a> w◆ m ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> X◆ Z1 ← <span class="c-depth1">(</span>X <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> W1<span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_owsOf" class="c-userfunc">ᵘr̲owsOf</a> <span class="c-depth1">(</span>m, b1<span class="c-depth1">)</span>◆ H1 ← <span class="c-number">0.0</span> <a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> Z1◆ Z2 ← <span class="c-depth1">(</span>H1 <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> W2<span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_owsOf" class="c-userfunc">ᵘr̲owsOf</a> <span class="c-depth1">(</span>m, b2<span class="c-depth1">)</span>◆ H2 ← <span class="c-number">0.0</span> <a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> Z2◆ <span class="c-depth1">(</span>Z1, H1, Z2, H2, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ogits" class="c-userfunc">ᵘl̲ogits</a> <span class="c-depth2">(</span>v, H2<span class="c-depth2">)</span><span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eluBack"><span class="c-userfunc">ᵘr̲eluBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.z_relu"><span class="c-userfunc">ᵘz̲relu</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eluDets"><span class="c-userfunc">ᵘr̲eluDets</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_iftRelu"><span class="c-userfunc">ᵘl̲iftRelu</span></a></div>
+</div>
+<div class="item" id="u.r_eluBack">
+<h3><a href="#u.r_eluBack"><span class="c-userfunc">ᵘr̲eluBack</span></a> <span class="type">: Float -&gt; (Float, Float) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L120">line 120</a></div>
+<pre class="code"><span class="c-userfunc">ᵘr̲eluBack</span> ← <span class="c-depth0">{</span> w <span class="c-depth1">(</span>X, t<span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>W1, b1, W2, b2, v<span class="c-depth1">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eluUnpack" class="c-userfunc">ᵘr̲eluUnpack</a> w
+  <span class="c-depth1">(</span>Z1, H1, Z2, H2, z<span class="c-depth1">)</span> ← w <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_elu" class="c-userfunc">ᵘr̲elu</a> X
+  gz ← <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_igmoid" class="c-userfunc">ᵘs̲igmoid</a> z<span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> t<span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> z
+  <span class="c-depth1">(</span>gv, G2<span class="c-depth1">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eadoutBack" class="c-userfunc">ᵘr̲eadoutBack</a> <span class="c-depth1">(</span>v, H2, gz<span class="c-depth1">)</span>
+  D2 ← G2 <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> Z2 <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">0.0</span>
+  D1 ← <span class="c-depth1">(</span>D2 <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> W2<span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> Z1 <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">0.0</span>
+  <span class="c-depth1">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth2">(</span>z, t<span class="c-depth2">)</span>, <span class="c-depth2">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth3">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> D1<span class="c-depth3">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> X<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> D1<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth3">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> D2<span class="c-depth3">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> H1<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> D2<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> gv<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_ackOf"><span class="c-userfunc">ᵘb̲ackOf</span></a></div>
+</div>
+<div class="item" id="u.p_lane">
+<h3><a href="#u.p_lane"><span class="c-userfunc">ᵘp̲lane</span></a> <span class="type">: Num a =&gt; a -&gt; a -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L131">line 131</a></div>
+<pre class="code"><span class="c-userfunc">ᵘp̲lane</span> ← <span class="c-depth0">{</span> w X → <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ogits" class="c-userfunc">ᵘl̲ogits</a> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.p_laneBack"><span class="c-userfunc">ᵘp̲laneBack</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ogitsOf"><span class="c-userfunc">ᵘl̲ogitsOf</span></a></div>
+</div>
+<div class="item" id="u.p_laneBack">
+<h3><a href="#u.p_laneBack"><span class="c-userfunc">ᵘp̲laneBack</span></a> <span class="type">: Float -&gt; (Float, Float) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L132">line 132</a></div>
+<pre class="code"><span class="c-userfunc">ᵘp̲laneBack</span> ← <span class="c-depth0">{</span> w <span class="c-depth1">(</span>X, t<span class="c-depth1">)</span> → z ← w <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.p_lane" class="c-userfunc">ᵘp̲lane</a> X◆ <span class="c-depth1">(</span>gv, _<span class="c-depth1">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eadoutBack" class="c-userfunc">ᵘr̲eadoutBack</a> <span class="c-depth1">(</span>w, X, <span class="c-depth2">(</span><span class="c-depth3">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_igmoid" class="c-userfunc">ᵘs̲igmoid</a> z<span class="c-depth3">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> t<span class="c-depth2">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> z<span class="c-depth1">)</span>◆ <span class="c-depth1">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth2">(</span>z, t<span class="c-depth2">)</span>, gv<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_ackOf"><span class="c-userfunc">ᵘb̲ackOf</span></a></div>
+</div>
+<div class="item" id="u.s_izeOf">
+<h3><a href="#u.s_izeOf"><span class="c-userfunc">ᵘs̲izeOf</span></a> <span class="type">: Num a =&gt; a -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L137">line 137</a></div>
+<div class="doc">
+<p>1 the plane, 2 the flow in three dimensions, 3 the flow in four, 4
+the ReLU network: its size, its logits and its loss and gradient.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘs̲izeOf</span> ← <span class="c-depth0">{</span> k → k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span> ? <span class="c-number">4</span>◆ k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">2</span> ? <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_ize" class="c-userfunc">ᵘs̲ize</a> <span class="c-depth1">(</span><span class="c-number">3</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#h3">h3</a><span class="c-depth1">)</span>◆ k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">3</span> ? <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_ize" class="c-userfunc">ᵘs̲ize</a> <span class="c-depth1">(</span><span class="c-number">4</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#h4">h4</a><span class="c-depth1">)</span>◆ <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eluSize" class="c-userfunc">ᵘr̲eluSize</a> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tart"><span class="c-userfunc">ᵘs̲tart</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.w_eights"><span class="c-userfunc">ᵘw̲eights</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_osses"><span class="c-userfunc">ᵘl̲osses</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L295">demos/topology-and-dimension/topology-and-dimension.xtl:295</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a></div>
+</div>
+<div class="item" id="u.z_flow">
+<h3><a href="#u.z_flow"><span class="c-userfunc">ᵘz̲flow</span></a> <span class="type">: (Int, Int) -&gt; (Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L138">line 138</a></div>
+<pre class="code"><span class="c-userfunc">ᵘz̲flow</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span> → <span class="c-depth1">(</span>_, _, z<span class="c-depth1">)</span> ← <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_low" class="c-userfunc">ᵘf̲low</a> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span>◆ z <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ogitsOf"><span class="c-userfunc">ᵘl̲ogitsOf</span></a></div>
+</div>
+<div class="item" id="u.z_relu">
+<h3><a href="#u.z_relu"><span class="c-userfunc">ᵘz̲relu</span></a> <span class="type">: Float -&gt; Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L139">line 139</a></div>
+<pre class="code"><span class="c-userfunc">ᵘz̲relu</span> ← <span class="c-depth0">{</span> w X → <span class="c-depth1">(</span>_, _, _, _, z<span class="c-depth1">)</span> ← w <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_elu" class="c-userfunc">ᵘr̲elu</a> X◆ z <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ogitsOf"><span class="c-userfunc">ᵘl̲ogitsOf</span></a></div>
+</div>
+<div class="item" id="u.l_ogitsOf">
+<h3><a href="#u.l_ogitsOf"><span class="c-userfunc">ᵘl̲ogitsOf</span></a> <span class="type">: Num a =&gt; a -&gt; (Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L140">line 140</a></div>
+<pre class="code"><span class="c-userfunc">ᵘl̲ogitsOf</span> ← <span class="c-depth0">{</span> k <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span> → k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span> ? w <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.p_lane" class="c-userfunc">ᵘp̲lane</a> X◆ k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">2</span> ? <span class="c-depth1">(</span><span class="c-number">3</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#h3">h3</a><span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.z_flow" class="c-userfunc">ᵘz̲flow</a> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span>◆ k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">3</span> ? <span class="c-depth1">(</span><span class="c-number">4</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#h4">h4</a><span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.z_flow" class="c-userfunc">ᵘz̲flow</a> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span>◆ w <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.z_relu" class="c-userfunc">ᵘz̲relu</a> X <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easure"><span class="c-userfunc">ᵘm̲easure</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tates"><span class="c-userfunc">ᵘs̲tates</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a></div>
+</div>
+<div class="item" id="u.b_ackOf">
+<h3><a href="#u.b_ackOf"><span class="c-userfunc">ᵘb̲ackOf</span></a> <span class="type">: Num a =&gt; a -&gt; (Float, Float, Float) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L141">line 141</a></div>
+<pre class="code"><span class="c-userfunc">ᵘb̲ackOf</span> ← <span class="c-depth0">{</span> k <span class="c-depth1">(</span>w, X, t<span class="c-depth1">)</span> → k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span> ? w <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.p_laneBack" class="c-userfunc">ᵘp̲laneBack</a> <span class="c-depth1">(</span>X, t<span class="c-depth1">)</span>◆ k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">2</span> ? <span class="c-depth1">(</span><span class="c-number">3</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#h3">h3</a><span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowBack" class="c-userfunc">ᵘf̲lowBack</a> <span class="c-depth1">(</span>w, X, t<span class="c-depth1">)</span>◆ k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">3</span> ? <span class="c-depth1">(</span><span class="c-number">4</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#h4">h4</a><span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowBack" class="c-userfunc">ᵘf̲lowBack</a> <span class="c-depth1">(</span>w, X, t<span class="c-depth1">)</span>◆ w <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eluBack" class="c-userfunc">ᵘr̲eluBack</a> <span class="c-depth1">(</span>X, t<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a></div>
+</div>
+<div class="item" id="u.s_tart">
+<h3><a href="#u.s_tart"><span class="c-userfunc">ᵘs̲tart</span></a> <span class="type">: (Int, Int) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L148">line 148</a></div>
+<div class="doc">
+<p>Adam (Optim's a_dam) at the rate for the epochs, full batch, from
+the seed's start: scale times seeded normals (the same seed gives
+the same start whatever the data). The loss before each epoch and
+after the last, and the weights at the end.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘs̲tart</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>k, seed<span class="c-depth1">)</span> → <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#scale">scale</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="libs-Kit-src-Kit.xtl.html#l.n_ormal" class="c-libfunc">ᵏᵗn̲ormal</a> <span class="c-depth1">(</span>seed <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1000</span> <a href="builtins.html#-2a" class="c-symbol">×</a> k, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_izeOf" class="c-userfunc">ᵘs̲izeOf</a> k<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a></div>
+</div>
+<div class="item" id="u.t_rain">
+<h3><a href="#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a> <span class="type">: (Int, Int, Int) -&gt; (Float, Float) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L149">line 149</a></div>
+<pre class="code"><span class="c-userfunc">ᵘt̲rain</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>k, seed, ep<span class="c-depth1">)</span> <span class="c-depth1">(</span>X, t<span class="c-depth1">)</span> →
+  w0 ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tart" class="c-userfunc">ᵘs̲tart</a> <span class="c-depth1">(</span>k, seed<span class="c-depth1">)</span>
+  z0 ← w0 <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">0.0</span>
+  <span class="c-depth1">(</span>w, _, _, L, _<span class="c-depth1">)</span> ← ep <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>w, m, v, L, i<span class="c-depth2">)</span> → <span class="c-depth2">(</span>l, g<span class="c-depth2">)</span> ← k <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_ackOf" class="c-userfunc">ᵘb̲ackOf</a> <span class="c-depth2">(</span>w, X, t<span class="c-depth2">)</span>◆ <span class="c-depth2">(</span>w2, m2, v2<span class="c-depth2">)</span> ← <span class="c-depth2">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#rate">rate</a>, i<span class="c-depth2">)</span> <a href="work-xetal-ml-libs-Optim-src-Optim.xtl.html#l.a_dam" class="c-libfunc">ᵒᵖa̲dam</a> <span class="c-depth2">(</span>w, m, v, g<span class="c-depth2">)</span>◆ <span class="c-depth2">(</span>w2, m2, v2, L <a href="builtins.html#c_at" class="c-builtin">c̲at</a> l, i <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span>w0, z0, z0, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span>, <span class="c-number">1</span><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>l, _<span class="c-depth1">)</span> ← k <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_ackOf" class="c-userfunc">ᵘb̲ackOf</a> <span class="c-depth1">(</span>w, X, t<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>w, L <a href="builtins.html#c_at" class="c-builtin">c̲at</a> l<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_ecord"><span class="c-userfunc">ᵘr̲ecord</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.a_gain"><span class="c-userfunc">ᵘa̲gain</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#wr">wr</a></div>
+</div>
+<div class="item" id="u.r_ecord">
+<h3><a href="#u.r_ecord"><span class="c-userfunc">ᵘr̲ecord</span></a> <span class="type">: Num a =&gt; (a, Int) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L163">line 163</a></div>
+<div class="doc">
+<p><code><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_ecord" class="c-userfunc">ᵘr̲ecord</a> <span class="c-depth0">(</span>linked, k<span class="c-depth0">)</span></code>: model k's five runs on the linked (1) or
+apart (0) rings, seed by seed, each its weights at the end, then
+its loss before each epoch and after the last: one row per seed.
+The forty runs take about four minutes on the command line, too long
+for a page; train/train.sh runs them offline and the page reads
+them back below.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘr̲ecord</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>linked, k<span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>_, R<span class="c-depth1">)</span> ← <span class="c-depth1">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#seeds">seeds</a><span class="c-depth1">)</span> <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>i, R<span class="c-depth2">)</span> → seed ← i <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#seeds">seeds</a>◆ <span class="c-depth2">(</span>Xtr, ttr, _, _, _, _<span class="c-depth2">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ata" class="c-userfunc">ᵘd̲ata</a> <span class="c-depth2">(</span>linked, seed<span class="c-depth2">)</span>◆ <span class="c-depth2">(</span>w, L<span class="c-depth2">)</span> ← <span class="c-depth2">(</span>k, seed, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#epochs">epochs</a><span class="c-depth2">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.t_rain" class="c-userfunc">ᵘt̲rain</a> <span class="c-depth2">(</span>Xtr, ttr<span class="c-depth2">)</span>◆ <span class="c-depth2">(</span>i <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, R <a href="builtins.html#c_at" class="c-builtin">c̲at</a> w <a href="builtins.html#c_at" class="c-builtin">c̲at</a> L<span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span><span class="c-number">1</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#seeds">seeds</a><span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> R<span class="c-depth2">)</span> <a href="builtins.html#d_iv" class="c-builtin">d̲iv</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#seeds">seeds</a><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> R
+<span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="u.m_inor">
+<h3><a href="#u.m_inor"><span class="c-userfunc">ᵘm̲inor</span></a> <span class="type">: (Int, Int) -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L175">line 175</a></div>
+<div class="doc">
+<p>The determinant of many small matrices at once, one per row of E
+(its n by n entries in order), by expanding along the first row (a
+general word, asked of X_eTaL-libraries' Matrix as GL14 and written
+out here; Matrix's d_et takes one matrix, and two thousand calls of
+it take seconds).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘm̲inor</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>n, j<span class="c-depth1">)</span> → r ← <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> n◆ c ← <span class="c-depth1">(</span><a href="builtins.html#w_here" class="c-builtin">w̲here</a> <span class="c-depth2">(</span><a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> n<span class="c-depth2">)</span> <a href="builtins.html#-21-3d" class="c-symbol">≠</a> j<span class="c-depth1">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> n◆ <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth1">(</span><span class="c-depth2">(</span>r <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth2">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> n<span class="c-depth1">)</span> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> c <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ets"><span class="c-userfunc">ᵘd̲ets</span></a></div>
+</div>
+<div class="item" id="u.d_ets">
+<h3><a href="#u.d_ets"><span class="c-userfunc">ᵘd̲ets</span></a> <span class="type">: (Int, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L176">line 176</a></div>
+<pre class="code"><span class="c-userfunc">ᵘd̲ets</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>n, E<span class="c-depth1">)</span> →
+  n <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span> ? <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> E
+  <span class="c-depth1">(</span>_, acc<span class="c-depth1">)</span> ← n <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>j, acc<span class="c-depth2">)</span> → <span class="c-depth2">(</span>j <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, acc <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth3">(</span><span class="c-depth0">(</span><span class="c-number">0.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1.0</span><span class="c-depth0">)</span> <a href="builtins.html#-5e" class="c-symbol">^</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> j <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth3">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth3">(</span>j <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> E<span class="c-depth3">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ets" class="c-userfunc">ᵘd̲ets</a> <span class="c-depth3">(</span>n <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span>, <span class="c-depth0">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_inor" class="c-userfunc">ᵘm̲inor</a> <span class="c-depth1">(</span>n, j<span class="c-depth1">)</span><span class="c-depth0">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> E<span class="c-depth3">)</span><span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span><span class="c-number">1</span>, <span class="c-depth2">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> E<span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span>
+  acc
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ets"><span class="c-userfunc">ᵘd̲ets</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowDets"><span class="c-userfunc">ᵘf̲lowDets</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eluDets"><span class="c-userfunc">ᵘr̲eluDets</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L314">demos/topology-and-dimension/topology-and-dimension.xtl:314</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L315">demos/topology-and-dimension/topology-and-dimension.xtl:315</a></div>
+</div>
+<div class="item" id="u.o_uters">
+<h3><a href="#u.o_uters"><span class="c-userfunc">ᵘo̲uters</span></a> <span class="type">: (Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L183">line 183</a></div>
+<div class="doc">
+<p>The rows k of P and Q multiplied out, P_ki Q_kj, one row per k:
+the pieces a Jacobian is a weighted sum of.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘo̲uters</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>P, Q<span class="c-depth1">)</span> → <span class="c-depth1">(</span>_, M<span class="c-depth1">)</span> ← <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> P<span class="c-depth1">)</span> <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>k, M<span class="c-depth2">)</span> → <span class="c-depth2">(</span>k <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, M <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-depth3">(</span>k <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> P<span class="c-depth3">)</span> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> k <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> Q<span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span><span class="c-number">1</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span>◆ <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> P<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> M<span class="c-depth2">)</span> <a href="builtins.html#d_iv" class="c-builtin">d̲iv</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> P<span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> M <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowDets"><span class="c-userfunc">ᵘf̲lowDets</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eluDets"><span class="c-userfunc">ᵘr̲eluDets</span></a></div>
+</div>
+<div class="item" id="u.f_lowDets">
+<h3><a href="#u.f_lowDets"><span class="c-userfunc">ᵘf̲lowDets</span></a> <span class="type">: (Int, Int) -&gt; (Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L190">line 190</a></div>
+<div class="doc">
+<p>A flow's step z -&gt; z + s v(z) has the Jacobian I + s W2 diag(1 -
+a^2) W1 at each point (a its hidden values): its determinant at
+every point and step, as K rows of m. Above 0 everywhere, no step
+folds space at the points; the bound s |W1| |W2| (sizes as root sums
+of squares, which are at least the largest stretch) below 1 makes
+every step one-to-one everywhere, not only at the points.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘf̲lowDets</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>W1, _, W2, _, _<span class="c-depth1">)</span> ← <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.u_npack" class="c-userfunc">ᵘu̲npack</a> w
+  <span class="c-depth1">(</span>_, As, _<span class="c-depth1">)</span> ← <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_low" class="c-userfunc">ᵘf̲low</a> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span>
+  m ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> X
+  M ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.o_uters" class="c-userfunc">ᵘo̲uters</a> <span class="c-depth1">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> W2, W1<span class="c-depth1">)</span>
+  I ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_owsOf" class="c-userfunc">ᵘr̲owsOf</a> <span class="c-depth1">(</span>m, <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-depth2">(</span>d <a href="builtins.html#c_at" class="c-builtin">c̲at</a> d<span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">1</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> d <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0</span><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>_, acc<span class="c-depth1">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#K">K</a> <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>j, acc<span class="c-depth2">)</span> → Aj ← m <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth2">(</span><span class="c-depth3">(</span>j <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth3">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> m<span class="c-depth2">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> As◆ <span class="c-depth2">(</span>j <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, acc <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ets" class="c-userfunc">ᵘd̲ets</a> <span class="c-depth3">(</span>d, I <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#s">s</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth0">(</span><span class="c-number">1.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> Aj <a href="builtins.html#-2a" class="c-symbol">×</a> Aj<span class="c-depth0">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> M<span class="c-depth3">)</span><span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span><span class="c-number">1</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#K">K</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> m<span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> acc
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_etsOf"><span class="c-userfunc">ᵘd̲etsOf</span></a></div>
+</div>
+<div class="item" id="u.f_lowBound">
+<h3><a href="#u.f_lowBound"><span class="c-userfunc">ᵘf̲lowBound</span></a> <span class="type">: Num a =&gt; (Int, Int) -&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L199">line 199</a></div>
+<pre class="code"><span class="c-userfunc">ᵘf̲lowBound</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> w → <span class="c-depth1">(</span>W1, _, W2, _, _<span class="c-depth1">)</span> ← <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.u_npack" class="c-userfunc">ᵘu̲npack</a> w◆ <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#s">s</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth1">(</span><a href="builtins.html#s_qrt" class="c-builtin">s̲qrt</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> W1 <a href="builtins.html#-2a" class="c-symbol">×</a> W1<span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#s_qrt" class="c-builtin">s̲qrt</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> W2 <a href="builtins.html#-2a" class="c-symbol">×</a> W2 <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_oundOf"><span class="c-userfunc">ᵘb̲oundOf</span></a></div>
+</div>
+<div class="item" id="u.r_eluDets">
+<h3><a href="#u.r_eluDets"><span class="c-userfunc">ᵘr̲eluDets</span></a> <span class="type">: Float -&gt; Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L207">line 207</a></div>
+<div class="doc">
+<p>A ReLU layer's Jacobian is diag(on) W at each point (on 1 where the
+unit's sum is above 0): the four by four layer's determinant is
+det W times the product of on, 0 wherever a unit is off; the first
+layer, three to four, has no determinant, and its volume factor
+sqrt det (W1' diag(on) W1) (how it scales a small volume of the
+input; the absolute determinant for a square map) stands in, 0
+where two units are off.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘr̲eluDets</span> ← <span class="c-depth0">{</span> w X →
+  <span class="c-depth1">(</span>W1, _, W2, _, _<span class="c-depth1">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eluUnpack" class="c-userfunc">ᵘr̲eluUnpack</a> w
+  <span class="c-depth1">(</span>Z1, _, Z2, _, _<span class="c-depth1">)</span> ← w <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_elu" class="c-userfunc">ᵘr̲elu</a> X
+  v1 ← <a href="builtins.html#s_qrt" class="c-builtin">s̲qrt</a> <span class="c-number">0.0</span> <a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ets" class="c-userfunc">ᵘd̲ets</a> <span class="c-depth1">(</span><span class="c-number">3</span>, <span class="c-depth2">(</span><a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> Z1 <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">0.0</span><span class="c-depth2">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.o_uters" class="c-userfunc">ᵘo̲uters</a> <span class="c-depth2">(</span>W1, W1<span class="c-depth2">)</span><span class="c-depth1">)</span>
+  v2 ← <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ets" class="c-userfunc">ᵘd̲ets</a> <span class="c-depth2">(</span><span class="c-number">4</span>, <span class="c-number">1</span> <span class="c-number">16</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> W2<span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> Z2 <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">0.0</span>
+  <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> v1<span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> v1 <a href="builtins.html#c_at" class="c-builtin">c̲at</a> v2
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_etsOf"><span class="c-userfunc">ᵘd̲etsOf</span></a></div>
+</div>
+<div class="item" id="u.n_ame">
+<h3><a href="#u.n_ame"><span class="c-userfunc">ᵘn̲ame</span></a> <span class="type">: Num a =&gt; a -&gt; Char</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L221">line 221</a></div>
+<div class="doc">
+<p>data/rings-lL-mK.txt, as train/train.sh wrote them: <code><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_ead" class="c-userfunc">ᵘr̲ead</a> <span class="c-depth0">(</span>l, k<span class="c-depth0">)</span></code>
+model k's five runs on the rings linked (l = 1) or apart (0), one
+row per seed; <code><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.w_eights" class="c-userfunc">ᵘw̲eights</a> <span class="c-depth0">(</span>l, k, i<span class="c-depth0">)</span></code> the weights of seed i (of
+seeds), <code><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_osses" class="c-userfunc">ᵘl̲osses</a> <span class="c-depth0">(</span>l, k, i<span class="c-depth0">)</span></code> its losses.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘn̲ame</span> ← <span class="c-depth0">{</span> i → i <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <span class="c-string">&quot;0&quot;</span>◆ i <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span> ? <span class="c-string">&quot;1&quot;</span>◆ i <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">2</span> ? <span class="c-string">&quot;2&quot;</span>◆ i <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">3</span> ? <span class="c-string">&quot;3&quot;</span>◆ <span class="c-string">&quot;4&quot;</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_ead"><span class="c-userfunc">ᵘr̲ead</span></a></div>
+</div>
+<div class="item" id="u.r_ead">
+<h3><a href="#u.r_ead"><span class="c-userfunc">ᵘr̲ead</span></a> <span class="type">: (Num a, Num b) =&gt; (a, b) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L222">line 222</a></div>
+<pre class="code"><span class="c-userfunc">ᵘr̲ead</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>l, k<span class="c-depth1">)</span> → R ← <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;data/rings-l&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.n_ame" class="c-userfunc">ᵘn̲ame</a> l<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;-m&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.n_ame" class="c-userfunc">ᵘn̲ame</a> k<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;.txt&quot;</span>◆ <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#seeds">seeds</a><span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> R<span class="c-depth2">)</span> <a href="builtins.html#d_iv" class="c-builtin">d̲iv</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#seeds">seeds</a><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> R <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.w_eights"><span class="c-userfunc">ᵘw̲eights</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_osses"><span class="c-userfunc">ᵘl̲osses</span></a></div>
+</div>
+<div class="item" id="u.w_eights">
+<h3><a href="#u.w_eights"><span class="c-userfunc">ᵘw̲eights</span></a> <span class="type">: (Num a, Num b) =&gt; (a, b, Int) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L223">line 223</a></div>
+<pre class="code"><span class="c-userfunc">ᵘw̲eights</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>l, k, i<span class="c-depth1">)</span> → <span class="c-depth1">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_izeOf" class="c-userfunc">ᵘs̲izeOf</a> k<span class="c-depth1">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> i <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_ead" class="c-userfunc">ᵘr̲ead</a> <span class="c-depth1">(</span>l, k<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easure"><span class="c-userfunc">ᵘm̲easure</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tates"><span class="c-userfunc">ᵘs̲tates</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L330">demos/topology-and-dimension/topology-and-dimension.xtl:330</a></div>
+</div>
+<div class="item" id="u.l_osses">
+<h3><a href="#u.l_osses"><span class="c-userfunc">ᵘl̲osses</span></a> <span class="type">: (Num a, Num b) =&gt; (a, b, Int) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L224">line 224</a></div>
+<pre class="code"><span class="c-userfunc">ᵘl̲osses</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>l, k, i<span class="c-depth1">)</span> → <span class="c-depth1">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_izeOf" class="c-userfunc">ᵘs̲izeOf</a> k<span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> i <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_ead" class="c-userfunc">ᵘr̲ead</a> <span class="c-depth1">(</span>l, k<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easure"><span class="c-userfunc">ᵘm̲easure</span></a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L330">demos/topology-and-dimension/topology-and-dimension.xtl:330</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L331">demos/topology-and-dimension/topology-and-dimension.xtl:331</a></div>
+</div>
+<div class="item" id="u.d_etsOf">
+<h3><a href="#u.d_etsOf"><span class="c-userfunc">ᵘd̲etsOf</span></a> <span class="type">: Num a =&gt; a -&gt; (Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L237">line 237</a></div>
+<div class="doc">
+<p><code><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easure" class="c-userfunc">ᵘm̲easure</a> <span class="c-depth0">(</span>l, k, i<span class="c-depth0">)</span></code>, eight numbers: the loss at the end; the
+accuracy on the training points, the held-out points and the whole
+rings (500 points of each, evenly spaced, no noise); the whole
+rings' points read wrongly (of 1000); the smallest Jacobian
+determinant of any of the model's maps at any point of the whole
+rings (for the ReLU network, the volume factor; the plane alone has
+no map, its 1 the identity's); the share of those points where some
+map's determinant is 0 or below; and for a flow the bound s |W1|
+|W2|, below 1 when every step is one-to-one everywhere (-1 when
+there is no flow).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘd̲etsOf</span> ← <span class="c-depth0">{</span> k <span class="c-depth1">(</span>w, W<span class="c-depth1">)</span> → k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span> ? <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> W<span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">1.0</span>◆ k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">2</span> ? <span class="c-depth1">(</span><span class="c-number">3</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#h3">h3</a><span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowDets" class="c-userfunc">ᵘf̲lowDets</a> <span class="c-depth1">(</span>w, W<span class="c-depth1">)</span>◆ k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">3</span> ? <span class="c-depth1">(</span><span class="c-number">4</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#h4">h4</a><span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowDets" class="c-userfunc">ᵘf̲lowDets</a> <span class="c-depth1">(</span>w, W<span class="c-depth1">)</span>◆ w <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_eluDets" class="c-userfunc">ᵘr̲eluDets</a> W <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easure"><span class="c-userfunc">ᵘm̲easure</span></a></div>
+</div>
+<div class="item" id="u.b_oundOf">
+<h3><a href="#u.b_oundOf"><span class="c-userfunc">ᵘb̲oundOf</span></a> <span class="type">: (Num a, Num b) =&gt; a -&gt; b -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L238">line 238</a></div>
+<pre class="code"><span class="c-userfunc">ᵘb̲oundOf</span> ← <span class="c-depth0">{</span> k w → k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">2</span> ? <span class="c-depth1">(</span><span class="c-number">3</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#h3">h3</a><span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowBound" class="c-userfunc">ᵘf̲lowBound</a> w◆ k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">3</span> ? <span class="c-depth1">(</span><span class="c-number">4</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#h4">h4</a><span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_lowBound" class="c-userfunc">ᵘf̲lowBound</a> w◆ <span class="c-number">0.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1.0</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easure"><span class="c-userfunc">ᵘm̲easure</span></a></div>
+</div>
+<div class="item" id="u.m_easure">
+<h3><a href="#u.m_easure"><span class="c-userfunc">ᵘm̲easure</span></a> <span class="type">: (Num a, Num b) =&gt; (a, b, Int) -&gt; (Float, Float, Float, Float, Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L239">line 239</a></div>
+<pre class="code"><span class="c-userfunc">ᵘm̲easure</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>l, k, i<span class="c-depth1">)</span> <span class="c-depth1">(</span>Xtr, ttr, Xho, tho, W, tw<span class="c-depth1">)</span> →
+  w ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.w_eights" class="c-userfunc">ᵘw̲eights</a> <span class="c-depth1">(</span>l, k, i<span class="c-depth1">)</span>
+  zW ← k <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ogitsOf" class="c-userfunc">ᵘl̲ogitsOf</a> <span class="c-depth1">(</span>w, W<span class="c-depth1">)</span>
+  D ← <span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> k <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_etsOf" class="c-userfunc">ᵘd̲etsOf</a> <span class="c-depth1">(</span>w, W<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-depth2">(</span><span class="c-number">0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth2">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_osses" class="c-userfunc">ᵘl̲osses</a> <span class="c-depth2">(</span>l, k, i<span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.a_ccuracy" class="c-userfunc">ᵘa̲ccuracy</a> <span class="c-depth2">(</span>k <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ogitsOf" class="c-userfunc">ᵘl̲ogitsOf</a> <span class="c-depth3">(</span>w, Xtr<span class="c-depth3">)</span>, ttr<span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.a_ccuracy" class="c-userfunc">ᵘa̲ccuracy</a> <span class="c-depth2">(</span>k <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ogitsOf" class="c-userfunc">ᵘl̲ogitsOf</a> <span class="c-depth3">(</span>w, Xho<span class="c-depth3">)</span>, tho<span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.a_ccuracy" class="c-userfunc">ᵘa̲ccuracy</a> <span class="c-depth2">(</span>zW, tw<span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-depth2">(</span>zW <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">0.0</span><span class="c-depth2">)</span> <a href="builtins.html#-21-3d" class="c-symbol">≠</a> tw <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">0.5</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> D<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> D <a href="builtins.html#-3c-3d" class="c-symbol">≤</a> <span class="c-number">0.0</span><span class="c-depth2">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> D<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> k <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_oundOf" class="c-userfunc">ᵘb̲oundOf</a> w
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easures"><span class="c-userfunc">ᵘm̲easures</span></a></div>
+</div>
+<div class="item" id="u.m_easures">
+<h3><a href="#u.m_easures"><span class="c-userfunc">ᵘm̲easures</span></a> <span class="type">: Num a =&gt; (a, Int) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L247">line 247</a></div>
+<div class="doc">
+<p><code><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easures" class="c-userfunc">ᵘm̲easures</a> <span class="c-depth0">(</span>l, i<span class="c-depth0">)</span></code>: the four models' eight numbers on the rings l
+and seed i (of seeds), the data made once: 4 rows of 8.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘm̲easures</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>l, i<span class="c-depth1">)</span> → data ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ata" class="c-userfunc">ᵘd̲ata</a> <span class="c-depth1">(</span>l, i <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#seeds">seeds</a><span class="c-depth1">)</span>◆ <span class="c-number">4</span> <span class="c-number">8</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth1">(</span><span class="c-depth2">(</span>l, <span class="c-number">1</span>, i<span class="c-depth2">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easure" class="c-userfunc">ᵘm̲easure</a> data<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-depth2">(</span>l, <span class="c-number">2</span>, i<span class="c-depth2">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easure" class="c-userfunc">ᵘm̲easure</a> data<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-depth2">(</span>l, <span class="c-number">3</span>, i<span class="c-depth2">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easure" class="c-userfunc">ᵘm̲easure</a> data<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span>l, <span class="c-number">4</span>, i<span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easure" class="c-userfunc">ᵘm̲easure</a> data <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_lock"><span class="c-userfunc">ᵘb̲lock</span></a></div>
+</div>
+<div class="item" id="u.s_pan">
+<h3><a href="#u.s_pan"><span class="c-userfunc">ᵘs̲pan</span></a> <span class="type">: Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L257">line 257</a></div>
+<div class="doc">
+<p><code><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_lock" class="c-userfunc">ᵘb̲lock</a> l</code>: every run on the rings l, measured, as 20 rows of 8
+(seed by seed, the four models in order within each seed), and the
+four models summed up over the five seeds, 13 numbers each: the
+held-out accuracy's mean, smallest and largest; the whole rings'
+accuracy's mean, smallest and largest; the fewest and the most whole
+rings' points read wrongly; the smallest determinant; the largest
+share of points with a determinant at or below 0; the largest bound;
+the mean loss at the end; the seeds (of 5) with no whole rings'
+point read wrongly.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘs̲pan</span> ← <span class="c-depth0">{</span> v → <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> v<span class="c-depth2">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> v<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> v<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> v <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_ummary"><span class="c-userfunc">ᵘs̲ummary</span></a></div>
+</div>
+<div class="item" id="u.s_ummary">
+<h3><a href="#u.s_ummary"><span class="c-userfunc">ᵘs̲ummary</span></a> <span class="type">: Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L258">line 258</a></div>
+<pre class="code"><span class="c-userfunc">ᵘs̲ummary</span> ← <span class="c-depth0">{</span> R → <span class="c-depth1">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_pan" class="c-userfunc">ᵘs̲pan</a> <span class="c-number">3</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> R<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_pan" class="c-userfunc">ᵘs̲pan</a> <span class="c-number">4</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> R<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">5</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> R<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">5</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> R<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">6</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> R<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">7</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> R<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">8</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> R<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_pan" class="c-userfunc">ᵘs̲pan</a> <span class="c-number">1</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> R<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">0.0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">5</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> R <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_lock"><span class="c-userfunc">ᵘb̲lock</span></a></div>
+</div>
+<div class="item" id="u.b_lock">
+<h3><a href="#u.b_lock"><span class="c-userfunc">ᵘb̲lock</span></a> <span class="type">: Num a =&gt; a -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L259">line 259</a></div>
+<pre class="code"><span class="c-userfunc">ᵘb̲lock</span> ← <span class="c-depth0">{</span> l →
+  <span class="c-depth1">(</span>_, M<span class="c-depth1">)</span> ← <span class="c-depth1">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#seeds">seeds</a><span class="c-depth1">)</span> <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>i, M<span class="c-depth2">)</span> → <span class="c-depth2">(</span>i <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, M <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.m_easures" class="c-userfunc">ᵘm̲easures</a> <span class="c-depth3">(</span>l, i<span class="c-depth3">)</span><span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span><span class="c-number">1</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span>
+  R ← <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-number">4</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#seeds">seeds</a><span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">8</span><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> M
+  <span class="c-depth1">(</span>_, S<span class="c-depth1">)</span> ← <span class="c-number">4</span> <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>k, S<span class="c-depth2">)</span> → <span class="c-depth2">(</span>k <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, S <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_ummary" class="c-userfunc">ᵘs̲ummary</a> <span class="c-depth3">(</span>k <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">4</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth0">(</span><a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#seeds">seeds</a><span class="c-depth0">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth3">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> R<span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span><span class="c-number">1</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>R, <span class="c-number">4</span> <span class="c-number">13</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> S<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#R1">R1</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#R0">R0</a></div>
+</div>
+<div class="item" id="u.l_iftFlow">
+<h3><a href="#u.l_iftFlow"><span class="c-userfunc">ᵘl̲iftFlow</span></a> <span class="type">: (Int, Int) -&gt; (Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L274">line 274</a></div>
+<div class="doc">
+<p><code><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tates" class="c-userfunc">ᵘs̲tates</a> <span class="c-depth0">(</span>l, k, i<span class="c-depth0">)</span></code>: every fifth point of the whole rings (100 of
+each ring, 200 rows) after each of model k's maps, four coordinates
+each (a fourth coordinate 0 where the model has none): the plane
+alone 1 block (the input), a flow K + 1 (the input and each step),
+the ReLU network 3 (the input and each layer); then for each point 1
+if the plane reads it wrongly. A turned picture draws the first
+three coordinates, and colors the fourth.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘl̲iftFlow</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span> → <span class="c-depth1">(</span>S, _, _<span class="c-depth1">)</span> ← <span class="c-depth1">(</span>d, hd<span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.f_low" class="c-userfunc">ᵘf̲low</a> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span>◆ <span class="c-number">4</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ift" class="c-userfunc">ᵘl̲ift</a> S <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tack"><span class="c-userfunc">ᵘs̲tack</span></a></div>
+</div>
+<div class="item" id="u.l_iftRelu">
+<h3><a href="#u.l_iftRelu"><span class="c-userfunc">ᵘl̲iftRelu</span></a> <span class="type">: Float -&gt; Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L275">line 275</a></div>
+<pre class="code"><span class="c-userfunc">ᵘl̲iftRelu</span> ← <span class="c-depth0">{</span> w X → <span class="c-depth1">(</span>_, H1, _, H2, _<span class="c-depth1">)</span> ← w <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.r_elu" class="c-userfunc">ᵘr̲elu</a> X◆ <span class="c-depth1">(</span><span class="c-number">4</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ift" class="c-userfunc">ᵘl̲ift</a> X<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> H1 <a href="builtins.html#c_at" class="c-builtin">c̲at</a> H2 <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tack"><span class="c-userfunc">ᵘs̲tack</span></a></div>
+</div>
+<div class="item" id="u.s_tack">
+<h3><a href="#u.s_tack"><span class="c-userfunc">ᵘs̲tack</span></a> <span class="type">: Num a =&gt; a -&gt; (Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L276">line 276</a></div>
+<pre class="code"><span class="c-userfunc">ᵘs̲tack</span> ← <span class="c-depth0">{</span> k <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span> → k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span> ? <span class="c-number">4</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ift" class="c-userfunc">ᵘl̲ift</a> X◆ k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">2</span> ? <span class="c-depth1">(</span><span class="c-number">3</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#h3">h3</a><span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_iftFlow" class="c-userfunc">ᵘl̲iftFlow</a> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span>◆ k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">3</span> ? <span class="c-depth1">(</span><span class="c-number">4</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#h4">h4</a><span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_iftFlow" class="c-userfunc">ᵘl̲iftFlow</a> <span class="c-depth1">(</span>w, X<span class="c-depth1">)</span>◆ w <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_iftRelu" class="c-userfunc">ᵘl̲iftRelu</a> X <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tates"><span class="c-userfunc">ᵘs̲tates</span></a></div>
+</div>
+<div class="item" id="u.s_tates">
+<h3><a href="#u.s_tates"><span class="c-userfunc">ᵘs̲tates</span></a> <span class="type">: (Num a, Num b) =&gt; (a, b, Int) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L277">line 277</a></div>
+<pre class="code"><span class="c-userfunc">ᵘs̲tates</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>l, k, i<span class="c-depth1">)</span> →
+  w ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.w_eights" class="c-userfunc">ᵘw̲eights</a> <span class="c-depth1">(</span>l, k, i<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>W, yw<span class="c-depth1">)</span> ← <a href="libs-Kit-src-Kit.xtl.html#l.r_ings" class="c-libfunc">ᵏᵗr̲ings</a> <span class="c-depth1">(</span>i <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#seeds">seeds</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#whole">whole</a>, l, <span class="c-number">0.0</span><span class="c-depth1">)</span>
+  pick ← <span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">5</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth1">(</span><a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <span class="c-depth2">(</span><span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#whole">whole</a><span class="c-depth2">)</span> <a href="builtins.html#d_iv" class="c-builtin">d̲iv</a> <span class="c-number">5</span><span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span>
+  P ← pick <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> W
+  z ← k <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ogitsOf" class="c-userfunc">ᵘl̲ogitsOf</a> <span class="c-depth1">(</span>w, P<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>k <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tack" class="c-userfunc">ᵘs̲tack</a> <span class="c-depth2">(</span>w, P<span class="c-depth2">)</span>, <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-depth2">(</span>z <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">0.0</span><span class="c-depth2">)</span> <a href="builtins.html#-21-3d" class="c-symbol">≠</a> <span class="c-depth2">(</span>pick <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> yw<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">2</span><span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="u.a_gain">
+<h3><a href="#u.a_gain"><span class="c-userfunc">ᵘa̲gain</span></a> <span class="type">: Num a =&gt; (a, Int, Int, Int) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L289">line 289</a></div>
+<div class="doc">
+<p>The page trains a run again for its first few epochs, from the same
+start, and sets the losses beside the record's first ones.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘa̲gain</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>l, k, i, ep<span class="c-depth1">)</span> → <span class="c-depth1">(</span>Xtr, ttr, _, _, _, _<span class="c-depth1">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ata" class="c-userfunc">ᵘd̲ata</a> <span class="c-depth1">(</span>l, i <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#seeds">seeds</a><span class="c-depth1">)</span>◆ <span class="c-depth1">(</span>_, L<span class="c-depth1">)</span> ← <span class="c-depth1">(</span>k, i <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#seeds">seeds</a>, ep<span class="c-depth1">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.t_rain" class="c-userfunc">ᵘt̲rain</a> <span class="c-depth1">(</span>Xtr, ttr<span class="c-depth1">)</span>◆ L <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L331">demos/topology-and-dimension/topology-and-dimension.xtl:331</a></div>
+</div>
+<h2 class="section" id="section-1">Kit's rings</h2>
+<div class="item" id="Xn">
+<h3><a href="#Xn">Xn</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L298">line 298</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xn">Xn</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#yn">yn</a><span class="c-depth0">)</span> ← <a href="libs-Kit-src-Kit.xtl.html#l.r_ings" class="c-libfunc">ᵏᵗr̲ings</a> <span class="c-depth0">(</span><span class="c-number">2</span>, <span class="c-number">50</span>, <span class="c-number">1</span>, <span class="c-number">0.0</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xn">Xn</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L299">demos/topology-and-dimension/topology-and-dimension.xtl:299</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L300">demos/topology-and-dimension/topology-and-dimension.xtl:300</a></div>
+</div>
+<div class="item" id="yn">
+<h3><a href="#yn">yn</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L298">line 298</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xn">Xn</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#yn">yn</a><span class="c-depth0">)</span> ← <a href="libs-Kit-src-Kit.xtl.html#l.r_ings" class="c-libfunc">ᵏᵗr̲ings</a> <span class="c-depth0">(</span><span class="c-number">2</span>, <span class="c-number">50</span>, <span class="c-number">1</span>, <span class="c-number">0.0</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xn">Xn</a></div>
+</div>
+<h2 class="section" id="section-2">The gradients against central differences (the first six training points, each model's start of seed 3)</h2>
+<div class="item" id="Xg">
+<h3><a href="#Xg">Xg</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L303">line 303</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xg">Xg</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#tg">tg</a>, _, _, _, _<span class="c-depth0">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ata" class="c-userfunc">ᵘd̲ata</a> <span class="c-depth0">(</span><span class="c-number">1</span>, <span class="c-number">1</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xg">Xg</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xt">Xt</a></div>
+</div>
+<div class="item" id="tg">
+<h3><a href="#tg">tg</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L303">line 303</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xg">Xg</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#tg">tg</a>, _, _, _, _<span class="c-depth0">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ata" class="c-userfunc">ᵘd̲ata</a> <span class="c-depth0">(</span><span class="c-number">1</span>, <span class="c-number">1</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xg">Xg</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#tt">tt</a></div>
+</div>
+<div class="item" id="Xt">
+<h3><a href="#Xt">Xt</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L304">line 304</a></div>
+<pre class="code">Xt ← <span class="c-number">6</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xg">Xg</a></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a></div>
+</div>
+<div class="item" id="tt">
+<h3><a href="#tt">tt</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L305">line 305</a></div>
+<pre class="code">tt ← <span class="c-number">6</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#tg">tg</a></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a></div>
+</div>
+<div class="item" id="hh">
+<h3><a href="#hh">hh</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L306">line 306</a></div>
+<pre class="code">hh ← <span class="c-number">0.000001</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a></div>
+</div>
+<div class="item" id="u.g_ap">
+<h3><a href="#u.g_ap"><span class="c-userfunc">ᵘg̲ap</span></a> <span class="type">: Int -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L307">line 307</a></div>
+<pre class="code"><span class="c-userfunc">ᵘg̲ap</span> ← <span class="c-depth0">{</span> k → w ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_tart" class="c-userfunc">ᵘs̲tart</a> <span class="c-depth1">(</span>k, <span class="c-number">3</span><span class="c-depth1">)</span>◆ <span class="c-depth1">(</span>_, g<span class="c-depth1">)</span> ← k <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_ackOf" class="c-userfunc">ᵘb̲ackOf</a> <span class="c-depth1">(</span>w, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xt">Xt</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#tt">tt</a><span class="c-depth1">)</span>◆ n ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.s_izeOf" class="c-userfunc">ᵘs̲izeOf</a> k◆ num ← <span class="c-quote">'</span><span class="c-depth1">{</span> j → e ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#hh">hh</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-depth2">(</span><a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> n<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> j◆ <span class="c-depth2">(</span><span class="c-depth3">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth0">(</span>k <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ogitsOf" class="c-userfunc">ᵘl̲ogitsOf</a> <span class="c-depth1">(</span>w <a href="builtins.html#-2b" class="c-symbol">+</a> e, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xt">Xt</a><span class="c-depth1">)</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#tt">tt</a><span class="c-depth0">)</span><span class="c-depth3">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth3">(</span>k <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.l_ogitsOf" class="c-userfunc">ᵘl̲ogitsOf</a> <span class="c-depth0">(</span>w <a href="builtins.html#-2d" class="c-symbol">−</a> e, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xt">Xt</a><span class="c-depth0">)</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#tt">tt</a><span class="c-depth3">)</span><span class="c-depth2">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">2.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#hh">hh</a> <span class="c-depth1">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> n◆ <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#a_bs" class="c-builtin">a̲bs</a> num <a href="builtins.html#-2d" class="c-symbol">−</a> g <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#gradientGaps">gradientGaps</a></div>
+</div>
+<div class="item" id="gradientGaps">
+<h3><a href="#gradientGaps">gradientGaps</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L308">line 308</a></div>
+<pre class="code">gradientGaps ← <span class="c-quote">'</span><span class="c-depth0">{</span> k → <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.g_ap" class="c-userfunc">ᵘg̲ap</a> k <span class="c-depth0">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> <span class="c-number">1</span> <span class="c-number">2</span> <span class="c-number">3</span> <span class="c-number">4</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L309">demos/topology-and-dimension/topology-and-dimension.xtl:309</a></div>
+</div>
+<h2 class="section" id="section-3">The determinants at once against Matrix's, one matrix at a time</h2>
+<div class="item" id="E3">
+<h3><a href="#E3">E3</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L312">line 312</a></div>
+<pre class="code">E3 ← <a href="libs-Kit-src-Kit.xtl.html#l.n_ormals" class="c-libfunc">ᵏᵗn̲ormals</a> <span class="c-depth0">(</span><span class="c-number">5</span>, <span class="c-number">6</span>, <span class="c-number">9</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L314">demos/topology-and-dimension/topology-and-dimension.xtl:314</a></div>
+</div>
+<div class="item" id="E4">
+<h3><a href="#E4">E4</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L313">line 313</a></div>
+<pre class="code">E4 ← <a href="libs-Kit-src-Kit.xtl.html#l.n_ormals" class="c-libfunc">ᵏᵗn̲ormals</a> <span class="c-depth0">(</span><span class="c-number">6</span>, <span class="c-number">6</span>, <span class="c-number">16</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L315">demos/topology-and-dimension/topology-and-dimension.xtl:315</a></div>
+</div>
+<h2 class="section" id="section-4">The linked rings: per seed, the four models (loss, accuracy on training, held-out, whole rings, whole rings' points wrong, smallest determinant, share at or below 0, bound)</h2>
+<div class="item" id="R1">
+<h3><a href="#R1">R1</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L318">line 318</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#R1">R1</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#S1">S1</a><span class="c-depth0">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_lock" class="c-userfunc">ᵘb̲lock</a> <span class="c-number">1</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#R1">R1</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L319">demos/topology-and-dimension/topology-and-dimension.xtl:319</a></div>
+</div>
+<div class="item" id="S1">
+<h3><a href="#S1">S1</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L318">line 318</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#R1">R1</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#S1">S1</a><span class="c-depth0">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_lock" class="c-userfunc">ᵘb̲lock</a> <span class="c-number">1</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#R1">R1</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L321">demos/topology-and-dimension/topology-and-dimension.xtl:321</a></div>
+</div>
+<h2 class="section" id="section-5">The rings apart</h2>
+<div class="item" id="R0">
+<h3><a href="#R0">R0</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L323">line 323</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#R0">R0</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#S0">S0</a><span class="c-depth0">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_lock" class="c-userfunc">ᵘb̲lock</a> <span class="c-number">0</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#R0">R0</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L324">demos/topology-and-dimension/topology-and-dimension.xtl:324</a></div>
+</div>
+<div class="item" id="S0">
+<h3><a href="#S0">S0</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L323">line 323</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#R0">R0</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#S0">S0</a><span class="c-depth0">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.b_lock" class="c-userfunc">ᵘb̲lock</a> <span class="c-number">0</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#R0">R0</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L325">demos/topology-and-dimension/topology-and-dimension.xtl:325</a></div>
+</div>
+<h2 class="section" id="section-6">The records again</h2>
+<div class="item" id="Xr">
+<h3><a href="#Xr">Xr</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L328">line 328</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xr">Xr</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#tr2">tr2</a>, _, _, _, _<span class="c-depth0">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ata" class="c-userfunc">ᵘd̲ata</a> <span class="c-depth0">(</span><span class="c-number">1</span>, <span class="c-number">2</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xr">Xr</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#wr">wr</a></div>
+</div>
+<div class="item" id="tr2">
+<h3><a href="#tr2">tr2</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L328">line 328</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xr">Xr</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#tr2">tr2</a>, _, _, _, _<span class="c-depth0">)</span> ← <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.d_ata" class="c-userfunc">ᵘd̲ata</a> <span class="c-depth0">(</span><span class="c-number">1</span>, <span class="c-number">2</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xr">Xr</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#wr">wr</a></div>
+</div>
+<div class="item" id="wr">
+<h3><a href="#wr">wr</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L329">line 329</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#wr">wr</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Lr">Lr</a><span class="c-depth0">)</span> ← <span class="c-depth0">(</span><span class="c-number">4</span>, <span class="c-number">2</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#epochs">epochs</a><span class="c-depth0">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.t_rain" class="c-userfunc">ᵘt̲rain</a> <span class="c-depth0">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xr">Xr</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#tr2">tr2</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#wr">wr</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L330">demos/topology-and-dimension/topology-and-dimension.xtl:330</a></div>
+</div>
+<div class="item" id="Lr">
+<h3><a href="#Lr">Lr</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L329">line 329</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#wr">wr</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Lr">Lr</a><span class="c-depth0">)</span> ← <span class="c-depth0">(</span><span class="c-number">4</span>, <span class="c-number">2</span>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#epochs">epochs</a><span class="c-depth0">)</span> <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#u.t_rain" class="c-userfunc">ᵘt̲rain</a> <span class="c-depth0">(</span><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#Xr">Xr</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#tr2">tr2</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-topology-and-dimension-topology-and-dimension.xtl.html#wr">wr</a>, <a href="demos-topology-and-dimension-topology-and-dimension.xtl.src.html#L330">demos/topology-and-dimension/topology-and-dimension.xtl:330</a></div>
+</div>
+</main>
+</body>
+</html>
