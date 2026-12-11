@@ -1,9 +1,10 @@
 number = 7
 slug = "topology-graphs"
-status = "in-progress"
+status = "completed"
 description = "Step topology-graphs (docs/topology-plan.md; H5 to H7 in docs/research-questi..."
 role = "production"
 context_files = []
 created_at = "2026-12-09T11:40:05"
+completed_at = "2026-12-10T16:02:55"
 task_type = "demo"
-commits = []
+commits = ["b45c4ecd83afb66290f2075c1d8020b908552222"]

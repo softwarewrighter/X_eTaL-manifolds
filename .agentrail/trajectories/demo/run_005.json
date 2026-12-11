@@ -1,0 +1,11 @@
+{
+  "task_type": "demo",
+  "state": {
+    "number": 7,
+    "step": "topology-graphs"
+  },
+  "action": "paper and code read via fetch agent; X_eTaL program with hand backprop for a deep ReLU net, central-difference check; offline train/graphs.sh; Manifold library words with tests; Yew part 2 page with turning graph view and in-browser remeasure; reg-rs baselines; full gate",
+  "result": "success",
+  "reward": 1,
+  "timestamp": "2026-12-10T16:02:55"
+}
