@@ -1,0 +1,3 @@
+command = '"$XETAL" run --seed 1 --draw "$XETAL_DRAW" shared-subspace.xtl'
+exit_code = 0
+desc = "geometric-weight-updates: shared-subspace.xtl run by the pinned xetal CLI"

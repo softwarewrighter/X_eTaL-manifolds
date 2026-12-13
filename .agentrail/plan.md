@@ -491,6 +491,24 @@ weight-shared (geometric-weight-updates, H7), topology-review.
   speed; the threshold decides the grown rank. Six glossary rows (low-rank
   update, rank, column space, gauge, retraction, least squares). H7's
   verdict is topology-review's, with part 2 (step weight-shared).
+- Done at step screenshots (2026-12-13, inserted at the user's
+  request): screenshots for grassmann-pca, topology-and-dimension and
+  geometric-weight-updates; `just screenshots` resizes with sips when
+  ImageMagick is absent and takes SHOT_SECONDS.
+- Done at step weight-shared (2026-12-13): geometric-weight-updates
+  part 2 (`?part=2`, `shared-subspace.xtl`, 150 trainings offline by
+  `just train geometric-weight-updates`, read back): 30 tasks on part
+  1's layer, ten sharing a plane, five repetitions; the universal
+  weight subspace procedure on the trained updates B A, against 20
+  tasks that share nothing, 20 untrained updates (A drawn: an update
+  starting at 0 gives it nothing), the true updates, and the factors B
+  alone before and after a change of gauge. For H7's part 2 as
+  written: the ten that share give the plane (0.016 to 0.023 from it,
+  0.9992 of the variance in two directions), the controls do not (1.50
+  to 1.87, random 1.60); mixed ten among twenty, 0.31 to 0.63; B alone
+  moves with the gauge, B A does not. Asked: GM15 (the procedure, in
+  Learn). One glossary row (share of the variance). H7's verdict is
+  topology-review's.
 
 Order (the user, 2026-11-24): consider this saga before Sagas 2 and
 3. Decided at step lab-review (the user, 2026-12-01), from the first

@@ -29,7 +29,7 @@ pub const RATIONALE: [&str; 3] = [
 
 pub const PURPOSE: [&str; 3] = [
     "It tests H7, part 1: an update of rank r is fixed, up to the gauge, by its column space and its coefficients; free, Stiefel and Grassmann ways reach the same column space at the same loss, their factors differing; a fixed random column space stays at the loss its projection allows.",
-    "It is part 1 of two. Part 2 learns about 20 such updates for different tasks and asks whether their planes share directions beyond chance.",
+    "It is part 1 of two. Part 2 learns 30 such updates for different tasks, ten of them made to share a plane, and asks whether the procedure that looks for a shared subspace finds it, beside tasks that share nothing and untrained updates.",
     "It is not about adapters of real models: those, LoRA on real networks and their training, are X_eTaL-fine-tuning's. The geometry of one small update is studied here.",
 ];
 
@@ -67,7 +67,7 @@ pub const ANALYSIS: [&str; 3] = [
 pub const EXTENSION: [&str; 3] = [
     "A two-layer model, where the loss is not a least-squares problem in the update and the closest plane need not be unique, would test the claim where it could fail; it is not run here.",
     "Real adapters scale B A by alpha / r and start with B or A at 0, as the free start here does with A; how the gauge and the start's scale change the speed of real adapters is X_eTaL-fine-tuning's to measure.",
-    "Part 2 asks the shared-subspace question: about 20 tasks, half of whose true updates share a plane; the planes of the learned updates stacked, their top directions found, against tasks that share nothing and against updates left untrained.",
+    "Part 2 asks the shared-subspace question: 30 tasks, ten of whose true updates share a plane; the learned updates stacked and their top directions found, beside tasks that share nothing and untrained updates.",
 ];
 
 pub const SUMMARY: [&str; 2] = [

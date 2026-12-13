@@ -307,8 +307,17 @@ fn library_asides() -> Html {
     </> }
 }
 
+/// The page: part 2 when opened at ?part=2, part 1 otherwise.
 #[function_component(App)]
 pub fn app() -> Html {
+    match lesson::link::param("part").as_deref() {
+        Some("2") => html! { <crate::part2::Part2 /> },
+        _ => html! { <Part1 /> },
+    }
+}
+
+#[function_component(Part1)]
+fn part1() -> Html {
     let base = use_memo((), |_| first().map(Rc::new));
     // Each way runs after the page is drawn, the next after the one
     // before, so the reader has the frames and each finished way while
@@ -362,6 +371,7 @@ pub fn app() -> Html {
                 <p class="hint">{ prose(text::HINT) }</p>
                 <p class="prose"><b>{ text::QUESTION[0] }</b></p>
                 { for text::QUESTION[1..].iter().map(|s| p(s)) }
+                <p class="links"><a href="?part=2">{ "Part 2: do many updates share a plane?" }</a></p>
             </> }) }
             { frame(Frame::Background, "What you need to know first", html! { <>{ for text::BACKGROUND.iter().map(|s| p(s)) }</> }) }
             { frame(Frame::Rationale, "The idea: a plane and its coefficients, not two matrices", html! { <>{ for text::RATIONALE.iter().map(|s| p(s)) }</> }) }

@@ -24,7 +24,7 @@ to three seeds): nothing here says what happens in a large model.
 | H4: independently trained models' keys are related by a rotation and a scale | Against, as written, at toy scale (five seeds). A condition against, written before the run, is met: with three whole answers held out of the fit no map gives back a fact (0 of 25), so the map carries answers, not representations. With six facts held out (their answers in the fit) the rotation gives back 21 of 26 against the controls' 2.2 at most. The two networks' geometry agrees beyond random controls, but no more than the answers alone explain: each fact's nearest fact is its answer's partner in both, and each network's span lies nearer the span of the answers (0.26 to 0.75 for the donor) than the two networks lie to each other (0.80 to 1.23). Ridge gives back as much (22 of 26): no sign that the rotation is the right map rather than one that works. One-hot subjects with two facts per answer may be why; that is not tested. | ridge against the rotation (one fact apart over five seeds); every map with whole answers held out | `just run platos-key` (part 1) and `just run platos-key platos-transfer.xtl` (part 2; records `data/`, remade by `just train platos-key`) |
 | H5: a subspace is learned best as a point of the Grassmann manifold | No verdict yet: both parts run, the verdict is the saga review's. Part 1 (exact): at one rate the steps held to the manifold took fewer steps than the repaired flat step on every gap, and still did with each at its own rate on a grid of four (24 to 33 against 41 to 56 on the middle gap); the exponential map and the QR retraction within one step of each other; the unrepaired flat step lost its plane on every start; conjugate gradient fewest in steps, most in multiplies. Part 2 (noisy samples): Oja's rule settled as close as the Riemannian steps, within the spread over seeds (a condition against, as written); on the same samples the repaired flat step settled nearest on all 30 pairs, beyond the spread only at rate 0.05 on the wide gap. | part 2: the Riemannian steps against Oja's rule and the repaired flat step | `just run grassmann-pca`; `just run grassmann-pca grassmann-stream.xtl` (records `data/`, remade by `just train grassmann-pca`) |
 | H6: what a layer may do to a shape (bend, separate, add a dimension) decides what it can learn | No verdict yet: both parts run, the verdict is the review's. Part 1 (two linked rings, five seeds, one budget): the flow in three dimensions read 97.0 to 99.7 percent of the whole rings, far from the plane alone's two thirds (a condition for H6, "stays near chance", not met), but all of them on no seed (3 to 30 points of 1000 wrong), as an invertible map must; the four-dimensional flow and the ReLU network read all of them on one seed each, 95 to 99.7 percent on the others (the condition "on every seed" not met); one three-dimensional flow folded (a determinant below 0 at 3 percent of the points), and the flows' bound guarantees no step one-to-one everywhere. The rings apart: every model reads them all. Part 2 (a Swiss roll and the rings through a ReLU network of six layers of eight units, trained, untrained and on shuffled labels, five seeds, k = 5, 10, 20): the local Ricci-flow coefficient is negative after training (-0.30 to -0.51 on average) and as negative untrained (-0.24 to -0.50; the trained below it on 2 to 4 seeds of 5), less so after shuffled labels, and moves more with k than with training: against the condition "clearly below both controls", a null result for it as a measure of learning at this scale; trained networks end with each class in about one piece and almost no edge between the classes, the controls do not. | part 1: the added dimension and the ReLU network against the three-dimensional flow, on accuracy; part 2: the trained network against the untrained and shuffled-label ones, on the coefficient and the graph's pieces | `just run topology-and-dimension` and `just run topology-and-dimension topology-graphs.xtl` (records `data/`, remade by `just train topology-and-dimension` and `... graphs`) |
-| H7: a low-rank weight update is a subspace and its coefficients, and the subspace is what is learned | No verdict yet: part 1 run, the verdict is the review's with part 2. Part 1 (a rank-2 update of a frozen 8 by 8 layer, its true plane known, 32 noisy examples, five starts): free factors, the Stiefel basis and the Grassmann step reached the same loss (0.031133, the least of rank 2) and the same plane, within 8e-4 of the closest one's at 400 steps, their factors differing (the balance 1.4 and 4.0 for two free starts in different gauges, 3.06 for the constrained ways; \|B'B - I\| 1.8 and 3.8 against 0), as written for H7; but here the closest plane of rank 2 is unique, so the agreement is what the loss requires. The ways differed in speed (0.1% of that loss in 17 to 30 steps for a growing rank, 64 to 120 for the Grassmann step, 111 to 277 for free factors, ranges overlapping); a fixed random plane stayed at a loss of 3.34; a growing rank stopped at 2 or went on to 4 as its threshold said. | part 1: the plane is forced by a unique minimum, so agreement on it does not test the claim where it could fail | `just run geometric-weight-updates` |
+| H7: a low-rank weight update is a subspace and its coefficients, and the subspace is what is learned | No verdict yet: both parts run, the verdict is the saga review's. Part 2 (30 tasks on part 1's layer, ten sharing a plane, five repetitions): the shared-subspace procedure on the trained updates finds the plane from the ten that share (two directions hold 0.9992 to 0.9994 of the variance, 0.016 to 0.023 from the plane) and not from 20 that share nothing or 20 untrained (0.40 to 0.48, 1.50 to 1.87 from it, random planes 1.60), as written for H7; mixed ten among twenty, 0.31 to 0.63 from it; on the factors B alone its answer moved with a change of gauge (0.09 to 0.69), on the updates it did not. Part 1 (a rank-2 update of a frozen 8 by 8 layer, its true plane known, 32 noisy examples, five starts): free factors, the Stiefel basis and the Grassmann step reached the same loss (0.031133, the least of rank 2) and the same plane, within 8e-4 of the closest one's at 400 steps, their factors differing (the balance 1.4 and 4.0 for two free starts in different gauges, 3.06 for the constrained ways; \|B'B - I\| 1.8 and 3.8 against 0), as written for H7; but here the closest plane of rank 2 is unique, so the agreement is what the loss requires. The ways differed in speed (0.1% of that loss in 17 to 30 steps for a growing rank, 64 to 120 for the Grassmann step, 111 to 277 for free factors, ranges overlapping); a fixed random plane stayed at a loss of 3.34; a growing rank stopped at 2 or went on to 4 as its threshold said. | part 1: the plane is forced by a unique minimum, so agreement on it does not test the claim where it could fail; part 2: the sharing is exact and built in, in 8 dimensions | `just run geometric-weight-updates` |
 
 Every command reproduces its numbers exactly: the programs are
 deterministic (fixed seeds, presets as data), the reg-rs baselines
@@ -859,3 +859,62 @@ Against what was written before the run (H7, part 1):
 - The control, which knew U*, fits the examples less closely than the
   fit (0.03225) and the held-out ones more (0.04525): with 32 noisy
   examples the fit's plane leans 0.039 toward the noise.
+
+### Part 2: a shared subspace
+
+`demos/geometric-weight-updates`, `shared-subspace.xtl`, trained
+offline (`just train geometric-weight-updates`, five jobs of about 12
+seconds at once), read back by the page and the command line. Part
+1's frozen W0; five repetitions, each with its own shared plane (seed
+1000 s) and 30 tasks, each task its own true update U diag(2, 1) V'
+(U the shared plane for tasks 1 to 10, its own random plane for 11 to
+30; V its own), 32 examples with noise 0.1 and 32 held out, learned by
+free factors (LoRA's words; B a random plane, A = 0; 400 steps at the
+rate 0.1). The procedure (Kaushik et al., Algorithm 1, one layer):
+the matrices centered on their mean, the eigenvectors of C = the sum
+of Dc Dc', each eigenvalue's share of the sum; the top two directions'
+plane against the shared plane by the principal angles; the fewest
+directions that explain 0.9. Seven sets per repetition. The untrained
+control is the same start with A drawn too (seed b + 8): an update
+that starts at 0 gives the procedure nothing to find. Training: every
+task within 0.0046 of its closest plane of rank 2, every update within
+7.1% of its true one, the mean loss 0.034 to 0.036 (held out 0.044
+to 0.046).
+
+Measured over the five repetitions (smallest to largest):
+
+| set | top two's share | distance from the shared plane | directions for 0.9 |
+| --- | --------------- | ------------------------------ | ------------------ |
+| tasks 1 to 20 trained (10 share) | 0.628 to 0.713 | 0.307 to 0.625 | 5 |
+| the 10 that share | 0.9992 to 0.9994 | 0.016 to 0.023 | 2 |
+| control: 20 sharing nothing | 0.411 to 0.476 | 1.50 to 1.80 | 6 |
+| control: 20 untrained | 0.402 to 0.473 | 1.53 to 1.87 | 6 to 7 |
+| tasks 1 to 20's true updates | 0.627 to 0.712 | 0.301 to 0.625 | 5 |
+| their factors B alone | 0.615 to 0.685 | 0.148 to 0.198 | 5 |
+| B after a change of gauge | 0.660 to 0.725 | 0.091 to 0.686 | 4 to 5 |
+
+1000 random planes lie 1.60 from repetition 1's shared plane on
+average, 0.70 at the nearest. Two gradients agree with central
+differences to 1e-8; the procedure on the updates after a change of
+gauge gives the same 13 numbers to 1e-9.
+
+Against what was written before the run (H7, part 2):
+
+- For, as written: the sharing tasks' top two directions lie within
+  0.023 of the shared plane and explain 0.9992 or more of the
+  variance; the controls' explain 0.40 to 0.48 and lie 1.50 to 1.87
+  from it, about where random planes lie. Neither control shows top
+  directions as strong.
+- The set like the paper's, ten sharing among twenty, sits between
+  (0.63 to 0.71; 0.31 to 0.63 from the plane, by repetition): the
+  tasks that share nothing pull the top two off the shared plane. Its
+  numbers are its true updates' to a few hundredths: the procedure
+  reports what the examples hold.
+- The gauge: on B alone the procedure lay nearer the shared plane than
+  on the updates in all five repetitions, and after a random change of
+  gauge, which changes no update, B's distance moved (nearer in one
+  repetition, farther in four). The paper's way for adapters, the
+  factors apart, gives an answer that depends on their gauge.
+- Limits: the sharing is exact and built in, in 8 dimensions, with
+  controls of the same size; the procedure telling sharing from its
+  absence here does not say real adapters share.

@@ -8,8 +8,12 @@ more than that: B A = (B R)(R^-1 A) for any invertible R, a freedom
 (the gauge) that changes nothing the model computes. Part 1, one
 update: a rank-2 change of a frozen 8 by 8 layer, its true plane known
 by construction, learned seven ways from the same starts, beside a
-control that knows the plane. Live at
-[softwarewrighter.github.io/X_eTaL-manifolds/geometric-weight-updates](https://softwarewrighter.github.io/X_eTaL-manifolds/geometric-weight-updates/).
+control that knows the plane. Part 2, a shared subspace: 30 tasks on
+the same layer, ten made to share a plane, and the procedure that
+looks for a shared subspace run on what they learned, beside tasks
+that share nothing and untrained updates. Live at
+[softwarewrighter.github.io/X_eTaL-manifolds/geometric-weight-updates](https://softwarewrighter.github.io/X_eTaL-manifolds/geometric-weight-updates/)
+(part 2 at `?part=2`).
 
 ## The question
 
@@ -18,6 +22,11 @@ learning: two factor matrices, or a subspace and the coefficients in
 it? Does it matter whether the change is learned as free factors, as
 an orthonormal basis, or as a plane on the Grassmann manifold? Do the
 ways find the same plane?
+
+Part 2: when many tasks each learn their own low-rank change to the
+same frozen weights, do the changes share directions, and can the
+procedure that looks for shared directions tell when they do from
+when they do not?
 
 ## Background
 
@@ -34,6 +43,17 @@ plane that fits the examples closest (the least-squares fit of rank 2,
 solved directly) is not exactly U*. The gauge is measured by the
 balance |B'B - A A'|, which R changes and B A does not.
 
+Part 2: the universal weight subspace paper (Kaushik et al., 2025,
+read at source, `docs/papers.md`) stacks many models' weights,
+subtracts their mean and keeps the top directions (the principal
+components of the stack, each with its share of the variance); for
+LoRA adapters it does so to the factors A and B apart. Here each of 30
+tasks has its own true update of rank 2 on part 1's frozen W0, its
+own 32 examples and 32 held out; tasks 1 to 10 share one plane, tasks
+11 to 30 have their own. The procedure is run on the learned updates
+B A, and the top two directions' plane is set against the shared
+plane by the principal angles.
+
 ## The idea
 
 If the plane is what is learned, the ways should agree on it whatever
@@ -44,6 +64,15 @@ constrained ways would reach different planes at the same loss. The
 Stiefel and Grassmann steps are Absil, Mahony and Sepulchre's and
 Boumal's (read at source, `docs/papers.md`), through this repository's
 Manifold library.
+
+Part 2's idea is a procedure beside its controls, on the update itself.
+A procedure that finds a few strong directions in any stack of
+matrices says nothing about what the models share; twenty tasks that
+share nothing and twenty untrained updates (an update that starts at 0
+gives it nothing, so these have A drawn too) say what it finds by
+itself. And B R, R^-1 A make the same update, so a result about B
+alone can move with R; the procedure is run on B A, on B alone, and on
+B after a random change of gauge.
 
 ## What this is, and is not
 
@@ -58,6 +87,11 @@ adapters of real models: LoRA on real networks is
 X_eTaL-fine-tuning's; the geometry of one small update is studied
 here.
 
+Part 2 tests H7's part 2 as written before the run; it is a toy, 30
+tasks on an 8 by 8 layer with the sharing exact and built in, and says
+whether the procedure can tell sharing from its absence, not whether
+real adapters share (X_eTaL-fine-tuning's to study).
+
 ## The intuition
 
 In three dimensions an update of rank 1 is an arrow b times a row a;
@@ -66,6 +100,11 @@ the arrow, not the line nor the update. The page shows a free arrow b
 and a unit arrow u, stepped on the line itself, turning toward the
 true line in three dimensions: the free arrow grows as it turns, the
 unit one only turns.
+
+Part 2: each update's columns are arrows from the origin; the sharing
+tasks' all lie on one sheet, the others' point every which way. The
+directions of largest spread find the sheet if the sharing arrows are
+enough of the crowd; the controls show how flat a sheet chance draws.
 
 ## The mathematics
 
@@ -91,6 +130,15 @@ unit one only turns.
 - The fit: the top two eigenvectors of R X' Dls' (the Grassmann
   problem here is the PCA of that matrix), its coefficients U' Dls.
 
+- Part 2's procedure (Kaushik et al., Algorithm 1, one layer): with T
+  updates D_t and their mean Dbar, M = [D_1 - Dbar, ..., D_T - Dbar]
+  is 8 by 8T; its left singular vectors are the eigenvectors of C = M
+  M' (8 by 8), the variance along each its eigenvalue, the share that
+  over the sum. The top two directions' plane P is set against the
+  shared plane U by the arcsines of the singular values of (I - P P')
+  U. With B_t alone M is 8 by 2T; after B_t R_t (R_t a seeded random 2
+  by 2) the updates are unchanged.
+
 ## What is compared
 
 Eight ways, each from the same five starts (U0 = Kit's random plane of
@@ -111,6 +159,18 @@ the distance from the fit's plane at the end; the steps to 0.1% of the
 fit's loss; the balance at the start and the end; |B'B - I|; the rank;
 the numbers each way trains.
 
+Part 2, five repetitions (each its own shared plane and 30 tasks, all
+seeded), seven sets each: (1) tasks 1 to 20 trained, ten sharing; (2)
+the ten that share; (3) the control, tasks 11 to 30, sharing nothing;
+(4) the control, tasks 1 to 20 untrained; (5) tasks 1 to 20's true
+updates; (6) their factors B alone; (7) the same B after a change of
+gauge. Measured: each direction's share, the top two's, the angles and
+distance from the shared plane, the fewest directions that explain
+0.9 (the paper's rule); per task, the losses and the distance from its
+closest plane of rank 2. Written before the run: for H7 if the sharing
+tasks' top directions lie near the shared plane and explain clearly
+more than the controls'; against if the controls' are as strong.
+
 ## The run
 
 Nothing is trained in advance: 40 runs of 400 steps, run by X_eTaL in
@@ -118,6 +178,14 @@ the page one way at a time after it is drawn (a few seconds each), and
 by the command line with its checks (about 45 seconds). One Grassmann
 step is worked in full, the gauge worked, and a rank-1 update in three
 dimensions (a 3 by 3 layer, 12 examples, 60 steps) drawn turning.
+
+Part 2's 150 trainings take about 12 seconds per repetition on the
+command line, the five at once (`just train geometric-weight-updates`,
+`train/train.sh`, into `data/tasks-s1.txt` to `tasks-s5.txt`, with
+`data/shared-runs.txt` saying what made them); the page and the
+command line read the records back and run the procedure on all 35
+sets, the chance level, the worked example and the pictures (a few
+seconds).
 
 ## The program
 
@@ -137,6 +205,20 @@ rank, three gradients against central differences, orthonormal
 columns kept, no trained update under the fit's loss, the control's
 plane, the gauge's same update.
 
+[`shared-subspace.xtl`](shared-subspace.xtl), part 2: the settings;
+the tasks (`u:s_hared`, `u:p_lane`, `u:t_arget`, `u:d_ata`); the loss,
+gradient and training (`u:l_oss`, `u:g_rad`, `u:t_rain`, from LoRA's
+words), the starts (`u:s_tart`, `u:u_ntrained`), the measure and the
+fit (`u:a_ngles`, `u:m_iss`, `u:f_it`), a task's record (`u:r_ecord`,
+`u:r_ecords`) up to `# -- end of the model`; then the records read
+back (`u:r_ead`), the procedure (`u:p_rocedure`, `u:m_easure`), the
+sets (`u:r_ow`, `u:s_tack`, `u:s_ets`), the summaries (`u:t_asks`,
+`u:t_rained`, `u:a_ll`, `u:o_vers`), the chance level, the worked
+example and the picture (`u:w_orked`, `u:p_icture`). Five checks:
+every task within 0.01 of its closest plane of rank 2, two gradients
+against central differences, the shares adding up to 1, and the
+procedure on the updates unchanged by a change of gauge.
+
 ## How it works
 
 The program composes X_eTaL-ML's LoRA (`l_oss`, `g_rads`,
@@ -147,6 +229,10 @@ The program composes X_eTaL-ML's LoRA (`l_oss`, `g_rads`,
 X_eTaL-libraries' Matrix and Trig; every number the page shows is
 printed by it. The page runs the same core in the browser and lays out
 what it prints.
+
+Part 2's page reads the records, runs the core of `shared-subspace.xtl`
+and lays out what it prints, as part 1's does; its procedure is
+written out in the program until X_eTaL-ML's Learn has it (GM15).
 
 ## Results
 
@@ -189,19 +275,53 @@ problem, not found separately. What was measured is that each way did
 reach it, how fast, and how different its factors are when it has.
 What this means for H7 is the review's, with part 2 measured.
 
+Part 2, over the five repetitions (smallest to largest; measured):
+
+| set | top two's share of the variance | distance from the shared plane | directions for 0.9 |
+| --- | ------------------------------- | ------------------------------ | ------------------ |
+| tasks 1 to 20 trained (10 share) | 0.628 to 0.713 | 0.307 to 0.625 | 5 |
+| the 10 that share | 0.9992 to 0.9994 | 0.016 to 0.023 | 2 |
+| control: 20 sharing nothing | 0.411 to 0.476 | 1.50 to 1.80 | 6 |
+| control: 20 untrained | 0.402 to 0.473 | 1.53 to 1.87 | 6 to 7 |
+| tasks 1 to 20's true updates | 0.627 to 0.712 | 0.301 to 0.625 | 5 |
+| their factors B alone | 0.615 to 0.685 | 0.148 to 0.198 | 5 |
+| B after a change of gauge | 0.660 to 0.725 | 0.091 to 0.686 | 4 to 5 |
+
+1000 random planes lie 1.60 from the shared plane on average, 0.70 at
+the nearest. The ten that share give the shared plane and nearly all
+the variance in two directions; the controls spread theirs over six or
+seven and lie as far from it as random planes. That counts for H7,
+part 2, as written. Mixed with ten that share nothing, the top two
+still lie nearer than chance and explain more than the controls' but
+are pulled off the shared plane, by different amounts per repetition,
+and agree with the true updates' to a few hundredths: training
+reproduced what the examples hold (every task within 0.0046 of its
+closest plane of rank 2, the updates within 7.1% of the true ones).
+B alone lay nearer the shared plane than the updates in every
+repetition, but a random change of gauge moved its distance (nearer
+in one repetition, farther in four) while the updates' numbers stayed
+the same to 1e-9: a result about the factors alone is partly about
+their gauge. The sharing here is exact and built in: the procedure
+can tell it from its absence; whether real adapters share is not
+measured.
+
 ## Beyond this page
 
 - A two-layer model, where the closest plane need not be unique, would
   test the claim where it could fail.
 - Real adapters' scale alpha / r and their starts: X_eTaL-fine-tuning's.
-- Part 2: many tasks' updates and the subspace they share.
+- Part 2: how many sharing tasks among others the procedure needs;
+  planes near one another rather than equal; the Grassmann mean of the
+  tasks' planes (equal weights) against the procedure (weighted by
+  size); real adapters, X_eTaL-fine-tuning's.
 
 ## Run it
 
 ```bash
 just run geometric-weight-updates        # its sections and checks
 just show geometric-weight-updates       # as a notebook
-just test-demo geometric-weight-updates  # CLI baseline, web tests, wasm build, browser check
+just train geometric-weight-updates      # part 2's offline runs (about 15 s)
+just test-demo geometric-weight-updates  # CLI baselines, web tests, wasm build, browser check
 just serve geometric-weight-updates      # the page on port 3285
 ```
 
@@ -217,12 +337,16 @@ the growing rank's threshold decided where it stopped. On this
 problem the same plane is what the minimum loss requires, which the
 page says.
 
+Part 2 learned 30 tasks' updates, ten made to share a plane. The
+procedure found that plane from the ten (0.016 to 0.023 from it, two
+directions holding all but 0.0008 of the variance), not from the
+controls, and less nearly from the ten mixed with ten that share
+nothing; run on the factors alone, its answer moved with the gauge.
+
 ## Next
 
-Part 2: about 20 tasks, half sharing a plane; the shared subspace
-found as the universal weight subspace paper does, but of the updates
-B A themselves, against tasks that share nothing and untrained
-updates.
+The newest pages read cold, and the verdicts on H5 to H7 gathered in
+one place.
 
 ## Workarounds
 
@@ -230,3 +354,7 @@ updates.
   the program (`u:a_ngles`, the arcsines of the singular values of
   (I - Q Q') Z, which also serve a column space of another rank) and
   in Manifold's `g_rassmannAngles` until it lands.
+- The shared-subspace procedure (the stacked matrices centered on
+  their mean, their top directions and each one's share) is
+  X_eTaL-ML's Learn's by GM15: written in `shared-subspace.xtl`
+  (`u:p_rocedure`, from Matrix's `s_vd` of C) until it lands.

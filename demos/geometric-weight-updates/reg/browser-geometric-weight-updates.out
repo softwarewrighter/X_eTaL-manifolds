@@ -30,6 +30,31 @@ symbol: C = U' Dls, explained as "the coefficients are solved"
 symbol: (I - U U') G C', explained as "U moves along the horizontal part"
 symbol: lr = 0.1, explained as "step against their gradients at the rate"
 cross-reference links: 56, dead: none
+at ?part=2:
+page: loaded
+frame: question
+frame: background
+frame: rationale
+frame: purpose
+frame: intuition
+frame: mathematics
+frame: experiment
+frame: run
+frame: analysis
+frame: extension
+frame: summary
+frame: next
+errors: none
+found: All five repetitions read: 150 trained updates from their records, the procedure run on 35 sets.
+found: Worked in full: the procedure on twenty updates
+found: The sets, drawn and measured
+found: Repetition 1: the seven sets
+found: Each set over the five repetitions (smallest to largest)
+found: The gauge: the distance from the shared plane, repetition by repetition
+found: The ten that share: the top two explain
+found: html: class="numbers comparison"
+found: html: class="controls"
+cross-reference links: 44, dead: none
 controls: 2 groups of buttons, 16 glossary words
 control: the step shown: the start / after 20 steps / after 40 steps / after 60 steps
 control: the start: start 1 / start 2 / start 3 / start 4 / start 5

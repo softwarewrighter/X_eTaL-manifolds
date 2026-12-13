@@ -1,0 +1,10 @@
+# The offline runs of geometric-weight-updates, part 2: train/train.sh, from shared-subspace.xtl.
+xetal_ml = 39f9ebe667686cbdb63e54f3d31808c77c6aa41b
+xetal_libraries = 3465af308b0794fd54768912b43efe53935292fe
+model = fd196428e261a3b6841265c19a99c094e3e0fc78  # shared-subspace.xtl up to the end of the model
+# seconds per job on the machine that made them (not a result: the jobs ran at once)
+# tasks-s1 12
+# tasks-s2 12
+# tasks-s3 12
+# tasks-s4 12
+# tasks-s5 12

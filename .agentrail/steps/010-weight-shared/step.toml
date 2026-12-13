@@ -1,6 +1,6 @@
 number = 10
 slug = "weight-shared"
-status = "pending"
+status = "in-progress"
 description = "Step weight-shared (docs/topology-plan.md; H5 to H7 in docs/research-question..."
 role = "production"
 context_files = []

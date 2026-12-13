@@ -9,3 +9,13 @@ The rank that grows ended at rank 2 with the threshold 0.25 and 4 with 0.01
 The library functions behind the steps
 html: class="numbers comparison"
 html: class="controls"
+@ ?part=2
+All five repetitions read: 150 trained updates from their records, the procedure run on 35 sets.
+Worked in full: the procedure on twenty updates
+The sets, drawn and measured
+Repetition 1: the seven sets
+Each set over the five repetitions (smallest to largest)
+The gauge: the distance from the shared plane, repetition by repetition
+The ten that share: the top two explain
+html: class="numbers comparison"
+html: class="controls"
