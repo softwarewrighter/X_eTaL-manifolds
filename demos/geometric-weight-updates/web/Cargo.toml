@@ -1,0 +1,21 @@
+[package]
+name = "geometric-weight-updates-web"
+description = "Geometric weight updates: a rank-2 update of a frozen 8 by 8 weight learned by free factors, a fixed random column space, a Stiefel basis, a Grassmann step with the coefficients solved and a rank that grows, from the same starts"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+site = { path = "../../../shared/site" }
+lesson = { path = "../../../work/xetal-ml/shared/lesson" }
+microscope = { path = "../../../work/xetal-ml/shared/microscope" }
+yew = { version = "0.21", features = ["csr"] }
+gloo-timers = "0.3"
+console_error_panic_hook = "0.1"
+
+# The X_eTaL interpreter optimized even in tests: the program runs
+# 40 runs of 400 steps.
+[profile.dev.package."*"]
+opt-level = 3
+
+[workspace]

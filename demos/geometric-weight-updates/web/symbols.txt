@@ -1,0 +1,9 @@
+# Each symbol the page shows, and the words on the page that explain it
+# (scripts/browser-check.py checks both are there).
+B A = (B R)(R^-1 A) :: so many pairs of factors give the same change
+Gr(8, 2) :: A plane through the origin in 8 dimensions is a point of the
+|B'B - I| :: says M's columns are
+dL/dB = G A' :: the gradient of the whole update
+C = U' Dls :: the coefficients are solved
+(I - U U') G C' :: U moves along the horizontal part
+lr = 0.1 :: step against their gradients at the rate

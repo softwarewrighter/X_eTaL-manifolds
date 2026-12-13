@@ -1,6 +1,6 @@
 number = 8
 slug = "weight-subspaces"
-status = "pending"
+status = "in-progress"
 description = "Step weight-subspaces (docs/topology-plan.md; H5 to H7 in docs/research-quest..."
 role = "production"
 context_files = []

@@ -1,0 +1,42 @@
+page: loaded
+frame: question
+frame: background
+frame: rationale
+frame: purpose
+frame: intuition
+frame: mathematics
+frame: experiment
+frame: run
+frame: analysis
+frame: extension
+frame: summary
+frame: next
+errors: none
+found: Worked in full: one Grassmann step
+found: Worked: the gauge
+found: Rank 1 in three dimensions: the arrow and the line
+found: Eight ways, five starts
+found: All 8 ways run.
+found: Free factors, the Stiefel basis and the Grassmann step ended at mean losses of
+found: The rank that grows ended at rank 2 with the threshold 0.25 and 4 with 0.01
+found: The library functions behind the steps
+found: html: class="numbers comparison"
+found: html: class="controls"
+symbol: B A = (B R)(R^-1 A), explained as "so many pairs of factors give the same change"
+symbol: Gr(8, 2), explained as "A plane through the origin in 8 dimensions is a point of the"
+symbol: |B'B - I|, explained as "says M's columns are"
+symbol: dL/dB = G A', explained as "the gradient of the whole update"
+symbol: C = U' Dls, explained as "the coefficients are solved"
+symbol: (I - U U') G C', explained as "U moves along the horizontal part"
+symbol: lr = 0.1, explained as "step against their gradients at the rate"
+cross-reference links: 56, dead: none
+controls: 2 groups of buttons, 16 glossary words
+control: the step shown: the start / after 20 steps / after 40 steps / after 60 steps
+control: the start: start 1 / start 2 / start 3 / start 4 / start 5
+keyboard: Tab reached 26 of 26 buttons and turning views
+keyboard: Enter on "the start": pressed, the page changed
+keyboard: Enter on the first glossary word: opened
+keyboard: an arrow key on the turning view turned it
+touch: a tap on "start 2": pressed
+touch: a tap on the second glossary word: opened
+walk: ok

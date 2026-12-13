@@ -24,6 +24,7 @@ to three seeds): nothing here says what happens in a large model.
 | H4: independently trained models' keys are related by a rotation and a scale | Against, as written, at toy scale (five seeds). A condition against, written before the run, is met: with three whole answers held out of the fit no map gives back a fact (0 of 25), so the map carries answers, not representations. With six facts held out (their answers in the fit) the rotation gives back 21 of 26 against the controls' 2.2 at most. The two networks' geometry agrees beyond random controls, but no more than the answers alone explain: each fact's nearest fact is its answer's partner in both, and each network's span lies nearer the span of the answers (0.26 to 0.75 for the donor) than the two networks lie to each other (0.80 to 1.23). Ridge gives back as much (22 of 26): no sign that the rotation is the right map rather than one that works. One-hot subjects with two facts per answer may be why; that is not tested. | ridge against the rotation (one fact apart over five seeds); every map with whole answers held out | `just run platos-key` (part 1) and `just run platos-key platos-transfer.xtl` (part 2; records `data/`, remade by `just train platos-key`) |
 | H5: a subspace is learned best as a point of the Grassmann manifold | No verdict yet: both parts run, the verdict is the saga review's. Part 1 (exact): at one rate the steps held to the manifold took fewer steps than the repaired flat step on every gap, and still did with each at its own rate on a grid of four (24 to 33 against 41 to 56 on the middle gap); the exponential map and the QR retraction within one step of each other; the unrepaired flat step lost its plane on every start; conjugate gradient fewest in steps, most in multiplies. Part 2 (noisy samples): Oja's rule settled as close as the Riemannian steps, within the spread over seeds (a condition against, as written); on the same samples the repaired flat step settled nearest on all 30 pairs, beyond the spread only at rate 0.05 on the wide gap. | part 2: the Riemannian steps against Oja's rule and the repaired flat step | `just run grassmann-pca`; `just run grassmann-pca grassmann-stream.xtl` (records `data/`, remade by `just train grassmann-pca`) |
 | H6: what a layer may do to a shape (bend, separate, add a dimension) decides what it can learn | No verdict yet: both parts run, the verdict is the review's. Part 1 (two linked rings, five seeds, one budget): the flow in three dimensions read 97.0 to 99.7 percent of the whole rings, far from the plane alone's two thirds (a condition for H6, "stays near chance", not met), but all of them on no seed (3 to 30 points of 1000 wrong), as an invertible map must; the four-dimensional flow and the ReLU network read all of them on one seed each, 95 to 99.7 percent on the others (the condition "on every seed" not met); one three-dimensional flow folded (a determinant below 0 at 3 percent of the points), and the flows' bound guarantees no step one-to-one everywhere. The rings apart: every model reads them all. Part 2 (a Swiss roll and the rings through a ReLU network of six layers of eight units, trained, untrained and on shuffled labels, five seeds, k = 5, 10, 20): the local Ricci-flow coefficient is negative after training (-0.30 to -0.51 on average) and as negative untrained (-0.24 to -0.50; the trained below it on 2 to 4 seeds of 5), less so after shuffled labels, and moves more with k than with training: against the condition "clearly below both controls", a null result for it as a measure of learning at this scale; trained networks end with each class in about one piece and almost no edge between the classes, the controls do not. | part 1: the added dimension and the ReLU network against the three-dimensional flow, on accuracy; part 2: the trained network against the untrained and shuffled-label ones, on the coefficient and the graph's pieces | `just run topology-and-dimension` and `just run topology-and-dimension topology-graphs.xtl` (records `data/`, remade by `just train topology-and-dimension` and `... graphs`) |
+| H7: a low-rank weight update is a subspace and its coefficients, and the subspace is what is learned | No verdict yet: part 1 run, the verdict is the review's with part 2. Part 1 (a rank-2 update of a frozen 8 by 8 layer, its true plane known, 32 noisy examples, five starts): free factors, the Stiefel basis and the Grassmann step reached the same loss (0.031133, the least of rank 2) and the same plane, within 8e-4 of the closest one's at 400 steps, their factors differing (the balance 1.4 and 4.0 for two free starts in different gauges, 3.06 for the constrained ways; \|B'B - I\| 1.8 and 3.8 against 0), as written for H7; but here the closest plane of rank 2 is unique, so the agreement is what the loss requires. The ways differed in speed (0.1% of that loss in 17 to 30 steps for a growing rank, 64 to 120 for the Grassmann step, 111 to 277 for free factors, ranges overlapping); a fixed random plane stayed at a loss of 3.34; a growing rank stopped at 2 or went on to 4 as its threshold said. | part 1: the plane is forced by a unique minimum, so agreement on it does not test the claim where it could fail | `just run geometric-weight-updates` |
 
 Every command reproduces its numbers exactly: the programs are
 deterministic (fixed seeds, presets as data), the reg-rs baselines
@@ -788,3 +789,73 @@ Against what was written before the run (H6, part 2):
   move. Not tested here. Forman against Ollivier-Ricci is not
   measured.
 
+## H7: a low-rank weight update is a subspace and its coefficients, and the subspace is what is learned
+
+### Part 1: one update
+
+`demos/geometric-weight-updates`, `geometric-weight-updates.xtl`, run
+in the page and by the command line. An 8 by 8 linear layer, W0 frozen
+(seeded), its true update U* diag(2, 1) V*' (U* and V* seeded random
+planes), 32 examples with noise 0.1 to train on and 32 held out (all
+divided by sqrt 32, so LoRA's squared error is half the mean). Eight
+ways from the same five starts (the plane U0 of seed 1 to 5, the
+update 0), 400 steps at the rate 0.1: free factors (LoRA's `g_rads`,
+B = U0, A = 0); the same with B's columns scaled by 2 and 0.5 (the
+gauge changed, the update and plane not); a fixed random plane (U0);
+a Stiefel basis (Manifold's `s_tiefelTangent` and `s_tiefelRetract`,
+A stepped beside it); the Grassmann step (`g_rassmannStep` along the
+horizontal part of G C', the coefficients solved, C = U' Dls); a rank
+that grows from U0's first column at the thresholds 0.25 and 0.01;
+the control, U* fixed. The fit: the least-squares update of rank 2,
+solved directly (loss 0.031133, its plane 0.0394 from U*); 1000
+random planes lie 1.60 from U* on average, 0.65 at the nearest.
+
+Measured, the means over the five starts for the losses, the fewest
+to the most for the rest (401: not within 400 steps):
+
+| way | loss | held out | from U* | from the fit's plane | steps to 0.1% of the fit's loss | balance, start to end | \|B'B - I\| | rank |
+| --- | ---- | -------- | ------- | -------------------- | ------------------------------- | --------------------- | ------------ | ---- |
+| free factors | 0.031133 | 0.04634 | 0.0394 | 3.1e-6 | 111 to 236 | 1.414 to 1.41-1.53 | 1.78 | 2 |
+| free, gauge changed | 0.031133 | 0.04634 | 0.0392 to 0.0394 | 8.0e-4 | 118 to 277 | 4.008 to 3.96-4.10 | 3.81 | 2 |
+| fixed random plane | 3.34 | 2.47 | 1.59 to 1.88 | 1.88 | 401 | 1.414 to 0.99-1.19 | 3e-16 | 2 |
+| Stiefel basis | 0.031133 | 0.04634 | 0.0394 | 2.1e-6 | 143 to 210 | 1.414 to 3.056 | 3e-16 | 2 |
+| Grassmann step | 0.031133 | 0.04634 | 0.0394 | 3.4e-13 | 64 to 120 | 0.99-1.19 to 3.057 | 5e-16 | 2 |
+| grows, 0.25 | 0.031133 | 0.04634 | 0.0394 | 9.0e-16 | 17 to 30 | 0.28-0.74 to 3.057 | 4e-16 | 2 |
+| grows, 0.01 | 0.02853 | 0.04943 | 0.0310 | 7.1e-16 | 17 to 30 | 0.28-0.74 to 3.366 | 8e-16 | 4 |
+| control: U* fixed | 0.03225 | 0.04525 | 2.7e-16 | 0.0394 | 401 | 1.414 to 3.056 | 3e-16 | 2 |
+
+The two free starts per seed, at the end: their updates 1.7e-6 to
+8.1e-4 apart, their planes 5.2e-8 to 8.0e-4, their B's 0.64 to 1.25
+and their A's 0.33 to 0.90. Three gradients agree with central
+differences to 1e-8 (LoRA's dL/dB and dL/dA, and G C' for the loss as a
+function of the plane, the coefficients solved).
+
+Against what was written before the run (H7, part 1):
+
+- For, as written: free factors, the Stiefel basis and the Grassmann
+  step reach the same column space (0.0392 to 0.0394 from U*, within
+  8e-4 of the fit's plane) at the same loss, their factors differing;
+  the fixed random plane stays at the loss its projection allows (3.34
+  against 0.031).
+- But the test is weak here, and the page says so: the closest update
+  of rank 2 is unique for this layer (a least-squares problem in the
+  update), so any way that reaches its loss must reach its plane. The
+  agreement is what the loss requires, not a separate finding. A
+  two-layer model, where it need not be, was named in H7 ("a small
+  linear (then two-layer) model") and is not run.
+- Left open, as written: the ways differ in speed, not in the end
+  (17 to 30 steps for the growing rank, 64 to 120 for the Grassmann
+  step, 111 to 277 for the free factors, 143 to 210 for the Stiefel
+  basis; the ranges of the last three overlap); the gauge changes the
+  free factors' path (the gauge-changed start slower and, at 400
+  steps, 8e-4 short of the end), not their end; and the growing rank
+  lands on 2 with the threshold 0.25 and on 4 with 0.01, there fitting
+  the examples more closely than any update of rank 2 (0.02853) and
+  the held-out ones less (0.04943 against 0.04634): the threshold
+  decides.
+- The free factors keep the balance they start with to within 0.12
+  (the change of a step is of size lr^2): the gauge a free update ends
+  in is the one it began in, not one the data chose.
+- The control, which knew U*, fits the examples less closely than the
+  fit (0.03225) and the held-out ones more (0.04525): with 32 noisy
+  examples the fit's plane leans 0.039 toward the noise.

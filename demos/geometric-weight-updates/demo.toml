@@ -1,0 +1,17 @@
+# One demo's description: read by scripts/demos.py for the tests, the
+# README's demo list and the live catalog (pages/index.html).
+slug = "geometric-weight-updates"            # the directory name, demos/<slug>/
+title = "Geometric weight updates"
+summary = "Part 1, one update: a rank-2 change of a frozen 8 by 8 weight, its true plane known by construction, learned from 32 noisy examples seven ways from the same five starts: free factors (X_eTaL-ML's LoRA words), the same with the factorization's gauge changed, a fixed random column space, a Stiefel basis by retraction, the Grassmann step with the coefficients solved, and a rank that grows from 1 at two thresholds; the true plane held fixed as the control. Free factors, the Stiefel basis and the Grassmann step end at the same loss and the same plane (within 8e-4 of the closest plane of rank 2), their factors differing (balance 1.4, 4.0 and 3.06); the Grassmann step takes 64 to 120 steps to 0.1% of that loss, free factors 111 to 277, the Stiefel basis 143 to 210; the fixed random plane stays at a loss of 3.3; the threshold decides the grown rank (2 or 4). One Grassmann step worked in full, the gauge worked, and a rank-1 update turning in three dimensions."
+concepts = ["low-rank update", "column space", "rank", "the gauge of a factorization", "Stiefel manifold", "Grassmann manifold", "retraction", "exponential map", "horizontal space", "least squares", "principal angles", "held-out loss", "a control", "a seed"]
+status = "live"              # draft | live | deferred
+order = 110
+track = "constraints"        # start | representation | optimization | constraints | dynamics | adaptive (docs/plan.md, Tracks)
+# Every demo compares (docs/plan.md, G5): the ML problem, two or more
+# geometric choices compared on it, and the hypothesis it bears on.
+problem = "a rank-2 update of a frozen 8 by 8 linear layer learned from 32 noisy examples of a constructed true update, its column space known, measured by the principal angles to it"
+compares = ["free factors B and A by plain gradient (LoRA's words)", "free factors from a start whose gauge is changed (B's columns scaled by 2 and 0.5)", "a fixed random column space, the coefficients trained", "an orthonormal basis held to the Stiefel manifold by the QR retraction, the coefficients trained", "the column space stepped on the Grassmann manifold by the exponential map, the coefficients solved", "a rank that grows from 1, at the thresholds 0.25 and 0.01 (a change of dimension)", "the control: the true column space held fixed", "the chance level: 1000 random planes"]
+hypothesis = "H7"
+needs = ["GL12"]  # written out: principal angles from (I - Q Q') Z in the program and in Manifold's g_rassmannAngles until Matrix has them (GL12)
+line = "u:s_olved B mf:g_rassmannStep (0.0 - lr) * B mf:g_rassmannTangent dB"
+why = "The Grassmann step: the gradient's horizontal part, scaled by the rate, followed along the geodesic by the exponential map, and the coefficients solved again for the new plane."

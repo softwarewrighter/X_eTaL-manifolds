@@ -1,0 +1,3 @@
+command = '"$XETAL" run --seed 1 --draw "$XETAL_DRAW" geometric-weight-updates.xtl'
+exit_code = 0
+desc = "geometric-weight-updates: geometric-weight-updates.xtl run by the pinned xetal CLI"

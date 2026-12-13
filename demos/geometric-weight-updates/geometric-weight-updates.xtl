@@ -1,0 +1,324 @@
+#!/usr/bin/env xetal
+## Geometric weight updates, part 1: a rank-2 update of a frozen 8 by 8
+## weight W0, learned from 32 noisy samples of a layer whose true update
+## is known (constructed: its column space, a plane in 8 dimensions, is
+## chosen before the data), by seven ways that all start from the same
+## plane U0 and the update 0: free factors B and A (B A the update,
+## X_eTaL-ML's LoRA words); the same with B's columns scaled by 2 and
+## 0.5 (the factorization's gauge changed, the start's update and plane
+## not); a fixed random column space (U0 kept, the coefficients
+## trained); an orthonormal basis held to the Stiefel manifold by a
+## retraction, the coefficients trained beside it; the column space
+## stepped on the Grassmann manifold, the coefficients solved; a rank
+## that grows from 1, at two thresholds. The control: the target's own
+## column space held fixed. docs/research-questions.md, H7.
+"mf:" u_se< "Manifold"
+"mx:" u_se< "Matrix"
+"kt:" u_se< "Kit"
+"lo:" u_se< "LoRA"
+"tr:" u_se< "Trig"
+"ch:" u_se< "Check"
+
+## The settings: the layer's size m, the update's rank r, the samples
+## (N to train on, N more held out), the noise, the rate, the steps,
+## the starts' seeds, the rank the growing update may reach.
+m := 8
+r := 2
+N := 32
+noise := 0.1
+lr := 0.1
+budget := 400
+seeds := 1 2 3 4 5
+most := 4
+
+## The layer y = (W0 + Delta) x + noise. W0 is frozen (seeded normal
+## numbers over sqrt m, seed 53); the true update Delta* = U* diag(2, 1)
+## V*' has rank 2, its column space U* (seed 54) the plane to be found.
+## The inputs are seeded normal numbers (seed 51 to train on, 52 held
+## out), the noise 0.1 times normal numbers (seeds 56 and 57), all over
+## sqrt N, so that LoRA's squared error (half the sum) is half the mean
+## over the samples.
+root := s_qrt f_loat N
+W0 := (kt:n_ormals (53, m, m)) / s_qrt f_loat m
+truth := kt:s_ubspace (54, m, r)
+Vt := kt:s_ubspace (55, m, r)
+Dt := (truth * (s_hape truth) r_eshape 2.0 1.0) mx:m_ul o_\ Vt
+X := (kt:n_ormals (51, m, N)) / root
+Xh := (kt:n_ormals (52, m, N)) / root
+Y := ((W0 + Dt) mx:m_ul X) + (noise * kt:n_ormals (56, m, N)) / root
+Yh := ((W0 + Dt) mx:m_ul Xh) + (noise * kt:n_ormals (57, m, N)) / root
+
+## The closest any update of rank 2 comes on these samples, solved
+## directly: with R = Y - W0 X the part W0 leaves and S = X X', the
+## closest update of any rank is Dls = R X' S^-1; the closest of rank 2 (the fit) has
+## the column space of the top two eigenvectors of M = R X' Dls' (the
+## Grassmann problem here is the PCA of M: the largest tr(U'MU)), and
+## the coefficients U' Dls.
+R := Y - W0 mx:m_ul X
+Dls := (R mx:m_ul o_\ X) mx:m_ul mx:i_nverse X mx:m_ul o_\ X
+(mu, _, _) := mx:s_vd (R mx:m_ul o_\ X) mx:m_ul o_\ Dls
+fit := o_\ r t_ake mu
+
+## An update is held as its two factors (B, A): B m by k (the column
+## factor), A k by m (the coefficients), the update B A. `u:l_oss (B,
+## A)`: LoRA's squared error of W0 + B A on the samples trained on;
+## `u:h_eld` on those held out; `u:g_rad (B, A)`: LoRA's gradients
+## (dB, dA). `u:s_olved U`: the coefficients solved for the column
+## space U (orthonormal columns): U' Dls, the least-squares coefficients for that plane.
+u:l_oss := { (B, A) -> (W0, A, B, 1.0) lo:l_oss (X, Y) }
+u:h_eld := { (B, A) -> (W0, A, B, 1.0) lo:l_oss (Xh, Yh) }
+u:g_rad := { (B, A) -> (dA, dB, _) := (W0, A, B, 1.0) lo:g_rads (X, ((W0, A, B, 1.0) lo:f_orward X) - Y); (dB, dA) }
+u:s_olved := { U -> (U, (o_\ U) mx:m_ul Dls) }
+lossFit := u:l_oss u:s_olved fit
+
+## The measure: the principal angles from the plane Z to the column
+## space of B (orthonormalized: B's columns need not be), largest
+## first, the arcsines of the singular values of (I - Q Q') Z; for a B
+## of two columns they are the principal angles of Manifold's
+## g_rassmannAngles (a check below), and a B of one column leaves one
+## of Z's directions at pi/2. `u:m_iss`: their length, the distance.
+u:a_ngles := { Z B -> tr:a_sin 1.0 m_in mx:s_ingular (mf:g_rassmannProject B) mf:g_rassmannTangent Z }
+u:m_iss := { Z B -> a := Z u:a_ngles B; s_qrt '+ r_/ a * a }
+u:f_rob := { M -> s_qrt '+ r_/ r_avel M * M }
+
+## The ways, k = 1 to 8, and where each starts (seed s: the plane U0 =
+## Kit's random subspace of seed s; the update 0):
+## 1 free factors, B = U0, A = 0, both by plain gradient;
+## 2 free factors, B = U0 diag(2, 0.5), A = 0: the same update and plane;
+## 3 a fixed random column space: B = U0 kept, A by gradient;
+## 4 a Stiefel basis: B on the Stiefel manifold (its tangent part and
+##   the QR retraction), A by gradient beside it;
+## 5 the Grassmann step: B's plane by the exponential map along the
+##   tangent part of its gradient, A solved after every step;
+## 6, 7 a rank that grows from 1 (U0's first column), by the Grassmann
+##   step; when the loss has stalled (fell less than 1e-4 of itself in
+##   a step) a column is tried, the top direction of the gradient of the
+##   whole update, and kept if that lowers the loss by at least 0.25 of
+##   itself (6) or 0.01 (7); the first column refused ends the growing;
+##   at most 4 columns;
+## 8 the control: the true column space U* kept, A by gradient.
+zeros := (r c_at m) r_eshape 0.0
+gammas := 0.25 0.01
+u:s_tart := { (k, s) ->
+  U0 := kt:s_ubspace (s, m, r)
+  k = 2 ? (U0 * (s_hape U0) r_eshape 2.0 0.5, zeros)
+  k = 5 ? u:s_olved U0
+  (k > 5) & k < 8 ? u:s_olved (m c_at 1) r_eshape 1 s_elect_2 U0
+  k = 8 ? (truth, zeros)
+  (U0, zeros)
+}
+u:s_tep := { k (B, A) ->
+  (dB, dA) := u:g_rad (B, A)
+  k < 3 ? (B - lr * dB, A - lr * dA)
+  k = 4 ? (B mf:s_tiefelRetract (0.0 - lr) * B mf:s_tiefelTangent dB, A - lr * dA)
+  (k > 4) & k < 8 ? u:s_olved B mf:g_rassmannStep (0.0 - lr) * B mf:g_rassmannTangent dB
+  (B, A - lr * dA)
+}
+## `gamma u:w_ider (B, A)`: the update with a column added, the top
+## left singular vector of the whole update's gradient ((W0 + B A) X -
+## Y) X', and 1 (it may grow again), if that lowers the loss by gamma of
+## itself; else the update as it was, and 0 (the rank is final).
+u:w_ider := { gamma (B, A) ->
+  (gu, _, _) := mx:s_vd (((W0, A, B, 1.0) lo:f_orward X) - Y) mx:m_ul o_\ X
+  (B2, A2) := u:s_olved mf:g_rassmannProject B c_at_2 o_\ 1 t_ake gu
+  ((u:l_oss (B, A)) - u:l_oss (B2, A2)) < gamma * u:l_oss (B, A) ? (B, A, 0)
+  (B2, A2, 1)
+}
+## `(k, L0, g) u:a_dvance (B, A)`: one step of way k from the update
+## whose loss was L0 (g: 1 while the rank may still grow), the update
+## after it and g after it.
+u:a_dvance := { (k, L0, g) (B, A) ->
+  (B1, A1) := k u:s_tep (B, A)
+  (k < 6) | k > 7 ? (B1, A1, g)
+  L := u:l_oss (B1, A1)
+  ((L0 - L) >= 0.0001 * L) | (g = 0) | most <= f_irst r_ev s_hape B1 ? (B1, A1, g)
+  ((k - 5) s_elect gammas) u:w_ider (B1, A1)
+}
+
+## `u:t_rain (k, s)`: way k from the start of seed s for the budget's
+## steps: the factors at the end, (B, A), and the record of every step
+## (u:r_ecord: the loss, the distance from the true plane U* to B's
+## column space, and the rank, B's columns), budget + 1 rows of 3.
+## `u:b_alance (B, A)`: the factors' balance |B'B - A A'|: B R, R^-1 A is
+## the same update for any invertible 2 by 2 R (the factorization's
+## gauge), and changes it; plain gradient descent keeps it but for the
+## rate's second-order term (the gradient flow keeps it exactly).
+u:r_ecord := { (B, A) -> (u:l_oss (B, A)) c_at (truth u:m_iss B) c_at f_loat f_irst r_ev s_hape B }
+u:b_alance := { (B, A) -> u:f_rob ((o_\ B) mx:m_ul B) - A mx:m_ul o_\ A }
+u:t_rain := { (k, s) ->
+  (B0, A0) := u:s_tart (k, s)
+  (B, A, _, _, rows) := budget '{ (B, A, L, g, rows) -> (B1, A1, g1) := (k, L, g) u:a_dvance (B, A); e := u:r_ecord (B1, A1); (B1, A1, f_irst e, g1, rows c_at e) } p_ower (B0, A0, u:l_oss (B0, A0), 1, u:r_ecord (B0, A0))
+  (B, A, ((budget + 1) c_at 3) r_eshape rows)
+}
+## `u:r_un (k, s)`: the same as one row of 3 (budget + 1) + 8 numbers:
+## the losses, the distances, the ranks, step by step; then at the end
+## the held-out loss, the distance to the fit's plane (the closest of rank 2), the
+## balance, |B| and |A|, |B'B - I| (how far B's columns are from
+## orthonormal), the distance |B A - D2| from the fit, the closest update of rank 2
+## (D2 = fit fit' Dls), and the balance at the start.
+D2 := fit mx:m_ul (o_\ fit) mx:m_ul Dls
+u:r_un := { (k, s) ->
+  (B, A, T) := u:t_rain (k, s)
+  ends := (u:h_eld (B, A)) c_at (fit u:m_iss B) c_at (u:b_alance (B, A)) c_at (u:f_rob B) c_at (u:f_rob A) c_at (mf:g_rassmannOff B) c_at (u:f_rob (B mx:m_ul A) - D2) c_at u:b_alance u:s_tart (k, s)
+  (r_avel o_\ T) c_at ends
+}
+## `u:w_ay k`: way k's five starts, 5 rows of 3 (budget + 1) + 8.
+u:w_ay := { k ->
+  (_, all) := 5 '{ (i, acc) -> (i + 1, acc c_at u:r_un (k, i s_elect seeds)) } p_ower (1, 0 r_eshape 0.0)
+  (5 c_at (3 * budget + 1) + 8) r_eshape all
+}
+## `u:r_eached rows`: for rows of losses, the steps each took to come
+## within 0.1% of the fit's loss (the least of rank 2) (budget + 1: not within the
+## budget).
+near := 1.001 * lossFit
+u:r_eached := { L -> '+ r_/_2 '& s_\_2 L > near }
+## `u:s_ummary rows`: a way's five starts summed up, 15 numbers: the
+## mean loss at the end, trained on and held out; the distance from the
+## true plane at the end, the smallest and the largest; the largest
+## distance from the fit's plane; the steps to 0.1% of the fit's loss,
+## the fewest and the most; the balance at the start and at the end, the
+## smallest and the largest of each; the largest |B'B - I|; the rank at
+## the end, the smallest and the largest; the largest distance from the
+## fit (the closest update of rank 2).
+w := budget + 1
+u:s_ummary := { rows ->
+  E := -8 t_ake_2 rows
+  d := (2 * w) s_elect_2 rows
+  k := (3 * w) s_elect_2 rows
+  st := f_loat u:r_eached w t_ake_2 rows
+  b0 := 8 s_elect_2 E
+  b1 := 3 s_elect_2 E
+  ((('+ r_/ w s_elect_2 rows) / 5.0) c_at ('+ r_/ 1 s_elect_2 E) / 5.0) c_at ('m_in r_/ d) c_at ('m_ax r_/ d) c_at ('m_ax r_/ 2 s_elect_2 E) c_at ('m_in r_/ st) c_at ('m_ax r_/ st) c_at ('m_in r_/ b0) c_at ('m_ax r_/ b0) c_at ('m_in r_/ b1) c_at ('m_ax r_/ b1) c_at ('m_ax r_/ 6 s_elect_2 E) c_at ('m_in r_/ k) c_at ('m_ax r_/ k) c_at 'm_ax r_/ 7 s_elect_2 E
+}
+
+## The numbers each way trains (analytical, from the shapes): free
+## factors 8 x 2 + 2 x 8 = 32 (an update of rank 2 has 2 (8 + 8 - 2) =
+## 28 degrees of freedom: 4 of the 32 are the gauge, a 2 by 2 R); the
+## fixed column space and the control 16 (the coefficients); the
+## Stiefel basis 16 + 16 = 32 stored, 13 + 16 free (the Stiefel
+## manifold St(8, 2) has 8 x 2 - 3 dimensions); the Grassmann step 12
+## stepped (Gr(8, 2) has 2 (8 - 2) dimensions) and 16 solved; the rank
+## that grows, at rank k, k (8 - k) stepped and 8 k solved. Rows: the
+## numbers stored, the numbers free to move, the numbers solved.
+u:a_t := { k -> (k * m - k) c_at 0 c_at m * k }
+counts := 3 8 r_eshape (32 32 16 32 28 28 28 16) c_at (32 32 16 29 12 12 12 16) c_at 0 0 0 0 16 16 16 0
+
+## The chance level: the distance from the true plane to 1000 random
+## planes (seeds 101 to 1100): their mean and the smallest.
+u:c_hance := { u -> c := '{ s -> truth u:m_iss kt:s_ubspace (s, m, r) } e_ach 100 + r_ange 1000; (('+ r_/ c) / 1000.0) c_at 'm_in r_/ c }
+
+## One Grassmann step worked in full (way 5, seed 1, the first step):
+## the start U0, the coefficients solved C = U0' Dls, the gradient dB =
+## G C' (G the whole update's gradient), its tangent part (I - U0 U0')
+## dB, the singular values s of the step D = -lr times it, the plane
+## after U1, the loss before and after, the distance from the true
+## plane before and after: 16 + 16 + 16 + 16 + 2 + 16 + 2 + 2 = 86
+## numbers, matrices row by row.
+u:w_orked := { u ->
+  (U, C) := u:s_tart (5, 1)
+  (dB, _) := u:g_rad (U, C)
+  T := U mf:g_rassmannTangent dB
+  (U1, C1) := u:s_olved U mf:g_rassmannStep (0.0 - lr) * T
+  (r_avel U) c_at (r_avel C) c_at (r_avel dB) c_at (r_avel T) c_at (mx:s_ingular (0.0 - lr) * T) c_at (r_avel U1) c_at (u:l_oss (U, C)) c_at (u:l_oss (U1, C1)) c_at (truth u:m_iss U) c_at truth u:m_iss U1
+}
+## The gauge worked: the free factors of seed 1 at the end, (B, A), and
+## (B R, R^-1 A) for R = diag(2, 0.5): the two updates' distance, then
+## the balance of each and |B| of each (5 numbers).
+u:g_auged := { u ->
+  (B, A, _) := u:t_rain (1, 1)
+  BR := B * (s_hape B) r_eshape 2.0 0.5
+  RA := A * o_\ (r_ev s_hape A) r_eshape 0.5 2.0
+  (u:f_rob (B mx:m_ul A) - BR mx:m_ul RA) c_at (u:b_alance (B, A)) c_at (u:b_alance (BR, RA)) c_at (u:f_rob B) c_at u:f_rob BR
+}
+## Two free starts that differ only by the gauge (ways 1 and 2, seed s):
+## the distance between their updates at the end, between their planes,
+## between their B's and between their A's (4 numbers).
+u:p_air := { s ->
+  (B1, A1, _) := u:t_rain (1, s)
+  (B2, A2, _) := u:t_rain (2, s)
+  (u:f_rob (B1 mx:m_ul A1) - B2 mx:m_ul A2) c_at ((mf:g_rassmannProject B1) mf:g_rassmannDistance mf:g_rassmannProject B2) c_at (u:f_rob B1 - B2) c_at u:f_rob A1 - A2
+}
+
+## The picture: the same in 3 dimensions at rank 1, where the column
+## space is a line through the origin (a point of Gr(3, 1)): a layer
+## whose frozen weight is 0 and whose true update u* c* has the line u*
+## (seed 62), learned from 12 samples (seeds 61 and 64, noise 0.05) by
+## free factors b (from the line u0 of seed 65, a = 0) and by the
+## Grassmann step (u from u0, its coefficients solved), at the rate 0.1:
+## 16 frames, the start and every 4 steps to 60; each b (3 numbers), u
+## (3), the angle from b's line to u*, from u's, and |b| (9 numbers);
+## then u*.
+X3 := (kt:n_ormals (61, 3, 12)) / s_qrt 12.0
+line := kt:s_ubspace (62, 3, 1)
+Y3 := ((line mx:m_ul kt:n_ormals (63, 1, 3)) mx:m_ul X3) + (0.05 * kt:n_ormals (64, 3, 12)) / s_qrt 12.0
+Z3 := 3 3 r_eshape 0.0
+D3 := (Y3 mx:m_ul o_\ X3) mx:m_ul mx:i_nverse X3 mx:m_ul o_\ X3
+u:t_oyGrad := { (b, a) -> (da, db, _) := (Z3, a, b, 1.0) lo:g_rads (X3, ((Z3, a, b, 1.0) lo:f_orward X3) - Y3); (db, da) }
+u:t_oyStep := { ((b, a), (u, c)) ->
+  (db, da) := u:t_oyGrad (b, a)
+  (du, _) := u:t_oyGrad (u, c)
+  u1 := u mf:g_rassmannStep (0.0 - lr) * u mf:g_rassmannTangent du
+  ((b - lr * db, a - lr * da), (u1, (o_\ u1) mx:m_ul D3))
+}
+u:f_rame := { ((b, _), (u, _)) -> (r_avel b) c_at (r_avel u) c_at (line mf:g_rassmannDistance mf:g_rassmannProject b) c_at (line mf:g_rassmannDistance u) c_at u:f_rob b }
+u0 := kt:s_ubspace (65, 3, 1)
+toy0 := ((u0, 1 3 r_eshape 0.0), (u0, (o_\ u0) mx:m_ul D3))
+(_, frames) := 15 '{ (t, acc) -> t2 := 4 '{ q -> u:t_oyStep q } p_ower t; (t2, acc c_at u:f_rame t2) } p_ower (toy0, u:f_rame toy0)
+toy := 16 9 r_eshape frames
+# -- end of the core
+
+## Every way's five starts (8 ways, 40 rows), and each way summed up.
+(_, acc) := 8 '{ (k, acc) -> (k + 1, acc c_at r_avel u:w_ay k) } p_ower (1, 0 r_eshape 0.0)
+all := (40 c_at (3 * w) + 8) r_eshape acc
+(_, sums) := 8 '{ (k, acc) -> (k + 1, acc c_at u:s_ummary ((5 * k - 1) + r_ange 5) s_elect all) } p_ower (1, 0 r_eshape 0.0)
+summaries := 8 15 r_eshape sums
+
+### The layer: the fit's loss (the least of rank 2), the fit's plane's distance from the true one, the chance level (1000 random planes: the mean, the nearest)
+lossFit
+truth u:m_iss fit
+u:c_hance 0
+"the true plane is orthonormal" ch:t_est 0.0 ch:n_ear mf:g_rassmannOff truth
+"for two columns the angles are Manifold's principal angles" ch:t_est (r_ev fit mf:g_rassmannAngles truth) ch:n_ear truth u:a_ngles fit
+"the fit has rank 2" ch:t_est 2 ch:i_s mx:r_ank D2
+
+### The gradients against central differences (h = 1e-6), at seed 3's free factors after 5 steps: B's entry (2, 1), A's entry (1, 3); and the Grassmann loss's (the coefficients solved) at seed 3's plane, entry (4, 2); agreeing to 1e-8, central differences' own error at this h being about 1e-10
+(Bc, Ac, _) := 5 '{ (B, A, T) -> (B1, A1) := 1 u:s_tep (B, A); (B1, A1, T) } p_ower (kt:s_ubspace (3, m, r), zeros, 0)
+(dBc, dAc) := u:g_rad (Bc, Ac)
+h := 0.000001
+EB := (m c_at r) r_eshape f_loat 3 = r_ange m * r
+EA := (r c_at m) r_eshape f_loat 3 = r_ange m * r
+nB := ((u:l_oss (Bc + h * EB, Ac)) - u:l_oss (Bc - h * EB, Ac)) / 2.0 * h
+nA := ((u:l_oss (Bc, Ac + h * EA)) - u:l_oss (Bc, Ac - h * EA)) / 2.0 * h
+(3 s_elect r_avel dBc) c_at nB
+(3 s_elect r_avel dAc) c_at nA
+"dL/dB by LoRA's g_rads is the central difference" ch:t_est 1 ch:i_s 0.00000001 > a_bs nB - 3 s_elect r_avel dBc
+"dL/dA by LoRA's g_rads is the central difference" ch:t_est 1 ch:i_s 0.00000001 > a_bs nA - 3 s_elect r_avel dAc
+Uc := kt:s_ubspace (3, m, r)
+(dUc, _) := u:g_rad u:s_olved Uc
+EU := (m c_at r) r_eshape f_loat 8 = r_ange m * r
+nU := ((u:l_oss u:s_olved Uc + h * EU) - u:l_oss u:s_olved Uc - h * EU) / 2.0 * h
+(8 s_elect r_avel dUc) c_at nU
+"the Grassmann loss's gradient (coefficients solved) is the central difference" ch:t_est 1 ch:i_s 0.00000001 > a_bs nU - 8 s_elect r_avel dUc
+
+### Each way summed up (15 numbers: mean loss at the end, trained on and held out; distance from the true plane at the end, fewest and most; most from the fit's plane; steps to 0.1% of the fit's loss, fewest and most (401: not within 400); balance at the start, smallest and largest, and at the end; most |B'B - I|; rank at the end, smallest and largest; most |B A - D2|)
+summaries
+### The numbers each way trains (stored, free to move, solved)
+counts
+"the Stiefel basis and the Grassmann plane stay orthonormal" ch:t_est 1 ch:i_s 0.000000000001 > 'm_ax r_/ 12 s_elect_2 4 5 s_elect summaries
+"no update of rank 2 trained has a loss under the fit's" ch:t_est 1 ch:i_s '& r_/ (lossFit - 0.000000000001) <= 1 s_elect_2 1 2 3 4 5 6 8 s_elect summaries
+"the control's plane is the true one" ch:t_est 0.0 ch:n_ear 4 s_elect 8 s_elect summaries
+
+### The gauge: the free factors of seed 1 and (B R, R^-1 A), R = diag(2, 0.5): the updates' distance, the balances, |B| and |B R|
+u:g_auged 0
+"B R, R^-1 A is the same update" ch:t_est 0.0 ch:n_ear f_irst u:g_auged 0
+### Two free starts that differ only by the gauge (ways 1 and 2), per seed: the distance between their updates at the end, their planes, their B's, their A's
+(_, pa) := 5 '{ (s, acc) -> (s + 1, acc c_at u:p_air s) } p_ower (1, 0 r_eshape 0.0)
+pairs := 5 4 r_eshape pa
+pairs
+
+### One Grassmann step worked in full
+u:w_orked 0
+
+### The picture: rank 1 in 3 dimensions (free factors' b and the Grassmann step's u, every 4 steps to 60), and the true line
+toy
+line

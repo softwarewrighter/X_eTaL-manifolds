@@ -475,6 +475,22 @@ weight-shared (geometric-weight-updates, H7), topology-review.
   join each class and pull the classes apart, the controls mix them.
   Each layer's graph drawn turning, any network measured again in the
   browser. H6's verdict is topology-review's.
+- Done at step weight-subspaces (2026-12-12): geometric-weight-updates
+  part 1, live in the browser (40 runs of 400 steps, one way at a time
+  after the page is drawn): a rank-2 update of a frozen 8 by 8 layer,
+  its true plane known by construction, learned from 32 noisy examples
+  by free factors (X_eTaL-ML's LoRA `l_oss` and `g_rads`), the same
+  from a gauge-changed start, a fixed random plane, a Stiefel basis
+  (Manifold's `s_tiefelTangent`, `s_tiefelRetract`), the Grassmann step
+  with the coefficients solved, and a rank that grows at two
+  thresholds; the true plane fixed as the control; three gradients
+  against central differences. Free, Stiefel and Grassmann end at the
+  same loss and plane with different factors, as H7 says, but the
+  closest plane of rank 2 is unique here, so the agreement is forced
+  (the page says so; a two-layer model is not run); the ways differ in
+  speed; the threshold decides the grown rank. Six glossary rows (low-rank
+  update, rank, column space, gauge, retraction, least squares). H7's
+  verdict is topology-review's, with part 2 (step weight-shared).
 
 Order (the user, 2026-11-24): consider this saga before Sagas 2 and
 3. Decided at step lab-review (the user, 2026-12-01), from the first

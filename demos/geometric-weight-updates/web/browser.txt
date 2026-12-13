@@ -1,0 +1,11 @@
+# Text the page shows only after X_eTaL has run (scripts/browser-check.sh).
+Worked in full: one Grassmann step
+Worked: the gauge
+Rank 1 in three dimensions: the arrow and the line
+Eight ways, five starts
+All 8 ways run.
+Free factors, the Stiefel basis and the Grassmann step ended at mean losses of
+The rank that grows ended at rank 2 with the threshold 0.25 and 4 with 0.01
+The library functions behind the steps
+html: class="numbers comparison"
+html: class="controls"
