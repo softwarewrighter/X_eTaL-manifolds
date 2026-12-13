@@ -1,9 +1,10 @@
 number = 8
 slug = "weight-subspaces"
-status = "in-progress"
+status = "completed"
 description = "Step weight-subspaces (docs/topology-plan.md; H5 to H7 in docs/research-quest..."
 role = "production"
 context_files = []
 created_at = "2026-12-09T11:40:05"
+completed_at = "2026-12-12T17:54:15"
 task_type = "demo"
-commits = []
+commits = ["1b1ee610ace6d4a2f25e00c2ab84208a91aa8977"]
