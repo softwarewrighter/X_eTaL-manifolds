@@ -226,7 +226,7 @@ u:m_easure := { (d, c, k) ->
 # -- the measures read back
 ## data/graphs-dD-cC-kK.txt, as train/graphs.sh wrote them: `u:g_ead
 ## (d, c, k)` the five rows of 37.
-u:g_ead := { (d, c, k) -> (5 c_at 37) r_eshape n_umbers []N_GET "data/graphs-d" c_at (u:n_ame d) c_at "-c" c_at (u:n_ame c) c_at "-k" c_at (u:n_ame k) c_at ".txt" }
+u:g_ead := { (d, c, k) -> 5 37 r_eshape n_umbers []N_GET "data/graphs-d" c_at (u:n_ame d) c_at "-c" c_at (u:n_ame c) c_at "-k" c_at (u:n_ame k) c_at ".txt" }
 ## `u:b_lock d`: data set d's 45 records (condition, then k, then seed:
 ## 45 rows of 37) and, per network (condition, seed), its accuracy on
 ## the training points against the true labels, on the held-out
@@ -243,7 +243,7 @@ u:a_ccuracies := { (d, c, i) ->
 u:b_lock := { d ->
   (_, R) := 9 '{ (j, R) -> (j + 1, R c_at r_avel u:g_ead (d, 1 + (j - 1) d_iv 3, 1 + (j - 1) m_od 3)) } p_ower (1, 0 r_eshape 0.0)
   (_, A) := 15 '{ (j, A) -> (j + 1, A c_at u:a_ccuracies (d, 1 + (j - 1) d_iv 5, 1 + (j - 1) m_od 5)) } p_ower (1, 0 r_eshape 0.0)
-  ((45 c_at 37) r_eshape R, (15 c_at 4) r_eshape A)
+  (45 37 r_eshape R, 15 4 r_eshape A)
 }
 ## `u:s_ummary (G, k)`: for the k-th of ks, from a block's records G,
 ## condition by condition (trained, untrained, shuffled), over the five
@@ -267,7 +267,7 @@ u:s_ummary := { (G, k) ->
   (u:c_ondition (G, k, 1)) c_at (u:c_ondition (G, k, 2)) c_at (u:c_ondition (G, k, 3)) c_at ('+ r_/ f_loat T < u:c_oef (G, k, 2)) c_at '+ r_/ f_loat T < u:c_oef (G, k, 3)
 }
 ## `u:s_ummaries d`: data set d's block summed up, k by k: 3 rows of 26.
-u:s_ummaries := { G -> (3 c_at 26) r_eshape (u:s_ummary (G, 1)) c_at (u:s_ummary (G, 2)) c_at u:s_ummary (G, 3) }
+u:s_ummaries := { G -> 3 26 r_eshape (u:s_ummary (G, 1)) c_at (u:s_ummary (G, 2)) c_at u:s_ummary (G, 3) }
 
 # -- one network's layer, for the picture
 ## `u:p_icture (d, c, i, k, l)`: network i of condition c on data set
@@ -320,7 +320,7 @@ u:l_ossAt := { v -> (l, _) := v u:b_ack (Xd, td); l }
 u:c_entral := { j -> e := 0.000001 * f_loat (r_ange size) = j; ((u:l_ossAt wg + e) - u:l_ossAt wg - e) / 0.000002 }
 probe := 1 20 70 100 300 380 433 436 440 441
 "the network's gradient agrees with central differences" ch:t_est 1 ch:i_s 0.00000001 > 'm_ax r_/ a_bs (probe s_elect gg) - 'u:c_entral e_ach probe
-"the first layer's rows for the padding get no gradient" ch:t_est 0.0 ch:i_s 'm_ax r_/ a_bs r_avel 3 d_rop (8 c_at 8) r_eshape 64 t_ake gg
+"the first layer's rows for the padding get no gradient" ch:t_est 0.0 ch:i_s 'm_ax r_/ a_bs r_avel 3 d_rop 8 8 r_eshape 64 t_ake gg
 
 ### The graph, its curvature and the coefficient on small cases
 C4 := 4 4 r_eshape 0 1 0 1 1 0 1 0 0 1 0 1 1 0 1 0
