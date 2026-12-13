@@ -1,0 +1,1 @@
+Screenshots for grassmann-pca, topology-and-dimension and geometric-weight-updates; README gallery has all eleven; screenshots.sh falls back to sips without ImageMagick and takes SHOT_SECONDS. Full gate ok.
