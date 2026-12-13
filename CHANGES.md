@@ -15,8 +15,9 @@ archive), `pin` a move of the X_eTaL-ML or X_eTaL-libraries pin.
 
 ## 2026-12-13
 
+- 11:33 `fix` CHANGES.md: the screenshots line's time is its commit's (11:33), not a later guess the form check refused
 - 11:33 `chore` saga step screenshots closed
-- 11:34 `demo` screenshots for grassmann-pca, topology-and-dimension and geometric-weight-updates (the catalog's cards and the README's gallery, now all eleven); `just screenshots` resizes with macOS's sips when ImageMagick is absent (the same 900 px width, without the 256-color palette, so about 260 KB a picture against 90 KB), and its watchdog takes `SHOT_SECONDS` (60 by default; geometric-weight-updates, which runs its 40 runs on load, needs 300)
+- 11:33 `demo` screenshots for grassmann-pca, topology-and-dimension and geometric-weight-updates (the catalog's cards and the README's gallery, now all eleven); `just screenshots` resizes with macOS's sips when ImageMagick is absent (the same 900 px width, without the 256-color palette, so about 260 KB a picture against 90 KB), and its watchdog takes `SHOT_SECONDS` (60 by default; geometric-weight-updates, which runs its 40 runs on load, needs 300)
 
 ## 2026-12-12
 
