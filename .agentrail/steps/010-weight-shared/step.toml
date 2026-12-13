@@ -1,9 +1,10 @@
 number = 10
 slug = "weight-shared"
-status = "in-progress"
+status = "completed"
 description = "Step weight-shared (docs/topology-plan.md; H5 to H7 in docs/research-question..."
 role = "production"
 context_files = []
 created_at = "2026-12-09T11:40:05"
+completed_at = "2026-12-13T12:22:19"
 task_type = "demo"
-commits = []
+commits = ["4c2e9f4653778b840f5ddbe2cebe78197ce2465f"]

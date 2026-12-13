@@ -1,0 +1,11 @@
+{
+  "task_type": "demo",
+  "state": {
+    "number": 10,
+    "step": "weight-shared"
+  },
+  "action": "drafted shared-subspace.xtl in the scratchpad, train/train.sh offline records, web part2/shared/text2 + tests, README/docs/asks/glossary, baselines reviewed, full gate",
+  "result": "success",
+  "reward": 1,
+  "timestamp": "2026-12-13T12:22:19"
+}
