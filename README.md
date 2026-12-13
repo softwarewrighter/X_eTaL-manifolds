@@ -126,6 +126,8 @@ One screenshot each, in the catalog's order:
 | ![Baseline kNN](demos/baseline-knn/screenshot.png) Baseline kNN | ![Representation explorer](demos/representation-explorer/screenshot.png) Representation explorer |
 | ![Optimization explorer](demos/optimization-explorer/screenshot.png) Optimization explorer | ![mHC explorer](demos/mhc-explorer/screenshot.png) mHC explorer |
 | ![Dynamics explorer](demos/dynamics-explorer/screenshot.png) Dynamics explorer | ![Plato's Key](demos/platos-key/screenshot.png) Plato's Key |
+| ![Grassmann PCA](demos/grassmann-pca/screenshot.png) Grassmann PCA | ![Topology and dimension](demos/topology-and-dimension/screenshot.png) Topology and dimension |
+| ![Geometric weight updates](demos/geometric-weight-updates/screenshot.png) Geometric weight updates | |
 
 The live site is <https://softwarewrighter.github.io/X_eTaL-manifolds/>:
 the catalog, every page, and the cross-reference of every program and
@@ -168,7 +170,9 @@ You need Rust (stable), git, [just](https://github.com/casey/just),
 [uv](https://docs.astral.sh/uv/) and
 [reg-rs](https://github.com/softwarewrighter/reg-rs); for the pages,
 [trunk](https://trunkrs.dev/) and the `wasm32-unknown-unknown` target;
-for the browser checks and screenshots, Chrome and ImageMagick.
+for the browser checks and screenshots, Chrome and ImageMagick (or,
+on macOS, sips, which `just screenshots` uses when ImageMagick is
+absent).
 
 ```bash
 just xetal               # clone the pinned X_eTaL-ML and X_eTaL-libraries into work/ and build X_eTaL (once, a few minutes)

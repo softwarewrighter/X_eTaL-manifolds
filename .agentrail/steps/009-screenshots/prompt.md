@@ -1,0 +1,1 @@
+Step screenshots (the user, 2026-12-13: fix the screenshot concern): grassmann-pca, topology-and-dimension and geometric-weight-updates have no screenshot.png. Take them with just screenshots from the built pages, check each picture shows the page (not a blank or loading state), add the three to the README gallery in the catalog's order, gate, commit, publish, check-live.

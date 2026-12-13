@@ -27,13 +27,14 @@ for slug in "${slugs[@]}"; do
   code="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/X_eTaL-manifolds/$slug/")"
   [ "$code" = 200 ] || { echo "screenshots: pages/$slug answers $code (just pages first)" >&2; exit 1; }
   # A watchdog: headless Chrome occasionally never returns on a page
-  # that keeps animating; give each shot 60 seconds, then try once more.
+  # that keeps animating or computing; give each shot SHOT_SECONDS (60),
+  # then try once more.
   for try in 1 2; do
     "$chrome" --headless=new --disable-gpu --hide-scrollbars --window-size=1300,900 \
       --virtual-time-budget=12000 --screenshot="$tmp/$slug.png" \
       "http://127.0.0.1:$port/X_eTaL-manifolds/$slug/" >/dev/null 2>&1 &
     shot=$!
-    ( sleep 60; kill "$shot" 2>/dev/null ) &
+    ( sleep "${SHOT_SECONDS:-60}"; kill "$shot" 2>/dev/null ) &
     dog=$!
     wait "$shot" 2>/dev/null || true
     kill "$dog" 2>/dev/null || true
@@ -41,7 +42,14 @@ for slug in "${slugs[@]}"; do
     echo "screenshots: $slug timed out (try $try)" >&2
   done
   [ -s "$tmp/$slug.png" ] || { echo "screenshots: no picture for $slug" >&2; continue; }
-  magick "$tmp/$slug.png" -resize 900x -colors 256 -strip -define png:compression-level=9 "$root/demos/$slug/screenshot.png"
+  if command -v magick >/dev/null 2>&1; then
+    magick "$tmp/$slug.png" -resize 900x -colors 256 -strip -define png:compression-level=9 "$root/demos/$slug/screenshot.png"
+  elif command -v sips >/dev/null 2>&1; then
+    # macOS without ImageMagick: the same width, without the 256-color palette (a larger file).
+    sips --resampleWidth 900 "$tmp/$slug.png" --out "$root/demos/$slug/screenshot.png" >/dev/null
+  else
+    echo "screenshots: neither ImageMagick (magick) nor sips to resize with" >&2; exit 1
+  fi
   echo "screenshot: demos/$slug/screenshot.png"
 done
 rm -rf "$tmp"
