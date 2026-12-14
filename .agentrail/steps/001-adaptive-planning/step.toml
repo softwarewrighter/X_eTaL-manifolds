@@ -1,0 +1,9 @@
+number = 1
+slug = "adaptive-planning"
+status = "pending"
+description = "Step adaptive-planning (docs/plan.md, Saga 2 adaptive-geometry; chosen by the..."
+role = "production"
+context_files = []
+created_at = "2026-12-13T20:22:21"
+task_type = "planning"
+commits = []
