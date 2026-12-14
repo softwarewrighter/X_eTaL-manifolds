@@ -160,11 +160,12 @@ fit's loss; the balance at the start and the end; |B'B - I|; the rank;
 the numbers each way trains.
 
 Part 2, five repetitions (each its own shared plane and 30 tasks, all
-seeded), seven sets each: (1) tasks 1 to 20 trained, ten sharing; (2)
+seeded), nine sets each: (1) tasks 1 to 20 trained, ten sharing; (2)
 the ten that share; (3) the control, tasks 11 to 30, sharing nothing;
 (4) the control, tasks 1 to 20 untrained; (5) tasks 1 to 20's true
 updates; (6) their factors B alone; (7) the same B after a change of
-gauge. Measured: each direction's share, the top two's, the angles and
+gauge; (8) and (9) the two controls at the sharing set's size, ten:
+tasks 11 to 20 trained, tasks 1 to 10 untrained. Measured: each direction's share, the top two's, the angles and
 distance from the shared plane, the fewest directions that explain
 0.9 (the paper's rule); per task, the losses and the distance from its
 closest plane of rank 2. Written before the run: for H7 if the sharing
@@ -273,7 +274,7 @@ Here the closest plane of rank 2 is unique, so reaching the fit's loss
 requires reaching its plane: agreement on the plane is forced by the
 problem, not found separately. What was measured is that each way did
 reach it, how fast, and how different its factors are when it has.
-What this means for H7 is the review's, with part 2 measured.
+Against what was written before the run, part 1 counts for H7, by a test that is weak here for that reason; the verdict, both parts together, is in `docs/experiments.md`.
 
 Part 2, over the five repetitions (smallest to largest; measured):
 
@@ -286,11 +287,14 @@ Part 2, over the five repetitions (smallest to largest; measured):
 | tasks 1 to 20's true updates | 0.627 to 0.712 | 0.301 to 0.625 | 5 |
 | their factors B alone | 0.615 to 0.685 | 0.148 to 0.198 | 5 |
 | B after a change of gauge | 0.660 to 0.725 | 0.091 to 0.686 | 4 to 5 |
+| control at ten: tasks 11 to 20, sharing nothing | 0.464 to 0.558 | 1.16 to 1.83 | 5 to 6 |
+| control at ten: tasks 1 to 10 untrained | 0.446 to 0.520 | 1.45 to 1.88 | 5 to 6 |
 
 1000 random planes lie 1.60 from the shared plane on average, 0.70 at
 the nearest. The ten that share give the shared plane and nearly all
-the variance in two directions; the controls spread theirs over six or
-seven and lie as far from it as random planes. That counts for H7,
+the variance in two directions; the controls spread theirs over five
+to seven and lie about as far from it as random planes, at twenty
+updates (the mixed set's size) and at ten (the sharing set's). That counts for H7,
 part 2, as written. Mixed with ten that share nothing, the top two
 still lie nearer than chance and explain more than the controls' but
 are pulled off the shared plane, by different amounts per repetition,

@@ -22,9 +22,9 @@ to three seeds): nothing here says what happens in a large model.
 | Dynamics (the area's question: does the kind of field, and how it is stepped, decide whether a state settles?) | Yes for these linear fields and this game: a field from a loss has no curl and a zero loop sum and its plain steps settle; the rotation and the two-player game, stepped plainly, spiral out; taking turns stays bounded, a look-ahead step settles. A learned field held to the sphere keeps every state on it at 1.3 times the multiplies, with the same held-out accuracy as a flat one. | holding a learned flow to the sphere, for accuracy | `just run dynamics-explorer`; `just run dynamics-explorer dynamics-flows.xtl` (records `data/`, remade by `just train dynamics-explorer`) |
 | H3: geometry learned with the model | Not tested in this saga. What the explorers suggest for it is in its section. | | |
 | H4: independently trained models' keys are related by a rotation and a scale | Against, as written, at toy scale (five seeds). A condition against, written before the run, is met: with three whole answers held out of the fit no map gives back a fact (0 of 25), so the map carries answers, not representations. With six facts held out (their answers in the fit) the rotation gives back 21 of 26 against the controls' 2.2 at most. The two networks' geometry agrees beyond random controls, but no more than the answers alone explain: each fact's nearest fact is its answer's partner in both, and each network's span lies nearer the span of the answers (0.26 to 0.75 for the donor) than the two networks lie to each other (0.80 to 1.23). Ridge gives back as much (22 of 26): no sign that the rotation is the right map rather than one that works. One-hot subjects with two facts per answer may be why; that is not tested. | ridge against the rotation (one fact apart over five seeds); every map with whole answers held out | `just run platos-key` (part 1) and `just run platos-key platos-transfer.xtl` (part 2; records `data/`, remade by `just train platos-key`) |
-| H5: a subspace is learned best as a point of the Grassmann manifold | No verdict yet: both parts run, the verdict is the saga review's. Part 1 (exact): at one rate the steps held to the manifold took fewer steps than the repaired flat step on every gap, and still did with each at its own rate on a grid of four (24 to 33 against 41 to 56 on the middle gap); the exponential map and the QR retraction within one step of each other; the unrepaired flat step lost its plane on every start; conjugate gradient fewest in steps, most in multiplies. Part 2 (noisy samples): Oja's rule settled as close as the Riemannian steps, within the spread over seeds (a condition against, as written); on the same samples the repaired flat step settled nearest on all 30 pairs, beyond the spread only at rate 0.05 on the wide gap. | part 2: the Riemannian steps against Oja's rule and the repaired flat step | `just run grassmann-pca`; `just run grassmann-pca grassmann-stream.xtl` (records `data/`, remade by `just train grassmann-pca`) |
-| H6: what a layer may do to a shape (bend, separate, add a dimension) decides what it can learn | No verdict yet: both parts run, the verdict is the review's. Part 1 (two linked rings, five seeds, one budget): the flow in three dimensions read 97.0 to 99.7 percent of the whole rings, far from the plane alone's two thirds (a condition for H6, "stays near chance", not met), but all of them on no seed (3 to 30 points of 1000 wrong), as an invertible map must; the four-dimensional flow and the ReLU network read all of them on one seed each, 95 to 99.7 percent on the others (the condition "on every seed" not met); one three-dimensional flow folded (a determinant below 0 at 3 percent of the points), and the flows' bound guarantees no step one-to-one everywhere. The rings apart: every model reads them all. Part 2 (a Swiss roll and the rings through a ReLU network of six layers of eight units, trained, untrained and on shuffled labels, five seeds, k = 5, 10, 20): the local Ricci-flow coefficient is negative after training (-0.30 to -0.51 on average) and as negative untrained (-0.24 to -0.50; the trained below it on 2 to 4 seeds of 5), less so after shuffled labels, and moves more with k than with training: against the condition "clearly below both controls", a null result for it as a measure of learning at this scale; trained networks end with each class in about one piece and almost no edge between the classes, the controls do not. | part 1: the added dimension and the ReLU network against the three-dimensional flow, on accuracy; part 2: the trained network against the untrained and shuffled-label ones, on the coefficient and the graph's pieces | `just run topology-and-dimension` and `just run topology-and-dimension topology-graphs.xtl` (records `data/`, remade by `just train topology-and-dimension` and `... graphs`) |
-| H7: a low-rank weight update is a subspace and its coefficients, and the subspace is what is learned | No verdict yet: both parts run, the verdict is the saga review's. Part 2 (30 tasks on part 1's layer, ten sharing a plane, five repetitions): the shared-subspace procedure on the trained updates finds the plane from the ten that share (two directions hold 0.9992 to 0.9994 of the variance, 0.016 to 0.023 from the plane) and not from 20 that share nothing or 20 untrained (0.40 to 0.48, 1.50 to 1.87 from it, random planes 1.60), as written for H7; mixed ten among twenty, 0.31 to 0.63 from it; on the factors B alone its answer moved with a change of gauge (0.09 to 0.69), on the updates it did not. Part 1 (a rank-2 update of a frozen 8 by 8 layer, its true plane known, 32 noisy examples, five starts): free factors, the Stiefel basis and the Grassmann step reached the same loss (0.031133, the least of rank 2) and the same plane, within 8e-4 of the closest one's at 400 steps, their factors differing (the balance 1.4 and 4.0 for two free starts in different gauges, 3.06 for the constrained ways; \|B'B - I\| 1.8 and 3.8 against 0), as written for H7; but here the closest plane of rank 2 is unique, so the agreement is what the loss requires. The ways differed in speed (0.1% of that loss in 17 to 30 steps for a growing rank, 64 to 120 for the Grassmann step, 111 to 277 for free factors, ranges overlapping); a fixed random plane stayed at a loss of 3.34; a growing rank stopped at 2 or went on to 4 as its threshold said. | part 1: the plane is forced by a unique minimum, so agreement on it does not test the claim where it could fail; part 2: the sharing is exact and built in, in 8 dimensions | `just run geometric-weight-updates` |
+| H5: a subspace is learned best as a point of the Grassmann manifold | Partly, at toy scale: for it on the exact problem, against it from noisy samples. Exact (part 1): the unrepaired flat step lost its plane on all 15 starts; the steps held to the manifold took fewer steps than the repaired flat step at one rate and at each one's fewest on a grid of four (24 to 33 against 41 to 56 on the middle gap); the exponential map and the QR retraction within one step of each other; but on the narrow gap the Riemannian steps did not all arrive in 200 steps (only conjugate gradient did), and in multiplies the QR retraction and the repaired step overlap. Noisy samples (part 2): Oja's rule, the Riemannian step with no retraction, settled as close as the Riemannian steps, within the smallest spread over seeds on every gap at both rates (a condition against, as written), and the repaired flat step settled nearer than the QR retraction on all 30 pairs. Putting the plane back on the manifold bought fewer steps on the exact gradient and nothing measurable under noise. | part 2: the Riemannian steps against Oja's rule and the repaired flat step | `just run grassmann-pca`; `just run grassmann-pca grassmann-stream.xtl` (records `data/`, remade by `just train grassmann-pca`) |
+| H6: what a layer may do to a shape (bend, separate, add a dimension) decides what it can learn | Against its second half; its first half as written not met either way. Part 1 (linked rings): the three-dimensional flow read 97.0 to 99.7 percent of the whole rings, not near the plane alone's two thirds (the condition for, not met), and all of them on no seed (the condition against, not met); the four-dimensional flow and the ReLU network read them all on one seed each (the condition for, "on every seed", not met). The topological argument holds read narrowly (no flow with no fold at a point measured read the rings whole) but at this budget it costs the flow a few points of 1000, and training limits the other two as much. Part 2 (graphs through a ReLU network): the local Ricci-flow coefficient is as negative untrained (a condition against, as written) and moves more with k than with training (open, as written): a null result for it as a measure of learning, with Forman curvature, eight units, six layers and five seeds. What separates trained networks from the controls is the topology of the graphs at k = 5 (each class in about one piece, almost no edge between the classes), not the coefficient. | part 1: the added dimension and the ReLU network against the three-dimensional flow, on accuracy; part 2: the trained network against the untrained and shuffled-label ones, on the coefficient and the graph's pieces | `just run topology-and-dimension` and `just run topology-and-dimension topology-graphs.xtl` (records `data/`, remade by `just train topology-and-dimension` and `... graphs`) |
+| H7: a low-rank weight update is a subspace and its coefficients, and the subspace is what is learned | For, at toy scale, by tests that are weak here. Part 1 (a rank-2 update of a frozen 8 by 8 layer, five starts): free factors, the Stiefel basis and the Grassmann step reached the same loss (0.031133, the least of rank 2) and the same plane, within 8e-4 of the closest one's at 400 steps, their factors differing (the balance 1.4 and 4.0 for two free starts in different gauges, 3.06 for the constrained ways; \|B'B - I\| 1.8 and 3.8 against 0); a fixed random plane stayed at the loss its plane allows (3.34): as written for H7. But the closest plane of rank 2 is unique here, so the loss forces the agreement; the two-layer model where it need not was not run. The ways differed in speed (17 to 30 steps to 0.1% of that loss for a growing rank, 64 to 120 for the Grassmann step, 111 to 277 for free factors). Part 2 (30 tasks, ten sharing a plane, five repetitions): the shared-subspace procedure on the trained updates finds the plane from the ten that share (two directions hold 0.9992 to 0.9994 of the variance, 0.016 to 0.023 from the plane) and not from tasks that share nothing or untrained updates, twenty or ten of them (0.40 to 0.56, 1.16 to 1.88 from it, random planes 1.60): as written for H7. Mixed ten among twenty, 0.31 to 0.63 from it, and the paper's rule (tau = 0.9) keeps 5 directions there, not the 2 shared; on the factors B alone the answer moved with a change of gauge (0.09 to 0.69), on the updates it did not. The sharing is exact and built in, in 8 dimensions: the procedure can tell sharing from none, which does not say real adapters share. | part 1: the plane is forced by a unique minimum, so agreement on it does not test the claim where it could fail; part 2: the sharing is exact and built in, in 8 dimensions | `just run geometric-weight-updates` |
 
 Every command reproduces its numbers exactly: the programs are
 deterministic (fixed seeds, presets as data), the reg-rs baselines
@@ -645,8 +645,12 @@ Against what was written before the run (H5, part 2):
 - Against, as written: Oja's rule is as close as the Riemannian steps.
   Seed by seed the QR retraction settled nearer than Oja's rule on 29
   of 30 pairs, but by at most 0.0021 at rate 0.01 and 0.077 at 0.05,
-  while the spread over seeds of one method is at least 0.052 and up
-  to 0.54. The exponential map and the QR retraction within 0.0031 at
+  while the spread over seeds of one method is at least 0.051 at 0.01
+  and 0.069 at 0.05, and up to 0.54; gap by gap, the difference is
+  below that gap's smallest spread on all three gaps at both rates
+  (counted by the program since step topology-review; before, the
+  page compared the largest difference with each gap's largest
+  spread, and called it the smallest). The exponential map and the QR retraction within 0.0031 at
   0.01 and 0.10 at 0.05.
 - Not foreseen: the repaired flat step settled nearer than the QR
   retraction on all 30 pairs (by up to 0.077 at 0.01 and 0.43 at
@@ -660,6 +664,26 @@ Against what was written before the run (H5, part 2):
 - Oja's columns drift from orthonormal by up to 0.056 at rate 0.01
   and 0.46 at 0.05, with no effect on its plane's distance beyond the
   QR retraction's at this budget.
+
+### The verdict on H5 (step topology-review)
+
+Partly, at toy scale. On the exact problem the conditions for H5 hold
+on the middle and wide gaps and the one against does not: the
+unrepaired flat step lost its plane on every start, the steps held to
+the manifold took fewer steps than the repaired flat step (at one rate
+and at each one's fewest on a grid of four), and the exponential map
+and the QR retraction were within one step. Two limits: on the narrow
+gap the fixed-rate Riemannian steps did not all arrive within the
+budget, so "every step held to the manifold reaches the subspace" holds
+on two gaps of three; and counted in multiplies, the QR retraction and
+the repaired step overlap, the exponential map costing more than
+either. From noisy samples the condition against holds as written:
+Oja's rule settled as close as the Riemannian steps, the differences
+below the spread over seeds on every gap at both rates, and the
+repaired flat step settled nearest. What the manifold's machinery
+bought here is fewer steps on the exact gradient; under noise, at a
+fixed rate, nothing measurable. A rate matched by the move per sample,
+and a falling rate, are not run.
 
 ## H6: what a layer may do to a shape (bend, separate, add a dimension) decides what it can learn
 
@@ -789,6 +813,29 @@ Against what was written before the run (H6, part 2):
   move. Not tested here. Forman against Ollivier-Ricci is not
   measured.
 
+### The verdict on H6 (step topology-review)
+
+Against its second half; its first half not met as written, either
+way. Part 1: the three-dimensional flow read 97.0 to 99.7 percent of
+the whole rings, far from the plane alone's two thirds, so the
+condition for ("stays near chance") is not met; it read them whole on
+no seed, so the condition against ("separates the linked rings while
+its maps stay invertible") is not met either; and the four-dimensional
+flow and the ReLU network did not separate them on every seed. The
+argument holds read narrowly: the flows with no fold at a point
+measured (four seeds of five) still misread 3 to 30 of 1000 points.
+It decides little of the accuracy at this budget, where training
+limits the other two as much: a statement about whole sets, measured
+on samples, that a flow can almost meet. Part 2: the local Ricci-flow
+coefficient is as negative for untrained networks as for trained
+ones, the condition against as written, and moves more with k than
+with training: a null result for it as a measure of learning at this
+scale (Forman curvature, eight units, six layers, five seeds). What
+does separate trained networks from both controls is the graphs'
+topology at k = 5: each class in about one piece and almost no edge
+between the classes. Degree, the first suspect, and Ollivier-Ricci
+curvature are not tested.
+
 ## H7: a low-rank weight update is a subspace and its coefficients, and the subspace is what is learned
 
 ### Part 1: one update
@@ -892,6 +939,8 @@ Measured over the five repetitions (smallest to largest):
 | tasks 1 to 20's true updates | 0.627 to 0.712 | 0.301 to 0.625 | 5 |
 | their factors B alone | 0.615 to 0.685 | 0.148 to 0.198 | 5 |
 | B after a change of gauge | 0.660 to 0.725 | 0.091 to 0.686 | 4 to 5 |
+| control at ten: tasks 11 to 20, sharing nothing | 0.464 to 0.558 | 1.16 to 1.83 | 5 to 6 |
+| control at ten: tasks 1 to 10 untrained | 0.446 to 0.520 | 1.45 to 1.88 | 5 to 6 |
 
 1000 random planes lie 1.60 from repetition 1's shared plane on
 average, 0.70 at the nearest. Two gradients agree with central
@@ -904,7 +953,12 @@ Against what was written before the run (H7, part 2):
   0.023 of the shared plane and explain 0.9992 or more of the
   variance; the controls' explain 0.40 to 0.48 and lie 1.50 to 1.87
   from it, about where random planes lie. Neither control shows top
-  directions as strong.
+  directions as strong. The two controls at the sharing set's own
+  size, ten updates (added at step topology-review, after the cold
+  reading noticed the controls stacked twenty against the sharing
+  set's ten, computed from the same records): 0.45 to 0.56, 1.16 to
+  1.88 from the plane. Fewer updates leave the top two a larger share
+  by chance, and still far below the sharing set's.
 - The set like the paper's, ten sharing among twenty, sits between
   (0.63 to 0.71; 0.31 to 0.63 from the plane, by repetition): the
   tasks that share nothing pull the top two off the shared plane. Its
@@ -915,6 +969,29 @@ Against what was written before the run (H7, part 2):
   gauge, which changes no update, B's distance moved (nearer in one
   repetition, farther in four). The paper's way for adapters, the
   factors apart, gives an answer that depends on their gauge.
+- The paper's rule (the fewest directions for tau = 0.9) keeps 5 in
+  the mixed set, against 5 to 7 in the controls and 2 in the sharing
+  set alone: mixed, it does not recover the two shared directions.
 - Limits: the sharing is exact and built in, in 8 dimensions, with
-  controls of the same size; the procedure telling sharing from its
-  absence here does not say real adapters share.
+  controls at both sizes compared; the procedure telling sharing from
+  its absence here does not say real adapters share.
+
+### The verdict on H7 (step topology-review)
+
+For, at toy scale, by tests that are weak here. Part 1: free factors,
+the Stiefel basis and the Grassmann step reached the same loss and the
+same plane with different factors, and a fixed random plane stayed at
+the loss its plane allows, as written for H7; but for this layer the
+closest update of rank 2 is unique, so the loss alone forces the
+agreement, and the two-layer model where it would not was named in H7
+and not run. Part 2: the shared-subspace procedure, on the updates B A,
+finds the shared plane from the ten tasks that share it, and not from
+tasks that share nothing or from untrained updates, at twenty and at
+ten: as written for H7. Two findings beyond the conditions: mixed
+among tasks that share nothing, the shared plane is found only
+partly, and the paper's rule keeps five directions, not the two
+shared; and on the factors B alone, the paper's way for adapters, the
+answer moves with a change of gauge that changes no update. The
+sharing was exact and built in, in 8 dimensions: the procedure can
+tell sharing from its absence when it is there to find; whether real
+adapters share is X_eTaL-fine-tuning's question.

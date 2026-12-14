@@ -39,7 +39,8 @@ fn near_pairs_nearly_agree_and_far_pairs_do_not() {
     for near in [t.circle_near_d, t.sphere_near_d, t.roll_near_d] {
         assert!(near.ratio() > 1.0 && near.ratio() < 1.005, "{near:?}");
     }
-    assert!(t.circle_far_d.ratio() > 1.3 && t.sphere_far_d.ratio() > 1.6, "{:?} {:?}", t.circle_far_d, t.sphere_far_d);
+    // The sphere's far pair, p and r, 1.86 radians apart: a sixth longer along than through.
+    assert!(t.circle_far_d.ratio() > 1.3 && t.sphere_far_d.ratio() > 1.15, "{:?} {:?}", t.circle_far_d, t.sphere_far_d);
     assert!(t.roll_far_d.ratio() > 8.0, "{:?}", t.roll_far_d);
     assert!(t.disk_far_d.ratio() > 11.0 && (t.disk_near_d.ratio() - 2.0).abs() < 0.03, "{:?} {:?}", t.disk_far_d, t.disk_near_d);
     assert!((t.torus_rim_lengths[0] / t.torus_rim_lengths[1] - 2.0).abs() < 1e-9);

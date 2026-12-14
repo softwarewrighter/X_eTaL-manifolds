@@ -36,7 +36,7 @@ pub fn core() -> &'static str {
 }
 
 /// What the page reads back, one array per line.
-pub const READ: [(&str, usize); 5] = [("records", 120 * 42), ("settled", 120), ("summaries", 6 * 19), ("u:c_hance 0", 2), ("costs", 4)];
+pub const READ: [(&str, usize); 6] = [("records", 120 * 42), ("settled", 120), ("summaries", 6 * 20), ("u:c_hance 0", 2), ("costs", 4), ("overGaps", 2 * 8)];
 
 pub fn program() -> String {
     let mut s = format!("{}# -- what the page reads back, one array per line\n", core());
@@ -76,6 +76,21 @@ pub struct Summary {
     pub spread: f64,
     pub flat_nearer: f64,
     pub qr_nearer: f64,
+    pub least_spread: f64,
+}
+
+/// A rate's three gaps together (the program's u:o_verGaps).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Over {
+    pub flat_nearer: f64,
+    pub qr_nearer: f64,
+    pub oja_vs_qr: f64,
+    pub qr_vs_exp: f64,
+    pub least_spread: f64,
+    pub oja_off: f64,
+    pub flat_vs_qr: f64,
+    /// The gaps (of 3) on which Oja's rule and the QR retraction differed by less than the gap's smallest spread.
+    pub within: f64,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -86,6 +101,8 @@ pub struct Stream {
     pub summaries: Vec<Summary>,
     pub chance: (f64, f64),
     pub costs: Vec<f64>,
+    /// Rate by rate, the gaps together.
+    pub over: Vec<Over>,
 }
 
 /// The index of a run (all from 0).
@@ -110,7 +127,7 @@ pub fn stream() -> Result<Stream, String> {
     }
     let runs = got[0].chunks(42).zip(&got[1]).map(|(r, s)| Run { dists: r[..41].to_vec(), off: r[41], settled: *s }).collect();
     let summaries = got[2]
-        .chunks(19)
+        .chunks(20)
         .map(|v| Summary {
             mean: v[0..4].to_vec(),
             least: v[4..8].to_vec(),
@@ -122,9 +139,14 @@ pub fn stream() -> Result<Stream, String> {
             spread: v[16],
             flat_nearer: v[17],
             qr_nearer: v[18],
+            least_spread: v[19],
         })
         .collect();
-    Ok(Stream { runs, summaries, chance: (got[3][0], got[3][1]), costs: got[4].clone() })
+    let over = got[5]
+        .chunks(8)
+        .map(|v| Over { flat_nearer: v[0], qr_nearer: v[1], oja_vs_qr: v[2], qr_vs_exp: v[3], least_spread: v[4], oja_off: v[5], flat_vs_qr: v[6], within: v[7] })
+        .collect();
+    Ok(Stream { runs, summaries, chance: (got[3][0], got[3][1]), costs: got[4].clone(), over })
 }
 
 /// One run redone: its 41 distances and |Y'Y - I|.

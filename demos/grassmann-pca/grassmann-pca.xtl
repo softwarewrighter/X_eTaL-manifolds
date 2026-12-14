@@ -232,9 +232,9 @@ u:w_orked := { u ->
   G := A u:g_radient Y
   T := Y mf:g_rassmannTangent G
   D := lr * T
-  (_, s, _) := mx:s_vd D
+  (Q, s, V) := mx:s_vd D
   Y1 := Y mf:g_rassmannStep D
-  (r_avel Y) c_at (r_avel G) c_at (r_avel T) c_at s c_at (c_os s) c_at (s_in s) c_at (r_avel Y1) c_at (u:m_iss Y) c_at u:m_iss Y1
+  (r_avel Y) c_at (r_avel G) c_at (r_avel T) c_at s c_at (c_os s) c_at (s_in s) c_at (r_avel Y1) c_at (u:m_iss Y) c_at (u:m_iss Y1) c_at (r_avel (o_\ Y) mx:m_ul G) c_at (s_qrt '+ r_/ (r_avel D) ^ 2.0) c_at (r_avel Q) c_at r_avel V
 }
 
 ## The picture: the same climb in 3 dimensions, a plane (p = 2) turning

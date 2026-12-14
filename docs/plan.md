@@ -332,7 +332,20 @@ the glossary keeps a manifold, a polytope, a metric, a curvature and
 a topology apart and the pages keep to it; the paper catalog says how
 each paper was read.
 
-## Saga 2 -- adaptive-geometry  [PLANNED, to be planned]
+## Saga 2 -- adaptive-geometry  [NEXT: chosen by the user 2026-12-13]
+
+Chosen at step topology-review (the user, 2026-12-13), over Saga 3,
+a saga of Saga 4's follow-ups and one of asks and pins. Its first step
+is its planning step: the papers read at source, H3 written in full
+with what counts against it before any run (it stands in
+`docs/research-questions.md` from the first saga), the demos settled
+with the user and `docs/adaptive-plan.md` written, the steps added.
+What the sagas before it give it: representation-explorer's tree and
+its curvature control (the Poincare disk at fixed curvature, the
+baseline a learned curvature is set against), Manifold's Poincare
+ball, and the lesson of Sagas 4 and 5 that a measure is read beside
+controls that lack the thing measured (untrained, shuffled, random)
+and at the sizes compared.
 
 The research's P1 demos and its third hypothesis. Opens with a
 planning step that reads the papers at source, settles the demos with
@@ -377,7 +390,7 @@ positive definite, symplectic, sparse stochastic. They are not
 interchangeable: an orthogonal matrix may have negative entries, a
 doubly stochastic one may not.
 
-## Saga 4 -- topology-and-subspaces  [NEXT: the third saga run]
+## Saga 4 -- topology-and-subspaces  [DONE: the third saga run, archived 2026-12-13]
 
 Settled with the user at step platos-review (2026-12-08), for its
 planning step: all three demos below are built, in this order: PCA as
@@ -509,6 +522,28 @@ weight-shared (geometric-weight-updates, H7), topology-review.
   moves with the gauge, B A does not. Asked: GM15 (the procedure, in
   Learn). One glossary row (share of the variance). H7's verdict is
   topology-review's.
+- Done at step topology-review (2026-12-13): the six pages read cold
+  from their live text (`docs/review.md`, Saga 4's section, about 120
+  findings, every "fix" fixed but two listed). What the readings
+  changed: each page now reads its result against what was written
+  before the run; geometric-weight-updates part 2 gained controls at
+  the sharing set's own size (ten updates: 0.45 to 0.56 of the
+  variance, 1.16 to 1.88 from the plane), from the same records;
+  grassmann-pca part 2's spread over seeds was misstated (the smallest
+  is 0.051 at 0.01 and 0.069 at 0.05, not 0.052), and the page took a
+  minimum of measured numbers in Rust: the program now gives those
+  figures; grassmann-pca's worked step prints Y'G, Q and V; and the
+  glossary's geodesic example exposed a slip in manifold-tour's
+  program, older than this saga (the far pair's chord and great
+  circle are 1.6042 and 1.8617, not 0.5176 and 0.8727: the sphere's
+  far ratio is 1.16, short of the third written before the run, said
+  on the page). Six glossary rows changed, four added (Adam, an
+  epoch, a logit, the check by central differences). The verdicts
+  (`docs/experiments.md`): H5 partly, for it on the exact gradient,
+  against it under noise; H6 against its second half, its first half
+  not met as written either way; H7 for, at toy scale, by tests that
+  are weak here. Next saga (the user, 2026-12-13): Saga 2,
+  adaptive-geometry.
 
 Order (the user, 2026-11-24): consider this saga before Sagas 2 and
 3. Decided at step lab-review (the user, 2026-12-01), from the first
@@ -765,8 +800,8 @@ X_eTaL-gpu, not here.
 
 ## Open questions (for the user)
 
-None at the moment (Saga 4's scope, boundary and the sequence model
-were settled 2026-12-08, at step platos-review). Each saga's planning step and step lab-review put new ones here. Carried from the first saga's review (step lab-review,
+None at the moment (Saga 2 chosen 2026-12-13, at step
+topology-review; its demos are settled at its planning step). Each saga's planning step and step lab-review put new ones here. Carried from the first saga's review (step lab-review,
 for the next saga's planning, not questions yet): Mixing's stack
 against X_eTaL-ML's Hyper-Connections library (GM11; rebase on it or
 say why not, before Saga 3); the cold readings' findings listed but not

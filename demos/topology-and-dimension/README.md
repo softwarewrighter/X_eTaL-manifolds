@@ -238,9 +238,14 @@ point of the whole rings on every seed.
   folds space at 3 percent of the points. Its bound s |W1| |W2| is 5
   to 7 on the linked rings (and about 1.7 on the rings apart), above
   1, so the bound guarantees no step one-to-one everywhere.
-- What the counts mean for H6 (the flow separating the samples while
-  invertible at them, not the whole rings) is read with part 2's in
-  `docs/experiments.md`.
+- Against what was written before the run, neither condition held:
+  not the one for H6 (the three-dimensional flow is not near the plane
+  alone, and the other two do not read the rings whole on every seed),
+  nor the one against (the flow reads them whole on no seed). The
+  argument holds read narrowly, at a cost of a few points of 1000 at
+  this budget. On seed 1 the four-dimensional flow's smallest
+  determinant is 1.0000: none of its steps shrank volume at a point
+  measured (over the five seeds, 0.14). The verdict, with part 2, is in `docs/experiments.md`.
 
 Part 2, over five seeds (measured; the coefficient's mean over the
 points kept, then its mean over the seeds, smallest to largest):
@@ -268,9 +273,10 @@ trained 2.4 and 0.001, untrained 7.2 and 0.223, shuffled 8.0 and
   labels.
 - Open as well: it moves more from k = 5 to 20 (by 0.13 to 0.21)
   than from untrained to trained (by at most 0.07).
-- The topology does separate the conditions: trained networks end
-  with each class in about one piece and almost no edge between the
-  classes; the controls do not.
+- The topology does separate the conditions at k = 5: trained
+  networks end with each class in about one piece and almost no edge
+  between the classes; the controls leave the classes in many pieces
+  and mixed. At k = 20 every condition keeps each class nearly whole.
 
 ## Beyond this page
 
@@ -311,8 +317,9 @@ null result for it as a measure of learning at this scale.
 
 ## Next
 
-Both parts read together against H6 in `docs/experiments.md`; then
-low-rank weight updates as subspaces (H7).
+The verdict on H6, both parts read together, is in
+`docs/experiments.md`: against its second half, its first half not met
+as written either way. Then low-rank weight updates as subspaces (H7).
 
 ## Workarounds
 

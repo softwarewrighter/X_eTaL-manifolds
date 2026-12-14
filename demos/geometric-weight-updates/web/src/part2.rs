@@ -1,7 +1,7 @@
 //! Part 2's page (opened at ?part=2): the arc of frames; the procedure
 //! worked in full; a chosen repetition's set drawn as its updates'
 //! columns in the set's top three directions, turning in three
-//! dimensions, with that repetition's seven sets measured; the five
+//! dimensions, with that repetition's nine sets measured; the five
 //! repetitions as comparison tables. Presentation only: every number
 //! and point is one X_eTaL printed.
 
@@ -156,22 +156,22 @@ fn set_view(props: &ViewProps) -> Html {
     html! {
         <section class="space" id="sets">
             <h2>{ "The sets, drawn and measured" }</h2>
-            { p("Choose a repetition and a set: X_eTaL runs the procedure on that set's 20 updates and draws each update's 8 columns as points in the coordinates of the set's top three directions (the directions are the procedure's; the drawing keeps three of the eight). Blue: the columns of the tasks made to share a plane. Orange: those of tasks with their own planes. In the untrained set the blue tasks' updates were not trained, so they share nothing. Green arrows: the shared plane's two directions, in the same coordinates.") }
+            { p("Choose a repetition and a set: X_eTaL runs the procedure on that set's 20 updates and draws each update's 8 columns as points in the coordinates of the set's top three directions (the directions are found from the centered updates; the points drawn are the updates' own columns, not centered; the drawing keeps three of the eight directions). Green arrows: the shared plane's two directions, in the same coordinates.") }
             { buttons("the repetition", &rep_names, s, pick(0)) }
             { buttons("the set drawn", &set_names, k, pick(1)) }
             <p class="note" role="status">{ carrying }</p>
             <div class="figure">
                 { picture_html }
                 <figure>
-                    <p class="note">{ "Blue points: columns of updates of tasks made to share. Orange points: columns of the other tasks' updates. Green arrows: the shared plane's directions." }</p>
+                    <p class="note">{ legend(PICTURED[k].0) }</p>
                     <p class="prose" role="status">{ change }</p>
                     { p(&format!("This set's top two directions explain {} of the variance and lie {} from the shared plane (angles {} and {}); {} directions explain 0.9.", show(now.top2), show(now.distance), show(now.angles.0), show(now.angles.1), count(now.directions))) }
                     { p("Drag the picture, use the arrow keys once it has the focus, or swipe, to turn it; turning changes no number.") }
                 </figure>
             </div>
-            <h3>{ format!("Repetition {}: the seven sets", s + 1) }</h3>
+            <h3>{ format!("Repetition {}: the nine sets", s + 1) }</h3>
             { comparison(&SET_MEASURES, &rows, &[
-                format!("The chance level: 1000 random planes lie {} from repetition 1's shared plane on average, the nearest {}.", show(b.chance.0), show(b.chance.1)),
+                format!("The chance level: 1000 random planes lie {} from repetition 1's shared plane on average, the nearest {}. Random planes are drawn alike in every direction, so the same level holds for every repetition's plane.", show(b.chance.0), show(b.chance.1)),
             ]) }
         </section>
     }
@@ -216,6 +216,11 @@ fn analysis(b: &Block) -> Html {
             show(b.chance.0), show(b.chance.1)
         ),
         format!(
+            "At the sharing set's own size, ten updates: sharing nothing {} and {}; untrained {} and {}. Fewer updates leave the top two a larger share by chance, which is why the controls are run at both sizes.",
+            span(o[7].top2.0, o[7].top2.1, show), span(o[7].distance.0, o[7].distance.1, show),
+            span(o[8].top2.0, o[8].top2.1, show), span(o[8].distance.0, o[8].distance.1, show)
+        ),
+        format!(
             "Ten sharing among twenty: {} and {}; their true updates {} and {}. B alone: {} and {}; after a change of gauge, {} and {}.",
             span(o[0].top2.0, o[0].top2.1, show), span(o[0].distance.0, o[0].distance.1, show),
             span(o[4].top2.0, o[4].top2.1, show), span(o[4].distance.0, o[4].distance.1, show),
@@ -255,8 +260,8 @@ fn analysis(b: &Block) -> Html {
             "A change of gauge changes no update: the procedure on the updates after it gives the same numbers to 1e-9 (a check on the command line).".to_string(),
         ]) }
         <h3>{ "The training: what the 30 tasks of each repetition learned" }</h3>
-        { comparison(&["mean loss, trained on and held out", "most distance from a task's closest plane of rank 2", "mean distance from the true plane, sharing and not", "most |Delta - Delta*| / |Delta*|"], &tasks, &[
-            "The closest plane of rank 2 is part 1's fit, on each task's own examples; the true plane differs from it by the noise.".to_string(),
+        { comparison(&["mean loss, trained on and held out", "largest distance from a task's closest plane of rank 2", "mean distance from the true plane, sharing and not", "largest |Delta - Delta*| / |Delta*|"], &tasks, &[
+            "The closest plane of rank 2 is part 1's fit, on each task's own examples; the true plane differs from it by the noise. Delta is a task's trained update B A, Delta* its true one, and |M| the square root of the sum of M's squared entries. One task of repetition 4 ended farther from its closest plane than the others, still inside the check's 0.01: 400 steps did not bring it all the way.".to_string(),
         ]) }
         { for text::ANALYSIS.iter().map(|t| p(t)) }
     </> }
@@ -279,8 +284,8 @@ pub fn part2() -> Html {
     let linker = Linker::of(&format!("{src}{picture_tail}"));
     let status = match &*got {
         Some(Err(e)) => format!("X_eTaL stopped: {e}"),
-        Some(Ok(_)) => "All five repetitions read: 150 trained updates from their records, the procedure run on 35 sets.".to_string(),
-        None => "X_eTaL is running: reading the 150 trained updates and running the procedure on 35 sets...".to_string(),
+        Some(Ok(_)) => "All five repetitions read: 150 trained updates from their records, the procedure run on 45 sets.".to_string(),
+        None => "X_eTaL is running: reading the 150 trained updates and running the procedure on 45 sets...".to_string(),
     };
     let ok = got.as_ref().and_then(|r| r.as_ref().ok()).cloned();
     let settings = ok.as_ref().map(|b| {
@@ -314,7 +319,7 @@ pub fn part2() -> Html {
             { frame(Frame::Purpose, "What this page is, and is not", html! { <>{ for text::PURPOSE.iter().map(|t| p(t)) }</> }) }
             { frame(INTUITION, "The intuition: arrows on a sheet", html! { <>{ for text::INTUITION.iter().map(|t| p(t)) }</> }) }
             { frame(MATHEMATICS, "The mathematics: the top directions of stacked updates", html! { <>{ for text::MATHEMATICS.iter().map(|t| p(t)) }</> }) }
-            { frame(EXPERIMENT, "The experiment: thirty tasks, seven sets, five repetitions", html! { <>
+            { frame(EXPERIMENT, "The experiment: thirty tasks, nine sets, five repetitions", html! { <>
                 { for text::EXPERIMENT.iter().map(|t| p(t)) }
                 { for settings }
             </> }) }
@@ -347,5 +352,14 @@ pub fn part2() -> Html {
         </main>
         { footer() }
         </ContextProvider<Here>>
+    }
+}
+
+/// The picture's legend, for the set drawn (the program's set index).
+fn legend(j: usize) -> &'static str {
+    match j {
+        0 => "Blue points: columns of the updates of tasks 1 to 10, made to share a plane. Orange points: columns of tasks 11 to 20's, each with its own plane. Green arrows: the shared plane's directions.",
+        2 => "Orange points: columns of tasks 11 to 30's updates, each with its own plane; no task in this set shares. Green arrows: the shared plane's directions.",
+        _ => "Blue points: columns of tasks 1 to 10's updates, untrained, so they share nothing. Orange points: columns of tasks 11 to 20's, untrained. Green arrows: the shared plane's directions.",
     }
 }

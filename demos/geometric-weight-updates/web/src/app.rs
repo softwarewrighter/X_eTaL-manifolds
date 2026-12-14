@@ -81,7 +81,7 @@ fn worked(f: &First) -> Html {
     html! { <>
         <section class="space" id="worked">
             <h3>{ "Worked in full: one Grassmann step" }{ mark(true) }</h3>
-            { p("Start 1, the Grassmann way's first step. Every number is printed by the program (its u:w_orked line).") }
+            { p("Start 1, the Grassmann way's first step. Every number is printed by the program.") }
             <div class="figure">
                 { matrix("U0, the start: two orthonormal columns", &w.u0, 2) }
                 { matrix("dL/dU = G C', the plain gradient", &w.grad, 2) }
@@ -89,14 +89,15 @@ fn worked(f: &First) -> Html {
                 { matrix("U1, after the step", &w.u1, 2) }
             </div>
             { matrix("C = U0' Dls, the coefficients solved for U0 (2 by 8)", &w.c, 8) }
-            { p(&format!("The step is D = -0.1 times the horizontal part. Its two singular values are s = {} and {}: the plane turns by those angles, U1 = U0 V cos(S) V' + Q sin(S) V' for D = Q S V', and the coefficients are solved again for U1.", show(w.s[0]), show(w.s[1]))) }
+            { p("The gradient and its horizontal part are the same table here, and that is no slip: at the solved C, U0'G is dL/dC, which is 0, so the gradient already lies off the plane. The projection is still applied, since it matters wherever C is not solved.") }
+            { p(&format!("The step is D = -0.1 times the horizontal part. Its two singular values are s = {} and {}, whose squares add up to the square of |D|, 0.1 times the horizontal part's size: the plane turns by those angles, U1 = U0 V cos(S) V' + Q sin(S) V' for D = Q S V', and the coefficients are solved again for U1.", show(w.s[0]), show(w.s[1]))) }
             { p(&format!("The loss was {} with U0's coefficients solved and is {} after the step; the distance from the true plane U* was {} and is {}.", show(w.loss.0), show(w.loss.1), show(w.miss.0), show(w.miss.1))) }
         </section>
         <section class="space" id="gauge">
             <h3>{ "Worked: the gauge" }{ mark(true) }</h3>
             { p(&format!(
                 "The free factors of start 1 after 400 steps, B and A, and the pair B R, R^-1 A with R = diag(2, 0.5): the two updates differ by {} (|B A - (B R)(R^-1 A)|), yet |B| is {} against {} and the balance |B'B - A A'| {} against {}. The model computes the same thing with either pair.",
-                show(g.gap), show(g.norm_b.0), show(g.norm_b.1), show(g.balance.0), show(g.balance.1)
+                exact(g.gap), show(g.norm_b.0), show(g.norm_b.1), show(g.balance.0), show(g.balance.1)
             )) }
         </section>
     </> }
@@ -264,28 +265,33 @@ fn analysis(f: &First, ways: &[Way]) -> Html {
             Cell::measured(span(x.miss.0, x.miss.1, show)),
             Cell::measured(show(x.fit_miss)),
             Cell::measured(span(x.steps.0, x.steps.1, steps)),
-            Cell::measured(format!("{} to {}", span(x.balance0.0, x.balance0.1, show), span(x.balance.0, x.balance.1, show))),
+            Cell::measured(format!("start {}; end {}", span(x.balance0.0, x.balance0.1, show), span(x.balance.0, x.balance.1, show))),
             Cell::measured(show(x.off)),
             Cell::measured(span(x.rank.0, x.rank.1, |r| format!("{r}"))),
             Cell::analytical(format!("{} ({} free, {} solved)", f.counts[0][m], f.counts[1][m], f.counts[2][m])),
         ])
     }).collect();
     let sentences = vec![
-        format!("Free factors, the Stiefel basis and the Grassmann step ended at mean losses of {}, {} and {}, the fit's being {}; their column spaces lay at most {}, {} and {} from the fit's plane, and {}, {} and {} from U*, where the fit's plane lies {} from it.",
+        format!("Free factors, the Stiefel basis and the Grassmann step ended at mean losses of {}, {} and {}, the fit's being {}; their column spaces lay at most {}, {} and {} from the fit's plane, and {}, {} and {} from U*, where the fit's plane lies {} from it. The gauge-changed free start lay at most {} from the fit's plane: at 400 steps it had not come all the way.",
             show(s[0].loss), show(s[3].loss), show(s[4].loss), show(f.loss_fit), show(s[0].fit_miss), show(s[3].fit_miss), show(s[4].fit_miss),
-            span(s[0].miss.0, s[0].miss.1, show), span(s[3].miss.0, s[3].miss.1, show), span(s[4].miss.0, s[4].miss.1, show), show(f.fit_miss)),
+            span(s[0].miss.0, s[0].miss.1, show), span(s[3].miss.0, s[3].miss.1, show), span(s[4].miss.0, s[4].miss.1, show), show(f.fit_miss), show(s[1].fit_miss)),
         format!("Their factors differ: the balance ended at {} for free factors, {} for the gauge-changed free start and {} for the Stiefel basis; |B'B - I| at {}, {} and {}.",
             span(s[0].balance.0, s[0].balance.1, show), span(s[1].balance.0, s[1].balance.1, show), span(s[3].balance.0, s[3].balance.1, show), show(s[0].off), show(s[1].off), show(s[3].off)),
-        format!("The free starts began at balances of {} and {} and ended at {} and {}; the gauge-changed start came within 0.1% of the fit's loss in {} steps against {}, and its update ended at most {} from the fit's, against {}.",
+        format!("The free starts began at balances of {} and {} and ended at {} and {}; the gauge-changed start came within 0.1% of the fit's loss in {} steps against {}, and its update ended at most {} from the fit's update (the size of their difference), against {} for the first free start.",
             span(s[0].balance0.0, s[0].balance0.1, show), span(s[1].balance0.0, s[1].balance0.1, show), span(s[0].balance.0, s[0].balance.1, show), span(s[1].balance.0, s[1].balance.1, show),
             span(s[1].steps.0, s[1].steps.1, steps), span(s[0].steps.0, s[0].steps.1, steps), show(s[1].gap), show(s[0].gap)),
         format!("Steps to 0.1% of the fit's loss: the Grassmann step {}, free factors {}, the Stiefel basis {}, the rank that grows {}.",
             span(s[4].steps.0, s[4].steps.1, steps), span(s[0].steps.0, s[0].steps.1, steps), span(s[3].steps.0, s[3].steps.1, steps), span(s[5].steps.0, s[5].steps.1, steps)),
-        format!("The fixed random column space ended at a mean loss of {} ({} held out), its plane {} to {} from U*; the control, U* itself fixed, at {} ({} held out).",
+        format!("The fixed random column space ended at a mean loss of {} ({} held out), its plane {} to {} from U*: the loss its plane allows, as on start 1, where it ended at the loss of the worked step's U0 with its coefficients solved. The reference, U* itself fixed, at {} ({} held out).",
             show(s[2].loss), show(s[2].held), show(s[2].miss.0), show(s[2].miss.1), show(s[7].loss), show(s[7].held)),
         format!("The rank that grows ended at rank {} with the threshold 0.25 and {} with 0.01: there the loss trained on fell to {} and the held-out loss rose to {}, against {} and {} at rank 2.",
             span(s[5].rank.0, s[5].rank.1, |r| format!("{r}")), span(s[6].rank.0, s[6].rank.1, |r| format!("{r}")), show(s[6].loss), show(s[6].held), show(s[5].loss), show(s[5].held)),
     ];
+    let sentences = {
+        let mut v = sentences;
+        v.push("Numbers trained (analytical): the first is the numbers each way holds and steps, then how many of them are free to change and how many are solved. Free factors hold 32, of which 4 are the gauge and change nothing the model computes. The Grassmann step holds the plane's 16 numbers, whose plane has 12 degrees of freedom, and solves 16 coefficients. The rank that grows is counted at rank 2; at rank 4 it would step 16 and solve 32.".to_string());
+        v
+    };
     let measures = ["mean loss at the end", "mean held-out loss", "distance from U*", "most from the fit's plane", "steps to 0.1% of the fit's loss", "balance, start to end", "most |B'B - I|", "rank at the end", "numbers trained"];
     html! { <>
         { comparison(&measures, &rows, &sentences) }
@@ -407,4 +413,9 @@ fn part1() -> Html {
         { footer() }
         </ContextProvider<Here>>
     }
+}
+
+/// A difference that may be exactly 0: said so, not as 0.0000.
+fn exact(x: f64) -> String {
+    if x == 0.0 { "0, exactly in the computer's arithmetic".to_string() } else { show(x) }
 }

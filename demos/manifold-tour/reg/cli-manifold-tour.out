@@ -31,7 +31,7 @@ ok: near: the chord and the great circle, p to q
 0.1034337228854954
 1.9973235754303926
 ok: far: the chord and the great circle, p to r
-0.51759954862335 0.872664625997165
+1.6042370262374093 1.8616688625329405
 ok: the arc from p to r is on the sphere, p first and r last
 1.861552180114411
 ok: intrinsic and ambient dimension

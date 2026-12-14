@@ -699,6 +699,23 @@ what this repository plans to build from it.
 - Here: the glossary's "the manifold assumption" row and the
   manifold-tour page's wording.
 
+### Oja's rule (cited for its name, not read at source)
+
+- Erkki Oja. "Simplified neuron model as a principal component
+  analyzer", Journal of Mathematical Biology 15, 267-273 (1982); the
+  rule for p directions, Y + eta (I - Y Y') x x'Y, in "Neural
+  networks, principal components, and subspaces", International
+  Journal of Neural Systems 1(1), 61-68 (1989). **Not read at source
+  here** (added at step topology-review, when the cold reading of
+  grassmann-pca part 2 found the citation without a row): the page
+  names the rule after its author and claims nothing from the papers.
+  The rule as run is written from its formula; that it is the
+  Riemannian step on the Grassmann manifold with no retraction follows
+  from the horizontal gradient of Edelman et al. and the handbook,
+  both read at source. What it does at the page's rates is measured
+  there (its columns drift from orthonormal by up to 0.056 at 0.01 and
+  0.46 at 0.05).
+
 ## Papers that appeared during the first saga
 
 Found 2026-12-01 (step lab-review) by an agent searching arXiv's
@@ -1104,7 +1121,14 @@ paper again.
   Grassmann manifold, compared by principal angles). Real adapters
   stay X_eTaL-fine-tuning's (plan, Saga 4). Its follow-up, **EigenLoRAx**
   (Kaushik et al., arXiv 2502.04700, **abstract**), was not found in
-  the text read.
+  the text read. At toy scale (geometric-weight-updates part 2, step weight-shared;
+  read cold at step topology-review): the procedure on the updates B A
+  finds a built-in shared plane from the ten tasks that share it and
+  not from tasks that share nothing or untrained updates, at twenty
+  and at ten; mixed among unrelated tasks the plane is found only
+  partly, and the tau = 0.9 rule keeps five directions, not the two
+  shared; on B alone the answer moves with the gauge, as B.5 concedes.
+  The paper's claim about real models is not tested here.
 - **Similarity of Neural Network Models: A Survey of Functional and
   Representational Measures.** Klabunde et al. ACM Computing Surveys
   (2025), doi 10.1145/3728458.

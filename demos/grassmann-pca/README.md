@@ -236,11 +236,18 @@ Part 2, the settled distance, the mean of five seeds:
   QR retraction on all 30 rate, gap and seed pairs, and the QR
   retraction nearer than Oja's rule on 29 of 30, but by at most 0.0021
   at rate 0.01 and 0.077 at 0.05, against a spread over seeds of at
-  least 0.05 and up to 0.54: within the spread. Oja's columns drift
+  least 0.051 at 0.01 and 0.069 at 0.05 and up to 0.54: gap by gap,
+  below that gap's smallest spread on every gap at both rates. Oja's columns drift
   from orthonormal by up to 0.056 at 0.01 and 0.46 at 0.05.
 - Multiplies per sample: repaired 96, Oja 84, QR retraction 144,
   exponential map 478.
-- The verdict on H5 is the saga review's (`docs/experiments.md`).
+- Against what was written before the run: part 1 counts for H5 on
+  the middle and wide gaps (on the narrow gap the fixed-rate
+  Riemannian steps did not all arrive in 200 steps), the condition
+  against not met; part 2 meets the condition against, Oja's rule as
+  close as the Riemannian steps. The verdict, both parts together, is
+  in `docs/experiments.md`: partly, for it on the exact gradient,
+  against it under noise.
 
 ## Beyond this page
 
@@ -272,12 +279,12 @@ a grid of four; the unrepaired flat step lost its plane every time;
 conjugate gradient's few steps cost the most multiplies. From noisy
 samples Oja's rule settled as close as the Riemannian steps, within
 the spread over seeds; the repaired flat step settled nearest on
-every pair, beyond the spread only at rate 0.05 on the wide gap. What this means for H5 is the review's.
+every pair, beyond the spread only at rate 0.05 on the wide gap. For H5 that is partly: putting the plane back on the manifold bought fewer steps on the exact gradient, and nothing measurable under noise at a fixed rate.
 
 ## Next
 
-The saga's next demo, topology-and-dimension (H6). The review of the
-saga reads both parts of this one against H5.
+The next demo, topology-and-dimension (H6). The verdict on H5, both
+parts read together, is in `docs/experiments.md`.
 
 ## Workarounds
 

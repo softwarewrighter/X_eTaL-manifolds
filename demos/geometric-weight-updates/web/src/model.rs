@@ -50,7 +50,7 @@ pub const WAYS: [&str; 8] = [
     "the Grassmann step, coefficients solved",
     "a rank that grows, threshold 0.25",
     "a rank that grows, threshold 0.01",
-    "control: the true column space, fixed",
+    "reference: the true column space, fixed",
 ];
 
 pub const SEEDS: usize = 5;

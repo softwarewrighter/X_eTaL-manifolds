@@ -52,7 +52,7 @@ const CH: f64 = 300.0;
 fn chart(s: &Stream, k: usize, g: usize, seed: usize, label: &str) -> Html {
     let top = s.chance.0;
     let x_of = |i: usize| 50.0 + (i * EVERY) as f64 / BUDGET as f64 * (CW - 70.0);
-    let y_of = |d: f64| 20.0 + (1.0 - (d / top).clamp(0.0, 1.05)) * (CH - 50.0);
+    let y_of = |d: f64| 20.0 + (1.0 - (d / (1.2 * top)).clamp(0.0, 1.0)) * (CH - 50.0);
     let lines = (0..4).map(|m| {
         let pts: Vec<String> = s.run(k, g, m, seed).dists.iter().enumerate().map(|(i, d)| format!("{:.1},{:.1}", x_of(i), y_of(*d))).collect();
         html! { <polyline points={pts.join(" ")} fill="none" stroke={COLORS[m]} stroke-width="2" stroke-dasharray={DASHES[m]} /> }
@@ -114,7 +114,7 @@ fn runs(props: &ViewProps) -> Html {
     html! {
         <section class="space" id="runs">
             <h2>{ "Four steps on the same samples" }</h2>
-            { p("The distance from each method's plane to the answer, every 25 samples, from the start to the 1000th sample (up: the distance, from 0 to the random planes' average, the dashed line). Oja's rule, the QR retraction and the exponential map lie almost on one another; the last two are dashed so that all three show.") }
+            { p("The distance from each method's plane to the answer, every 25 samples, from the start to the 1000th sample (up: the distance, from 0 to 1.2 times the random planes' average, which is the dashed line). Oja's rule, the QR retraction and the exponential map lie almost on one another; the last two are dashed so that all three show.") }
             { buttons("the rate", &rate_names, k, pick(0)) }
             { buttons("the gap", &gap_names, g, pick(1)) }
             { buttons("the start", &seed_names, seed, pick(2)) }
@@ -191,16 +191,11 @@ fn analysis(s: &Stream) -> Html {
             let sm = |g: usize| s.summary(k, g);
             (*n, (0..3).map(|g| Cell::measured(format!("{} ({} to {})", show(sm(g).mean[m]), show(sm(g).least[m]), show(sm(g).most[m])))).collect())
         }).collect();
-        let flat: f64 = (0..3).map(|g| s.summary(k, g).flat_nearer).sum();
-        let qr: f64 = (0..3).map(|g| s.summary(k, g).qr_nearer).sum();
-        let oja_qr = (0..3).map(|g| s.summary(k, g).oja_vs_qr).fold(0.0, f64::max);
-        let qr_exp = (0..3).map(|g| s.summary(k, g).qr_vs_exp).fold(0.0, f64::max);
-        let spread = (0..3).map(|g| s.summary(k, g).spread).fold(f64::INFINITY, f64::min);
-        let oja_off = (0..3).map(|g| s.summary(k, g).oja_off).fold(0.0, f64::max);
+        let o = &s.over[k];
         let sentences = vec![
-            format!("On the same samples the repaired flat step settled nearer the answer than the QR retraction on {flat} of the 15 starts and gaps; the QR retraction nearer than Oja's rule on {qr} of 15."),
-            format!("Seed by seed, Oja's rule and the QR retraction differed by at most {}, the QR retraction and the exponential map by at most {}; the spread over the five starts of any one method was at least {} on every gap.", show(oja_qr), show(qr_exp), show(spread)),
-            format!("Oja's columns drifted from orthonormal by at most {} (|Y'Y - I| at the end).", show(oja_off)),
+            format!("On the same samples the repaired flat step settled nearer the answer than the QR retraction on {} of the 15 starts and gaps, by up to {}; the QR retraction nearer than Oja's rule on {} of 15.", o.flat_nearer as usize, show(o.flat_vs_qr), o.qr_nearer as usize),
+            format!("Seed by seed, Oja's rule and the QR retraction differed by at most {}, the QR retraction and the exponential map by at most {}; the spread over the five starts (largest less smallest settled distance) was at least {} for every method on every gap, and on {} of the 3 gaps Oja's rule and the QR retraction differed by less than that gap's smallest spread.", show(o.oja_vs_qr), show(o.qr_vs_exp), show(o.least_spread), o.within as usize),
+            format!("Oja's columns drifted from orthonormal by at most {} (|Y'Y - I| at the end).", show(o.oja_off)),
         ];
         html! { <>
             <h3>{ format!("Rate {}: settled distance, mean of five starts (smallest to largest)", RATES[k]) }</h3>

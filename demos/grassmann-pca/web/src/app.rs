@@ -70,16 +70,20 @@ fn worked(f: &First) -> Html {
     html! {
         <section class="space" id="worked">
             <h3>{ "Worked in full: one step by the exponential map" }{ mark(true) }</h3>
-            { p("Seed 1's start on the middle gap, the step of method 4. Every number is printed by the program (its u:w_orked line).") }
+            { p("Seed 1's start on the middle gap, one step by the exponential map. Every number is printed by the program.") }
             <div class="figure">
                 { matrix("Y, the start: two orthonormal columns", &w.y, 2) }
                 { matrix("G = 2AY, the plain gradient", &w.gradient, 2) }
-                { matrix("(I - Y Y') G, its horizontal part", &w.tangent, 2) }
+                { matrix("Y'G, the part of G inside the plane, in Y's coordinates", &w.ytg, 2) }
+                { matrix("(I - Y Y') G = G - Y (Y'G), its horizontal part", &w.tangent, 2) }
+                { matrix("Q, D's directions in the space (thin SVD)", &w.q, 2) }
+                { matrix("V, D's directions in the plane's coordinates", &w.v, 2) }
                 { matrix("Y1, after the step", &w.y1, 2) }
             </div>
-            { p(&format!("The step is D = 0.1 times the horizontal part. Its two singular values are s = {} and {}, so the plane turns by those angles along the two directions Q: cos s = {} and {}, sin s = {} and {}, and Y1 = Y V cos(S) V' + Q sin(S) V'.",
-                show(w.s[0]), show(w.s[1]), show(w.cos[0]), show(w.cos[1]), show(w.sin[0]), show(w.sin[1]))) }
-            { p(&format!("The distance to the answer was {} before the step and is {} after it.", show(w.before), show(w.after))) }
+            { p("Y'G is symmetric, as it must be at an orthonormal Y of this objective. One entry by hand: row 1, column 1 of the horizontal part is G's row 1, column 1 less Y's row 1 times Y'G's column 1 (the two products added).") }
+            { p(&format!("The step is D = 0.1 times the horizontal part, of size |D| = {}. Its thin [SVD|svd] D = Q S V' has the two singular values s = {} and {}, whose squares add up to |D|^2, so the plane turns by those angles along the two directions Q: cos s = {} and {}, sin s = {} and {}, and Y1 = Y V cos(S) V' + Q sin(S) V' (S the diagonal of s).",
+                show(w.norm_d), show(w.s[0]), show(w.s[1]), show(w.cos[0]), show(w.cos[1]), show(w.sin[0]), show(w.sin[1]))) }
+            { p(&format!("The distance to the answer was {} before the step and is {} after it: it fell by less than the step's whole turn, |D|, because the step is aimed up the slope, not straight at the answer.", show(w.before), show(w.after))) }
         </section>
     }
 }
@@ -211,7 +215,7 @@ fn descents(props: &DescentsProps) -> Html {
         let r = gp.run(m, s);
         (*n, vec![
             Cell::measured(steps(r.reached as f64)),
-            Cell::measured(show(r.dists[BUDGET].max(-1.0))),
+            if r.dists[BUDGET] < 0.0 { Cell::measured("lost") } else { Cell::measured(show(r.dists[BUDGET])) },
             Cell::measured(show(r.off)),
             Cell::measured(if r.lost <= BUDGET { format!("at step {}", r.lost) } else { "no".to_string() }),
         ])
@@ -227,9 +231,9 @@ fn descents(props: &DescentsProps) -> Html {
                 <figcaption>{ format!("{}, start {}: the distance to the answer by step (across: the step, 0 to 200; up: the distance, 1e1 down to 1e-16).", GAPS[g], s + 1) }{ mark(true) }</figcaption>
             </figure>
             <p class="note">{ for METHODS.iter().enumerate().map(|(m, n)| html! { <span style={format!("color:{}", COLORS[m])}>{ format!("{n}{}. ", if DASHES[m].is_empty() { "" } else { " (dashed)" }) }</span> }) }</p>
-            { p("The dashed curves lie on the solid ones below them: the repaired flat step's plane is the unrepaired one's until that one is lost, and the exponential map's is the QR retraction's within the width of a line.") }
+            { p("The dashed curves lie on the solid ones below them: the repaired flat step's plane is the unrepaired one's until that one is lost (both multiply Y by the same I + 2 lr A, and Gram-Schmidt does not change the plane the columns span), and the exponential map's is the QR retraction's within the width of a line.") }
             <p class="prose" role="status">{ change }</p>
-            { comparison(&["steps to 1e-6", "distance after 200 steps (-1: lost)", "|Y'Y - I| at the end", "plane lost"], &rows, &[
+            { comparison(&["steps to 1e-6", "distance after 200 steps", "|Y'Y - I| at the end", "plane lost"], &rows, &[
                 format!("This start began {} from the answer; 1000 random planes lie {} from it on average.", show(gp.run(0, s).dists[0]), show(props.chance)),
             ]) }
         </section>

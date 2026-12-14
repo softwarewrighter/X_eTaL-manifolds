@@ -108,17 +108,32 @@ offEnd := 42 s_elect_2 records
 ## repaired flat step and the QR retraction; the largest spread over
 ## seeds of any method; and, on the same samples, the number of seeds
 ## (of 5) on which the repaired flat step settled nearer than the QR
-## retraction, and the QR retraction nearer than Oja's rule.
+## retraction, and the QR retraction nearer than Oja's rule; last, the
+## smallest spread over seeds of any method (20 numbers in all).
 u:s_ummary := { b ->
   S := 4 5 r_eshape (20 * b - 1) d_rop settled
   O := 4 5 r_eshape (20 * b - 1) d_rop offEnd
   span := ('m_ax r_/_2 S) - 'm_in r_/_2 S
-  (('+ r_/_2 S) / 5.0) c_at ('m_in r_/_2 S) c_at ('m_ax r_/_2 S) c_at ('m_ax r_/ 2 s_elect O) c_at ('m_ax r_/ a_bs (2 s_elect S) - 3 s_elect S) c_at ('m_ax r_/ a_bs (3 s_elect S) - 4 s_elect S) c_at ('m_ax r_/ a_bs (1 s_elect S) - 3 s_elect S) c_at ('m_ax r_/ span) c_at (f_loat '+ r_/ (1 s_elect S) < 3 s_elect S) c_at f_loat '+ r_/ (3 s_elect S) < 2 s_elect S
+  (('+ r_/_2 S) / 5.0) c_at ('m_in r_/_2 S) c_at ('m_ax r_/_2 S) c_at ('m_ax r_/ 2 s_elect O) c_at ('m_ax r_/ a_bs (2 s_elect S) - 3 s_elect S) c_at ('m_ax r_/ a_bs (3 s_elect S) - 4 s_elect S) c_at ('m_ax r_/ a_bs (1 s_elect S) - 3 s_elect S) c_at ('m_ax r_/ span) c_at (f_loat '+ r_/ (1 s_elect S) < 3 s_elect S) c_at (f_loat '+ r_/ (3 s_elect S) < 2 s_elect S) c_at 'm_in r_/ span
 }
-summaries := 6 19 r_eshape (u:s_ummary 1) c_at (u:s_ummary 2) c_at (u:s_ummary 3) c_at (u:s_ummary 4) c_at (u:s_ummary 5) c_at u:s_ummary 6
+summaries := 6 20 r_eshape (u:s_ummary 1) c_at (u:s_ummary 2) c_at (u:s_ummary 3) c_at (u:s_ummary 4) c_at (u:s_ummary 5) c_at u:s_ummary 6
 ## The chance level, as in part 1: 1000 random subspaces' distances to
 ## the answer, their mean and the smallest.
 u:c_hance := { u -> c := '{ s -> truth mf:g_rassmannDistance kt:s_ubspace (s, n, p) } e_ach 100 + r_ange 1000; (('+ r_/ c) / 1000.0) c_at 'm_in r_/ c }
+## `u:o_verGaps k`: rate k's three gaps together, 8 numbers: the starts
+## (of 15) on which the repaired flat step settled nearer than the QR
+## retraction, and the QR retraction nearer than Oja's rule; the
+## largest seed-by-seed difference of Oja's rule and the QR retraction,
+## and of the QR retraction and the exponential map; the smallest spread
+## over seeds of any method on any gap; Oja's largest |Y'Y - I| at the
+## end; the largest seed-by-seed difference of the repaired flat step
+## and the QR retraction; and the gaps (of 3) on which Oja's rule and
+## the QR retraction differed by less than that gap's smallest spread.
+u:o_verGaps := { k ->
+  R := 3 20 r_eshape (60 * k - 1) d_rop r_avel summaries
+  ('+ r_/ 18 s_elect_2 R) c_at ('+ r_/ 19 s_elect_2 R) c_at ('m_ax r_/ 14 s_elect_2 R) c_at ('m_ax r_/ 15 s_elect_2 R) c_at ('m_in r_/ 20 s_elect_2 R) c_at ('m_ax r_/ 13 s_elect_2 R) c_at ('m_ax r_/ 16 s_elect_2 R) c_at f_loat '+ r_/ (14 s_elect_2 R) < 20 s_elect_2 R
+}
+overGaps := 2 8 r_eshape (u:o_verGaps 1) c_at u:o_verGaps 2
 costs := u:c_ost (n, p)
 # -- end of the core
 
@@ -126,8 +141,10 @@ costs := u:c_ost (n, p)
 settled
 final
 offEnd
-### Per rate and gap: mean, smallest, largest per method; Oja's |Y'Y - I|; the differences; the spread
+### Per rate and gap: mean, smallest, largest per method; Oja's |Y'Y - I|; the differences; the largest spread; the counts; the smallest spread
 summaries
+### Per rate, the gaps together: the counts, the largest differences, the smallest spread, Oja's largest |Y'Y - I|, the flat step's largest difference, the gaps where Oja and QR are within the smallest spread
+overGaps
 ### The chance level
 u:c_hance 0
 ### The multiplies per step: flat repaired, Oja, QR retraction, exponential map

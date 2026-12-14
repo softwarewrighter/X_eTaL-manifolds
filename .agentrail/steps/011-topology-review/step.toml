@@ -1,6 +1,6 @@
 number = 11
 slug = "topology-review"
-status = "pending"
+status = "in-progress"
 description = "Step topology-review: the saga's acceptance pass: grassmann-pca, topology-and..."
 role = "production"
 context_files = []

@@ -88,7 +88,7 @@ distance along the space, for a near pair of points and a far pair:
 | Space | Near pair | Far pair |
 | ----- | --------- | -------- |
 | circle | 0 and 0.1 radians: chord 0.1000, arc 0.1000 (ratio 1.0004) | 0 and 2.5 radians: chord 1.8980, arc 2.5000 (ratio 1.3172) |
-| sphere | p (20 E, 30 N) and q (26 E, 33 N): chord 0.1034, great circle 0.1035 | p and r (110 E, 35 S): chord 0.5176, great circle 0.8727 (ratio 1.686) |
+| sphere | p (20 E, 30 N) and q (26 E, 33 N): chord 0.1034, great circle 0.1035 | p and r (110 E, 35 S): chord 1.6042, great circle 1.8617 (ratio 1.160) |
 | torus | the outer ring and the inner ring, two rows of the map of the same length, measured along the wire: 25.11 against 12.56 (ratio 2.000) | |
 | Swiss roll | a and b, 0.3 farther round: through the air 1.6263, along the sheet 1.6328 | a and c, one turn farther round: through the air 6.2832, along the sheet 52.8061 (ratio 8.4) |
 | Poincare disk | s' and t' near the middle, 20 degrees apart: on paper 0.0347, by the disk 0.0701 (ratio 2.02) | s and t near the rim, 20 degrees apart: on paper 0.3299, by the disk 3.8667 (ratio 11.7) |
@@ -152,11 +152,11 @@ lines are analytical (a formula drawn); the distances are measured.
 ## Results
 
 The ratios, along against through, from the run: circle 1.0004 (near)
-and 1.3172 (far); sphere 1.0004 and 1.686; Swiss roll 1.004 and 8.40;
+and 1.3172 (far); sphere 1.0004 and 1.160; Swiss roll 1.004 and 8.40;
 Poincare disk 2.02 near the middle and 11.7 near the rim; the torus's
 outer ring is 2.000 times its inner ring's length. The near pairs are
 within a part in two thousand (half a percent on the roll) of 1, as
-the page's hypothesis said; the far pairs are not. The disk is
+the page's hypothesis said; the far pairs are not, though the sphere's, 1.160, falls short of the third written before the run (p and r are 1.86 radians apart; an earlier version printed 0.5176 and 0.8727 for this pair, from a slip that measured two coordinates of p, fixed). The disk is
 compared by its own ruler against paper, a different measurement: its
 near pair is 2.02 because the disk's ruler is twice the plain one even
 at the middle. Nothing here can count against locally flat: the spaces are

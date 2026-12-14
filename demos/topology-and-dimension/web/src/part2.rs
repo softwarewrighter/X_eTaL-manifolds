@@ -158,7 +158,7 @@ fn graph_view(props: &ViewProps) -> Html {
         Some((at, Ok(pic))) if pic.worked.len() == 6 => {
             let w = &pic.worked;
             format!(
-                "One curvature in full ({}, {}): point 1 has {} edges, its first neighbor, point {}, has {}, and {} points are joined to both, so the edge between them has Forman curvature 4 - {} - {} + 3 x {} = {} (the program's u:f_orman gives {}).",
+                "One curvature in full ({}, {}): point 1 has {} edges, its lowest-numbered neighbor, point {}, has {}, and {} points are joined to both, so the edge between them has Forman curvature 4 - {} - {} + 3 x {} = {} (the program's curvature function gives {}).",
                 here(*at), layer_name(at.4), count(w[1]), count(w[0]), count(w[2]), count(w[3]), count(w[1]), count(w[2]), count(w[3]), show(w[4]), show(w[5])
             )
         }
@@ -186,11 +186,11 @@ fn graph_view(props: &ViewProps) -> Html {
         html! { <>
             <h3>{ format!("Layer by layer: {}", here((d, c, seed, k, l))) }</h3>
             { comparison(&["pieces of class 1 and of class 2", "share of edges between the classes", "mean vertex curvature", "mean expansion eta at the next layer (hops)"], &rows, &[
-                "Read from the record of this network's graphs (data/), measured by the program offline; measure it again below.".to_string(),
+                "Read from the record of this network's graphs, measured by the program offline; measure it again below.".to_string(),
             ]) }
             <h3>{ "What this network learned, and its coefficient" }</h3>
             { comparison(&["accuracy, training points (true labels)", "accuracy, held out", "accuracy on the labels it was trained on", "loss at the end", "Ricci-flow coefficient, mean", "share of points below 0", "points kept, of 100"], &nets, &[
-                "An untrained network was trained on nothing: its accuracy is chance's, and its loss is the start's.".to_string(),
+                "An untrained network was trained on nothing: its accuracy is what its seeded start gives, and its loss is the start's.".to_string(),
             ]) }
         </> }
     });
@@ -347,7 +347,7 @@ pub fn part2() -> Html {
     let linker = Linker::of(&format!("{src}{picture_tail}{again_tail}"));
     let status = match &*failed {
         Some(e) => format!("X_eTaL stopped: {e}"),
-        None if blocks[1].is_some() => "Both data sets read: the 30 networks and their 90 sets of graphs, from their records.".to_string(),
+        None if blocks[1].is_some() => "Both data sets read: the 30 networks (20 trained, 10 of them on shuffled labels, and 10 untrained) and their 90 sets of graphs, from their records.".to_string(),
         None if blocks[0].is_some() => "The Swiss roll's 15 networks read; X_eTaL is running on the rings...".to_string(),
         None => "X_eTaL is running: reading the Swiss roll's 15 networks and their graphs...".to_string(),
     };
@@ -379,7 +379,7 @@ pub fn part2() -> Html {
                 { for text::EXPERIMENT.iter().map(|t| p(t)) }
                 { for settings }
             </> }) }
-            { frame(RUN, "The run: 20 trainings and 90 sets of graphs, offline, read back here", html! { <>
+            { frame(RUN, "The run: 20 trainings, 10 untrained starts and 90 sets of graphs, offline, read back here", html! { <>
                 { for text::RUN.iter().map(|t| p(t)) }
                 <pre class="note">{ crate::graphs::RUNS }</pre>
             </> }) }

@@ -174,7 +174,7 @@ fn rings_view(props: &ViewProps) -> Html {
             .enumerate()
             .map(|(m, n)| {
                 let x = b.run(m, seed);
-                (*n, vec![Cell::measured(show(x.det)), Cell::measured(show(x.folded)), Cell::measured(if x.bound < 0.0 { "no flow".to_string() } else { show(x.bound) })])
+                (*n, map_cells(m, x.det, x.folded, x.bound))
             })
             .collect();
         html! { <>
@@ -184,7 +184,7 @@ fn rings_view(props: &ViewProps) -> Html {
             ]) }
             <h3>{ "How near each model's maps came to losing a direction" }</h3>
             { comparison(&["smallest Jacobian determinant", "share of points at or below 0", "bound s |W1| |W2|"], &maps, &[
-                "The plane alone has no map: its determinant is the identity's, 1. The ReLU network's first layer gives a volume factor, 0 or above.".to_string(),
+                MAPS_NOTE.to_string(),
             ]) }
         </> }
     });
@@ -278,7 +278,7 @@ fn analysis(s: &Settings, blocks: &[Option<Block>]) -> Html {
             .enumerate()
             .map(|(m, n)| {
                 let x = &b.summaries[m];
-                (*n, vec![Cell::measured(show(x.det)), Cell::measured(show(x.folded)), Cell::measured(if x.bound < 0.0 { "no flow".to_string() } else { show(x.bound) })])
+                (*n, map_cells(m, x.det, x.folded, x.bound))
             })
             .collect();
         let flow = &b.summaries[1];
@@ -300,7 +300,7 @@ fn analysis(s: &Settings, blocks: &[Option<Block>]) -> Html {
         </> }
     });
     html! { <>
-        { p(&format!("Numbers trained (counted by the program): the plane alone {}, the flow in three dimensions {}, the flow in four {}, the ReLU network {}. Each trained by Adam at the rate {} for {} epochs.", count(s.sizes[0]), count(s.sizes[1]), count(s.sizes[2]), count(s.sizes[3]), s.rate, count(s.epochs))) }
+        { p(&format!("Numbers trained (counted from the models' shapes, analytical): the plane alone {}, the flow in three dimensions {}, the flow in four {}, the ReLU network {}. Each trained by Adam at the rate {} for {} epochs.", count(s.sizes[0]), count(s.sizes[1]), count(s.sizes[2]), count(s.sizes[3]), s.rate, count(s.epochs))) }
         { for tables }
         { for text::ANALYSIS.iter().map(|t| p(t)) }
     </> }
@@ -412,3 +412,15 @@ fn part1() -> Html {
         </ContextProvider<Here>>
     }
 }
+
+/// The plane alone has no map: its determinant is the identity's by
+/// definition, and it has no flow to bound, so those cells are marked
+/// analytical, not measured.
+fn map_cells(m: usize, det: f64, folded: f64, bound: f64) -> Vec<Cell> {
+    if m == 0 {
+        return vec![Cell::analytical(show(det)), Cell::analytical(show(folded)), Cell::analytical("none")];
+    }
+    vec![Cell::measured(show(det)), Cell::measured(show(folded)), if bound < 0.0 { Cell::analytical("none") } else { Cell::measured(show(bound)) }]
+}
+
+const MAPS_NOTE: &str = "The smallest determinant is taken over every point of the whole rings and every step (for the ReLU network, both layers; its first layer, three coordinates to four, gives a volume factor, 0 or above). The plane alone has no map: its determinant is the identity's, 1, by definition. A smallest value of 1.0000 means that no step shrank volume at any point measured: where the field's units are saturated a step changes volume hardly at all, and elsewhere it swelled it. The ReLU network's share at or below 0 is large because at almost every point some unit is off, so its map flattens a direction there: that flattening is what frees it from the argument, not a failure.";

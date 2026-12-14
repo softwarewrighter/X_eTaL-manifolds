@@ -4,12 +4,12 @@ The rings, map by map
 read wrongly by the plane at the end, in red
 The rings linked: over the five seeds
 The rings apart: over the five seeds
-Numbers trained (counted by the program): the plane alone 4, the flow in three dimensions 42, the flow in four 45, the ReLU network 41.
+Numbers trained (counted from the models' shapes, analytical): the plane alone 4, the flow in three dimensions 42, the flow in four 45, the ReLU network 41.
 by the flow in three dimensions
 html: class="numbers comparison"
 html: class="controls"
 @ ?part=2
-Both data sets read: the 30 networks and their 90 sets of graphs, from their records.
+Both data sets read: the 30 networks (20 trained, 10 of them on shuffled labels, and 10 untrained) and their 90 sets of graphs, from their records.
 The graph, layer by layer
 One curvature in full
 the Swiss roll: the coefficient over the five seeds

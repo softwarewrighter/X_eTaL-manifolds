@@ -10,10 +10,10 @@ The library functions behind the steps
 html: class="numbers comparison"
 html: class="controls"
 @ ?part=2
-All five repetitions read: 150 trained updates from their records, the procedure run on 35 sets.
+All five repetitions read: 150 trained updates from their records, the procedure run on 45 sets.
 Worked in full: the procedure on twenty updates
 The sets, drawn and measured
-Repetition 1: the seven sets
+Repetition 1: the nine sets
 Each set over the five repetitions (smallest to largest)
 The gauge: the distance from the shared plane, repetition by repetition
 The ten that share: the top two explain

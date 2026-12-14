@@ -16,7 +16,7 @@ pub fn core() -> &'static str {
 pub const FIRST: [(&str, usize); 9] = [
     ("spectra", 18),
     ("u:c_hance 0", 2),
-    ("u:w_orked 0", 56),
+    ("u:w_orked 0", 77),
     ("planes", 96),
     ("planeTruth", 6),
     ("planeCorners", 192),
@@ -81,6 +81,11 @@ pub struct Worked {
     pub y1: Vec<f64>,
     pub before: f64,
     pub after: f64,
+    /// Y'G (2 by 2), the size |D| of the step, and D's SVD factors Q (6 by 2) and V (2 by 2).
+    pub ytg: Vec<f64>,
+    pub norm_d: f64,
+    pub q: Vec<f64>,
+    pub v: Vec<f64>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -178,6 +183,10 @@ pub fn first() -> Result<First, String> {
             y1: w[42..54].to_vec(),
             before: w[54],
             after: w[55],
+            ytg: w[56..60].to_vec(),
+            norm_d: w[60],
+            q: w[61..73].to_vec(),
+            v: w[73..77].to_vec(),
         },
         planes: got[3].chunks(6).map(columns).collect(),
         plane_truth: columns(&got[4]),

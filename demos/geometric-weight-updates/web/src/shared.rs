@@ -18,8 +18,8 @@ pub const RECORDS: [(&str, &str); 5] = [
     ("data/tasks-s5.txt", include_str!("../../data/tasks-s5.txt")),
 ];
 
-/// The seven sets, in the program's order.
-pub const SETS: [&str; 7] = [
+/// The nine sets, in the program's order.
+pub const SETS: [&str; 9] = [
     "tasks 1 to 20 trained (10 share a plane)",
     "the 10 that share, trained",
     "control: 20 that share nothing, trained",
@@ -27,6 +27,8 @@ pub const SETS: [&str; 7] = [
     "tasks 1 to 20's true updates",
     "tasks 1 to 20's factors B alone",
     "the same B after a change of gauge",
+    "control at ten: 10 that share nothing, trained",
+    "control at ten: tasks 1 to 10, untrained",
 ];
 /// The sets the picture can draw (from 0), and their short names.
 pub const PICTURED: [(usize, &str); 3] = [(0, "ten sharing among twenty"), (2, "twenty sharing nothing"), (3, "twenty untrained")];

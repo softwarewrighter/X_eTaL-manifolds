@@ -30,7 +30,7 @@ symbol: Y V cos(S) V' + Q sin(S) V', explained as "the exact step along the"
 symbol: |Y'Y - I|, explained as "how far each method's columns are from orthonormal"
 symbol: Gr(6, 2), explained as "The set of all these planes"
 symbol: lr = 0.1, explained as "The five steps, at the rate"
-cross-reference links: 51, dead: none
+cross-reference links: 52, dead: none
 at ?part=2:
 page: loaded
 frame: question
@@ -55,11 +55,11 @@ found: settled nearer the answer than the QR retraction on 15 of the 15 starts a
 found: html: class="numbers comparison"
 found: html: class="controls"
 cross-reference links: 41, dead: none
-controls: 3 groups of buttons, 13 glossary words
+controls: 3 groups of buttons, 15 glossary words
 control: the step shown: the start / after 5 steps / after 10 steps / after 15 steps
 control: the gap: narrow gap (third over second 0.9) / middle gap (0.67) / wide gap (0.33)
 control: the start: start 1 / start 2 / start 3 / start 4 / start 5
-keyboard: Tab reached 26 of 26 buttons and turning views
+keyboard: Tab reached 28 of 28 buttons and turning views
 keyboard: Enter on "the start": pressed, the page changed
 keyboard: Enter on the first glossary word: opened
 keyboard: an arrow key on the turning view turned it
