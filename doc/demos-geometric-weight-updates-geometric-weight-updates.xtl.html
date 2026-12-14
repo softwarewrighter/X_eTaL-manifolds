@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demos/geometric-weight-updates/geometric-weight-updates.xtl - X_eTaL doc</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+</head>
+<body>
+<nav class="side">
+<a class="home" href="index.html">X_eTaL doc</a>
+<input id="search" type="search" autocomplete="off" placeholder="Search: a name, or a type" title="A name (mean finds m_ean), or a type: Num a =&gt; a -&gt; a -&gt; a finds +, m_ax ...">
+<h2>Files</h2>
+<h3>demos/baseline-knn/</h3>
+<ul>
+<li><a href="demos-baseline-knn-baseline-knn.xtl.html">baseline-knn.xtl</a></li>
+</ul>
+<h3>demos/dynamics-explorer/</h3>
+<ul>
+<li><a href="demos-dynamics-explorer-dynamics-explorer.xtl.html">dynamics-explorer.xtl</a></li>
+<li><a href="demos-dynamics-explorer-dynamics-flows.xtl.html">dynamics-flows.xtl</a></li>
+</ul>
+<h3>demos/geometric-weight-updates/</h3>
+<ul>
+<li><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html">geometric-weight-updates.xtl</a></li>
+<li><a href="demos-geometric-weight-updates-shared-subspace.xtl.html">shared-subspace.xtl</a></li>
+</ul>
+<h3>demos/grassmann-pca/</h3>
+<ul>
+<li><a href="demos-grassmann-pca-grassmann-pca.xtl.html">grassmann-pca.xtl</a></li>
+<li><a href="demos-grassmann-pca-grassmann-stream.xtl.html">grassmann-stream.xtl</a></li>
+</ul>
+<h3>demos/manifold-tour/</h3>
+<ul>
+<li><a href="demos-manifold-tour-manifold-tour.xtl.html">manifold-tour.xtl</a></li>
+</ul>
+<h3>demos/mhc-explorer/</h3>
+<ul>
+<li><a href="demos-mhc-explorer-mhc-depth.xtl.html">mhc-depth.xtl</a></li>
+<li><a href="demos-mhc-explorer-mhc-explorer.xtl.html">mhc-explorer.xtl</a></li>
+</ul>
+<h3>demos/optimization-explorer/</h3>
+<ul>
+<li><a href="demos-optimization-explorer-optimization-explorer.xtl.html">optimization-explorer.xtl</a></li>
+<li><a href="demos-optimization-explorer-optimization-training.xtl.html">optimization-training.xtl</a></li>
+</ul>
+<h3>demos/platos-key/</h3>
+<ul>
+<li><a href="demos-platos-key-platos-key.xtl.html">platos-key.xtl</a></li>
+<li><a href="demos-platos-key-platos-transfer.xtl.html">platos-transfer.xtl</a></li>
+</ul>
+<h3>demos/representation-explorer/</h3>
+<ul>
+<li><a href="demos-representation-explorer-representation-explorer.xtl.html">representation-explorer.xtl</a></li>
+<li><a href="demos-representation-explorer-representation-hyperbolic.xtl.html">representation-hyperbolic.xtl</a></li>
+</ul>
+<h3>demos/sphere-hello/</h3>
+<ul>
+<li><a href="demos-sphere-hello-sphere-hello.xtl.html">sphere-hello.xtl</a></li>
+</ul>
+<h3>demos/topology-and-dimension/</h3>
+<ul>
+<li><a href="demos-topology-and-dimension-topology-and-dimension.xtl.html">topology-and-dimension.xtl</a></li>
+<li><a href="demos-topology-and-dimension-topology-graphs.xtl.html">topology-graphs.xtl</a></li>
+</ul>
+<h3>libs/Kit/demos/</h3>
+<ul>
+<li><a href="libs-Kit-demos-example.xtl.html">example.xtl</a></li>
+</ul>
+<h3>libs/Kit/src/</h3>
+<ul>
+<li><a href="libs-Kit-src-Kit.xtl.html">Kit.xtl</a></li>
+</ul>
+<h3>libs/Manifold/demos/</h3>
+<ul>
+<li><a href="libs-Manifold-demos-sphere.xtl.html">sphere.xtl</a></li>
+<li><a href="libs-Manifold-demos-tour.xtl.html">tour.xtl</a></li>
+</ul>
+<h3>libs/Manifold/src/</h3>
+<ul>
+<li><a href="libs-Manifold-src-Manifold.xtl.html">Manifold.xtl</a></li>
+</ul>
+<h3>libs/Mixing/demos/</h3>
+<ul>
+<li><a href="libs-Mixing-demos-sinkhorn.xtl.html">sinkhorn.xtl</a></li>
+</ul>
+<h3>libs/Mixing/src/</h3>
+<ul>
+<li><a href="libs-Mixing-src-Mixing.xtl.html">Mixing.xtl</a></li>
+</ul>
+<h3>std/</h3>
+<ul>
+<li><a href="std-System.xtlm.html">System.xtlm</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Check/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Check-src-Check.xtl.html">Check.xtl</a></li>
+<li><a href="work-xetal-libraries-libs-Check-src-Check.xtlm.html">Check.xtlm</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Graphs/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Graphs-src-Graphs.xtl.html">Graphs.xtl</a></li>
+<li><a href="work-xetal-libraries-libs-Graphs-src-Graphs.xtlm.html">Graphs.xtlm</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Matrix/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html">Matrix.xtl</a></li>
+</ul>
+<h3>work/xetal-libraries/libs/Trig/src/</h3>
+<ul>
+<li><a href="work-xetal-libraries-libs-Trig-src-Trig.xtl.html">Trig.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Activations/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Activations-src-Activations.xtl.html">Activations.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Learn/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Learn-src-Learn.xtl.html">Learn.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/LoRA/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-LoRA-src-LoRA.xtl.html">LoRA.xtl</a></li>
+<li><a href="work-xetal-ml-libs-LoRA-src-LoRA.xtlm.html">LoRA.xtlm</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Net/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Net-src-Net.xtlm.html">Net.xtlm</a></li>
+</ul>
+<h3>work/xetal-ml/libs/NN/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-NN-src-NN.xtl.html">NN.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Optim/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Optim-src-Optim.xtl.html">Optim.xtl</a></li>
+</ul>
+<h3>work/xetal-ml/libs/Quant/src/</h3>
+<ul>
+<li><a href="work-xetal-ml-libs-Quant-src-Quant.xtl.html">Quant.xtl</a></li>
+</ul>
+<ul>
+<li><a href="builtins.html">built-ins</a></li>
+</ul>
+<h2>On this page</h2>
+<ul>
+<li class="item"><a href="#m">m</a></li>
+<li class="item"><a href="#r">r</a></li>
+<li class="item"><a href="#N">N</a></li>
+<li class="item"><a href="#noise">noise</a></li>
+<li class="item"><a href="#lr">lr</a></li>
+<li class="item"><a href="#budget">budget</a></li>
+<li class="item"><a href="#seeds">seeds</a></li>
+<li class="item"><a href="#most">most</a></li>
+<li class="item"><a href="#root">root</a></li>
+<li class="item"><a href="#W0">W0</a></li>
+<li class="item"><a href="#truth">truth</a></li>
+<li class="item"><a href="#Vt">Vt</a></li>
+<li class="item"><a href="#Dt">Dt</a></li>
+<li class="item"><a href="#X">X</a></li>
+<li class="item"><a href="#Xh">Xh</a></li>
+<li class="item"><a href="#Y">Y</a></li>
+<li class="item"><a href="#Yh">Yh</a></li>
+<li class="item"><a href="#R">R</a></li>
+<li class="item"><a href="#Dls">Dls</a></li>
+<li class="item"><a href="#mu">mu</a></li>
+<li class="item"><a href="#fit">fit</a></li>
+<li class="item"><a href="#u.l_oss"><span class="c-userfunc">ᵘl̲oss</span></a></li>
+<li class="item"><a href="#u.h_eld"><span class="c-userfunc">ᵘh̲eld</span></a></li>
+<li class="item"><a href="#u.g_rad"><span class="c-userfunc">ᵘg̲rad</span></a></li>
+<li class="item"><a href="#u.s_olved"><span class="c-userfunc">ᵘs̲olved</span></a></li>
+<li class="item"><a href="#lossFit">lossFit</a></li>
+<li class="item"><a href="#u.a_ngles"><span class="c-userfunc">ᵘa̲ngles</span></a></li>
+<li class="item"><a href="#u.m_iss"><span class="c-userfunc">ᵘm̲iss</span></a></li>
+<li class="item"><a href="#u.f_rob"><span class="c-userfunc">ᵘf̲rob</span></a></li>
+<li class="item"><a href="#zeros">zeros</a></li>
+<li class="item"><a href="#gammas">gammas</a></li>
+<li class="item"><a href="#u.s_tart"><span class="c-userfunc">ᵘs̲tart</span></a></li>
+<li class="item"><a href="#u.s_tep"><span class="c-userfunc">ᵘs̲tep</span></a></li>
+<li class="item"><a href="#u.w_ider"><span class="c-userfunc">ᵘw̲ider</span></a></li>
+<li class="item"><a href="#u.a_dvance"><span class="c-userfunc">ᵘa̲dvance</span></a></li>
+<li class="item"><a href="#u.r_ecord"><span class="c-userfunc">ᵘr̲ecord</span></a></li>
+<li class="item"><a href="#u.b_alance"><span class="c-userfunc">ᵘb̲alance</span></a></li>
+<li class="item"><a href="#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a></li>
+<li class="item"><a href="#D2">D2</a></li>
+<li class="item"><a href="#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a></li>
+<li class="item"><a href="#u.w_ay"><span class="c-userfunc">ᵘw̲ay</span></a></li>
+<li class="item"><a href="#near">near</a></li>
+<li class="item"><a href="#u.r_eached"><span class="c-userfunc">ᵘr̲eached</span></a></li>
+<li class="item"><a href="#w">w</a></li>
+<li class="item"><a href="#u.s_ummary"><span class="c-userfunc">ᵘs̲ummary</span></a></li>
+<li class="item"><a href="#u.a_t"><span class="c-userfunc">ᵘa̲t</span></a></li>
+<li class="item"><a href="#counts">counts</a></li>
+<li class="item"><a href="#u.c_hance"><span class="c-userfunc">ᵘc̲hance</span></a></li>
+<li class="item"><a href="#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a></li>
+<li class="item"><a href="#u.g_auged"><span class="c-userfunc">ᵘg̲auged</span></a></li>
+<li class="item"><a href="#u.p_air"><span class="c-userfunc">ᵘp̲air</span></a></li>
+<li class="item"><a href="#X3">X3</a></li>
+<li class="item"><a href="#line">line</a></li>
+<li class="item"><a href="#Y3">Y3</a></li>
+<li class="item"><a href="#Z3">Z3</a></li>
+<li class="item"><a href="#D3">D3</a></li>
+<li class="item"><a href="#u.t_oyGrad"><span class="c-userfunc">ᵘt̲oyGrad</span></a></li>
+<li class="item"><a href="#u.t_oyStep"><span class="c-userfunc">ᵘt̲oyStep</span></a></li>
+<li class="item"><a href="#u.f_rame"><span class="c-userfunc">ᵘf̲rame</span></a></li>
+<li class="item"><a href="#u0">u0</a></li>
+<li class="item"><a href="#toy0">toy0</a></li>
+<li class="item"><a href="#frames">frames</a></li>
+<li class="item"><a href="#toy">toy</a></li>
+<li class="item"><a href="#acc">acc</a></li>
+<li class="item"><a href="#all">all</a></li>
+<li class="item"><a href="#sums">sums</a></li>
+<li class="item"><a href="#summaries">summaries</a></li>
+<li><a href="#section-1">The gradients against central differences (h = 1e-6), at seed 3's free factors after 5 steps: B's entry (2, 1), A's entry (1, 3); and the Grassmann loss's (the coefficients solved) at seed 3's plane, entry (4, 2); agreeing to 1e-8, central differences' own error at this h being about 1e-10</a></li>
+<li class="item"><a href="#Bc">Bc</a></li>
+<li class="item"><a href="#Ac">Ac</a></li>
+<li class="item"><a href="#dBc">dBc</a></li>
+<li class="item"><a href="#dAc">dAc</a></li>
+<li class="item"><a href="#h">h</a></li>
+<li class="item"><a href="#EB">EB</a></li>
+<li class="item"><a href="#EA">EA</a></li>
+<li class="item"><a href="#nB">nB</a></li>
+<li class="item"><a href="#nA">nA</a></li>
+<li class="item"><a href="#Uc">Uc</a></li>
+<li class="item"><a href="#dUc">dUc</a></li>
+<li class="item"><a href="#EU">EU</a></li>
+<li class="item"><a href="#nU">nU</a></li>
+<li><a href="#section-2">Two free starts that differ only by the gauge (ways 1 and 2), per seed: the distance between their updates at the end, their planes, their B's, their A's</a></li>
+<li class="item"><a href="#pa">pa</a></li>
+<li class="item"><a href="#pairs">pairs</a></li>
+</ul>
+</nav>
+<main>
+<button class="theme" title="Light or dark">theme</button>
+<section id="results"></section>
+<h1><span class="kind">program</span>demos/geometric-weight-updates/geometric-weight-updates.xtl</h1>
+<div class="doc">
+<p>Geometric weight updates, part 1: a rank-2 update of a frozen 8 by 8
+weight W0, learned from 32 noisy samples of a layer whose true update
+is known (constructed: its column space, a plane in 8 dimensions, is
+chosen before the data), by seven ways that all start from the same
+plane U0 and the update 0: free factors B and A (B A the update,
+X_eTaL-ML's LoRA words); the same with B's columns scaled by 2 and
+0.5 (the factorization's gauge changed, the start's update and plane
+not); a fixed random column space (U0 kept, the coefficients
+trained); an orthonormal basis held to the Stiefel manifold by a
+retraction, the coefficients trained beside it; the column space
+stepped on the Grassmann manifold, the coefficients solved; a rank
+that grows from 1, at two thresholds. The control: the target's own
+column space held fixed. docs/research-questions.md, H7.</p>
+</div>
+<p class="meta"><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html">source</a> &middot; imports <code><span class="c-error">mf:</span></code> <a href="libs-Manifold-src-Manifold.xtl.html">libs/Manifold/src/Manifold.xtl</a>; <code><span class="c-error">mx:</span></code> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html">work/xetal-libraries/libs/Matrix/src/Matrix.xtl</a>; <code><span class="c-error">kt:</span></code> <a href="libs-Kit-src-Kit.xtl.html">libs/Kit/src/Kit.xtl</a>; <code><span class="c-error">lo:</span></code> <a href="work-xetal-ml-libs-LoRA-src-LoRA.xtl.html">work/xetal-ml/libs/LoRA/src/LoRA.xtl</a> <a href="work-xetal-ml-libs-LoRA-src-LoRA.xtlm.html">work/xetal-ml/libs/LoRA/src/LoRA.xtlm</a>; <code><span class="c-error">tr:</span></code> <a href="work-xetal-libraries-libs-Trig-src-Trig.xtl.html">work/xetal-libraries/libs/Trig/src/Trig.xtl</a>; <code><span class="c-string">ch</span><span class="c-string">:</span></code> <a href="work-xetal-libraries-libs-Check-src-Check.xtl.html">work/xetal-libraries/libs/Check/src/Check.xtl</a> <a href="work-xetal-libraries-libs-Check-src-Check.xtlm.html">work/xetal-libraries/libs/Check/src/Check.xtlm</a></p>
+<div class="item" id="m">
+<h3><a href="#m">m</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L25">line 25</a></div>
+<div class="doc">
+<p>The settings: the layer's size m, the update's rank r, the samples
+(N to train on, N more held out), the noise, the rate, the steps,
+the starts' seeds, the rank the growing update may reach.</p>
+</div>
+<pre class="code">m ← <span class="c-number">8</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#W0">W0</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#truth">truth</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Vt">Vt</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X">X</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Xh">Xh</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Y">Y</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Yh">Yh</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#zeros">zeros</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_tart"><span class="c-userfunc">ᵘs̲tart</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.a_t"><span class="c-userfunc">ᵘa̲t</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.c_hance"><span class="c-userfunc">ᵘc̲hance</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Bc">Bc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#EB">EB</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#EA">EA</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Uc">Uc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#EU">EU</a></div>
+</div>
+<div class="item" id="r">
+<h3><a href="#r">r</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L26">line 26</a></div>
+<pre class="code">r ← <span class="c-number">2</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#truth">truth</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Vt">Vt</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#fit">fit</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#zeros">zeros</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_tart"><span class="c-userfunc">ᵘs̲tart</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.c_hance"><span class="c-userfunc">ᵘc̲hance</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Bc">Bc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#EB">EB</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#EA">EA</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Uc">Uc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#EU">EU</a></div>
+</div>
+<div class="item" id="N">
+<h3><a href="#N">N</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L27">line 27</a></div>
+<pre class="code">N ← <span class="c-number">32</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#root">root</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X">X</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Xh">Xh</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Y">Y</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Yh">Yh</a></div>
+</div>
+<div class="item" id="noise">
+<h3><a href="#noise">noise</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L28">line 28</a></div>
+<pre class="code">noise ← <span class="c-number">0.1</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Y">Y</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Yh">Yh</a></div>
+</div>
+<div class="item" id="lr">
+<h3><a href="#lr">lr</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L29">line 29</a></div>
+<pre class="code">lr ← <span class="c-number">0.1</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_tep"><span class="c-userfunc">ᵘs̲tep</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_oyStep"><span class="c-userfunc">ᵘt̲oyStep</span></a></div>
+</div>
+<div class="item" id="budget">
+<h3><a href="#budget">budget</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L30">line 30</a></div>
+<pre class="code">budget ← <span class="c-number">400</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_ay"><span class="c-userfunc">ᵘw̲ay</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#w">w</a></div>
+</div>
+<div class="item" id="seeds">
+<h3><a href="#seeds">seeds</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L31">line 31</a></div>
+<pre class="code">seeds ← <span class="c-number">1</span> <span class="c-number">2</span> <span class="c-number">3</span> <span class="c-number">4</span> <span class="c-number">5</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_ay"><span class="c-userfunc">ᵘw̲ay</span></a></div>
+</div>
+<div class="item" id="most">
+<h3><a href="#most">most</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L32">line 32</a></div>
+<pre class="code">most ← <span class="c-number">4</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.a_dvance"><span class="c-userfunc">ᵘa̲dvance</span></a></div>
+</div>
+<div class="item" id="root">
+<h3><a href="#root">root</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L41">line 41</a></div>
+<div class="doc">
+<p>The layer y = (W0 + Delta) x + noise. W0 is frozen (seeded normal
+numbers over sqrt m, seed 53); the true update Delta* = U* diag(2, 1)
+V*' has rank 2, its column space U* (seed 54) the plane to be found.
+The inputs are seeded normal numbers (seed 51 to train on, 52 held
+out), the noise 0.1 times normal numbers (seeds 56 and 57), all over
+sqrt N, so that LoRA's squared error (half the sum) is half the mean
+over the samples.</p>
+</div>
+<pre class="code">root ← <a href="builtins.html#s_qrt" class="c-builtin">s̲qrt</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#N">N</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X">X</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Xh">Xh</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Y">Y</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Yh">Yh</a></div>
+</div>
+<div class="item" id="W0">
+<h3><a href="#W0">W0</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L42">line 42</a></div>
+<pre class="code">W0 ← <span class="c-depth0">(</span><a href="libs-Kit-src-Kit.xtl.html#l.n_ormals" class="c-libfunc">ᵏᵗn̲ormals</a> <span class="c-depth1">(</span><span class="c-number">53</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a><span class="c-depth1">)</span><span class="c-depth0">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#s_qrt" class="c-builtin">s̲qrt</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Y">Y</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Yh">Yh</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#R">R</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss"><span class="c-userfunc">ᵘl̲oss</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.h_eld"><span class="c-userfunc">ᵘh̲eld</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.g_rad"><span class="c-userfunc">ᵘg̲rad</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_ider"><span class="c-userfunc">ᵘw̲ider</span></a></div>
+</div>
+<div class="item" id="truth">
+<h3><a href="#truth">truth</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L43">line 43</a></div>
+<pre class="code">truth ← <a href="libs-Kit-src-Kit.xtl.html#l.s_ubspace" class="c-libfunc">ᵏᵗs̲ubspace</a> <span class="c-depth0">(</span><span class="c-number">54</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#r">r</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Dt">Dt</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_tart"><span class="c-userfunc">ᵘs̲tart</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_ecord"><span class="c-userfunc">ᵘr̲ecord</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.c_hance"><span class="c-userfunc">ᵘc̲hance</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L278">demos/geometric-weight-updates/geometric-weight-updates.xtl:278</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L280">demos/geometric-weight-updates/geometric-weight-updates.xtl:280</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L281">demos/geometric-weight-updates/geometric-weight-updates.xtl:281</a></div>
+</div>
+<div class="item" id="Vt">
+<h3><a href="#Vt">Vt</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L44">line 44</a></div>
+<pre class="code">Vt ← <a href="libs-Kit-src-Kit.xtl.html#l.s_ubspace" class="c-libfunc">ᵏᵗs̲ubspace</a> <span class="c-depth0">(</span><span class="c-number">55</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#r">r</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Dt">Dt</a></div>
+</div>
+<div class="item" id="Dt">
+<h3><a href="#Dt">Dt</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L45">line 45</a></div>
+<pre class="code">Dt ← <span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#truth">truth</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth1">(</span><a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#truth">truth</a><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">2.0</span> <span class="c-number">1.0</span><span class="c-depth0">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Vt">Vt</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Y">Y</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Yh">Yh</a></div>
+</div>
+<div class="item" id="X">
+<h3><a href="#X">X</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L46">line 46</a></div>
+<pre class="code">X ← <span class="c-depth0">(</span><a href="libs-Kit-src-Kit.xtl.html#l.n_ormals" class="c-libfunc">ᵏᵗn̲ormals</a> <span class="c-depth1">(</span><span class="c-number">51</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#N">N</a><span class="c-depth1">)</span><span class="c-depth0">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#root">root</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Y">Y</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#R">R</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Dls">Dls</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#mu">mu</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss"><span class="c-userfunc">ᵘl̲oss</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.g_rad"><span class="c-userfunc">ᵘg̲rad</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_ider"><span class="c-userfunc">ᵘw̲ider</span></a></div>
+</div>
+<div class="item" id="Xh">
+<h3><a href="#Xh">Xh</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L47">line 47</a></div>
+<pre class="code">Xh ← <span class="c-depth0">(</span><a href="libs-Kit-src-Kit.xtl.html#l.n_ormals" class="c-libfunc">ᵏᵗn̲ormals</a> <span class="c-depth1">(</span><span class="c-number">52</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#N">N</a><span class="c-depth1">)</span><span class="c-depth0">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#root">root</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Yh">Yh</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.h_eld"><span class="c-userfunc">ᵘh̲eld</span></a></div>
+</div>
+<div class="item" id="Y">
+<h3><a href="#Y">Y</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L48">line 48</a></div>
+<pre class="code">Y ← <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#W0">W0</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Dt">Dt</a><span class="c-depth1">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X">X</a><span class="c-depth0">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#noise">noise</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="libs-Kit-src-Kit.xtl.html#l.n_ormals" class="c-libfunc">ᵏᵗn̲ormals</a> <span class="c-depth1">(</span><span class="c-number">56</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#N">N</a><span class="c-depth1">)</span><span class="c-depth0">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#root">root</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#R">R</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss"><span class="c-userfunc">ᵘl̲oss</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.g_rad"><span class="c-userfunc">ᵘg̲rad</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_ider"><span class="c-userfunc">ᵘw̲ider</span></a></div>
+</div>
+<div class="item" id="Yh">
+<h3><a href="#Yh">Yh</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L49">line 49</a></div>
+<pre class="code">Yh ← <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#W0">W0</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Dt">Dt</a><span class="c-depth1">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Xh">Xh</a><span class="c-depth0">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#noise">noise</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="libs-Kit-src-Kit.xtl.html#l.n_ormals" class="c-libfunc">ᵏᵗn̲ormals</a> <span class="c-depth1">(</span><span class="c-number">57</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#N">N</a><span class="c-depth1">)</span><span class="c-depth0">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#root">root</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.h_eld"><span class="c-userfunc">ᵘh̲eld</span></a></div>
+</div>
+<div class="item" id="R">
+<h3><a href="#R">R</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L57">line 57</a></div>
+<div class="doc">
+<p>The closest any update of rank 2 comes on these samples, solved
+directly: with R = Y - W0 X the part W0 leaves and S = X X', the
+closest update of any rank is Dls = R X' S^-1; the closest of rank 2 (the fit) has
+the column space of the top two eigenvectors of M = R X' Dls' (the
+Grassmann problem here is the PCA of M: the largest tr(U'MU)), and
+the coefficients U' Dls.</p>
+</div>
+<pre class="code">R ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Y">Y</a> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#W0">W0</a> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X">X</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Dls">Dls</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#mu">mu</a></div>
+</div>
+<div class="item" id="Dls">
+<h3><a href="#Dls">Dls</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L58">line 58</a></div>
+<pre class="code">Dls ← <span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#R">R</a> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X">X</a><span class="c-depth0">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.i_nverse" class="c-libfunc">ᵐˣi̲nverse</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X">X</a> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X">X</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#mu">mu</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_olved"><span class="c-userfunc">ᵘs̲olved</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#D2">D2</a></div>
+</div>
+<div class="item" id="mu">
+<h3><a href="#mu">mu</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L59">line 59</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#mu">mu</a>, _, _<span class="c-depth0">)</span> ← <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.s_vd" class="c-libfunc">ᵐˣs̲vd</a> <span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#R">R</a> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X">X</a><span class="c-depth0">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Dls">Dls</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#mu">mu</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#fit">fit</a></div>
+</div>
+<div class="item" id="fit">
+<h3><a href="#fit">fit</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L60">line 60</a></div>
+<pre class="code">fit ← <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#r">r</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#mu">mu</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#lossFit">lossFit</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#D2">D2</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L278">demos/geometric-weight-updates/geometric-weight-updates.xtl:278</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L281">demos/geometric-weight-updates/geometric-weight-updates.xtl:281</a></div>
+</div>
+<div class="item" id="u.l_oss">
+<h3><a href="#u.l_oss"><span class="c-userfunc">ᵘl̲oss</span></a> <span class="type">: (Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L68">line 68</a></div>
+<div class="doc">
+<p>An update is held as its two factors (B, A): B m by k (the column
+factor), A k by m (the coefficients), the update B A. <code><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth0">(</span>B,
+A<span class="c-depth0">)</span></code>: LoRA's squared error of W0 + B A on the samples trained on;
+<code><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.h_eld" class="c-userfunc">ᵘh̲eld</a></code> on those held out; <code><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.g_rad" class="c-userfunc">ᵘg̲rad</a> <span class="c-depth0">(</span>B, A<span class="c-depth0">)</span></code>: LoRA's gradients
+(dB, dA). <code><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_olved" class="c-userfunc">ᵘs̲olved</a> U</code>: the coefficients solved for the column
+space U (orthonormal columns): U' Dls, the least-squares coefficients for that plane.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘl̲oss</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>B, A<span class="c-depth1">)</span> → <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#W0">W0</a>, A, B, <span class="c-number">1.0</span><span class="c-depth1">)</span> <a href="work-xetal-ml-libs-LoRA-src-LoRA.xtl.html#l.l_oss" class="c-libfunc">ˡᵒl̲oss</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X">X</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Y">Y</a><span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#lossFit">lossFit</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_ider"><span class="c-userfunc">ᵘw̲ider</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.a_dvance"><span class="c-userfunc">ᵘa̲dvance</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_ecord"><span class="c-userfunc">ᵘr̲ecord</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#nB">nB</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#nA">nA</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#nU">nU</a></div>
+</div>
+<div class="item" id="u.h_eld">
+<h3><a href="#u.h_eld"><span class="c-userfunc">ᵘh̲eld</span></a> <span class="type">: (Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L69">line 69</a></div>
+<pre class="code"><span class="c-userfunc">ᵘh̲eld</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>B, A<span class="c-depth1">)</span> → <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#W0">W0</a>, A, B, <span class="c-number">1.0</span><span class="c-depth1">)</span> <a href="work-xetal-ml-libs-LoRA-src-LoRA.xtl.html#l.l_oss" class="c-libfunc">ˡᵒl̲oss</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Xh">Xh</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Yh">Yh</a><span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a></div>
+</div>
+<div class="item" id="u.g_rad">
+<h3><a href="#u.g_rad"><span class="c-userfunc">ᵘg̲rad</span></a> <span class="type">: (Float, Float) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L70">line 70</a></div>
+<pre class="code"><span class="c-userfunc">ᵘg̲rad</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>B, A<span class="c-depth1">)</span> → <span class="c-depth1">(</span>dA, dB, _<span class="c-depth1">)</span> ← <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#W0">W0</a>, A, B, <span class="c-number">1.0</span><span class="c-depth1">)</span> <a href="work-xetal-ml-libs-LoRA-src-LoRA.xtl.html#l.g_rads" class="c-libfunc">ˡᵒg̲rads</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X">X</a>, <span class="c-depth2">(</span><span class="c-depth3">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#W0">W0</a>, A, B, <span class="c-number">1.0</span><span class="c-depth3">)</span> <a href="work-xetal-ml-libs-LoRA-src-LoRA.xtl.html#l.f_orward" class="c-libfunc">ˡᵒf̲orward</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X">X</a><span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Y">Y</a><span class="c-depth1">)</span>◆ <span class="c-depth1">(</span>dB, dA<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_tep"><span class="c-userfunc">ᵘs̲tep</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#dBc">dBc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#dUc">dUc</a></div>
+</div>
+<div class="item" id="u.s_olved">
+<h3><a href="#u.s_olved"><span class="c-userfunc">ᵘs̲olved</span></a> <span class="type">: Float -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L71">line 71</a></div>
+<pre class="code"><span class="c-userfunc">ᵘs̲olved</span> ← <span class="c-depth0">{</span> U → <span class="c-depth1">(</span>U, <span class="c-depth2">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> U<span class="c-depth2">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Dls">Dls</a><span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#lossFit">lossFit</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_tart"><span class="c-userfunc">ᵘs̲tart</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_tep"><span class="c-userfunc">ᵘs̲tep</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_ider"><span class="c-userfunc">ᵘw̲ider</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#dUc">dUc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#nU">nU</a></div>
+</div>
+<div class="item" id="lossFit">
+<h3><a href="#lossFit">lossFit</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L72">line 72</a></div>
+<pre class="code">lossFit ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_olved" class="c-userfunc">ᵘs̲olved</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#fit">fit</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#near">near</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L277">demos/geometric-weight-updates/geometric-weight-updates.xtl:277</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L308">demos/geometric-weight-updates/geometric-weight-updates.xtl:308</a></div>
+</div>
+<div class="item" id="u.a_ngles">
+<h3><a href="#u.a_ngles"><span class="c-userfunc">ᵘa̲ngles</span></a> <span class="type">: Num a =&gt; Float -&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L80">line 80</a></div>
+<div class="doc">
+<p>The measure: the principal angles from the plane Z to the column
+space of B (orthonormalized: B's columns need not be), largest
+first, the arcsines of the singular values of (I - Q Q') Z; for a B
+of two columns they are the principal angles of Manifold's
+g_rassmannAngles (a check below), and a B of one column leaves one
+of Z's directions at pi/2. <code><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.m_iss" class="c-userfunc">ᵘm̲iss</a></code>: their length, the distance.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘa̲ngles</span> ← <span class="c-depth0">{</span> Z B → <a href="work-xetal-libraries-libs-Trig-src-Trig.xtl.html#l.a_sin" class="c-libfunc">ᵗʳa̲sin</a> <span class="c-number">1.0</span> <a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.s_ingular" class="c-libfunc">ᵐˣs̲ingular</a> <span class="c-depth1">(</span><a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannProject" class="c-libfunc">ᵐᶠg̲rassmannProject</a> B<span class="c-depth1">)</span> <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannTangent" class="c-libfunc">ᵐᶠg̲rassmannTangent</a> Z <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.m_iss"><span class="c-userfunc">ᵘm̲iss</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L281">demos/geometric-weight-updates/geometric-weight-updates.xtl:281</a></div>
+</div>
+<div class="item" id="u.m_iss">
+<h3><a href="#u.m_iss"><span class="c-userfunc">ᵘm̲iss</span></a> <span class="type">: Num a =&gt; Float -&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L81">line 81</a></div>
+<pre class="code"><span class="c-userfunc">ᵘm̲iss</span> ← <span class="c-depth0">{</span> Z B → a ← Z <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.a_ngles" class="c-userfunc">ᵘa̲ngles</a> B◆ <a href="builtins.html#s_qrt" class="c-builtin">s̲qrt</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> a <a href="builtins.html#-2a" class="c-symbol">×</a> a <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_ecord"><span class="c-userfunc">ᵘr̲ecord</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.c_hance"><span class="c-userfunc">ᵘc̲hance</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L278">demos/geometric-weight-updates/geometric-weight-updates.xtl:278</a></div>
+</div>
+<div class="item" id="u.f_rob">
+<h3><a href="#u.f_rob"><span class="c-userfunc">ᵘf̲rob</span></a> <span class="type">: Num a =&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L82">line 82</a></div>
+<pre class="code"><span class="c-userfunc">ᵘf̲rob</span> ← <span class="c-depth0">{</span> M → <a href="builtins.html#s_qrt" class="c-builtin">s̲qrt</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> M <a href="builtins.html#-2a" class="c-symbol">×</a> M <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.b_alance"><span class="c-userfunc">ᵘb̲alance</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.g_auged"><span class="c-userfunc">ᵘg̲auged</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.p_air"><span class="c-userfunc">ᵘp̲air</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.f_rame"><span class="c-userfunc">ᵘf̲rame</span></a></div>
+</div>
+<div class="item" id="zeros">
+<h3><a href="#zeros">zeros</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L100">line 100</a></div>
+<div class="doc">
+<p>The ways, k = 1 to 8, and where each starts (seed s: the plane U0 =
+Kit's random subspace of seed s; the update 0):
+1 free factors, B = U0, A = 0, both by plain gradient;
+2 free factors, B = U0 diag(2, 0.5), A = 0: the same update and plane;
+3 a fixed random column space: B = U0 kept, A by gradient;
+4 a Stiefel basis: B on the Stiefel manifold (its tangent part and
+  the QR retraction), A by gradient beside it;
+5 the Grassmann step: B's plane by the exponential map along the
+  tangent part of its gradient, A solved after every step;
+6, 7 a rank that grows from 1 (U0's first column), by the Grassmann
+  step; when the loss has stalled (fell less than 1e-4 of itself in
+  a step) a column is tried, the top direction of the gradient of the
+  whole update, and kept if that lowers the loss by at least 0.25 of
+  itself (6) or 0.01 (7); the first column refused ends the growing;
+  at most 4 columns;
+8 the control: the true column space U* kept, A by gradient.</p>
+</div>
+<pre class="code">zeros ← <span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#r">r</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_tart"><span class="c-userfunc">ᵘs̲tart</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Bc">Bc</a></div>
+</div>
+<div class="item" id="gammas">
+<h3><a href="#gammas">gammas</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L101">line 101</a></div>
+<pre class="code">gammas ← <span class="c-number">0.25</span> <span class="c-number">0.01</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.a_dvance"><span class="c-userfunc">ᵘa̲dvance</span></a></div>
+</div>
+<div class="item" id="u.s_tart">
+<h3><a href="#u.s_tart"><span class="c-userfunc">ᵘs̲tart</span></a> <span class="type">: Num a =&gt; (a, Int) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L102">line 102</a></div>
+<pre class="code"><span class="c-userfunc">ᵘs̲tart</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>k, s<span class="c-depth1">)</span> →
+  U0 ← <a href="libs-Kit-src-Kit.xtl.html#l.s_ubspace" class="c-libfunc">ᵏᵗs̲ubspace</a> <span class="c-depth1">(</span>s, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#r">r</a><span class="c-depth1">)</span>
+  k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">2</span> ? <span class="c-depth1">(</span>U0 <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth2">(</span><a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> U0<span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">2.0</span> <span class="c-number">0.5</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#zeros">zeros</a><span class="c-depth1">)</span>
+  k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">5</span> ? <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_olved" class="c-userfunc">ᵘs̲olved</a> U0
+  <span class="c-depth1">(</span>k <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">5</span><span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> k <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <span class="c-number">8</span> ? <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_olved" class="c-userfunc">ᵘs̲olved</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">1</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> U0
+  k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">8</span> ? <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#truth">truth</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#zeros">zeros</a><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>U0, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#zeros">zeros</a><span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a></div>
+</div>
+<div class="item" id="u.s_tep">
+<h3><a href="#u.s_tep"><span class="c-userfunc">ᵘs̲tep</span></a> <span class="type">: Num a =&gt; a -&gt; (Float, Float) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L110">line 110</a></div>
+<pre class="code"><span class="c-userfunc">ᵘs̲tep</span> ← <span class="c-depth0">{</span> k <span class="c-depth1">(</span>B, A<span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>dB, dA<span class="c-depth1">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.g_rad" class="c-userfunc">ᵘg̲rad</a> <span class="c-depth1">(</span>B, A<span class="c-depth1">)</span>
+  k <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <span class="c-number">3</span> ? <span class="c-depth1">(</span>B <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#lr">lr</a> <a href="builtins.html#-2a" class="c-symbol">×</a> dB, A <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#lr">lr</a> <a href="builtins.html#-2a" class="c-symbol">×</a> dA<span class="c-depth1">)</span>
+  k <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">4</span> ? <span class="c-depth1">(</span>B <a href="libs-Manifold-src-Manifold.xtl.html#l.s_tiefelRetract" class="c-libfunc">ᵐᶠs̲tiefelRetract</a> <span class="c-depth2">(</span><span class="c-number">0.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#lr">lr</a><span class="c-depth2">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> B <a href="libs-Manifold-src-Manifold.xtl.html#l.s_tiefelTangent" class="c-libfunc">ᵐᶠs̲tiefelTangent</a> dB, A <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#lr">lr</a> <a href="builtins.html#-2a" class="c-symbol">×</a> dA<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>k <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">4</span><span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> k <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <span class="c-number">8</span> ? <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_olved" class="c-userfunc">ᵘs̲olved</a> B <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannStep" class="c-libfunc">ᵐᶠg̲rassmannStep</a> <span class="c-depth1">(</span><span class="c-number">0.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#lr">lr</a><span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> B <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannTangent" class="c-libfunc">ᵐᶠg̲rassmannTangent</a> dB
+  <span class="c-depth1">(</span>B, A <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#lr">lr</a> <a href="builtins.html#-2a" class="c-symbol">×</a> dA<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.a_dvance"><span class="c-userfunc">ᵘa̲dvance</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Bc">Bc</a></div>
+</div>
+<div class="item" id="u.w_ider">
+<h3><a href="#u.w_ider"><span class="c-userfunc">ᵘw̲ider</span></a> <span class="type">: Num a =&gt; Float -&gt; (Float, Float) -&gt; (Float, Float, a)</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L121">line 121</a></div>
+<div class="doc">
+<p><code>gamma <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_ider" class="c-userfunc">ᵘw̲ider</a> <span class="c-depth0">(</span>B, A<span class="c-depth0">)</span></code>: the update with a column added, the top
+left singular vector of the whole update's gradient ((W0 + B A) X -
+Y) X', and 1 (it may grow again), if that lowers the loss by gamma of
+itself; else the update as it was, and 0 (the rank is final).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘw̲ider</span> ← <span class="c-depth0">{</span> gamma <span class="c-depth1">(</span>B, A<span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>gu, _, _<span class="c-depth1">)</span> ← <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.s_vd" class="c-libfunc">ᵐˣs̲vd</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-depth3">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#W0">W0</a>, A, B, <span class="c-number">1.0</span><span class="c-depth3">)</span> <a href="work-xetal-ml-libs-LoRA-src-LoRA.xtl.html#l.f_orward" class="c-libfunc">ˡᵒf̲orward</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X">X</a><span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Y">Y</a><span class="c-depth1">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X">X</a>
+  <span class="c-depth1">(</span>B2, A2<span class="c-depth1">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_olved" class="c-userfunc">ᵘs̲olved</a> <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannProject" class="c-libfunc">ᵐᶠg̲rassmannProject</a> B <a href="builtins.html#c_at" class="c-builtin">c̲at₂</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-number">1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> gu
+  <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth3">(</span>B, A<span class="c-depth3">)</span><span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth2">(</span>B2, A2<span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#-3c" class="c-symbol">&lt;</a> gamma <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth1">(</span>B, A<span class="c-depth1">)</span> ? <span class="c-depth1">(</span>B, A, <span class="c-number">0</span><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>B2, A2, <span class="c-number">1</span><span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.a_dvance"><span class="c-userfunc">ᵘa̲dvance</span></a></div>
+</div>
+<div class="item" id="u.a_dvance">
+<h3><a href="#u.a_dvance"><span class="c-userfunc">ᵘa̲dvance</span></a> <span class="type">: Num a =&gt; (Int, Float, a) -&gt; (Float, Float) -&gt; (Float, Float, a)</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L130">line 130</a></div>
+<div class="doc">
+<p><code><span class="c-depth0">(</span>k, L0, g<span class="c-depth0">)</span> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.a_dvance" class="c-userfunc">ᵘa̲dvance</a> <span class="c-depth0">(</span>B, A<span class="c-depth0">)</span></code>: one step of way k from the update
+whose loss was L0 (g: 1 while the rank may still grow), the update
+after it and g after it.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘa̲dvance</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>k, L0, g<span class="c-depth1">)</span> <span class="c-depth1">(</span>B, A<span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>B1, A1<span class="c-depth1">)</span> ← k <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_tep" class="c-userfunc">ᵘs̲tep</a> <span class="c-depth1">(</span>B, A<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>k <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <span class="c-number">6</span><span class="c-depth1">)</span> <a href="builtins.html#-7c" class="c-symbol">∨</a> k <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">7</span> ? <span class="c-depth1">(</span>B1, A1, g<span class="c-depth1">)</span>
+  L ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth1">(</span>B1, A1<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span><span class="c-depth2">(</span>L0 <a href="builtins.html#-2d" class="c-symbol">−</a> L<span class="c-depth2">)</span> <a href="builtins.html#-3e-3d" class="c-symbol">≥</a> <span class="c-number">0.0001</span> <a href="builtins.html#-2a" class="c-symbol">×</a> L<span class="c-depth1">)</span> <a href="builtins.html#-7c" class="c-symbol">∨</a> <span class="c-depth1">(</span>g <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="builtins.html#-7c" class="c-symbol">∨</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#most">most</a> <a href="builtins.html#-3c-3d" class="c-symbol">≤</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#r_ev" class="c-builtin">r̲ev</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> B1 ? <span class="c-depth1">(</span>B1, A1, g<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span><span class="c-depth2">(</span>k <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">5</span><span class="c-depth2">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#gammas">gammas</a><span class="c-depth1">)</span> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_ider" class="c-userfunc">ᵘw̲ider</a> <span class="c-depth1">(</span>B1, A1<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a></div>
+</div>
+<div class="item" id="u.r_ecord">
+<h3><a href="#u.r_ecord"><span class="c-userfunc">ᵘr̲ecord</span></a> <span class="type">: (Float, Float) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L146">line 146</a></div>
+<div class="doc">
+<p><code><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_rain" class="c-userfunc">ᵘt̲rain</a> <span class="c-depth0">(</span>k, s<span class="c-depth0">)</span></code>: way k from the start of seed s for the budget's
+steps: the factors at the end, (B, A), and the record of every step
+(u:r_ecord: the loss, the distance from the true plane U* to B's
+column space, and the rank, B's columns), budget + 1 rows of 3.
+<code><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.b_alance" class="c-userfunc">ᵘb̲alance</a> <span class="c-depth0">(</span>B, A<span class="c-depth0">)</span></code>: the factors' balance |B'B - A A'|: B R, R^-1 A is
+the same update for any invertible 2 by 2 R (the factorization's
+gauge), and changes it; plain gradient descent keeps it but for the
+rate's second-order term (the gradient flow keeps it exactly).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘr̲ecord</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>B, A<span class="c-depth1">)</span> → <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth2">(</span>B, A<span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#truth">truth</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.m_iss" class="c-userfunc">ᵘm̲iss</a> B<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#r_ev" class="c-builtin">r̲ev</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> B <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a></div>
+</div>
+<div class="item" id="u.b_alance">
+<h3><a href="#u.b_alance"><span class="c-userfunc">ᵘb̲alance</span></a> <span class="type">: Num a =&gt; (a, a) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L147">line 147</a></div>
+<pre class="code"><span class="c-userfunc">ᵘb̲alance</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>B, A<span class="c-depth1">)</span> → <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.f_rob" class="c-userfunc">ᵘf̲rob</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> B<span class="c-depth2">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> B<span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> A <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> A <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.g_auged"><span class="c-userfunc">ᵘg̲auged</span></a></div>
+</div>
+<div class="item" id="u.t_rain">
+<h3><a href="#u.t_rain"><span class="c-userfunc">ᵘt̲rain</span></a> <span class="type">: (Int, Int) -&gt; (Float, Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L148">line 148</a></div>
+<pre class="code"><span class="c-userfunc">ᵘt̲rain</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>k, s<span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>B0, A0<span class="c-depth1">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_tart" class="c-userfunc">ᵘs̲tart</a> <span class="c-depth1">(</span>k, s<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>B, A, _, _, rows<span class="c-depth1">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#budget">budget</a> <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>B, A, L, g, rows<span class="c-depth2">)</span> → <span class="c-depth2">(</span>B1, A1, g1<span class="c-depth2">)</span> ← <span class="c-depth2">(</span>k, L, g<span class="c-depth2">)</span> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.a_dvance" class="c-userfunc">ᵘa̲dvance</a> <span class="c-depth2">(</span>B, A<span class="c-depth2">)</span>◆ e ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_ecord" class="c-userfunc">ᵘr̲ecord</a> <span class="c-depth2">(</span>B1, A1<span class="c-depth2">)</span>◆ <span class="c-depth2">(</span>B1, A1, <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> e, g1, rows <a href="builtins.html#c_at" class="c-builtin">c̲at</a> e<span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span>B0, A0, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth2">(</span>B0, A0<span class="c-depth2">)</span>, <span class="c-number">1</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_ecord" class="c-userfunc">ᵘr̲ecord</a> <span class="c-depth2">(</span>B0, A0<span class="c-depth2">)</span><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>B, A, <span class="c-depth2">(</span><span class="c-depth3">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#budget">budget</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth3">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">3</span><span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> rows<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.g_auged"><span class="c-userfunc">ᵘg̲auged</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.p_air"><span class="c-userfunc">ᵘp̲air</span></a></div>
+</div>
+<div class="item" id="D2">
+<h3><a href="#D2">D2</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L159">line 159</a></div>
+<div class="doc">
+<p><code><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_un" class="c-userfunc">ᵘr̲un</a> <span class="c-depth0">(</span>k, s<span class="c-depth0">)</span></code>: the same as one row of 3 (budget + 1) + 8 numbers:
+the losses, the distances, the ranks, step by step; then at the end
+the held-out loss, the distance to the fit's plane (the closest of rank 2), the
+balance, |B| and |A|, |B'B - I| (how far B's columns are from
+orthonormal), the distance |B A - D2| from the fit, the closest update of rank 2
+(D2 = fit fit' Dls), and the balance at the start.</p>
+</div>
+<pre class="code">D2 ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#fit">fit</a> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <span class="c-depth0">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#fit">fit</a><span class="c-depth0">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Dls">Dls</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L282">demos/geometric-weight-updates/geometric-weight-updates.xtl:282</a></div>
+</div>
+<div class="item" id="u.r_un">
+<h3><a href="#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a> <span class="type">: (Int, Int) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L160">line 160</a></div>
+<pre class="code"><span class="c-userfunc">ᵘr̲un</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>k, s<span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>B, A, T<span class="c-depth1">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_rain" class="c-userfunc">ᵘt̲rain</a> <span class="c-depth1">(</span>k, s<span class="c-depth1">)</span>
+  ends ← <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.h_eld" class="c-userfunc">ᵘh̲eld</a> <span class="c-depth2">(</span>B, A<span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#fit">fit</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.m_iss" class="c-userfunc">ᵘm̲iss</a> B<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.b_alance" class="c-userfunc">ᵘb̲alance</a> <span class="c-depth2">(</span>B, A<span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.f_rob" class="c-userfunc">ᵘf̲rob</a> B<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.f_rob" class="c-userfunc">ᵘf̲rob</a> A<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannOff" class="c-libfunc">ᵐᶠg̲rassmannOff</a> B<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.f_rob" class="c-userfunc">ᵘf̲rob</a> <span class="c-depth2">(</span>B <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> A<span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#D2">D2</a><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.b_alance" class="c-userfunc">ᵘb̲alance</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_tart" class="c-userfunc">ᵘs̲tart</a> <span class="c-depth1">(</span>k, s<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> T<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> ends
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_ay"><span class="c-userfunc">ᵘw̲ay</span></a></div>
+</div>
+<div class="item" id="u.w_ay">
+<h3><a href="#u.w_ay"><span class="c-userfunc">ᵘw̲ay</span></a> <span class="type">: Int -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L166">line 166</a></div>
+<div class="doc">
+<p><code><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_ay" class="c-userfunc">ᵘw̲ay</a> k</code>: way k's five starts, 5 rows of 3 (budget + 1) + 8.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘw̲ay</span> ← <span class="c-depth0">{</span> k →
+  <span class="c-depth1">(</span>_, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#all">all</a><span class="c-depth1">)</span> ← <span class="c-number">5</span> <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>i, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#acc">acc</a><span class="c-depth2">)</span> → <span class="c-depth2">(</span>i <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#acc">acc</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_un" class="c-userfunc">ᵘr̲un</a> <span class="c-depth3">(</span>k, i <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#seeds">seeds</a><span class="c-depth3">)</span><span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span><span class="c-number">1</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span><span class="c-number">5</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><span class="c-number">3</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#budget">budget</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth2">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">8</span><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#all">all</a>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#acc">acc</a></div>
+</div>
+<div class="item" id="near">
+<h3><a href="#near">near</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L173">line 173</a></div>
+<div class="doc">
+<p><code><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_eached" class="c-userfunc">ᵘr̲eached</a> rows</code>: for rows of losses, the steps each took to come
+within 0.1% of the fit's loss (the least of rank 2) (budget + 1: not within the
+budget).</p>
+</div>
+<pre class="code">near ← <span class="c-number">1.001</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#lossFit">lossFit</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_eached"><span class="c-userfunc">ᵘr̲eached</span></a></div>
+</div>
+<div class="item" id="u.r_eached">
+<h3><a href="#u.r_eached"><span class="c-userfunc">ᵘr̲eached</span></a> <span class="type">: Float -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L174">line 174</a></div>
+<pre class="code"><span class="c-userfunc">ᵘr̲eached</span> ← <span class="c-depth0">{</span> L → <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> <span class="c-symbol">'</span><a href="builtins.html#-26" class="c-symbol">∧</a> <a href="builtins.html#s_-5c" class="c-builtin">s̲\₂</a> L <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#near">near</a> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_ummary"><span class="c-userfunc">ᵘs̲ummary</span></a></div>
+</div>
+<div class="item" id="w">
+<h3><a href="#w">w</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L183">line 183</a></div>
+<div class="doc">
+<p><code><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_ummary" class="c-userfunc">ᵘs̲ummary</a> rows</code>: a way's five starts summed up, 15 numbers: the
+mean loss at the end, trained on and held out; the distance from the
+true plane at the end, the smallest and the largest; the largest
+distance from the fit's plane; the steps to 0.1% of the fit's loss,
+the fewest and the most; the balance at the start and at the end, the
+smallest and the largest of each; the largest |B'B - I|; the rank at
+the end, the smallest and the largest; the largest distance from the
+fit (the closest update of rank 2).</p>
+</div>
+<pre class="code">w ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#budget">budget</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_ummary"><span class="c-userfunc">ᵘs̲ummary</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#all">all</a></div>
+</div>
+<div class="item" id="u.s_ummary">
+<h3><a href="#u.s_ummary"><span class="c-userfunc">ᵘs̲ummary</span></a> <span class="type">: Float -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L184">line 184</a></div>
+<pre class="code"><span class="c-userfunc">ᵘs̲ummary</span> ← <span class="c-depth0">{</span> rows →
+  E ← <span class="c-number">-8</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake₂</a> rows
+  d ← <span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#w">w</a><span class="c-depth1">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> rows
+  k ← <span class="c-depth1">(</span><span class="c-number">3</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#w">w</a><span class="c-depth1">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> rows
+  st ← <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.r_eached" class="c-userfunc">ᵘr̲eached</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#w">w</a> <a href="builtins.html#t_ake" class="c-builtin">t̲ake₂</a> rows
+  b0 ← <span class="c-number">8</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> E
+  b1 ← <span class="c-number">3</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> E
+  <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-depth3">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#w">w</a> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> rows<span class="c-depth3">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">5.0</span><span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">1</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> E<span class="c-depth2">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">5.0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> d<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> d<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">2</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> E<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> st<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> st<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> b0<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> b0<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> b1<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> b1<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">6</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> E<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> k<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> k<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">7</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect₂</a> E
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#sums">sums</a></div>
+</div>
+<div class="item" id="u.a_t">
+<h3><a href="#u.a_t"><span class="c-userfunc">ᵘa̲t</span></a> <span class="type">: Int -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L203">line 203</a></div>
+<div class="doc">
+<p>The numbers each way trains (analytical, from the shapes): free
+factors 8 x 2 + 2 x 8 = 32 (an update of rank 2 has 2 (8 + 8 - 2) =
+28 degrees of freedom: 4 of the 32 are the gauge, a 2 by 2 R); the
+fixed column space and the control 16 (the coefficients); the
+Stiefel basis 16 + 16 = 32 stored, 13 + 16 free (the Stiefel
+manifold St(8, 2) has 8 x 2 - 3 dimensions); the Grassmann step 12
+stepped (Gr(8, 2) has 2 (8 - 2) dimensions) and 16 solved; the rank
+that grows, at rank k, k (8 - k) stepped and 8 k solved. Rows: the
+numbers stored, the numbers free to move, the numbers solved.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘa̲t</span> ← <span class="c-depth0">{</span> k → <span class="c-depth1">(</span>k <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a> <a href="builtins.html#-2d" class="c-symbol">−</a> k<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">0</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a> <a href="builtins.html#-2a" class="c-symbol">×</a> k <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="counts">
+<h3><a href="#counts">counts</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L204">line 204</a></div>
+<pre class="code">counts ← <span class="c-number">3</span> <span class="c-number">8</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth0">(</span><span class="c-number">32</span> <span class="c-number">32</span> <span class="c-number">16</span> <span class="c-number">32</span> <span class="c-number">28</span> <span class="c-number">28</span> <span class="c-number">28</span> <span class="c-number">16</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><span class="c-number">32</span> <span class="c-number">32</span> <span class="c-number">16</span> <span class="c-number">29</span> <span class="c-number">12</span> <span class="c-number">12</span> <span class="c-number">12</span> <span class="c-number">16</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-number">16</span> <span class="c-number">16</span> <span class="c-number">16</span> <span class="c-number">0</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L306">demos/geometric-weight-updates/geometric-weight-updates.xtl:306</a></div>
+</div>
+<div class="item" id="u.c_hance">
+<h3><a href="#u.c_hance"><span class="c-userfunc">ᵘc̲hance</span></a> <span class="type">: Any a =&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L208">line 208</a></div>
+<div class="doc">
+<p>The chance level: the distance from the true plane to 1000 random
+planes (seeds 101 to 1100): their mean and the smallest.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘc̲hance</span> ← <span class="c-depth0">{</span> u → c ← <span class="c-quote">'</span><span class="c-depth1">{</span> s → <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#truth">truth</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.m_iss" class="c-userfunc">ᵘm̲iss</a> <a href="libs-Kit-src-Kit.xtl.html#l.s_ubspace" class="c-libfunc">ᵏᵗs̲ubspace</a> <span class="c-depth2">(</span>s, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#r">r</a><span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> <span class="c-number">100</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <span class="c-number">1000</span>◆ <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> c<span class="c-depth2">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">1000.0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> c <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L279">demos/geometric-weight-updates/geometric-weight-updates.xtl:279</a></div>
+</div>
+<div class="item" id="u.w_orked">
+<h3><a href="#u.w_orked"><span class="c-userfunc">ᵘw̲orked</span></a> <span class="type">: Any a =&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L217">line 217</a></div>
+<div class="doc">
+<p>One Grassmann step worked in full (way 5, seed 1, the first step):
+the start U0, the coefficients solved C = U0' Dls, the gradient dB =
+G C' (G the whole update's gradient), its tangent part (I - U0 U0')
+dB, the singular values s of the step D = -lr times it, the plane
+after U1, the loss before and after, the distance from the true
+plane before and after: 16 + 16 + 16 + 16 + 2 + 16 + 2 + 2 = 86
+numbers, matrices row by row.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘw̲orked</span> ← <span class="c-depth0">{</span> u →
+  <span class="c-depth1">(</span>U, C<span class="c-depth1">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_tart" class="c-userfunc">ᵘs̲tart</a> <span class="c-depth1">(</span><span class="c-number">5</span>, <span class="c-number">1</span><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>dB, _<span class="c-depth1">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.g_rad" class="c-userfunc">ᵘg̲rad</a> <span class="c-depth1">(</span>U, C<span class="c-depth1">)</span>
+  T ← U <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannTangent" class="c-libfunc">ᵐᶠg̲rassmannTangent</a> dB
+  <span class="c-depth1">(</span>U1, C1<span class="c-depth1">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_olved" class="c-userfunc">ᵘs̲olved</a> U <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannStep" class="c-libfunc">ᵐᶠg̲rassmannStep</a> <span class="c-depth1">(</span><span class="c-number">0.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#lr">lr</a><span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> T
+  <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> U<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> C<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> dB<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> T<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.s_ingular" class="c-libfunc">ᵐˣs̲ingular</a> <span class="c-depth2">(</span><span class="c-number">0.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#lr">lr</a><span class="c-depth2">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> T<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> U1<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth2">(</span>U, C<span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth2">(</span>U1, C1<span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#truth">truth</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.m_iss" class="c-userfunc">ᵘm̲iss</a> U<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#truth">truth</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.m_iss" class="c-userfunc">ᵘm̲iss</a> U1
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L320">demos/geometric-weight-updates/geometric-weight-updates.xtl:320</a></div>
+</div>
+<div class="item" id="u.g_auged">
+<h3><a href="#u.g_auged"><span class="c-userfunc">ᵘg̲auged</span></a> <span class="type">: Any a =&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L227">line 227</a></div>
+<div class="doc">
+<p>The gauge worked: the free factors of seed 1 at the end, (B, A), and
+(B R, R^-1 A) for R = diag(2, 0.5): the two updates' distance, then
+the balance of each and |B| of each (5 numbers).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘg̲auged</span> ← <span class="c-depth0">{</span> u →
+  <span class="c-depth1">(</span>B, A, _<span class="c-depth1">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_rain" class="c-userfunc">ᵘt̲rain</a> <span class="c-depth1">(</span><span class="c-number">1</span>, <span class="c-number">1</span><span class="c-depth1">)</span>
+  BR ← B <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth1">(</span><a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> B<span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">2.0</span> <span class="c-number">0.5</span>
+  RA ← A <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-depth1">(</span><a href="builtins.html#r_ev" class="c-builtin">r̲ev</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> A<span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.5</span> <span class="c-number">2.0</span>
+  <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.f_rob" class="c-userfunc">ᵘf̲rob</a> <span class="c-depth2">(</span>B <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> A<span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> BR <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> RA<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.b_alance" class="c-userfunc">ᵘb̲alance</a> <span class="c-depth2">(</span>B, A<span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.b_alance" class="c-userfunc">ᵘb̲alance</a> <span class="c-depth2">(</span>BR, RA<span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.f_rob" class="c-userfunc">ᵘf̲rob</a> B<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.f_rob" class="c-userfunc">ᵘf̲rob</a> BR
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L312">demos/geometric-weight-updates/geometric-weight-updates.xtl:312</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L313">demos/geometric-weight-updates/geometric-weight-updates.xtl:313</a></div>
+</div>
+<div class="item" id="u.p_air">
+<h3><a href="#u.p_air"><span class="c-userfunc">ᵘp̲air</span></a> <span class="type">: Int -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L236">line 236</a></div>
+<div class="doc">
+<p>Two free starts that differ only by the gauge (ways 1 and 2, seed s):
+the distance between their updates at the end, between their planes,
+between their B's and between their A's (4 numbers).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘp̲air</span> ← <span class="c-depth0">{</span> s →
+  <span class="c-depth1">(</span>B1, A1, _<span class="c-depth1">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_rain" class="c-userfunc">ᵘt̲rain</a> <span class="c-depth1">(</span><span class="c-number">1</span>, s<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>B2, A2, _<span class="c-depth1">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_rain" class="c-userfunc">ᵘt̲rain</a> <span class="c-depth1">(</span><span class="c-number">2</span>, s<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.f_rob" class="c-userfunc">ᵘf̲rob</a> <span class="c-depth2">(</span>B1 <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> A1<span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> B2 <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> A2<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannProject" class="c-libfunc">ᵐᶠg̲rassmannProject</a> B1<span class="c-depth2">)</span> <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannDistance" class="c-libfunc">ᵐᶠg̲rassmannDistance</a> <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannProject" class="c-libfunc">ᵐᶠg̲rassmannProject</a> B2<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.f_rob" class="c-userfunc">ᵘf̲rob</a> B1 <a href="builtins.html#-2d" class="c-symbol">−</a> B2<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.f_rob" class="c-userfunc">ᵘf̲rob</a> A1 <a href="builtins.html#-2d" class="c-symbol">−</a> A2
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#pa">pa</a></div>
+</div>
+<div class="item" id="X3">
+<h3><a href="#X3">X3</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L251">line 251</a></div>
+<div class="doc">
+<p>The picture: the same in 3 dimensions at rank 1, where the column
+space is a line through the origin (a point of Gr(3, 1)): a layer
+whose frozen weight is 0 and whose true update u* c* has the line u*
+(seed 62), learned from 12 samples (seeds 61 and 64, noise 0.05) by
+free factors b (from the line u0 of seed 65, a = 0) and by the
+Grassmann step (u from u0, its coefficients solved), at the rate 0.1:
+16 frames, the start and every 4 steps to 60; each b (3 numbers), u
+(3), the angle from b's line to u*, from u's, and |b| (9 numbers);
+then u*.</p>
+</div>
+<pre class="code">X3 ← <span class="c-depth0">(</span><a href="libs-Kit-src-Kit.xtl.html#l.n_ormals" class="c-libfunc">ᵏᵗn̲ormals</a> <span class="c-depth1">(</span><span class="c-number">61</span>, <span class="c-number">3</span>, <span class="c-number">12</span><span class="c-depth1">)</span><span class="c-depth0">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#s_qrt" class="c-builtin">s̲qrt</a> <span class="c-number">12.0</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Y3">Y3</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#D3">D3</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_oyGrad"><span class="c-userfunc">ᵘt̲oyGrad</span></a></div>
+</div>
+<div class="item" id="line">
+<h3><a href="#line">line</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L252">line 252</a></div>
+<pre class="code">line ← <a href="libs-Kit-src-Kit.xtl.html#l.s_ubspace" class="c-libfunc">ᵏᵗs̲ubspace</a> <span class="c-depth0">(</span><span class="c-number">62</span>, <span class="c-number">3</span>, <span class="c-number">1</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Y3">Y3</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.f_rame"><span class="c-userfunc">ᵘf̲rame</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L324">demos/geometric-weight-updates/geometric-weight-updates.xtl:324</a></div>
+</div>
+<div class="item" id="Y3">
+<h3><a href="#Y3">Y3</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L253">line 253</a></div>
+<pre class="code">Y3 ← <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#line">line</a> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="libs-Kit-src-Kit.xtl.html#l.n_ormals" class="c-libfunc">ᵏᵗn̲ormals</a> <span class="c-depth2">(</span><span class="c-number">63</span>, <span class="c-number">1</span>, <span class="c-number">3</span><span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X3">X3</a><span class="c-depth0">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth0">(</span><span class="c-number">0.05</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="libs-Kit-src-Kit.xtl.html#l.n_ormals" class="c-libfunc">ᵏᵗn̲ormals</a> <span class="c-depth1">(</span><span class="c-number">64</span>, <span class="c-number">3</span>, <span class="c-number">12</span><span class="c-depth1">)</span><span class="c-depth0">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#s_qrt" class="c-builtin">s̲qrt</a> <span class="c-number">12.0</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#D3">D3</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_oyGrad"><span class="c-userfunc">ᵘt̲oyGrad</span></a></div>
+</div>
+<div class="item" id="Z3">
+<h3><a href="#Z3">Z3</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L254">line 254</a></div>
+<pre class="code">Z3 ← <span class="c-number">3</span> <span class="c-number">3</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_oyGrad"><span class="c-userfunc">ᵘt̲oyGrad</span></a></div>
+</div>
+<div class="item" id="D3">
+<h3><a href="#D3">D3</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L255">line 255</a></div>
+<pre class="code">D3 ← <span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Y3">Y3</a> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X3">X3</a><span class="c-depth0">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.i_nverse" class="c-libfunc">ᵐˣi̲nverse</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X3">X3</a> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X3">X3</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_oyStep"><span class="c-userfunc">ᵘt̲oyStep</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#toy0">toy0</a></div>
+</div>
+<div class="item" id="u.t_oyGrad">
+<h3><a href="#u.t_oyGrad"><span class="c-userfunc">ᵘt̲oyGrad</span></a> <span class="type">: (Float, Float) -&gt; (Float, Float)</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L256">line 256</a></div>
+<pre class="code"><span class="c-userfunc">ᵘt̲oyGrad</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>b, a<span class="c-depth1">)</span> → <span class="c-depth1">(</span>da, db, _<span class="c-depth1">)</span> ← <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Z3">Z3</a>, a, b, <span class="c-number">1.0</span><span class="c-depth1">)</span> <a href="work-xetal-ml-libs-LoRA-src-LoRA.xtl.html#l.g_rads" class="c-libfunc">ˡᵒg̲rads</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X3">X3</a>, <span class="c-depth2">(</span><span class="c-depth3">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Z3">Z3</a>, a, b, <span class="c-number">1.0</span><span class="c-depth3">)</span> <a href="work-xetal-ml-libs-LoRA-src-LoRA.xtl.html#l.f_orward" class="c-libfunc">ˡᵒf̲orward</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#X3">X3</a><span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Y3">Y3</a><span class="c-depth1">)</span>◆ <span class="c-depth1">(</span>db, da<span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_oyStep"><span class="c-userfunc">ᵘt̲oyStep</span></a></div>
+</div>
+<div class="item" id="u.t_oyStep">
+<h3><a href="#u.t_oyStep"><span class="c-userfunc">ᵘt̲oyStep</span></a> <span class="type">: ((Float, Float), (Float, Float)) -&gt; ((Float, Float), (Float, Float))</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L257">line 257</a></div>
+<pre class="code"><span class="c-userfunc">ᵘt̲oyStep</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span><span class="c-depth2">(</span>b, a<span class="c-depth2">)</span>, <span class="c-depth2">(</span>u, c<span class="c-depth2">)</span><span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>db, da<span class="c-depth1">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_oyGrad" class="c-userfunc">ᵘt̲oyGrad</a> <span class="c-depth1">(</span>b, a<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>du, _<span class="c-depth1">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_oyGrad" class="c-userfunc">ᵘt̲oyGrad</a> <span class="c-depth1">(</span>u, c<span class="c-depth1">)</span>
+  u1 ← u <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannStep" class="c-libfunc">ᵐᶠg̲rassmannStep</a> <span class="c-depth1">(</span><span class="c-number">0.0</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#lr">lr</a><span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> u <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannTangent" class="c-libfunc">ᵐᶠg̲rassmannTangent</a> du
+  <span class="c-depth1">(</span><span class="c-depth2">(</span>b <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#lr">lr</a> <a href="builtins.html#-2a" class="c-symbol">×</a> db, a <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#lr">lr</a> <a href="builtins.html#-2a" class="c-symbol">×</a> da<span class="c-depth2">)</span>, <span class="c-depth2">(</span>u1, <span class="c-depth3">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> u1<span class="c-depth3">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#D3">D3</a><span class="c-depth2">)</span><span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#frames">frames</a></div>
+</div>
+<div class="item" id="u.f_rame">
+<h3><a href="#u.f_rame"><span class="c-userfunc">ᵘf̲rame</span></a> <span class="type">: (Any a, Any b) =&gt; ((Float, a), (Float, b)) -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L263">line 263</a></div>
+<pre class="code"><span class="c-userfunc">ᵘf̲rame</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span><span class="c-depth2">(</span>b, _<span class="c-depth2">)</span>, <span class="c-depth2">(</span>u, _<span class="c-depth2">)</span><span class="c-depth1">)</span> → <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> b<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> u<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#line">line</a> <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannDistance" class="c-libfunc">ᵐᶠg̲rassmannDistance</a> <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannProject" class="c-libfunc">ᵐᶠg̲rassmannProject</a> b<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#line">line</a> <a href="libs-Manifold-src-Manifold.xtl.html#l.g_rassmannDistance" class="c-libfunc">ᵐᶠg̲rassmannDistance</a> u<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.f_rob" class="c-userfunc">ᵘf̲rob</a> b <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#frames">frames</a></div>
+</div>
+<div class="item" id="u0">
+<h3><a href="#u0">u0</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L264">line 264</a></div>
+<pre class="code">u0 ← <a href="libs-Kit-src-Kit.xtl.html#l.s_ubspace" class="c-libfunc">ᵏᵗs̲ubspace</a> <span class="c-depth0">(</span><span class="c-number">65</span>, <span class="c-number">3</span>, <span class="c-number">1</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#toy0">toy0</a></div>
+</div>
+<div class="item" id="toy0">
+<h3><a href="#toy0">toy0</a> <span class="type">: ((Float, Float), (Float, Float))</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L265">line 265</a></div>
+<pre class="code">toy0 ← <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u0">u0</a>, <span class="c-number">1</span> <span class="c-number">3</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth1">)</span>, <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u0">u0</a>, <span class="c-depth2">(</span><a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u0">u0</a><span class="c-depth2">)</span> <a href="work-xetal-libraries-libs-Matrix-src-Matrix.xtl.html#l.m_ul" class="c-libfunc">ᵐˣm̲ul</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#D3">D3</a><span class="c-depth1">)</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#frames">frames</a></div>
+</div>
+<div class="item" id="frames">
+<h3><a href="#frames">frames</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L266">line 266</a></div>
+<pre class="code"><span class="c-depth0">(</span>_, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#frames">frames</a><span class="c-depth0">)</span> ← <span class="c-number">15</span> <span class="c-quote">'</span><span class="c-depth0">{</span> <span class="c-depth1">(</span>t, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#acc">acc</a><span class="c-depth1">)</span> → t2 ← <span class="c-number">4</span> <span class="c-quote">'</span><span class="c-depth1">{</span> q → <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.t_oyStep" class="c-userfunc">ᵘt̲oyStep</a> q <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> t◆ <span class="c-depth1">(</span>t2, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#acc">acc</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.f_rame" class="c-userfunc">ᵘf̲rame</a> t2<span class="c-depth1">)</span> <span class="c-depth0">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#toy0">toy0</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.f_rame" class="c-userfunc">ᵘf̲rame</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#toy0">toy0</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#frames">frames</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#toy">toy</a></div>
+</div>
+<div class="item" id="toy">
+<h3><a href="#toy">toy</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L267">line 267</a></div>
+<pre class="code">toy ← <span class="c-number">16</span> <span class="c-number">9</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#frames">frames</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L323">demos/geometric-weight-updates/geometric-weight-updates.xtl:323</a></div>
+</div>
+<div class="item" id="acc">
+<h3><a href="#acc">acc</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L271">line 271</a></div>
+<div class="doc">
+<p>Every way's five starts (8 ways, 40 rows), and each way summed up.</p>
+</div>
+<pre class="code"><span class="c-depth0">(</span>_, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#acc">acc</a><span class="c-depth0">)</span> ← <span class="c-number">8</span> <span class="c-quote">'</span><span class="c-depth0">{</span> <span class="c-depth1">(</span>k, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#acc">acc</a><span class="c-depth1">)</span> → <span class="c-depth1">(</span>k <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#acc">acc</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_ay" class="c-userfunc">ᵘw̲ay</a> k<span class="c-depth1">)</span> <span class="c-depth0">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth0">(</span><span class="c-number">1</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_ay"><span class="c-userfunc">ᵘw̲ay</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#frames">frames</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#acc">acc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#all">all</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#sums">sums</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#pa">pa</a></div>
+</div>
+<div class="item" id="all">
+<h3><a href="#all">all</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L272">line 272</a></div>
+<pre class="code">all ← <span class="c-depth0">(</span><span class="c-number">40</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-number">3</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#w">w</a><span class="c-depth1">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">8</span><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#acc">acc</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.w_ay"><span class="c-userfunc">ᵘw̲ay</span></a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#sums">sums</a></div>
+</div>
+<div class="item" id="sums">
+<h3><a href="#sums">sums</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L273">line 273</a></div>
+<pre class="code"><span class="c-depth0">(</span>_, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#sums">sums</a><span class="c-depth0">)</span> ← <span class="c-number">8</span> <span class="c-quote">'</span><span class="c-depth0">{</span> <span class="c-depth1">(</span>k, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#acc">acc</a><span class="c-depth1">)</span> → <span class="c-depth1">(</span>k <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#acc">acc</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_ummary" class="c-userfunc">ᵘs̲ummary</a> <span class="c-depth2">(</span><span class="c-depth3">(</span><span class="c-number">5</span> <a href="builtins.html#-2a" class="c-symbol">×</a> k <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth3">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <span class="c-number">5</span><span class="c-depth2">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#all">all</a><span class="c-depth1">)</span> <span class="c-depth0">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth0">(</span><span class="c-number">1</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#sums">sums</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#summaries">summaries</a></div>
+</div>
+<div class="item" id="summaries">
+<h3><a href="#summaries">summaries</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L274">line 274</a></div>
+<pre class="code">summaries ← <span class="c-number">8</span> <span class="c-number">15</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#sums">sums</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L304">demos/geometric-weight-updates/geometric-weight-updates.xtl:304</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L307">demos/geometric-weight-updates/geometric-weight-updates.xtl:307</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L308">demos/geometric-weight-updates/geometric-weight-updates.xtl:308</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L309">demos/geometric-weight-updates/geometric-weight-updates.xtl:309</a></div>
+</div>
+<h2 class="section" id="section-1">The gradients against central differences (h = 1e-6), at seed 3's free factors after 5 steps: B's entry (2, 1), A's entry (1, 3); and the Grassmann loss's (the coefficients solved) at seed 3's plane, entry (4, 2); agreeing to 1e-8, central differences' own error at this h being about 1e-10</h2>
+<div class="item" id="Bc">
+<h3><a href="#Bc">Bc</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L285">line 285</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Bc">Bc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Ac">Ac</a>, _<span class="c-depth0">)</span> ← <span class="c-number">5</span> <span class="c-quote">'</span><span class="c-depth0">{</span> <span class="c-depth1">(</span>B, A, T<span class="c-depth1">)</span> → <span class="c-depth1">(</span>B1, A1<span class="c-depth1">)</span> ← <span class="c-number">1</span> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_tep" class="c-userfunc">ᵘs̲tep</a> <span class="c-depth1">(</span>B, A<span class="c-depth1">)</span>◆ <span class="c-depth1">(</span>B1, A1, T<span class="c-depth1">)</span> <span class="c-depth0">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth0">(</span><a href="libs-Kit-src-Kit.xtl.html#l.s_ubspace" class="c-libfunc">ᵏᵗs̲ubspace</a> <span class="c-depth1">(</span><span class="c-number">3</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#r">r</a><span class="c-depth1">)</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#zeros">zeros</a>, <span class="c-number">0</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Bc">Bc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#dBc">dBc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#nB">nB</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#nA">nA</a></div>
+</div>
+<div class="item" id="Ac">
+<h3><a href="#Ac">Ac</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L285">line 285</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Bc">Bc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Ac">Ac</a>, _<span class="c-depth0">)</span> ← <span class="c-number">5</span> <span class="c-quote">'</span><span class="c-depth0">{</span> <span class="c-depth1">(</span>B, A, T<span class="c-depth1">)</span> → <span class="c-depth1">(</span>B1, A1<span class="c-depth1">)</span> ← <span class="c-number">1</span> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_tep" class="c-userfunc">ᵘs̲tep</a> <span class="c-depth1">(</span>B, A<span class="c-depth1">)</span>◆ <span class="c-depth1">(</span>B1, A1, T<span class="c-depth1">)</span> <span class="c-depth0">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth0">(</span><a href="libs-Kit-src-Kit.xtl.html#l.s_ubspace" class="c-libfunc">ᵏᵗs̲ubspace</a> <span class="c-depth1">(</span><span class="c-number">3</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#r">r</a><span class="c-depth1">)</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#zeros">zeros</a>, <span class="c-number">0</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Bc">Bc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#dBc">dBc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#nB">nB</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#nA">nA</a></div>
+</div>
+<div class="item" id="dBc">
+<h3><a href="#dBc">dBc</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L286">line 286</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#dBc">dBc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#dAc">dAc</a><span class="c-depth0">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.g_rad" class="c-userfunc">ᵘg̲rad</a> <span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Bc">Bc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Ac">Ac</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#dBc">dBc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L292">demos/geometric-weight-updates/geometric-weight-updates.xtl:292</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L294">demos/geometric-weight-updates/geometric-weight-updates.xtl:294</a></div>
+</div>
+<div class="item" id="dAc">
+<h3><a href="#dAc">dAc</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L286">line 286</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#dBc">dBc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#dAc">dAc</a><span class="c-depth0">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.g_rad" class="c-userfunc">ᵘg̲rad</a> <span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Bc">Bc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Ac">Ac</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#dBc">dBc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L293">demos/geometric-weight-updates/geometric-weight-updates.xtl:293</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L295">demos/geometric-weight-updates/geometric-weight-updates.xtl:295</a></div>
+</div>
+<div class="item" id="h">
+<h3><a href="#h">h</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L287">line 287</a></div>
+<pre class="code">h ← <span class="c-number">0.000001</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#nB">nB</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#nA">nA</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#nU">nU</a></div>
+</div>
+<div class="item" id="EB">
+<h3><a href="#EB">EB</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L288">line 288</a></div>
+<pre class="code">EB ← <span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#r">r</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-number">3</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#r">r</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#nB">nB</a></div>
+</div>
+<div class="item" id="EA">
+<h3><a href="#EA">EA</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L289">line 289</a></div>
+<pre class="code">EA ← <span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#r">r</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-number">3</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#r">r</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#nA">nA</a></div>
+</div>
+<div class="item" id="nB">
+<h3><a href="#nB">nB</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L290">line 290</a></div>
+<pre class="code">nB ← <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth2">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Bc">Bc</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#h">h</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#EB">EB</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Ac">Ac</a><span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Bc">Bc</a> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#h">h</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#EB">EB</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Ac">Ac</a><span class="c-depth1">)</span><span class="c-depth0">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">2.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#h">h</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L292">demos/geometric-weight-updates/geometric-weight-updates.xtl:292</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L294">demos/geometric-weight-updates/geometric-weight-updates.xtl:294</a></div>
+</div>
+<div class="item" id="nA">
+<h3><a href="#nA">nA</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L291">line 291</a></div>
+<pre class="code">nA ← <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth2">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Bc">Bc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Ac">Ac</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#h">h</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#EA">EA</a><span class="c-depth2">)</span><span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Bc">Bc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Ac">Ac</a> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#h">h</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#EA">EA</a><span class="c-depth1">)</span><span class="c-depth0">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">2.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#h">h</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L293">demos/geometric-weight-updates/geometric-weight-updates.xtl:293</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L295">demos/geometric-weight-updates/geometric-weight-updates.xtl:295</a></div>
+</div>
+<div class="item" id="Uc">
+<h3><a href="#Uc">Uc</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L296">line 296</a></div>
+<pre class="code">Uc ← <a href="libs-Kit-src-Kit.xtl.html#l.s_ubspace" class="c-libfunc">ᵏᵗs̲ubspace</a> <span class="c-depth0">(</span><span class="c-number">3</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#r">r</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#dUc">dUc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#nU">nU</a></div>
+</div>
+<div class="item" id="dUc">
+<h3><a href="#dUc">dUc</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L297">line 297</a></div>
+<pre class="code"><span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#dUc">dUc</a>, _<span class="c-depth0">)</span> ← <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.g_rad" class="c-userfunc">ᵘg̲rad</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_olved" class="c-userfunc">ᵘs̲olved</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Uc">Uc</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#dUc">dUc</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L300">demos/geometric-weight-updates/geometric-weight-updates.xtl:300</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L301">demos/geometric-weight-updates/geometric-weight-updates.xtl:301</a></div>
+</div>
+<div class="item" id="EU">
+<h3><a href="#EU">EU</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L298">line 298</a></div>
+<pre class="code">EU ← <span class="c-depth0">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#r">r</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-number">8</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#m">m</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#r">r</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#nU">nU</a></div>
+</div>
+<div class="item" id="nU">
+<h3><a href="#nU">nU</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L299">line 299</a></div>
+<pre class="code">nU ← <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_olved" class="c-userfunc">ᵘs̲olved</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Uc">Uc</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#h">h</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#EU">EU</a><span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.l_oss" class="c-userfunc">ᵘl̲oss</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.s_olved" class="c-userfunc">ᵘs̲olved</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#Uc">Uc</a> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#h">h</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#EU">EU</a><span class="c-depth0">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">2.0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#h">h</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L300">demos/geometric-weight-updates/geometric-weight-updates.xtl:300</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L301">demos/geometric-weight-updates/geometric-weight-updates.xtl:301</a></div>
+</div>
+<h2 class="section" id="section-2">Two free starts that differ only by the gauge (ways 1 and 2), per seed: the distance between their updates at the end, their planes, their B's, their A's</h2>
+<div class="item" id="pa">
+<h3><a href="#pa">pa</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L315">line 315</a></div>
+<pre class="code"><span class="c-depth0">(</span>_, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#pa">pa</a><span class="c-depth0">)</span> ← <span class="c-number">5</span> <span class="c-quote">'</span><span class="c-depth0">{</span> <span class="c-depth1">(</span>s, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#acc">acc</a><span class="c-depth1">)</span> → <span class="c-depth1">(</span>s <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#acc">acc</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#u.p_air" class="c-userfunc">ᵘp̲air</a> s<span class="c-depth1">)</span> <span class="c-depth0">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth0">(</span><span class="c-number">1</span>, <span class="c-number">0</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0.0</span><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#pa">pa</a>, <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#pairs">pairs</a></div>
+</div>
+<div class="item" id="pairs">
+<h3><a href="#pairs">pairs</a> <span class="type">: Float</span></h3>
+<div class="meta">value &middot; <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L316">line 316</a></div>
+<pre class="code">pairs ← <span class="c-number">5</span> <span class="c-number">4</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.html#pa">pa</a></pre>
+<div class="uses">Used in: <a href="demos-geometric-weight-updates-geometric-weight-updates.xtl.src.html#L317">demos/geometric-weight-updates/geometric-weight-updates.xtl:317</a></div>
+</div>
+</main>
+</body>
+</html>
